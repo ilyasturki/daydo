@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "vue.volar",
+        "nuxtr.nuxtr-vscode",
+        "bradlc.vscode-tailwindcss",
+        "antfu.goto-alias",
+        "webmania.vue-mess-detector",
+        "esbenp.prettier-vscode"
+    ]
+}
