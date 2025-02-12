@@ -4,12 +4,12 @@
  */
 const config = {
     experimentalTernaries: true,
-    experimentalOperatorPosition: "start",
+    experimentalOperatorPosition: 'start',
     tabWidth: 4,
     semi: false,
     singleQuote: true,
     jsxSingleQuote: true,
     singleAttributePerLine: true,
-};
+}
 
-export default config;
+export default config
