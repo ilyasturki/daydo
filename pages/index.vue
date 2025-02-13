@@ -1,15 +1,31 @@
 <script lang="ts" setup>
-// const { data } = await useFetch('/api/users', {
-//     method: 'POST',
-//     body: { email: 'test@example.com', password: '123456' },
-// })
-// console.log('data', data.value)
+const usersTable = {
+    create: async () => {
+        const { data } = await useFetch('/api/users', {
+            method: 'POST',
+            body: { email: 'test@example.com', password: '123456' },
+        })
+        console.log('creating', data.value)
+    },
+    list: async () => {
+        const { data } = await useFetch('/api/users')
+        console.log('listing', data.value)
+        return data.value
+    },
+}
 
-const { data } = await useFetch('/api/users')
-console.log('data', data.value)
+const users = await usersTable.list()
+console.log('users list', users)
+
+const { data, close } = useEventSource('/api/stream-users')
+// Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
+window.addEventListener('beforeunload', () => {
+    close()
+})
 </script>
 
 <template>
-    <h1>TITLE</h1>
-    <div>{{ data }}</div>
+    <h1>Users List</h1>
+    <div>{{ users }}</div>
+    <div>data: {{ data }}</div>
 </template>

@@ -17,6 +17,8 @@
         "vue-router": "latest"
     },
     "devDependencies": {
+        "@vueuse/core": "^12.5.0",
+        "@vueuse/nuxt": "^12.5.0",
         "better-sqlite3": "^11.8.1",
         "drizzle-kit": "^0.30.4"
     }

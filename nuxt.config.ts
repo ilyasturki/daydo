@@ -4,6 +4,8 @@ export default defineNuxtConfig({
     devtools: {
         enabled: true,
     },
+    ssr: false,
+    modules: ['@vueuse/nuxt'],
     nitro: {
         experimental: {
             // sqlite database embedded in the nitro server
