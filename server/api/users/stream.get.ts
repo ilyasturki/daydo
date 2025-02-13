@@ -1,5 +1,5 @@
-import database from '../db/database'
-import { users } from '../db/schema'
+import database from '@/server/db/database'
+import { users } from '@/server/db/schema'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {

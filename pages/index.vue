@@ -17,7 +17,7 @@ const usersTable = {
 const users = await usersTable.list()
 console.log('users list', users)
 
-const { data, close } = useEventSource('/api/stream-users')
+const { data, close } = useEventSource('/api/users/stream')
 // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
 window.addEventListener('beforeunload', () => {
     close()
