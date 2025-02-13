@@ -5,12 +5,19 @@
     "scripts": {
         "dev": "nuxt dev",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
-        "clean": "rm -rf .nuxt/ .output/ node_modules/"
+        "clear": "rm -rf .nuxt/ .output/ node_modules/",
+        "drizzle-studio": "drizzle-kit studio",
+        "drizzle-push": "drizzle-kit push"
     },
     "dependencies": {
+        "drizzle-orm": "^0.39.3",
         "nuxt": "^3.15.4",
         "prettier": "^3.5.0",
         "vue": "latest",
         "vue-router": "latest"
+    },
+    "devDependencies": {
+        "better-sqlite3": "^11.8.1",
+        "drizzle-kit": "^0.30.4"
     }
 }
