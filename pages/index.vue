@@ -19,13 +19,20 @@ console.log('users list', users)
 
 const { data, close } = useEventSource('/api/users/stream')
 // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
-window.addEventListener('beforeunload', () => {
+useEventListener('beforeunload', () => {
     close()
 })
+
+const { status, getProviders } = useAuth()
+
+console.log('providers', await getProviders())
 </script>
 
 <template>
     <h1>Users List</h1>
     <div>{{ users }}</div>
     <div>data: {{ data }}</div>
+
+    <h1>AUTH</h1>
+    <div>{{ status }}</div>
 </template>
