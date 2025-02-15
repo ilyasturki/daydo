@@ -10,7 +10,7 @@ const users = await usersTable.list()
 
 async function signOut() {
     const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
-    console.log('signing out', data)
+    log('signing out', data)
     navigateTo('/sign-in')
 }
 

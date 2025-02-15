@@ -11,7 +11,7 @@ const signIn = async () => {
         method: 'POST',
         body: { email: email.value, password: password.value },
     })
-    console.log('creating', data)
+    log('creating', data)
     navigateTo('/')
 }
 </script>
