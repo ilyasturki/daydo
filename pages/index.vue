@@ -15,24 +15,28 @@ const usersTable = {
 }
 
 const users = await usersTable.list()
-console.log('users list', users)
 
-const { data, close } = useEventSource('/api/users/stream')
-// Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
-useEventListener('beforeunload', () => {
-    close()
-})
-
-const { status, getProviders } = useAuth()
-
-console.log('providers', await getProviders())
+const session = useCookie('session')
+async function signOut() {
+    const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
+    console.log('signing out', data)
+    navigateTo('/sign-up')
+}
 </script>
 
 <template>
-    <h1>Users List</h1>
-    <div>{{ users }}</div>
-    <div>data: {{ data }}</div>
+    <div>
+        <a href="/sign-up">Sign Up</a>
+    </div>
+    <div>
+        <a href="/sign-in">Sign In</a>
+    </div>
 
-    <h1>AUTH</h1>
-    <div>{{ status }}</div>
+    <h1>List of Users</h1>
+    <div>{{ users }}</div>
+
+    <h1>Current User</h1>
+    <div>{{ session }}</div>
+
+    <button @click="signOut">Disconnect</button>
 </template>

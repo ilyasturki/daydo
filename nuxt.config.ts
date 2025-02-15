@@ -4,8 +4,7 @@ export default defineNuxtConfig({
     devtools: {
         enabled: true,
     },
-    // ssr: true,
-    modules: ['@vueuse/nuxt', '@sidebase/nuxt-auth'],
+    modules: ['@vueuse/nuxt'],
     nitro: {
         experimental: {
             // sqlite database embedded in the nitro server
@@ -17,6 +16,5 @@ export default defineNuxtConfig({
             type: 'authjs',
             defaultProvider: 'email',
         },
-        // baseURL: `http://localhost:3000`,
     },
 })
