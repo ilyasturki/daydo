@@ -10,9 +10,11 @@
         "drizzle-push": "drizzle-kit push"
     },
     "dependencies": {
+        "@pinia/nuxt": "^0.10.1",
         "bcrypt": "^5.1.1",
         "drizzle-orm": "^0.39.3",
         "nuxt": "^3.15.4",
+        "pinia": "^3.0.1",
         "prettier": "^3.5.0",
         "vue": "latest",
         "vue-router": "latest"

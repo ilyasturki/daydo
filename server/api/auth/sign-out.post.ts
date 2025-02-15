@@ -13,6 +13,7 @@ export default defineEventHandler(async (event) => {
     setCookie(event, 'session', '', {
         httpOnly: true,
         secure: true,
+        sameSite: 'lax',
         path: '/',
         maxAge: 0,
     })

@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+    redirectIfAuth: true,
+})
+
 const email = ref('')
 const password = ref('')
 
@@ -8,6 +12,7 @@ const signIn = async () => {
         body: { email: email.value, password: password.value },
     })
     console.log('creating', data)
+    navigateTo('/')
 }
 </script>
 <template>

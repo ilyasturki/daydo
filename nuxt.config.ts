@@ -4,17 +4,11 @@ export default defineNuxtConfig({
     devtools: {
         enabled: true,
     },
-    modules: ['@vueuse/nuxt'],
+    modules: ['@vueuse/nuxt', '@pinia/nuxt'],
     nitro: {
         experimental: {
             // sqlite database embedded in the nitro server
             database: true,
-        },
-    },
-    auth: {
-        provider: {
-            type: 'authjs',
-            defaultProvider: 'email',
         },
     },
 })
