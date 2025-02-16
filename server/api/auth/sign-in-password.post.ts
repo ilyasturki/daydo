@@ -34,7 +34,11 @@ export default defineEventHandler(async (event) => {
     if (!user.passwordHash) {
         throw createError({
             statusCode: 401,
-            statusMessage: 'Invalid credentials. User does not have a password',
+            statusMessage:
+                'Invalid credentials. You do not have a password. Sign in with email',
+            data: {
+                password: 'You do not have a password. Sign in with email',
+            },
         })
     }
 
