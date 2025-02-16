@@ -1,11 +1,49 @@
 import database from '@/server/db/database'
-import nodemailer from 'nodemailer'
 import { users, verificationTokens } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 
-enum AuthType {
-    SignIn,
-    SignUp,
+async function fetchOrCreateUser(email: string) {
+    const fetchedUser = await database
+        .select()
+        .from(users)
+        .where(eq(users.email, email))
+    const user = fetchedUser[0]
+
+    console.assert(
+        fetchedUser.length <= 1,
+        'Two or more users have the same email',
+        fetchedUser,
+    )
+
+    // Return the user if it exists
+    if (user) return user
+
+    // Create a new user if it does not exist
+    const result = await database
+        .insert(users)
+        .values({
+            email,
+        })
+        .returning()
+    const newUser = result[0]
+    return newUser
+}
+
+// Generate a unique verification token
+async function generateVerificationToken(
+    userId: string,
+    expirationHours: number,
+) {
+    const verificationToken = crypto.randomUUID()
+    const expiresAt = Date.now() + 1000 * 60 * 60 * expirationHours
+    // Store token in the database
+    await database.insert(verificationTokens).values({
+        userId: userId,
+        token: verificationToken,
+        expiresAt,
+    })
+
+    return verificationToken
 }
 
 export default defineEventHandler(async (event) => {
@@ -19,72 +57,21 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const fetchedUser = await database
-        .select()
-        .from(users)
-        .where(eq(users.email, email))
-    const userExist = fetchedUser.length > 0
-    let user = fetchedUser[0]
-    console.assert(
-        fetchedUser.length <= 1,
-        'Two users have the same email',
-        fetchedUser,
+    const user = await fetchOrCreateUser(email)
+
+    const expirationHours = 2
+    const verificationToken = await generateVerificationToken(
+        user.id,
+        expirationHours,
     )
 
-    if (userExist && user.isEmailVerified) {
-        setResponseStatus(event, 202)
-        return { message: 'User already exist', type: AuthType.SignIn }
-    }
-
-    // Generate a unique verification token
-    const verificationToken = crypto.randomUUID()
-    const expirationHours = 2
-    const expiresAt = Date.now() + 1000 * 60 * 60 * expirationHours
-
-    if (!userExist) {
-        // Create a new user
-        const newUser = {
-            email,
-        }
-        const result = await database.insert(users).values(newUser).returning()
-        user = result[0]
-    }
-
-    // Store token in the database
-    await database.insert(verificationTokens).values({
-        userId: user.id,
-        token: verificationToken,
-        expiresAt,
-    })
-
-    // Create a transporter with your SMTP server credentials
-    // const transporter = nodemailer.createTransport({
-    //     host: process.env.SMTP_HOST,
-    //     port: 465,
-    //     secure: true,
-    //     auth: {
-    //         user: process.env.SMTP_USER,
-    //         pass: process.env.SMTP_PASSWORD,
-    //     },
-    // })
-
-    // Email verification link
     const url = getRequestURL(event)
-    const verificationUrl = `${url.origin}/verify-email?token=${verificationToken}`
+    await sendVerificationMail(
+        url.origin,
+        email,
+        verificationToken,
+        expirationHours,
+    )
 
-    // Send email
-    // await transporter.sendMail({
-    //     from: `Dailine <${process.env.SMTP_FROM}>`,
-    //     to: email,
-    //     subject: 'Verify Your Email',
-    //     html: `<p>Click the link below to verify your email to complete the registration process:</p>
-    //        <a href="${verificationUrl}">${verificationUrl}</a>
-    //        <p>This link will expire in ${expirationHours} hours.</p>`,
-    // })
-
-    setResponseStatus(event, 201)
-    return {
-        message: 'Verification email sent to sign up',
-        type: AuthType.SignUp,
-    }
+    return { message: 'Verification email sent' }
 })

@@ -16,26 +16,12 @@ const EmailSchema = v.pipe(
     v.nonEmpty('Please enter your email.'),
     v.email('The email address is badly formatted.'),
 )
-const AuthenticationSchema = v.object({
-    email: EmailSchema,
-    password: v.pipe(
-        v.string('Your password must be a string.'),
-        v.minLength(8, 'Your password must have 8 characters or more.'),
-    ),
-})
 
 const type = ref<Type>(Type.Auth)
 const email = ref('yassoilyas0@gmail.com')
-const password = ref('')
-const errors = ref({
-    email: '',
-    password: '',
-})
+const errorEmail = ref<string | undefined>(undefined)
 function clearErrors() {
-    errors.value = {
-        email: '',
-        password: '',
-    }
+    errorEmail.value = undefined
 }
 
 const title = computed(() => {
@@ -53,7 +39,7 @@ async function auth() {
     clearErrors()
     const result = v.safeParse(EmailSchema, email.value)
     if (!result.success) {
-        errors.value.email = result.issues[0].message
+        errorEmail.value = result.issues[0].message
         return
     }
 

@@ -6,7 +6,6 @@ export const users = sqliteTable('users', {
         .$defaultFn(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     isEmailVerified: integer({ mode: 'boolean' }).default(false),
-    passwordHash: text(),
     createdAt: integer().default(Date.now()),
 })
 
