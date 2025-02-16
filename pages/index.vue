@@ -24,6 +24,9 @@ const isAuth = await isAuthenticated()
     <div>
         <a href="/sign-in">Sign In</a>
     </div>
+    <div>
+        <a href="/auth">Authentification</a>
+    </div>
 
     <h1>List of Users</h1>
     <div>{{ users }}</div>

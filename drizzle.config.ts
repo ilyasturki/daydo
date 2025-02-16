@@ -6,4 +6,5 @@ export default defineConfig({
     dbCredentials: {
         url: './.data/db.sqlite3',
     },
+    strict: true,
 })
