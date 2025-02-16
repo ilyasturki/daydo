@@ -45,14 +45,10 @@ export default defineEventHandler(async (event) => {
         // Create a new user
         const newUser = {
             email,
-            isEmailVerified: false,
-            createdAt: Date.now(),
         }
         const result = await database.insert(users).values(newUser).returning()
         user = result[0]
     }
-
-    console.log('User', user)
 
     // Store token in the database
     await database.insert(verificationTokens).values({
@@ -62,30 +58,33 @@ export default defineEventHandler(async (event) => {
     })
 
     // Create a transporter with your SMTP server credentials
-    const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: 465,
-        secure: true,
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD,
-        },
-    })
+    // const transporter = nodemailer.createTransport({
+    //     host: process.env.SMTP_HOST,
+    //     port: 465,
+    //     secure: true,
+    //     auth: {
+    //         user: process.env.SMTP_USER,
+    //         pass: process.env.SMTP_PASSWORD,
+    //     },
+    // })
 
     // Email verification link
     const url = getRequestURL(event)
     const verificationUrl = `${url.origin}/verify-email?token=${verificationToken}`
 
     // Send email
-    await transporter.sendMail({
-        from: `Dailine <${process.env.SMTP_FROM}>`,
-        to: email,
-        subject: 'Verify Your Email',
-        html: `<p>Click the link below to verify your email to complete the registration process:</p>
-           <a href="${verificationUrl}">${verificationUrl}</a>
-           <p>This link will expire in ${expirationHours} hours.</p>`,
-    })
+    // await transporter.sendMail({
+    //     from: `Dailine <${process.env.SMTP_FROM}>`,
+    //     to: email,
+    //     subject: 'Verify Your Email',
+    //     html: `<p>Click the link below to verify your email to complete the registration process:</p>
+    //        <a href="${verificationUrl}">${verificationUrl}</a>
+    //        <p>This link will expire in ${expirationHours} hours.</p>`,
+    // })
 
     setResponseStatus(event, 201)
-    return { message: 'Verification email sent', type: AuthType.SignUp }
+    return {
+        message: 'Verification email sent to sign up',
+        type: AuthType.SignUp,
+    }
 })

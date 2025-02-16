@@ -13,18 +13,32 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const user = await database
+    const fetchedUser = await database
         .select()
         .from(users)
         .where(eq(users.email, email))
-    if (!user.length) {
+    if (!fetchedUser.length) {
         throw createError({
             statusCode: 401,
             statusMessage: 'Invalid credentials. User does not exist',
         })
     }
+    const user = fetchedUser[0]
 
-    const isValidPassword = await verifyPassword(password, user[0].passwordHash)
+    if (!user.isEmailVerified) {
+        throw createError({
+            statusCode: 401,
+            statusMessage: "Email not verified, can't sign in",
+        })
+    }
+    if (!user.passwordHash) {
+        throw createError({
+            statusCode: 401,
+            statusMessage: 'Invalid credentials. User does not have a password',
+        })
+    }
+
+    const isValidPassword = await verifyPassword(password, user.passwordHash)
     if (!isValidPassword) {
         throw createError({
             statusCode: 401,
@@ -39,7 +53,7 @@ export default defineEventHandler(async (event) => {
 
     await database
         .insert(sessions)
-        .values({ id: sessionId, userId: user[0].id, expiresAt })
+        .values({ id: sessionId, userId: user.id, expiresAt })
 
     setCookie(event, 'session', sessionId, {
         httpOnly: true,
