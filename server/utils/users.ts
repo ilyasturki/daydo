@@ -1,8 +1,11 @@
 import database from '@/server/db/database'
 import { sessions } from '../db/schema'
-import type { H3Event } from 'h3'
+import type { EventHandlerRequest, H3Event } from 'h3'
 
-export async function signIn(userId: string, event: H3Event) {
+export async function signIn(
+    userId: string,
+    event: H3Event<EventHandlerRequest>,
+) {
     const expirationDays = 90
 
     const sessionId = crypto.randomUUID()

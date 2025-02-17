@@ -4,9 +4,9 @@ import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
     const body = await readBody(event)
-    const { email, password } = body
+    const { email } = body
 
-    if (!email || !password) {
+    if (!email) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Email and password required to sign in',
@@ -31,24 +31,24 @@ export default defineEventHandler(async (event) => {
             statusMessage: "Email not verified, can't sign in",
         })
     }
-    if (!user.passwordHash) {
-        throw createError({
-            statusCode: 401,
-            statusMessage:
-                'Invalid credentials. You do not have a password. Sign in with email',
-            data: {
-                password: 'You do not have a password. Sign in with email',
-            },
-        })
-    }
+    // if (!user.passwordHash) {
+    //     throw createError({
+    //         statusCode: 401,
+    //         statusMessage:
+    //             'Invalid credentials. You do not have a password. Sign in with email',
+    //         data: {
+    //             password: 'You do not have a password. Sign in with email',
+    //         },
+    //     })
+    // }
 
-    const isValidPassword = await verifyPassword(password, user.passwordHash)
-    if (!isValidPassword) {
-        throw createError({
-            statusCode: 401,
-            statusMessage: 'Invalid credentials. Password is incorrect',
-        })
-    }
+    // const isValidPassword = await verifyPassword(password, user.passwordHash)
+    // if (!isValidPassword) {
+    //     throw createError({
+    //         statusCode: 401,
+    //         statusMessage: 'Invalid credentials. Password is incorrect',
+    //     })
+    // }
 
     const expirationDays = 90
 

@@ -1,15 +1,9 @@
 <script lang="ts" setup>
-import * as v from 'valibot'
-
 definePageMeta({
     redirectToHomeIfAuth: true,
 })
 
-enum Type {
-    Auth,
-    SignUp = 201,
-    SignIn = 202,
-}
+import * as v from 'valibot'
 
 const EmailSchema = v.pipe(
     v.string('Your email must be a string.'),
@@ -17,23 +11,13 @@ const EmailSchema = v.pipe(
     v.email('The email address is badly formatted.'),
 )
 
-const type = ref<Type>(Type.Auth)
 const email = ref('yassoilyas0@gmail.com')
 const errorEmail = ref<string | undefined>(undefined)
 function clearErrors() {
     errorEmail.value = undefined
 }
 
-const title = computed(() => {
-    switch (type.value) {
-        case Type.Auth:
-            return 'Authentication'
-        case Type.SignUp:
-            return 'Sign Up'
-        case Type.SignIn:
-            return 'Sign In'
-    }
-})
+const hasVerificationBeenSent = ref(false)
 
 async function auth() {
     clearErrors()
@@ -43,135 +27,31 @@ async function auth() {
         return
     }
 
-    const { _data, status } = await $fetch.raw('/api/auth/auth', {
+    await $fetch('/api/auth/auth', {
         method: 'POST',
         body: { email: email.value },
     })
-    log('auth', _data, status)
-    if (status === Type.SignUp) {
-        type.value = Type.SignUp
-    } else if (status === Type.SignIn) {
-        type.value = Type.SignIn
-    } else {
-        console.error('Status not recognised', _data, status)
-    }
-}
-async function signUp() {
-    clearErrors()
-    const result = v.safeParse(AuthenticationSchema, {
-        email: email.value,
-        password: password.value,
-    })
-    if (!result.success) {
-        console.error('result', result.issues)
-        return
-    }
-
-    const data = await $fetch('/api/auth/sign-up', {
-        method: 'POST',
-        body: { email: email.value, password: password.value },
-    })
-    log('creating', data)
-    // navigateTo('/')
-}
-async function signIn(event: Event) {
-    clearErrors()
-    const submitter = (event as SubmitEvent).submitter as HTMLButtonElement
-    const value = submitter.value
-
-    if (value == 'email-sign-in') {
-        log('email-sign-in', submitter.value)
-    } else if (value == 'password-sign-in') {
-        const result = v.safeParse(AuthenticationSchema, {
-            email: email.value,
-            password: password.value,
-        })
-        if (!result.success) {
-            console.error('result', result.issues)
-            return
-        }
-
-        log('password-sign-in', submitter.value)
-        const data = await $fetch('/api/auth/sign-in-password', {
-            method: 'POST',
-            body: { email: email.value, password: password.value },
-            onResponseError: (error) => {
-                console.error('error sign-in-password', error)
-            },
-        }).catch(() => {})
-        console.log('sign-in-password', data)
-    } else {
-        console.error('Submit Value not recognised', value)
-    }
-    // const data = await $fetch('/api/auth/sign-in', {
-    //     method: 'POST',
-    //     body: { email: email.value, password: password.value },
-    // })
-    // log('creating', data)
-    // navigateTo('/')
+    // If no error the verification has been sent
+    hasVerificationBeenSent.value = true
 }
 </script>
 <template>
     <a href="/">Home</a>
 
-    <h1>{{ title }}</h1>
-    <form
-        v-if="type == Type.Auth"
-        @submit.prevent="auth"
-    >
-        <input
-            type="email"
-            v-model="email"
-            placeholder="Email"
-        />
-        <p>{{ errors.email }}</p>
-        <button type="submit">Authentication</button>
-    </form>
-    <form
-        v-else-if="type == Type.SignUp"
-        @submit.prevent="signUp"
-    >
-        <input
-            type="email"
-            v-model="email"
-            placeholder="Email"
-        />
-        <p>{{ errors.email }}</p>
-        <input
-            type="password"
-            v-model="password"
-            placeholder="Password"
-        />
-        <p>{{ errors.password }}</p>
-        <button type="submit">Sign Up</button>
-    </form>
-    <form
-        v-else-if="type == Type.SignIn"
-        @submit.prevent="signIn"
-    >
-        <input
-            type="email"
-            v-model="email"
-            placeholder="Email"
-        />
-        <p>{{ errors.email }}</p>
-        <button
-            type="submit"
-            value="email-sign-in"
-        >
-            Sign In With Email
-        </button>
-        <input
-            type="password"
-            v-model="password"
-            placeholder="Password"
-        />
-        <p>{{ errors.password }}</p>
-        <button
-            type="submit"
-            value="password-sign-in"
-        >
-            Sign In With Password
-        </button>
-    </form>
+    <template v-if="!hasVerificationBeenSent">
+        <h1>Authentication</h1>
+        <form @submit.prevent="auth">
+            <input
+                type="email"
+                v-model="email"
+                placeholder="Email"
+            />
+            <p>{{ errorEmail }}</p>
+            <button type="submit">Authentication</button>
+        </form>
+    </template>
+    <template v-else>
+        <h1>Verification email has been sent to {{ email }}.</h1>
+        <p>You can close this page</p>
+    </template>
 </template>
