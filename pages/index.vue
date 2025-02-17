@@ -13,8 +13,6 @@ async function signOut() {
     log('signing out', data)
     navigateTo('/auth')
 }
-
-const isAuth = await isAuthenticated()
 </script>
 
 <template>
@@ -32,7 +30,6 @@ const isAuth = await isAuthenticated()
     <div>{{ users }}</div>
 
     <h1>Current User</h1>
-    <div>Is Authenticated : {{ isAuth }}</div>
 
     <button @click="signOut">Disconnect</button>
 </template>

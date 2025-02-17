@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm'
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
 
 export const users = sqliteTable('users', {
@@ -6,7 +7,7 @@ export const users = sqliteTable('users', {
         .$defaultFn(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     isEmailVerified: integer({ mode: 'boolean' }).default(false),
-    createdAt: integer().default(Date.now()),
+    createdAt: integer().default(sql`(unixepoch())`),
 })
 
 export const sessions = sqliteTable('sessions', {
@@ -14,15 +15,13 @@ export const sessions = sqliteTable('sessions', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().default(Date.now()),
+    createdAt: integer().default(sql`(unixepoch())`),
     expiresAt: integer(),
 })
 
 export const verificationTokens = sqliteTable('verification_tokens', {
     id: integer().primaryKey({ autoIncrement: true }),
-    userId: text()
-        .notNull()
-        .references(() => users.id, { onDelete: 'cascade' }),
+    userId: text().references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
     expiresAt: integer().notNull(),
 })
