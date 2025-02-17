@@ -6,5 +6,10 @@
         "tw`(.*?)`",
         "tw\\('(.*?)'\\)",
         "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
-    ]
+    ],
+
+    // tailwindcss intellisense on css files
+    "files.associations": {
+        "*.css": "tailwindcss"
+    }
 }

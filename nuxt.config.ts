@@ -7,8 +7,8 @@ export default defineNuxtConfig({
         enabled: true,
     },
     // ssr: false,
-    modules: ['@vueuse/nuxt', '@pinia/nuxt'],
-    css: ['~/assets/css/main.css'],
+    modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts'],
+    css: ['@/assets/css/main.css'],
     nitro: {
         experimental: {
             // sqlite database embedded in the nitro server
@@ -17,5 +17,12 @@ export default defineNuxtConfig({
     },
     vite: {
         plugins: [tailwindcss()],
+    },
+    fonts: {
+        experimental: {
+            // Required for TailwindCSS v4. You can enable support for processing CSS variables for font family names. This may have a performance impact.
+            // https://fonts.nuxt.com/get-started/configuration#experimental
+            processCSSVariables: true,
+        },
     },
 })
