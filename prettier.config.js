@@ -10,6 +10,11 @@ const config = {
     singleQuote: true,
     jsxSingleQuote: true,
     singleAttributePerLine: true,
+
+    // prettier-plugin-tailwindcss
+    plugins: ['prettier-plugin-tailwindcss'],
+    tailwindStylesheet: './assets/css/main.css',
+    tailwindFunctions: ['tw'],
 }
 
 export default config
