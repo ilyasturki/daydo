@@ -31,5 +31,7 @@ async function signOut() {
 
     <h1>Current User</h1>
 
+    <h1 class="text-3xl font-bold underline">Hello world!</h1>
+
     <button @click="signOut">Disconnect</button>
 </template>

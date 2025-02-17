@@ -1,3 +1,10 @@
 {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+    // tw helper support
+    "tailwindCSS.experimental.classRegex": [
+        "tw`(.*?)`",
+        "tw\\('(.*?)'\\)",
+        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+    ]
 }
