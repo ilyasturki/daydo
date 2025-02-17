@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     devtools: {
         enabled: true,
     },
-    ssr: false,
+    // ssr: false,
     modules: ['@vueuse/nuxt', '@pinia/nuxt'],
     nitro: {
         experimental: {

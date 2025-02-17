@@ -1,8 +1,4 @@
 <script lang="ts" setup>
-definePageMeta({
-    redirectToHomeIfAuth: true,
-})
-
 const email = ref('')
 const password = ref('')
 

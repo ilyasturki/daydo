@@ -1,8 +1,4 @@
 <script lang="ts" setup>
-definePageMeta({
-    redirectToHomeIfAuth: true,
-})
-
 import * as v from 'valibot'
 
 const EmailSchema = v.pipe(

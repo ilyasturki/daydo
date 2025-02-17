@@ -67,5 +67,5 @@ export default defineEventHandler(async (event) => {
         maxAge: 60 * 60 * 24 * expirationDays,
     })
 
-    return { message: 'Login successful' }
+    return { message: 'Signed in successfully' }
 })

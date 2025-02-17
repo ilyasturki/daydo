@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 const usersTable = {
     list: async () => {
-        const { data } = await useFetch('/api/users')
-        return data.value
+        const data = await $fetch('/api/users')
+        return data
     },
 }
 
@@ -11,7 +11,7 @@ const users = await usersTable.list()
 async function signOut() {
     const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
     log('signing out', data)
-    navigateTo('/sign-in')
+    navigateTo('/auth')
 }
 
 const isAuth = await isAuthenticated()
