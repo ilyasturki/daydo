@@ -42,23 +42,34 @@ watch(streamedTasks, (newTasks) => {
 })
 
 async function addTask() {
+    const task = {
+        id: crypto.randomUUID(),
+        title: 'New Task',
+        description: 'Description of the new task',
+        date: currentDate.value.toString(),
+    }
+    taskList.value.push(task)
     const data = await $fetch('/api/tasks', {
         method: 'POST',
-        body: {
-            title: 'New Task',
-            description: 'Description of the new task',
-            date: currentDate.value.toString(),
-        },
+        body: task,
     })
-
     log('task added', data)
+    if (!data.success) {
+        taskList.value = taskList.value.filter((t) => t.id !== task.id)
+    }
 }
 async function deleteTask(id: string) {
-    const data = await $fetch(`/api/tasks/${id}`, {
+    const taskToDelete = taskList.value.find((t) => t.id === id)
+    taskList.value = taskList.value.filter((t) => t.id !== id)
+
+    const data: any = await $fetch(`/api/tasks/${id}`, {
         // Must use as any until it's resolved https://github.com/nuxt/nuxt/issues/19077
         method: 'DELETE' as any,
     })
     log('task deleted', data)
+    if (!data.success) {
+        taskList.value.push(taskToDelete)
+    }
 }
 </script>
 

@@ -10,7 +10,6 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'ID parameter is missing',
         })
     }
-    const id = Number(idParam)
 
-    return await database.delete(tasks).where(eq(tasks.id, id))
+    return await database.delete(tasks).where(eq(tasks.id, idParam))
 })

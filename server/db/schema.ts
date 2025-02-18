@@ -27,7 +27,9 @@ export const verificationTokens = sqliteTable('verification_tokens', {
 })
 
 export const tasks = sqliteTable('tasks', {
-    id: integer().primaryKey({ autoIncrement: true }),
+    id: text()
+        .primaryKey()
+        .$defaultFn(() => crypto.randomUUID()),
     userId: text().references(() => users.id, { onDelete: 'cascade' }),
     createdAt: integer().default(sql`(unixepoch())`),
     title: text(),
