@@ -1,5 +1,5 @@
 import database from '@/server/db/database'
-import { sessions } from '../db/schema'
+import { sessions, users } from '../db/schema'
 import type { EventHandlerRequest, H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
 
@@ -25,7 +25,7 @@ export async function signIn(
     })
 }
 
-export async function getUserSession(event: H3Event<EventHandlerRequest>) {
+export async function getActiveSession(event: H3Event<EventHandlerRequest>) {
     const sessionId = getCookie(event, 'session')
 
     if (!sessionId) {
@@ -49,4 +49,27 @@ export async function getUserSession(event: H3Event<EventHandlerRequest>) {
     }
 
     return sessionRecord
+}
+
+export async function getCurrentUser(event: H3Event<EventHandlerRequest>) {
+    const session = await getActiveSession(event)
+    if (!session) {
+        throw createError({
+            statusCode: 401,
+            statusMessage: 'Unauthorized. User not authenticated',
+        })
+    }
+    const userRecord = await database
+        .select()
+        .from(users)
+        .where(eq(users.id, session.userId))
+        .get()
+    if (!userRecord) {
+        throw createError({
+            statusCode: 401,
+            statusMessage: 'Unauthorized. User not found',
+        })
+    }
+
+    return userRecord
 }

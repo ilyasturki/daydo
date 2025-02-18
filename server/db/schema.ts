@@ -21,7 +21,9 @@ export const sessions = sqliteTable('sessions', {
 
 export const verificationTokens = sqliteTable('verification_tokens', {
     id: integer().primaryKey({ autoIncrement: true }),
-    userId: text().references(() => users.id, { onDelete: 'cascade' }),
+    userId: text()
+        .notNull()
+        .references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
     expiresAt: integer().notNull(),
 })
@@ -30,7 +32,9 @@ export const tasks = sqliteTable('tasks', {
     id: text()
         .primaryKey()
         .$defaultFn(() => crypto.randomUUID()),
-    userId: text().references(() => users.id, { onDelete: 'cascade' }),
+    userId: text()
+        .notNull()
+        .references(() => users.id, { onDelete: 'cascade' }),
     createdAt: integer().default(sql`(unixepoch())`),
     title: text(),
     description: text(),

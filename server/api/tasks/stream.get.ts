@@ -1,9 +1,12 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
+import { eq } from 'drizzle-orm'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
     const eventStream = createEventStream(event)
+
+    const user = await getCurrentUser(event)
 
     // Send initial data
     // const initialData = await database.select().from(tasks).all()
@@ -11,7 +14,11 @@ export default defineEventHandler(async (event) => {
 
     // Send a tasks list every seconds
     const interval = setInterval(async () => {
-        const data = await database.select().from(tasks).all()
+        // TODO verify that user is signed in
+        const data = await database
+            .select()
+            .from(tasks)
+            .where(eq(tasks.userId, user.id))
         await eventStream.push(`${JSON.stringify(data)}`)
     }, 1000)
 

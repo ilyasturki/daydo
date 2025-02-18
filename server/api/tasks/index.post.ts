@@ -1,8 +1,39 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
+import { InferInsertModel } from 'drizzle-orm'
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+    return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+export type Task = InferInsertModel<typeof tasks>
+
+// Overwrite (or set) userId to current user, whether it's an array or a single object
+function forceUserId(body: Task | Task[], userId: string) {
+    if (Array.isArray(body)) {
+        return body.map((item) => ({
+            ...item,
+            userId, // forcibly set userId
+        }))
+    }
+    if (isPlainObject(body)) {
+        return {
+            ...body,
+            userId, // forcibly set userId
+        }
+    }
+
+    throw createError({
+        statusCode: 400,
+        statusMessage: 'Invalid request body type',
+    })
+}
 
 export default defineEventHandler(async (event) => {
-    console.log('user', event.context.user)
-    const data = await readBody(event)
-    return await database.insert(tasks).values(data)
+    const user = await getCurrentUser(event)
+    const body = await readBody(event)
+    const insertData = forceUserId(body, user.id)
+
+    // as any because it only seems to accept arrays and not objects
+    return await database.insert(tasks).values(insertData as any)
 })
