@@ -16,7 +16,7 @@ export const sessions = sqliteTable('sessions', {
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     createdAt: integer().default(sql`(unixepoch())`),
-    expiresAt: integer(),
+    expiresAt: integer().notNull(),
 })
 
 export const verificationTokens = sqliteTable('verification_tokens', {

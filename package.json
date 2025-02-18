@@ -5,9 +5,7 @@
     "scripts": {
         "dev": "nuxt dev",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
-        "clear": "rm -rf .nuxt/ .output/ node_modules/",
-        "drizzle-studio": "drizzle-kit studio",
-        "drizzle-push": "drizzle-kit push"
+        "clear": "rm -rf .nuxt/ .output/ node_modules/"
     },
     "dependencies": {
         "@nuxt/fonts": "^0.10.3",

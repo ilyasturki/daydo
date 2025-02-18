@@ -1,9 +1,4 @@
-export default defineEventHandler((event) => {
-    const session = getCookie(event, 'session')
-
-    if (!session) {
-        return { authenticated: false }
-    }
-
-    return { authenticated: true }
+export default defineEventHandler(async (event) => {
+    const session = await getUserSession(event)
+    return { authenticated: !!session }
 })
