@@ -36,6 +36,20 @@
       "when": 1739812796007,
       "tag": "0004_nifty_lila_cheney",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1739871183560,
+      "tag": "0005_sticky_stardust",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1739872385458,
+      "tag": "0006_slow_molly_hayes",
+      "breakpoints": true
     }
   ]
 }

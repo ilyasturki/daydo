@@ -25,3 +25,12 @@ export const verificationTokens = sqliteTable('verification_tokens', {
     token: text().notNull().unique(),
     expiresAt: integer().notNull(),
 })
+
+export const tasks = sqliteTable('tasks', {
+    id: integer().primaryKey({ autoIncrement: true }),
+    userId: text().references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: integer().default(sql`(unixepoch())`),
+    title: text(),
+    description: text(),
+    date: text().notNull(), // in the format "2025-02-17"
+})

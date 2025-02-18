@@ -1,15 +1,6 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
-const usersTable = {
-    list: async () => {
-        const data = await $fetch('/api/users')
-        return data
-    },
-}
-
-const users = await usersTable.list()
-
 async function signOut() {
     const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
     log('signing out', data)
@@ -31,12 +22,47 @@ function previous() {
 function next() {
     currentDate.value = currentDate.value.add({ days: 1 })
 }
+
+const taskList = ref<any[]>([])
+const { data: fetchedTasks } = await useFetch(`/api/tasks`)
+taskList.value = fetchedTasks.value ?? []
+
+const { data: streamedTasksStr, close } = useEventSource('/api/tasks/stream')
+// Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
+useEventListener('beforeunload', () => {
+    close()
+})
+
+const streamedTasks = computed(() => {
+    return streamedTasksStr.value ? JSON.parse(streamedTasksStr.value) : []
+})
+watch(streamedTasks, (newTasks) => {
+    console.log('Tasks updated', newTasks)
+    taskList.value = newTasks
+})
+
+async function addTask() {
+    const data = await $fetch('/api/tasks', {
+        method: 'POST',
+        body: {
+            title: 'New Task',
+            description: 'Description of the new task',
+            date: currentDate.value.toString(),
+        },
+    })
+
+    log('task added', data)
+}
+async function deleteTask(id: string) {
+    const data = await $fetch(`/api/tasks/${id}`, {
+        // Must use as any until it's resolved https://github.com/nuxt/nuxt/issues/19077
+        method: 'DELETE' as any,
+    })
+    log('task deleted', data)
+}
 </script>
 
 <template>
-    <h1>List of Users</h1>
-    <div>{{ users }}</div>
-
     <h1 class="text-3xl font-bold underline">Hello world!</h1>
 
     <button @click="signOut">Disconnect</button>
@@ -48,6 +74,16 @@ function next() {
     <button @click="next">Next</button>
 
     <div>
-        <button>Add Task</button>
+        <button @click="addTask">Add Task</button>
+    </div>
+    <h1 class="text-3xl font-bold underline">Task List</h1>
+    <div
+        v-for="task in taskList"
+        :key="task.id"
+    >
+        <h2>Title :: {{ task.title }}</h2>
+        <p>Description :: {{ task.description }}</p>
+        <p>Date :: {{ task.date }}</p>
+        <button @click="deleteTask(task.id)">Delete</button>
     </div>
 </template>

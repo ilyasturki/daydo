@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `userId` text REFERENCES users(id);
