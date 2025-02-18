@@ -2,6 +2,7 @@ import database from '@/server/db/database'
 import { sessions, users } from '../db/schema'
 import type { EventHandlerRequest, H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
+import { Temporal } from 'temporal-polyfill'
 
 export async function signIn(
     userId: string,
@@ -10,7 +11,10 @@ export async function signIn(
     const expirationDays = 90
 
     const sessionId = crypto.randomUUID()
-    const expiresAt = Date.now() + 1000 * 60 * 60 * 24 * expirationDays
+    const expiresAtTemporal = Temporal.Now.zonedDateTimeISO().add({
+        days: expirationDays,
+    })
+    const expiresAt = new Date(expiresAtTemporal.epochMilliseconds)
 
     await database
         .insert(sessions)
@@ -42,8 +46,7 @@ export async function getActiveSession(event: H3Event<EventHandlerRequest>) {
         return undefined
     }
 
-    const epochTimeInSeconds = Math.floor(Date.now() / 1000)
-    if (sessionRecord.expiresAt < epochTimeInSeconds) {
+    if (sessionRecord.expiresAt < new Date()) {
         await database.delete(sessions).where(eq(sessions.id, sessionId))
         return undefined
     }

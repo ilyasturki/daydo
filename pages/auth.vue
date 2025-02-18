@@ -1,13 +1,8 @@
 <script lang="ts" setup>
-import * as v from 'valibot'
+import { safeParse } from 'valibot'
+import { UserInsertSchema } from '~/server/db/schema'
 
-const EmailSchema = v.pipe(
-    v.string('Your email must be a string.'),
-    v.nonEmpty('Please enter your email.'),
-    v.email('The email address is badly formatted.'),
-)
-
-const email = ref('yassoilyas0@gmail.com')
+const email = ref('')
 const errorEmail = ref<string | undefined>(undefined)
 function clearErrors() {
     errorEmail.value = undefined
@@ -17,8 +12,9 @@ const hasVerificationBeenSent = ref(false)
 
 async function auth() {
     clearErrors()
-    const result = v.safeParse(EmailSchema, email.value)
+    const result = safeParse(UserInsertSchema, { email: email.value })
     if (!result.success) {
+        // console.log('result', result)
         errorEmail.value = result.issues[0].message
         return
     }

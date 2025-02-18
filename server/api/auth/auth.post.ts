@@ -1,6 +1,7 @@
 import database from '@/server/db/database'
 import { users, verificationTokens } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
+import { Temporal } from 'temporal-polyfill'
 
 async function fetchOrCreateUser(email: string) {
     const fetchedUser = await database
@@ -35,7 +36,12 @@ async function generateVerificationToken(
     expirationHours: number,
 ) {
     const verificationToken = crypto.randomUUID()
-    const expiresAt = Date.now() + 1000 * 60 * 60 * expirationHours
+
+    const expiresAtTemporal = Temporal.Now.instant().add({
+        hours: expirationHours,
+    })
+    const expiresAt = new Date(expiresAtTemporal.epochMilliseconds)
+
     // Store token in the database
     await database.insert(verificationTokens).values({
         userId: userId,

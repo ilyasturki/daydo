@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
     }
 
     // Check if token is expired
-    if (tokenData[0].expiresAt < Date.now()) {
+    if (tokenData[0].expiresAt < new Date()) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Token expired',

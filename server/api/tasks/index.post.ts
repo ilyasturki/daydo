@@ -1,6 +1,6 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
-import { InferInsertModel } from 'drizzle-orm'
+import type { InferInsertModel } from 'drizzle-orm'
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> => {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
