@@ -49,27 +49,39 @@ async function addTask() {
         date: currentDate.value.toString(),
     }
     taskList.value.push(task)
-    const data = await $fetch('/api/tasks', {
+    $fetch('/api/tasks', {
         method: 'POST',
         body: task,
-    })
-    log('task added', data)
-    if (!data.success) {
-        taskList.value = taskList.value.filter((t) => t.id !== task.id)
-    }
+        async onResponse({ response }) {
+            // Check if response is successful
+            if (response.ok && response._data.success) {
+                log('task added')
+                return
+            }
+
+            console.error('Error adding task :', response.statusText)
+            taskList.value = taskList.value.filter((t) => t.id !== task.id)
+        },
+    }).catch(() => {})
 }
 async function deleteTask(id: string) {
     const taskToDelete = taskList.value.find((t) => t.id === id)
     taskList.value = taskList.value.filter((t) => t.id !== id)
 
-    const data: any = await $fetch(`/api/tasks/${id}`, {
+    await $fetch(`/api/tasks/${id}`, {
         // Must use as any until it's resolved https://github.com/nuxt/nuxt/issues/19077
         method: 'DELETE' as any,
+        async onResponse({ response }) {
+            // Check if response is successful
+            if (response.ok && response._data.success) {
+                log('task deleted')
+                return
+            }
+
+            console.error('Error deleting task :', response.statusText)
+            taskList.value.push(taskToDelete)
+        },
     })
-    log('task deleted', data)
-    if (!data.success) {
-        taskList.value.push(taskToDelete)
-    }
 }
 </script>
 

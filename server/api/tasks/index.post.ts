@@ -1,6 +1,7 @@
 import database from '@/server/db/database'
-import { tasks } from '@/server/db/schema'
+import { TaskInsertSchema, tasks } from '@/server/db/schema'
 import type { InferInsertModel } from 'drizzle-orm'
+import { safeParse } from 'valibot'
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> => {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -32,7 +33,17 @@ function forceUserId(body: Task | Task[], userId: string) {
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
     const body = await readBody(event)
+
     const insertData = forceUserId(body, user.id)
+
+    const result = safeParse(TaskInsertSchema, insertData)
+    if (!result.success) {
+        throw createError({
+            statusCode: 400,
+            statusMessage:
+                'Invalid request body type. ' + result.issues[0].message,
+        })
+    }
 
     // as any because it only seems to accept arrays and not objects
     return await database.insert(tasks).values(insertData as any)

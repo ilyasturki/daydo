@@ -51,3 +51,21 @@ export const tasks = sqliteTable('tasks', {
     description: text(),
     date: text().notNull(), // in the format "2025-02-17" (YYYY-MM-DD)
 })
+
+const plainDateSchema = v.custom<`${number}-${number}-${number}`>(
+    (input) =>
+        typeof input === 'string' ? /^\d{4}-\d{2}-\d{2}$/.test(input) : false,
+    "The date must be in the format 'YYYY-MM-DD'.",
+)
+
+const taskSchema = {
+    title: v.string('The title must be a string.'),
+    description: v.string('The description must be a string.'),
+    date: v.pipe(
+        v.string('The date must be a string.'),
+        v.nonEmpty('Please enter the date.'),
+        plainDateSchema,
+    ),
+}
+
+export const TaskInsertSchema = createInsertSchema(tasks, taskSchema)
