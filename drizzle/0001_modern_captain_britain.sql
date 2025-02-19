@@ -23,16 +23,4 @@ CREATE TABLE `__new_tasks` (
 --> statement-breakpoint
 INSERT INTO `__new_tasks`("id", "userId", "createdAt", "title", "description", "date") SELECT "id", "userId", "createdAt", "title", "description", "date" FROM `tasks`;--> statement-breakpoint
 DROP TABLE `tasks`;--> statement-breakpoint
-ALTER TABLE `__new_tasks` RENAME TO `tasks`;--> statement-breakpoint
-CREATE TABLE `__new_verification_tokens` (
-	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`userId` text NOT NULL,
-	`token` text NOT NULL,
-	`expiresAt` integer NOT NULL,
-	FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
-);
---> statement-breakpoint
-INSERT INTO `__new_verification_tokens`("id", "userId", "token", "expiresAt") SELECT "id", "userId", "token", "expiresAt" FROM `verification_tokens`;--> statement-breakpoint
-DROP TABLE `verification_tokens`;--> statement-breakpoint
-ALTER TABLE `__new_verification_tokens` RENAME TO `verification_tokens`;--> statement-breakpoint
-CREATE UNIQUE INDEX `verification_tokens_token_unique` ON `verification_tokens` (`token`);
+ALTER TABLE `__new_tasks` RENAME TO `tasks`;

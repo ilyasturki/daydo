@@ -1,6 +1,7 @@
 import database from '@/server/db/database'
 import { verificationTokens, users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
+import { Temporal } from 'temporal-polyfill'
 
 export default defineEventHandler(async (event) => {
     const body = await readBody(event)
@@ -25,12 +26,17 @@ export default defineEventHandler(async (event) => {
         })
     }
 
+    console.log(tokenData[0].expiresAt)
+    console.log(Date.now())
+    console.log(new Date(tokenData[0].expiresAt))
+
     // Check if token is expired
-    if (tokenData[0].expiresAt < new Date()) {
+    if (tokenData[0].expiresAt < Temporal.Now.instant().epochSeconds) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Token expired',
         })
+        // TODO - Delete the expired token from the database
     }
 
     // Delete the verification token

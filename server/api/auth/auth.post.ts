@@ -40,7 +40,7 @@ async function generateVerificationToken(
     const expiresAtTemporal = Temporal.Now.instant().add({
         hours: expirationHours,
     })
-    const expiresAt = new Date(expiresAtTemporal.epochMilliseconds)
+    const expiresAt = expiresAtTemporal.epochSeconds
 
     // Store token in the database
     await database.insert(verificationTokens).values({

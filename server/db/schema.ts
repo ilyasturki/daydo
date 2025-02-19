@@ -9,7 +9,7 @@ export const users = sqliteTable('users', {
         .$defaultFn(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     isEmailVerified: integer({ mode: 'boolean' }).default(false),
-    createdAt: integer({ mode: 'timestamp' }).default(sql`(unixepoch())`),
+    createdAt: integer().default(sql`(unixepoch())`),
 })
 
 const userSchema = {
@@ -26,8 +26,8 @@ export const sessions = sqliteTable('sessions', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer({ mode: 'timestamp' }).default(sql`(unixepoch())`),
-    expiresAt: integer({ mode: 'timestamp' }).notNull(),
+    createdAt: integer().default(sql`(unixepoch())`),
+    expiresAt: integer().notNull(),
 })
 
 export const verificationTokens = sqliteTable('verification_tokens', {
@@ -36,7 +36,7 @@ export const verificationTokens = sqliteTable('verification_tokens', {
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
-    expiresAt: integer({ mode: 'timestamp' }).notNull(),
+    expiresAt: integer().notNull(),
 })
 
 export const tasks = sqliteTable('tasks', {
@@ -46,8 +46,8 @@ export const tasks = sqliteTable('tasks', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer({ mode: 'timestamp' }).default(sql`(unixepoch())`),
+    createdAt: integer().default(sql`(unixepoch())`),
     title: text(),
     description: text(),
-    date: text().notNull(), // in the format "2025-02-17"
+    date: text().notNull(), // in the format "2025-02-17" (YYYY-MM-DD)
 })

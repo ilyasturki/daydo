@@ -14,7 +14,7 @@ export async function signIn(
     const expiresAtTemporal = Temporal.Now.zonedDateTimeISO().add({
         days: expirationDays,
     })
-    const expiresAt = new Date(expiresAtTemporal.epochMilliseconds)
+    const expiresAt = expiresAtTemporal.epochSeconds
 
     await database
         .insert(sessions)
@@ -46,7 +46,7 @@ export async function getActiveSession(event: H3Event<EventHandlerRequest>) {
         return undefined
     }
 
-    if (sessionRecord.expiresAt < new Date()) {
+    if (sessionRecord.expiresAt < Temporal.Now.instant().epochSeconds) {
         await database.delete(sessions).where(eq(sessions.id, sessionId))
         return undefined
     }
