@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
-import { createInsertSchema } from 'drizzle-valibot'
+import { createInsertSchema, createSelectSchema } from 'drizzle-valibot'
 import * as v from 'valibot'
 
 export const users = sqliteTable('users', {
@@ -57,7 +57,6 @@ const plainDateSchema = v.custom<`${number}-${number}-${number}`>(
         typeof input === 'string' ? /^\d{4}-\d{2}-\d{2}$/.test(input) : false,
     "The date must be in the format 'YYYY-MM-DD'.",
 )
-
 const taskSchema = {
     title: v.string('The title must be a string.'),
     description: v.string('The description must be a string.'),

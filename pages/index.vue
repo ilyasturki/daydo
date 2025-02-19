@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
+import { tasks } from '../server/db/schema'
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm'
 
 async function signOut() {
     const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
@@ -23,7 +25,8 @@ function next() {
     currentDate.value = currentDate.value.add({ days: 1 })
 }
 
-const taskList = ref<any[]>([])
+type Task = Omit<InferSelectModel<typeof tasks>, 'userId'>
+const taskList = ref<Task[]>([])
 const { data: fetchedTasks } = await useFetch(`/api/tasks`)
 taskList.value = fetchedTasks.value ?? []
 
@@ -48,7 +51,10 @@ async function addTask() {
         description: 'Description of the new task',
         date: currentDate.value.toString(),
     }
-    taskList.value.push(task)
+    taskList.value.push({
+        ...task,
+        createdAt: Temporal.Now.instant().epochSeconds,
+    })
     $fetch('/api/tasks', {
         method: 'POST',
         body: task,
@@ -66,6 +72,10 @@ async function addTask() {
 }
 async function deleteTask(id: string) {
     const taskToDelete = taskList.value.find((t) => t.id === id)
+    if (!taskToDelete) {
+        console.error('Task not found for deletion')
+        return
+    }
     taskList.value = taskList.value.filter((t) => t.id !== id)
 
     await $fetch(`/api/tasks/${id}`, {

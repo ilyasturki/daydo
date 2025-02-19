@@ -7,7 +7,7 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> => {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-export type Task = InferInsertModel<typeof tasks>
+type Task = InferInsertModel<typeof tasks>
 
 // Overwrite (or set) userId to current user, whether it's an array or a single object
 function forceUserId(body: Task | Task[], userId: string) {
