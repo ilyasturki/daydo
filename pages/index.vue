@@ -7,6 +7,14 @@ async function signOut() {
 }
 
 const currentDate = ref(Temporal.Now.plainDateISO())
+const fullFormatedDate = computed(() => {
+    return currentDate.value.toLocaleString(navigator?.language || 'en-US', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    })
+})
 function previous() {
     currentDate.value = currentDate.value.subtract({ days: 1 })
 }
@@ -33,6 +41,7 @@ function add() {
         <UiButton
             label="Today"
             variant="secondary"
+            v-tooltip="fullFormatedDate"
             @click="resetDate"
         />
         <TaskList
