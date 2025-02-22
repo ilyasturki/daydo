@@ -1,8 +1,5 @@
 import { Temporal } from 'temporal-polyfill'
-import { tasks } from '../server/db/schema'
-import type { InferSelectModel } from 'drizzle-orm'
-
-type Task = Omit<InferSelectModel<typeof tasks>, 'userId'>
+import type { Task } from '@/server/db/types'
 
 export const useTasks = async () => {
     const taskList = ref<Task[]>([])

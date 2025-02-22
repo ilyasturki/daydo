@@ -1,11 +1,14 @@
 {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
 
-    // tw helper support
     "tailwindCSS.experimental.classRegex": [
+        // tw helper support
         "tw`(.*?)`",
         "tw\\('(.*?)'\\)",
-        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)",
+        // cva support : https://cva.style/docs/getting-started/installation
+        ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+        ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
     ],
 
     // tailwindcss intellisense on css files

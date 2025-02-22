@@ -1,0 +1,44 @@
+<script lang="ts" setup>
+import { Temporal } from 'temporal-polyfill'
+import type { Task } from '@/server/db/types'
+
+const props = defineProps<{
+    taskList: Task[]
+    date: Temporal.PlainDate
+}>()
+const emit = defineEmits<{
+    delete: [id: string]
+}>()
+
+const formatedDate = computed(() => {
+    return props.date.toLocaleString(navigator?.language || 'en-US', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+    })
+})
+</script>
+
+<template>
+    <div>
+        <header>
+            <UiText
+                as="h2"
+                variant="subheading"
+                >{{ formatedDate }}
+            </UiText>
+        </header>
+        <ul
+            v-for="task in taskList"
+            :key="task.id"
+        >
+            <li>
+                <h3>Title :: {{ task.title }}</h3>
+                <p>Description :: {{ task.description }}</p>
+                <p>Date :: {{ task.date }}</p>
+                <button @click="emit('delete', task.id)">Delete</button>
+            </li>
+        </ul>
+    </div>
+</template>

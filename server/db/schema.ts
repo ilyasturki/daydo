@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
-import { createInsertSchema, createSelectSchema } from 'drizzle-valibot'
+import { createInsertSchema } from 'drizzle-valibot'
 import * as v from 'valibot'
 
 export const users = sqliteTable('users', {
