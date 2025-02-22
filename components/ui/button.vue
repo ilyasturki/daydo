@@ -1,0 +1,60 @@
+<script lang="ts" setup>
+import { NuxtLink } from '#components'
+
+interface Props {
+    label?: string
+    link?: string | { name: string; query: Record<string, string> }
+    icon?: string
+    iconPosition?: 'start' | 'end'
+
+    form?: ButtonVariantProps['form']
+    size?: ButtonVariantProps['size']
+    variant?: ButtonVariantProps['variant']
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    iconPosition: 'start',
+})
+
+const computedSize = computed(() => {
+    if (props.icon && !props.label && !props.size) {
+        return 'icon'
+    }
+
+    return props.size
+})
+
+const component = computed(() => {
+    return props.link ? NuxtLink : 'button'
+})
+
+const type = computed(() => (props.link ? undefined : 'button'))
+</script>
+
+<template>
+    <component
+        :is="component"
+        :type="type"
+        :to="props.link"
+        :class="
+            cn(
+                buttonVariants({
+                    variant: props.variant,
+                    size: computedSize,
+                    form: props.form,
+                }),
+                useAttrs().class ?? '',
+            )
+        "
+    >
+        <Icon
+            v-if="props.icon && props.iconPosition === 'start'"
+            :name="props.icon"
+        />
+        {{ props.label }}
+        <Icon
+            v-if="props.icon && props.iconPosition === 'end'"
+            :name="props.icon"
+        />
+    </component>
+</template>

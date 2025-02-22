@@ -7,7 +7,7 @@ export default defineNuxtConfig({
         enabled: true,
     },
     // ssr: false,
-    modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts'],
+    modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts', '@nuxt/icon'],
     css: ['@/assets/css/main.css'],
     nitro: {
         experimental: {

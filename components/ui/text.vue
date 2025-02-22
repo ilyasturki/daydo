@@ -2,6 +2,19 @@
 import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
+interface TextVariantProps extends VariantProps<typeof textVariants> {}
+
+// Define props
+const props = withDefaults(
+    defineProps<{
+        as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'label' | 'p'
+        variant?: TextVariantProps['variant']
+    }>(),
+    {
+        as: 'p',
+    },
+)
+
 defineSlots<{
     default: void
 }>()
@@ -17,19 +30,6 @@ const textVariants = cva('', {
         },
     },
 })
-
-interface TextVariantProps extends VariantProps<typeof textVariants> {}
-
-// Define props
-const props = withDefaults(
-    defineProps<{
-        as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'label' | 'p'
-        variant?: TextVariantProps['variant']
-    }>(),
-    {
-        as: 'p',
-    },
-)
 </script>
 
 <template>

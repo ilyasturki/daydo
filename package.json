@@ -28,6 +28,8 @@
         "vue-router": "^4.5.0"
     },
     "devDependencies": {
+        "@iconify-json/tabler": "^1.2.16",
+        "@nuxt/icon": "^1.10.3",
         "@types/bcrypt": "^5.0.2",
         "@types/nodemailer": "^6.4.17",
         "@vueuse/core": "^12.5.0",

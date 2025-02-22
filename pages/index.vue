@@ -2,8 +2,7 @@
 import { Temporal } from 'temporal-polyfill'
 
 async function signOut() {
-    const data = await $fetch('/api/auth/sign-out', { method: 'POST' })
-    log('signing out', data)
+    await $fetch('/api/auth/sign-out', { method: 'POST' })
     navigateTo('/auth')
 }
 
@@ -27,6 +26,26 @@ function add() {
 </script>
 
 <template>
+    <main>
+        <UiButton
+            icon="tabler:caret-left-filled"
+            @click="previous"
+        />
+        <UiButton
+            icon="tabler:caret-right-filled"
+            @click="next"
+        />
+        <UiButton
+            icon="tabler:caret-right-filled"
+            link="/auth"
+        />
+        <TaskList
+            class="border"
+            :date="currentDate"
+            :taskList="taskList"
+            @delete="deleteTask"
+        />
+    </main>
     <!-- <h1 class="text-3xl font-bold underline">Hello world!</h1>
 
     <button @click="signOut">Disconnect</button>
@@ -48,12 +67,4 @@ function add() {
     <p>Date :: {{ task.date }}</p>
     <button @click="deleteTask(task.id)">Delete</button>
 </div> -->
-
-    <button @click="previous">Previous</button>
-    <button @click="next">Next</button>
-    <TaskList
-        :date="currentDate"
-        :taskList="taskList"
-        @delete="deleteTask"
-    />
 </template>
