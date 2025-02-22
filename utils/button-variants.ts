@@ -14,10 +14,10 @@ export const buttonVariants = cva(
                 pill: 'rounded-full',
             },
             size: {
-                icon: 'size-10',
+                icon: 'size-9',
                 'icon-small': 'size-6 text-xs',
 
-                default: 'h-10 max-h-10 min-h-10 gap-2 px-5',
+                default: 'h-9 max-h-9 min-h-9 gap-2 px-5',
                 small: 'h-6 max-h-6 min-h-6 gap-0.5 px-1.5 text-xs',
             },
             variant: {

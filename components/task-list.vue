@@ -8,6 +8,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     delete: [id: string]
+    previousDate: []
+    nextDate: []
 }>()
 
 const formatedDate = computed(() => {
@@ -22,12 +24,23 @@ const formatedDate = computed(() => {
 
 <template>
     <div>
-        <header>
+        <header class="flex items-center justify-center gap-4">
+            <UiButton
+                icon="tabler:caret-left-filled"
+                variant="secondary"
+                @click="emit('previousDate')"
+            />
             <UiText
                 as="h2"
                 variant="subheading"
+                class="w-[12rem] text-center"
                 >{{ formatedDate }}
             </UiText>
+            <UiButton
+                icon="tabler:caret-right-filled"
+                variant="secondary"
+                @click="emit('nextDate')"
+            />
         </header>
         <ul
             v-for="task in taskList"

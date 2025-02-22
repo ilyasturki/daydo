@@ -13,6 +13,9 @@ function previous() {
 function next() {
     currentDate.value = currentDate.value.add({ days: 1 })
 }
+function resetDate() {
+    currentDate.value = Temporal.Now.plainDateISO()
+}
 
 const { taskList, addTask, deleteTask } = await useTasks()
 function add() {
@@ -28,22 +31,16 @@ function add() {
 <template>
     <main>
         <UiButton
-            icon="tabler:caret-left-filled"
-            @click="previous"
-        />
-        <UiButton
-            icon="tabler:caret-right-filled"
-            @click="next"
-        />
-        <UiButton
-            icon="tabler:caret-right-filled"
-            link="/auth"
+            label="Today"
+            variant="secondary"
+            @click="resetDate"
         />
         <TaskList
-            class="border"
             :date="currentDate"
             :taskList="taskList"
             @delete="deleteTask"
+            @previousDate="previous"
+            @nextDate="next"
         />
     </main>
     <!-- <h1 class="text-3xl font-bold underline">Hello world!</h1>
