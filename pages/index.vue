@@ -25,7 +25,7 @@ function resetDate() {
     currentDate.value = Temporal.Now.plainDateISO()
 }
 
-const { taskList, addTask, deleteTask } = await useTasks()
+const { taskList, addTask, deleteTask } = useTasksStore()
 function add() {
     addTask({
         id: crypto.randomUUID(),

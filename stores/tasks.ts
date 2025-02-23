@@ -1,11 +1,13 @@
 import { Temporal } from 'temporal-polyfill'
 import type { Task } from '@/server/db/types'
+import { skipHydrate } from 'pinia'
 
-export const useTasks = async () => {
+export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<Task[]>([])
 
-    const { data: fetchedTasks } = await useFetch(`/api/tasks`)
-    taskList.value = fetchedTasks.value ?? []
+    useFetch(`/api/tasks`).then((data) => {
+        taskList.value = data.data.value ?? []
+    })
 
     const { data: streamedTasksStr, close } =
         useEventSource('/api/tasks/stream')
@@ -66,5 +68,5 @@ export const useTasks = async () => {
         })
     }
 
-    return { taskList, addTask, deleteTask }
-}
+    return { taskList: taskList, addTask, deleteTask }
+})
