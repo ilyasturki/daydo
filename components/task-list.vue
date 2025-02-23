@@ -24,7 +24,7 @@ const formatedDate = computed(() => {
 
 <template>
     <div
-        class="flex flex-col gap-3 rounded border-1 border-gray-700 bg-gray-900 p-3 shadow sm:w-md lg:w-lg xl:w-xl"
+        class="flex flex-col gap-3 rounded border-1 border-gray-700 bg-gray-900 p-3 sm:w-md lg:w-lg xl:w-xl"
     >
         <header class="flex items-center justify-center gap-4">
             <UiButton
@@ -47,21 +47,12 @@ const formatedDate = computed(() => {
             />
         </header>
         <ul>
-            <li
+            <Task
                 v-for="task in taskList"
                 :key="task.id"
-            >
-                <UiInput
-                    v-model="task.title"
-                    placeholder="Title"
-                />
-                <UiInput
-                    v-model="task.description"
-                    placeholder="Title"
-                />
-                <p>{{ task.date }}</p>
-                <button @click="emit('delete', task.id)">Delete</button>
-            </li>
+                :task="task"
+                @delete="emit('delete', task.id)"
+            />
         </ul>
     </div>
 </template>
