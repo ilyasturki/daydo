@@ -1,7 +1,8 @@
 import database from '@/server/db/database'
-import { TaskInsertSchema, tasks } from '@/server/db/schema'
+import { tasks } from '@/server/db/schema'
 import type { InferInsertModel } from 'drizzle-orm'
 import { safeParse } from 'valibot'
+import { TaskInsertSchema } from '~/server/db/valibot-schema'
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> => {
     return typeof value === 'object' && value !== null && !Array.isArray(value)

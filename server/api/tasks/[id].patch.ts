@@ -1,7 +1,8 @@
 import database from '@/server/db/database'
-import { tasks, TaskUpdateSchema } from '@/server/db/schema'
+import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { safeParse } from 'valibot'
+import { TaskUpdateSchema } from '~/server/db/valibot-schema'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
