@@ -70,7 +70,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     async function updateTask(
         id: string,
-        taskData: Omit<Task, 'createdAt' | 'id'>,
+        taskData: Partial<Omit<Task, 'createdAt' | 'id'>>,
     ) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {

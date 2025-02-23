@@ -5,18 +5,28 @@ const props = defineProps<{
     task: Task
 }>()
 
-const { deleteTask } = useTasksStore()
+const { updateTask, deleteTask } = useTasksStore()
+
+function updateTitle(title: string) {
+    updateTask(props.task.id, { title })
+}
+
+function updateDescription(description: string) {
+    updateTask(props.task.id, { description })
+}
 </script>
 
 <template>
     <li>
         <UiInput
-            v-model="props.task.title"
             placeholder="Title"
+            :model-value="props.task.title"
+            @update:model-value="updateTitle"
         />
         <UiInput
-            v-model="props.task.description"
             placeholder="Description"
+            v-model="props.task.description"
+            @update:model-value="updateDescription"
         />
         <p>{{ props.task.date }}</p>
         <button @click="deleteTask(props.task.id)">Delete</button>

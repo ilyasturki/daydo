@@ -1,5 +1,5 @@
 import database from '@/server/db/database'
-import { TaskInsertSchema, tasks } from '@/server/db/schema'
+import { tasks, TaskUpdateSchema } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { safeParse } from 'valibot'
 
@@ -15,8 +15,9 @@ export default defineEventHandler(async (event) => {
     }
 
     const updateData = await readBody(event)
-    const result = safeParse(TaskInsertSchema, updateData)
+    const result = safeParse(TaskUpdateSchema, updateData)
     if (!result.success) {
+        console.error(result.issues)
         throw createError({
             statusCode: 400,
             statusMessage:

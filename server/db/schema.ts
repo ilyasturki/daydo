@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
-import { createInsertSchema } from 'drizzle-valibot'
+import { createInsertSchema, createUpdateSchema } from 'drizzle-valibot'
 import * as v from 'valibot'
 
 export const users = sqliteTable('users', {
@@ -67,5 +67,21 @@ const taskSchema = {
     ),
 }
 
+function wrapExactOptional<T extends Record<string, any>>(
+    schema: T,
+): {
+    [K in keyof T]: ReturnType<typeof v.exactOptional>
+} {
+    return Object.fromEntries(
+        Object.entries(schema).map(([key, value]) => [
+            key,
+            v.exactOptional(value),
+        ]),
+    ) as { [K in keyof T]: ReturnType<typeof v.exactOptional> }
+}
+
 export const TaskInsertSchema = createInsertSchema(tasks, taskSchema)
-export const TaskUpdateSchema = createInsertSchema(tasks, taskSchema)
+export const TaskUpdateSchema = createUpdateSchema(
+    tasks,
+    wrapExactOptional(taskSchema),
+)
