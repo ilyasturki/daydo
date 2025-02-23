@@ -2,7 +2,12 @@
 const { isVisible, label, targetRect } = useTooltipStore()
 
 const tooltip = useTemplateRef('tooltip')
-const { width: tooltipWidth } = useElementBounding(tooltip)
+const marginPx = 4
+
+let tooltipOffsetWidth = ref(0)
+useResizeObserver(tooltip, () => {
+    tooltipOffsetWidth.value = tooltip.value?.offsetWidth || 0
+})
 
 const position = computed(() => {
     if (!targetRect.value) {
@@ -13,12 +18,14 @@ const position = computed(() => {
     }
 
     // Bottom center
+    // log('targetRect.value ::', targetRect.value)
+    // log('tooltipWidth.value ::', tooltipWidth.value)
+    // log('offsetWidth ::', tooltip.value?.offsetWidth)
     let left =
         targetRect.value.left
         + targetRect.value.width / 2
-        - tooltipWidth.value / 2
-        + window.scrollX
-    const top = targetRect.value.bottom + window.scrollY
+        - tooltipOffsetWidth.value / 2
+    const top = targetRect.value.bottom + marginPx
 
     // Ensure tooltip does not overflow on the left side
     if (left < 0) {
@@ -34,11 +41,14 @@ const position = computed(() => {
 
 <template>
     <Teleport to="body">
+        <!-- <p>targetRect :: {{ targetRect }}</p> -->
+        <!-- <p>position :: {{ position }}</p> -->
+        <!-- <p>width :: {{ tooltipOffsetWidth }}</p> -->
         <Transition name="fade">
             <div
                 v-if="isVisible"
                 ref="tooltip"
-                class="pointer-events-none absolute z-50 m-1 rounded border border-gray-300 bg-gray-100 px-2 py-1 text-sm text-gray-900 shadow"
+                class="pointer-events-none absolute z-50 rounded border border-gray-300 bg-gray-100 px-2 py-1 text-sm text-gray-900 shadow"
                 :style="{
                     left: `${position.left}px`,
                     top: `${position.top}px`,

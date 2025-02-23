@@ -28,6 +28,7 @@ const formatedDate = computed(() => {
             <UiButton
                 icon="tabler:caret-left-filled"
                 variant="secondary"
+                v-tooltip="`Previous day`"
                 @click="emit('previousDate')"
             />
             <UiText
@@ -39,6 +40,7 @@ const formatedDate = computed(() => {
             <UiButton
                 icon="tabler:caret-right-filled"
                 variant="secondary"
+                v-tooltip="`Next day`"
                 @click="emit('nextDate')"
             />
         </header>
