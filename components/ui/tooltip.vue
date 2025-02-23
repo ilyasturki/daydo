@@ -38,7 +38,7 @@ const position = computed(() => {
             <div
                 v-if="isVisible"
                 ref="tooltip"
-                class="pointer-events-none absolute z-50 m-1 rounded border border-gray-300 bg-gray-100 p-2 text-sm text-gray-900 shadow"
+                class="pointer-events-none absolute z-50 m-1 rounded border border-gray-300 bg-gray-100 px-2 py-1 text-sm text-gray-900 shadow"
                 :style="{
                     left: `${position.left}px`,
                     top: `${position.top}px`,
@@ -53,10 +53,14 @@ const position = computed(() => {
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-    @apply transition-opacity;
+    @apply transform transition-[opacity,scale] duration-100;
 }
 .fade-enter-from,
 .fade-leave-to {
-    @apply opacity-0;
+    @apply scale-90 opacity-0;
+}
+.fade-enter-to,
+.fade-leave-from {
+    @apply scale-100 opacity-100;
 }
 </style>

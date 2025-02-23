@@ -20,5 +20,7 @@
     "tailwindCSS.includeLanguages": {
         "vue": "html",
         "vue-html": "html"
-    }
+    },
+    // vue files warning @apply
+    "css.lint.unknownAtRules": "ignore"
 }
