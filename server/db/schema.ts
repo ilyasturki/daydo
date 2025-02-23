@@ -68,3 +68,4 @@ const taskSchema = {
 }
 
 export const TaskInsertSchema = createInsertSchema(tasks, taskSchema)
+export const TaskUpdateSchema = createInsertSchema(tasks, taskSchema)
