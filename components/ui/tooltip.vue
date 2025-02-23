@@ -48,7 +48,7 @@ const position = computed(() => {
             <div
                 v-if="isVisible"
                 ref="tooltip"
-                class="pointer-events-none absolute z-50 rounded border border-gray-300 bg-gray-100 px-2 py-1 text-sm text-gray-900 shadow"
+                class="pointer-events-none absolute z-50 rounded bg-gray-800 px-2 py-1 text-xs text-gray-100 shadow dark:bg-gray-100 dark:text-gray-800"
                 :style="{
                     left: `${position.left}px`,
                     top: `${position.top}px`,
