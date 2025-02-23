@@ -1,10 +1,6 @@
-function showTooltip(element: HTMLElement, label: string) {
+function showTooltip(label: string, element: HTMLElement) {
     const tooltipStore = useTooltipStore()
-
-    tooltipStore.label.value = label
-    tooltipStore.targetRect.value = element.getBoundingClientRect()
-
-    tooltipStore.show()
+    tooltipStore.show(label, element)
 }
 
 function hideTooltip() {
@@ -19,7 +15,7 @@ function forceHideTooltip() {
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.vueApp.directive('tooltip', {
         mounted(el, binding) {
-            el._showTooltipHandler = () => showTooltip(el, binding.value)
+            el._showTooltipHandler = () => showTooltip(binding.value, el)
 
             el.addEventListener('click', forceHideTooltip)
             el.addEventListener('mouseenter', el._showTooltipHandler)
@@ -44,11 +40,19 @@ export default defineNuxtPlugin((nuxtApp) => {
             el.removeEventListener('touchend', hideTooltip)
             el.removeEventListener('touchcancel', hideTooltip)
         },
-        updated(_element, binding) {
-            // Update the label if it changed
-            if (binding.value !== binding.oldValue) {
-                useTooltipStore().label.value = binding.value
+        updated(el, binding) {
+            if (binding.value === binding.oldValue) {
+                // If the value hasn't changed, do nothing
+                return
             }
+
+            const tooltipStore = useTooltipStore()
+
+            if (!tooltipStore.hasSameTarget(el)) {
+                // If the element is not the target, do nothing
+                return
+            }
+            tooltipStore.updateLabel(binding.value)
         },
     })
 })

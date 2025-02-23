@@ -17,6 +17,7 @@ export function defineStoreComposable<Id extends string, SS extends () => any>(
         const composable = {} as ReturnType<SS>
 
         for (const key in store) {
+            // console.log(key)
             if (key in storeRefs) {
                 composable[key] = storeRefs[key]
             } else {

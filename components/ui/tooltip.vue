@@ -26,6 +26,11 @@ const position = computed(() => {
         + targetRect.value.width / 2
         - tooltipOffsetWidth.value / 2
     const top = targetRect.value.bottom + marginPx
+    // let left =
+    //     targetRect.left.value
+    //     + targetRect.width.value / 2
+    //     - tooltipOffsetWidth.value / 2
+    // const top = targetRect.bottom.value + marginPx
 
     // Ensure tooltip does not overflow on the left side
     if (left < 0) {
@@ -48,7 +53,7 @@ const position = computed(() => {
             <div
                 v-if="isVisible"
                 ref="tooltip"
-                class="pointer-events-none absolute z-50 rounded bg-gray-800 px-2 py-1 text-xs text-gray-100 shadow dark:bg-gray-100 dark:text-gray-800"
+                class="pointer-events-none absolute z-50 rounded bg-gray-800 px-2 py-1 text-xs text-gray-100 shadow dark:bg-gray-100 dark:text-gray-900"
                 :style="{
                     left: `${position.left}px`,
                     top: `${position.top}px`,
