@@ -50,6 +50,10 @@ const formatedDate = computed(() => {
         >
             <li>
                 <h3>Title :: {{ task.title }}</h3>
+                <UiInput
+                    v-model="task.title"
+                    placeholder="Title"
+                />
                 <p>Description :: {{ task.description }}</p>
                 <p>Date :: {{ task.date }}</p>
                 <button @click="emit('delete', task.id)">Delete</button>

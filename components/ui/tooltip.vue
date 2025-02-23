@@ -18,19 +18,11 @@ const position = computed(() => {
     }
 
     // Bottom center
-    // log('targetRect.value ::', targetRect.value)
-    // log('tooltipWidth.value ::', tooltipWidth.value)
-    // log('offsetWidth ::', tooltip.value?.offsetWidth)
     let left =
         targetRect.value.left
         + targetRect.value.width / 2
         - tooltipOffsetWidth.value / 2
     const top = targetRect.value.bottom + marginPx
-    // let left =
-    //     targetRect.left.value
-    //     + targetRect.width.value / 2
-    //     - tooltipOffsetWidth.value / 2
-    // const top = targetRect.bottom.value + marginPx
 
     // Ensure tooltip does not overflow on the left side
     if (left < 0) {
@@ -46,9 +38,6 @@ const position = computed(() => {
 
 <template>
     <Teleport to="body">
-        <!-- <p>targetRect :: {{ targetRect }}</p> -->
-        <!-- <p>position :: {{ position }}</p> -->
-        <!-- <p>width :: {{ tooltipOffsetWidth }}</p> -->
         <Transition name="fade">
             <div
                 v-if="isVisible"
