@@ -1,9 +1,9 @@
 import { Temporal } from 'temporal-polyfill'
-import type { Task } from '@/server/db/types'
+import type { InsertTask, SelectTask } from '@/server/db/types'
 import debounce from 'lodash/debounce'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
-    const taskList = ref<Task[]>([])
+    const taskList = ref<SelectTask[]>([])
 
     useFetch(`/api/tasks`).then((data) => {
         taskList.value = data.data.value ?? []
@@ -20,14 +20,17 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         return streamedTasksStr.value ? JSON.parse(streamedTasksStr.value) : []
     })
     watch(streamedTasks, (newTasks) => {
-        console.log('Tasks updated', newTasks)
+        log('Tasks SSE', newTasks)
         taskList.value = newTasks
     })
 
-    async function addTask(task: Omit<Task, 'createdAt'>) {
+    async function addTask(task: InsertTask) {
         taskList.value.push({
-            ...task,
+            id: crypto.randomUUID(),
             createdAt: Temporal.Now.instant().epochSeconds,
+            ...task,
+            title: task.title ?? null,
+            description: task.description ?? null,
         })
         await $fetch('/api/tasks', {
             method: 'POST',
@@ -70,7 +73,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     async function updateTask(
         id: string,
-        taskData: Partial<Omit<Task, 'createdAt' | 'id'>>,
+        taskData: Partial<Omit<SelectTask, 'createdAt' | 'id'>>,
     ) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
@@ -92,7 +95,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     async function patchRequest(
         id: string,
-        taskData: Partial<Omit<Task, 'createdAt' | 'id'>>,
+        taskData: Partial<Omit<SelectTask, 'createdAt' | 'id'>>,
         undo: () => void,
     ) {
         await $fetch(`/api/tasks/${id}`, {

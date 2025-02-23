@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
-import type { Task } from '@/server/db/types'
+import type { InsertTask, SelectTask } from '@/server/db/types'
 
 const props = defineProps<{
-    taskList: Task[]
+    taskList: SelectTask[]
     date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{
@@ -19,6 +19,29 @@ const formatedDate = computed(() => {
         day: 'numeric',
     })
 })
+
+const { addTask } = useTasksStore()
+
+const addedTask = ref<InsertTask | undefined>(undefined)
+
+function isTaskEmpty(task: SelectTask) {
+    return task.title === '' && task.description === ''
+}
+
+const addEmptyTask = () => {
+    // If first task is empty, do nothing
+    if (props.taskList.length > 0 && isTaskEmpty(props.taskList[0])) {
+        return
+    }
+
+    const task = {
+        id: crypto.randomUUID(),
+        title: '',
+        description: '',
+        date: props.date.toString(),
+    }
+    addTask(task)
+}
 </script>
 
 <template>
@@ -35,7 +58,7 @@ const formatedDate = computed(() => {
             <UiText
                 as="h2"
                 variant="subheading"
-                class="w-[12rem] text-center"
+                class="w-48 text-center"
                 >{{ formatedDate }}
             </UiText>
             <UiButton
@@ -46,8 +69,13 @@ const formatedDate = computed(() => {
             />
         </header>
         <ul>
+            <UiButton
+                label="Add Task"
+                variant="secondary"
+                @click="addEmptyTask"
+            />
             <Task
-                v-for="task in taskList"
+                v-for="task in props.taskList"
                 :key="task.id"
                 :task="task"
             />

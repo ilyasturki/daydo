@@ -1,4 +1,5 @@
 import { tasks } from '@/server/db/schema'
-import type { InferSelectModel } from 'drizzle-orm'
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm'
 
-export type Task = Omit<InferSelectModel<typeof tasks>, 'userId'>
+export type SelectTask = Omit<InferSelectModel<typeof tasks>, 'userId'>
+export type InsertTask = Omit<InferInsertModel<typeof tasks>, 'userId'>

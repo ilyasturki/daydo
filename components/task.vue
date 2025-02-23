@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-import type { Task } from '@/server/db/types'
+import type { SelectTask } from '@/server/db/types'
 
 const props = defineProps<{
-    task: Task
+    task: SelectTask
 }>()
 
 const { updateTask, deleteTask } = useTasksStore()

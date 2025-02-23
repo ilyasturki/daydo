@@ -28,7 +28,6 @@ function resetDate() {
 const { taskList, addTask } = useTasksStore()
 function add() {
     addTask({
-        id: crypto.randomUUID(),
         title: 'Task 1',
         description: 'Description 1',
         date: currentDate.value.toString(),
