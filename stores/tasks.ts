@@ -1,6 +1,6 @@
 import { Temporal } from 'temporal-polyfill'
 import type { Task } from '@/server/db/types'
-import { skipHydrate } from 'pinia'
+import debounce from 'lodash/debounce'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<Task[]>([])
@@ -29,7 +29,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             ...task,
             createdAt: Temporal.Now.instant().epochSeconds,
         })
-        $fetch('/api/tasks', {
+        await $fetch('/api/tasks', {
             method: 'POST',
             body: task,
             async onResponse({ response }) {
@@ -42,7 +42,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 console.error('Error adding task :', response.statusText)
                 taskList.value = taskList.value.filter((t) => t.id !== task.id)
             },
-        }).catch(() => {})
+        })
     }
     async function deleteTask(id: string) {
         const taskToDelete = taskList.value.find((t) => t.id === id)
@@ -83,7 +83,18 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             ...taskBeforeUpdate,
             ...taskData,
         }
+        const undo = () => {
+            taskList.value[taskIndex] = taskBeforeUpdate
+        }
 
+        await debouncedPatchRequest(id, taskData, undo)
+    }
+
+    async function patchRequest(
+        id: string,
+        taskData: Partial<Omit<Task, 'createdAt' | 'id'>>,
+        undo: () => void,
+    ) {
         await $fetch(`/api/tasks/${id}`, {
             method: 'PATCH',
             body: taskData,
@@ -95,10 +106,12 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 }
 
                 console.error('Error updating task :', response.statusText)
-                taskList.value[taskIndex] = taskBeforeUpdate
+                undo()
             },
         })
     }
+
+    const debouncedPatchRequest = debounce(patchRequest, 500)
 
     return { taskList, addTask, deleteTask, updateTask }
 })

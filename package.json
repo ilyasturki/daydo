@@ -31,11 +31,13 @@
         "@iconify-json/tabler": "^1.2.16",
         "@nuxt/icon": "^1.10.3",
         "@types/bcrypt": "^5.0.2",
+        "@types/lodash-es": "^4.17.12",
         "@types/nodemailer": "^6.4.17",
         "@vueuse/core": "^12.5.0",
         "@vueuse/nuxt": "^12.5.0",
         "better-sqlite3": "^11.8.1",
         "drizzle-kit": "^0.30.4",
+        "lodash-es": "^4.17.21",
         "prettier": "^3.5.1",
         "prettier-plugin-tailwindcss": "^0.6.11"
     }
