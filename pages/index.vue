@@ -37,7 +37,7 @@ function add() {
 </script>
 
 <template>
-    <main>
+    <main class="flex flex-col items-center gap-4">
         <UiButton
             label="Today"
             variant="secondary"

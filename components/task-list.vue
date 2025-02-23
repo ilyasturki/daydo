@@ -23,7 +23,9 @@ const formatedDate = computed(() => {
 </script>
 
 <template>
-    <div>
+    <div
+        class="flex flex-col gap-3 rounded border-1 border-gray-700 bg-gray-900 p-3 shadow sm:w-md lg:w-lg xl:w-xl"
+    >
         <header class="flex items-center justify-center gap-4">
             <UiButton
                 icon="tabler:caret-left-filled"
@@ -44,18 +46,20 @@ const formatedDate = computed(() => {
                 @click="emit('nextDate')"
             />
         </header>
-        <ul
-            v-for="task in taskList"
-            :key="task.id"
-        >
-            <li>
-                <h3>Title :: {{ task.title }}</h3>
+        <ul>
+            <li
+                v-for="task in taskList"
+                :key="task.id"
+            >
                 <UiInput
                     v-model="task.title"
                     placeholder="Title"
                 />
-                <p>Description :: {{ task.description }}</p>
-                <p>Date :: {{ task.date }}</p>
+                <UiInput
+                    v-model="task.description"
+                    placeholder="Title"
+                />
+                <p>{{ task.date }}</p>
                 <button @click="emit('delete', task.id)">Delete</button>
             </li>
         </ul>
