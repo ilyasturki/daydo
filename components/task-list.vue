@@ -7,7 +7,6 @@ const props = defineProps<{
     date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{
-    delete: [id: string]
     previousDate: []
     nextDate: []
 }>()
@@ -51,7 +50,6 @@ const formatedDate = computed(() => {
                 v-for="task in taskList"
                 :key="task.id"
                 :task="task"
-                @delete="emit('delete', task.id)"
             />
         </ul>
     </div>

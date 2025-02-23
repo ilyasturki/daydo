@@ -25,7 +25,7 @@ function resetDate() {
     currentDate.value = Temporal.Now.plainDateISO()
 }
 
-const { taskList, addTask, deleteTask } = useTasksStore()
+const { taskList, addTask } = useTasksStore()
 function add() {
     addTask({
         id: crypto.randomUUID(),
@@ -47,7 +47,6 @@ function add() {
         <TaskList
             :date="currentDate"
             :taskList="taskList"
-            @delete="deleteTask"
             @previousDate="previous"
             @nextDate="next"
         />

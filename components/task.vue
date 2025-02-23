@@ -4,22 +4,21 @@ import type { Task } from '@/server/db/types'
 const props = defineProps<{
     task: Task
 }>()
-const emit = defineEmits<{
-    delete: [id: string]
-}>()
+
+const { deleteTask } = useTasksStore()
 </script>
 
 <template>
     <li>
         <UiInput
-            v-model="task.title"
+            v-model="props.task.title"
             placeholder="Title"
         />
         <UiInput
-            v-model="task.description"
-            placeholder="Title"
+            v-model="props.task.description"
+            placeholder="Description"
         />
-        <p>{{ task.date }}</p>
-        <button @click="emit('delete', task.id)">Delete</button>
+        <p>{{ props.task.date }}</p>
+        <button @click="deleteTask(props.task.id)">Delete</button>
     </li>
 </template>
