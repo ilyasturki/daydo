@@ -1,4 +1,5 @@
 {
+    // Prettier formatter
     "editor.defaultFormatter": "esbenp.prettier-vscode",
 
     "tailwindCSS.experimental.classRegex": [
@@ -14,5 +15,10 @@
     // tailwindcss intellisense on css files
     "files.associations": {
         "*.css": "tailwindcss"
+    },
+    // tailwindcss intellisense on vue files
+    "tailwindCSS.includeLanguages": {
+        "vue": "html",
+        "vue-html": "html"
     }
 }

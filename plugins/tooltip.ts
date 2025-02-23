@@ -4,39 +4,45 @@ function showTooltip(element: HTMLElement, label: string) {
     tooltipStore.label.value = label
     tooltipStore.targetRect.value = element.getBoundingClientRect()
 
-    tooltipStore.isVisible.value = true
+    tooltipStore.show()
 }
 
 function hideTooltip() {
     const tooltipStore = useTooltipStore()
-
-    tooltipStore.isVisible.value = false
+    tooltipStore.hide()
+}
+function forceHideTooltip() {
+    const tooltipStore = useTooltipStore()
+    tooltipStore.forceHide()
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.vueApp.directive('tooltip', {
-        mounted(element, binding) {
-            element._showTooltipHandler = () =>
-                showTooltip(element, binding.value)
+        mounted(el, binding) {
+            el._showTooltipHandler = () => showTooltip(el, binding.value)
 
-            element.addEventListener('mouseenter', element._showTooltipHandler)
-            element.addEventListener('mousemove', element._showTooltipHandler)
-            element.addEventListener('mouseleave', hideTooltip)
+            el.addEventListener('click', forceHideTooltip)
+            el.addEventListener('mouseenter', el._showTooltipHandler)
+            el.addEventListener('mouseleave', hideTooltip)
+            el.addEventListener('focus', el._showTooltipHandler)
+            el.addEventListener('blur', forceHideTooltip)
+            el.addEventListener('touchstart', el._showTooltipHandler)
+            el.addEventListener('touchend', hideTooltip)
+            el.addEventListener('touchcancel', hideTooltip)
         },
-        unmounted(element) {
+        unmounted(el) {
             // Ensure the tooltip is hidden
             hideTooltip()
 
             // Remove event listeners
-            element.removeEventListener(
-                'mouseenter',
-                element._showTooltipHandler,
-            )
-            element.removeEventListener(
-                'mousemove',
-                element._showTooltipHandler,
-            )
-            element.removeEventListener('mouseleave', hideTooltip)
+            el.removeEventListener('click', forceHideTooltip)
+            el.removeEventListener('mouseenter', el._showTooltipHandler)
+            el.removeEventListener('mouseleave', hideTooltip)
+            el.removeEventListener('focus', el._showTooltipHandler)
+            el.removeEventListener('blur', forceHideTooltip)
+            el.removeEventListener('touchstart', el._showTooltipHandler)
+            el.removeEventListener('touchend', hideTooltip)
+            el.removeEventListener('touchcancel', hideTooltip)
         },
         updated(_element, binding) {
             // Update the label if it changed
