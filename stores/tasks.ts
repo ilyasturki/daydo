@@ -68,5 +68,37 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         })
     }
 
-    return { taskList: taskList, addTask, deleteTask }
+    async function updateTask(
+        id: string,
+        taskData: Omit<Task, 'createdAt' | 'id'>,
+    ) {
+        const taskIndex = taskList.value.findIndex((t) => t.id === id)
+        if (taskIndex === -1) {
+            console.error('Task not found for update')
+            return
+        }
+
+        const taskBeforeUpdate = { ...taskList.value[taskIndex] }
+        taskList.value[taskIndex] = {
+            ...taskBeforeUpdate,
+            ...taskData,
+        }
+
+        await $fetch(`/api/tasks/${id}`, {
+            method: 'PATCH',
+            body: taskData,
+            async onResponse({ response }) {
+                // Check if response is successful
+                if (response.ok && response._data.success) {
+                    log('task updated')
+                    return
+                }
+
+                console.error('Error updating task :', response.statusText)
+                taskList.value[taskIndex] = taskBeforeUpdate
+            },
+        })
+    }
+
+    return { taskList, addTask, deleteTask, updateTask }
 })
