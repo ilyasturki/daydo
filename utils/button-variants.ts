@@ -23,7 +23,7 @@ export const buttonVariants = cva(
             variant: {
                 primary: 'bg-gray-800 text-gray-100 hover:bg-gray-700',
                 secondary:
-                    'border-2 border-gray-900 bg-gray-50 text-gray-900 hover:bg-gray-100 dark:border-gray-100 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800',
+                    'border-2 border-gray-900 bg-gray-50 text-gray-900 hover:bg-gray-100 dark:border-gray-300 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800',
             },
         },
     },

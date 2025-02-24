@@ -36,7 +36,9 @@ export const tasks = sqliteTable('tasks', {
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     createdAt: integer().default(sql`(unixepoch())`),
+    index: integer().notNull(),
     title: text(),
     description: text(),
     date: text().notNull(), // in the format "2025-02-17" (YYYY-MM-DD)
+    status: text({ enum: ['pending', 'completed'] }).default('pending'),
 })

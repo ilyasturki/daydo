@@ -25,14 +25,7 @@ function resetDate() {
     currentDate.value = Temporal.Now.plainDateISO()
 }
 
-const { taskList, addTask } = useTasksStore()
-function add() {
-    addTask({
-        title: 'Task 1',
-        description: 'Description 1',
-        date: currentDate.value.toString(),
-    })
-}
+const { taskList } = useTasksStore()
 </script>
 
 <template>

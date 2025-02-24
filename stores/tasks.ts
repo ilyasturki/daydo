@@ -29,8 +29,10 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             id: crypto.randomUUID(),
             createdAt: Temporal.Now.instant().epochSeconds,
             ...task,
+            index: task.index ?? null,
             title: task.title ?? null,
             description: task.description ?? null,
+            status: task.status ?? null,
         })
         await $fetch('/api/tasks', {
             method: 'POST',
