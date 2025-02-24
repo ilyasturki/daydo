@@ -22,18 +22,7 @@ const formatedDate = computed(() => {
 
 const { addTask } = useTasksStore()
 
-const addedTask = ref<InsertTask | undefined>(undefined)
-
-function isTaskEmpty(task: SelectTask) {
-    return task.title === '' && task.description === ''
-}
-
 const addEmptyTask = () => {
-    // If first task is empty, do nothing
-    if (props.taskList.length > 0 && isTaskEmpty(props.taskList[0])) {
-        return
-    }
-
     const task = {
         id: crypto.randomUUID(),
         index: 0,

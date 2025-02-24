@@ -26,6 +26,12 @@ function resetDate() {
 }
 
 const { taskList } = useTasksStore()
+const taskListFiltered = computed(() => {
+    return taskList.value.filter((task) => {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        return taskDate.equals(currentDate.value)
+    })
+})
 </script>
 
 <template>
@@ -38,7 +44,7 @@ const { taskList } = useTasksStore()
         />
         <TaskList
             :date="currentDate"
-            :taskList="taskList"
+            :taskList="taskListFiltered"
             @previousDate="previous"
             @nextDate="next"
         />
