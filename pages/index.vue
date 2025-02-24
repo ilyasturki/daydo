@@ -49,25 +49,4 @@ const taskListFiltered = computed(() => {
             @nextDate="next"
         />
     </main>
-    <!-- <h1 class="text-3xl font-bold underline">Hello world!</h1>
-
-    <button @click="signOut">Disconnect</button>
-
-    <p>Current date: {{ currentDate }}</p>
-    <p>Formated date: {{ formatedDate }}</p>
-
-    
-    <div>
-        <button @click="add">Add Task</button>
-    </div>
-    <h1 class="text-3xl font-bold underline">Task List</h1>
-    <div
-    v-for="task in taskList"
-    :key="task.id"
-    >
-    <h2>Title :: {{ task.title }}</h2>
-    <p>Description :: {{ task.description }}</p>
-    <p>Date :: {{ task.date }}</p>
-    <button @click="deleteTask(task.id)">Delete</button>
-</div> -->
 </template>

@@ -4,9 +4,11 @@ import debounce from 'lodash/debounce'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<SelectTask[]>([])
+    const tasksLoaded = ref(false)
 
     useFetch(`/api/tasks`).then((data) => {
         taskList.value = data.data.value ?? []
+        tasksLoaded.value = true
     })
 
     const { data: streamedTasksStr, close } =
@@ -73,10 +75,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         })
     }
 
-    async function updateTask(
-        id: string,
-        taskData: Partial<Omit<SelectTask, 'createdAt' | 'id'>>,
-    ) {
+    type UpdateTask = Partial<Omit<SelectTask, 'createdAt' | 'id'>>
+
+    async function updateTask(id: string, taskData: UpdateTask) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
             console.error('Task not found for update')
@@ -97,7 +98,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     async function patchRequest(
         id: string,
-        taskData: Partial<Omit<SelectTask, 'createdAt' | 'id'>>,
+        taskData: UpdateTask,
         undo: () => void,
     ) {
         await $fetch(`/api/tasks/${id}`, {
@@ -118,5 +119,12 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     const debouncedPatchRequest = debounce(patchRequest, 500)
 
-    return { taskList, addTask, deleteTask, updateTask }
+    return {
+        taskList,
+        tasksLoaded,
+
+        addTask,
+        deleteTask,
+        updateTask,
+    }
 })

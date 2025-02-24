@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
-import type { InsertTask, SelectTask } from '@/server/db/types'
+import type { SelectTask } from '@/server/db/types'
 
 const props = defineProps<{
     taskList: SelectTask[]
@@ -10,6 +10,10 @@ const emit = defineEmits<{
     previousDate: []
     nextDate: []
 }>()
+
+const taskListSorted = computed(() => {
+    return props.taskList.sort((a, b) => a.index - b.index)
+})
 
 const formatedDate = computed(() => {
     return props.date.toLocaleString(navigator?.language || 'en-US', {
@@ -65,7 +69,7 @@ const addEmptyTask = () => {
                 @click="addEmptyTask"
             />
             <Task
-                v-for="task in props.taskList"
+                v-for="task in taskListSorted"
                 :key="task.id"
                 :task="task"
             />

@@ -18,6 +18,7 @@ function updateDescription(description: string) {
 
 <template>
     <li>
+        <p>#{{ props.task.index }}</p>
         <UiInput
             placeholder="Title"
             :model-value="props.task.title"
