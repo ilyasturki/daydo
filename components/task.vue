@@ -4,8 +4,11 @@ import type { SelectTask } from '@/server/db/types'
 const props = defineProps<{
     task: SelectTask
 }>()
+const emit = defineEmits<{
+    delete: [id: string]
+}>()
 
-const { updateTask, deleteTask } = useTasksStore()
+const { updateTask } = useTasksStore()
 
 function updateTitle(title: string) {
     updateTask(props.task.id, { title })
@@ -30,6 +33,6 @@ function updateDescription(description: string) {
             @update:model-value="updateDescription"
         />
         <p>{{ props.task.date }}</p>
-        <button @click="deleteTask(props.task.id)">Delete</button>
+        <button @click="emit('delete', props.task.id)">Delete</button>
     </li>
 </template>

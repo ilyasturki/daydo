@@ -26,11 +26,9 @@ function resetDate() {
 }
 
 const { taskList } = useTasksStore()
-const taskListFiltered = computed(() => {
-    return taskList.value.filter((task) => {
-        const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(currentDate.value)
-    })
+const taskListFiltered = useArrayFilter(taskList, (task) => {
+    const taskDate = Temporal.PlainDate.from(task.date)
+    return taskDate.equals(currentDate.value)
 })
 </script>
 

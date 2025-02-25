@@ -26,20 +26,10 @@ function shiftOrder(
 }
 
 export function useTaskListOrder(items: Ref<SelectTask[]>) {
-    const itemsSorted = computed(() =>
-        items.value.toSorted((a, b) => a.index - b.index),
-    )
+    const itemsSorted = useSorted(items.value, (a, b) => a.index - b.index)
 
-    const { addTask, deleteTask, updateTask, tasksLoaded } = useTasksStore()
+    const { addTask, deleteTask, updateTasks, tasksLoaded } = useTasksStore()
 
-    function updateItems(updatedItems: SelectTask[]) {
-        updatedItems.forEach((item) => {
-            const { id, index } = item
-            updateTask(id, {
-                index,
-            })
-        })
-    }
     // Add a new item to the list
     function addItem(task: InsertTask) {
         const updatedTasks = shiftOrder(itemsSorted.value, task.index, 1)
@@ -165,8 +155,19 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
         updateItems(updatedItems)
     }
 
+    function updateItems(updatedItems: SelectTask[]) {
+        updateTasks(
+            updatedItems.map((item) => ({
+                id: item.id,
+                taskData: { index: item.index },
+            })),
+        )
+    }
+
     // Normalize the index of the items when the store has been loaded
-    whenever(tasksLoaded, normalize)
+    whenever(tasksLoaded, normalize, {
+        immediate: true,
+    })
 
     return {
         itemsSorted,

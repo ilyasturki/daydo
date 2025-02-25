@@ -5,7 +5,6 @@ import type {
     SelectTask,
     UpdateTask,
 } from '@/server/db/types'
-import debounce from 'lodash/debounce'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<SelectTask[]>([])
@@ -166,7 +165,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             body: batchTaskPayload,
             async onResponse({ response }) {
                 // Check if response is successful
-                if (response.ok && response._data.success) {
+                if (response.ok) {
                     log('batch tasks updated')
                     return
                 }

@@ -11,9 +11,13 @@ const emit = defineEmits<{
     nextDate: []
 }>()
 
-const taskListSorted = computed(() => {
-    return props.taskList.sort((a, b) => a.index - b.index)
-})
+// Keep taskList reactivity
+const { taskList } = toRefs(props)
+const {
+    itemsSorted: taskListSorted,
+    addItem,
+    deleteItem,
+} = useTaskListOrder(taskList)
 
 const formatedDate = computed(() => {
     return props.date.toLocaleString(navigator?.language || 'en-US', {
@@ -24,8 +28,6 @@ const formatedDate = computed(() => {
     })
 })
 
-const { addTask } = useTasksStore()
-
 const addEmptyTask = () => {
     const task = {
         id: crypto.randomUUID(),
@@ -34,7 +36,7 @@ const addEmptyTask = () => {
         description: '',
         date: props.date.toString(),
     }
-    addTask(task)
+    addItem(task)
 }
 </script>
 
@@ -72,6 +74,7 @@ const addEmptyTask = () => {
                 v-for="task in taskListSorted"
                 :key="task.id"
                 :task="task"
+                @delete="deleteItem"
             />
         </ul>
     </div>
