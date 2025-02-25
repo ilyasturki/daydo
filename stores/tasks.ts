@@ -56,12 +56,15 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         })
     }
     async function deleteTask(id: string) {
-        const taskToDelete = taskList.value.find((t) => t.id === id)
-        if (!taskToDelete) {
+        const taskIndex = taskList.value.findIndex((t) => t.id === id)
+        if (taskIndex === -1) {
             console.error('Task not found for deletion')
             return
         }
-        taskList.value = taskList.value.filter((t) => t.id !== id)
+        const [removedTasks] = taskList.value.splice(taskIndex, 1)
+        const undo = () => {
+            taskList.value.splice(taskIndex, 0, removedTasks)
+        }
 
         await $fetch(`/api/tasks/${id}`, {
             // Must use as any until it's resolved https://github.com/nuxt/nuxt/issues/19077
@@ -74,7 +77,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 }
 
                 console.error('Error deleting task :', response.statusText)
-                taskList.value.push(taskToDelete)
+                undo()
             },
         })
     }

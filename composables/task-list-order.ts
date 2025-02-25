@@ -26,7 +26,7 @@ function shiftOrder(
 }
 
 export function useTaskListOrder(items: Ref<SelectTask[]>) {
-    const itemsSorted = useSorted(items.value, (a, b) => a.index - b.index)
+    const itemsSorted = useSorted(items, (a, b) => a.index - b.index)
 
     const { addTask, deleteTask, updateTasks, tasksLoaded } = useTasksStore()
 
@@ -41,19 +41,15 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
     // Delete an item from the list
     function deleteItem(id: string) {
         const index = itemsSorted.value.findIndex((task) => task.id === id)
-
         if (index === -1) {
             console.warn('Item not found', id)
-
             return
         }
 
         const removedOrder = itemsSorted.value[index].index
-
         const updatedItems = shiftOrder(itemsSorted.value, removedOrder + 1, -1)
 
         deleteTask(id)
-
         updateItems(updatedItems)
     }
 
