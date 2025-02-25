@@ -6,6 +6,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     delete: [id: string]
+    moveDown: [id: string]
+    moveUp: [id: string]
 }>()
 
 const { updateTask } = useTasksStore()
@@ -33,6 +35,17 @@ function updateDescription(description: string) {
             @update:model-value="updateDescription"
         />
         <p>{{ props.task.date }}</p>
-        <button @click="emit('delete', props.task.id)">Delete</button>
+        <UiButton
+            @click="emit('delete', props.task.id)"
+            label="Delete"
+        />
+        <UiButton
+            @click="emit('moveDown', props.task.id)"
+            label="Move Down"
+        />
+        <UiButton
+            @click="emit('moveUp', props.task.id)"
+            label="Move Up"
+        />
     </li>
 </template>

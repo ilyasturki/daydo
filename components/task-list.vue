@@ -17,6 +17,7 @@ const {
     itemsSorted: taskListSorted,
     addItem,
     deleteItem,
+    reorderItems,
 } = useTaskListOrder(taskList)
 
 const formatedDate = computed(() => {
@@ -28,7 +29,7 @@ const formatedDate = computed(() => {
     })
 })
 
-const addEmptyTask = () => {
+function addEmptyTask() {
     const task = {
         id: crypto.randomUUID(),
         index: 0,
@@ -37,6 +38,26 @@ const addEmptyTask = () => {
         date: props.date.toString(),
     }
     addItem(task)
+}
+
+function moveDown(id: string) {
+    const task = taskListSorted.value.find((task) => task.id === id)
+    if (!task) {
+        console.error('Task not found')
+        return
+    }
+
+    reorderItems(id, task.index + 1)
+}
+
+function moveUp(id: string) {
+    const task = taskListSorted.value.find((task) => task.id === id)
+    if (!task) {
+        console.error('Task not found')
+        return
+    }
+
+    reorderItems(id, task.index - 1)
 }
 </script>
 
@@ -75,6 +96,8 @@ const addEmptyTask = () => {
                 :key="task.id"
                 :task="task"
                 @delete="deleteItem"
+                @moveDown="moveDown"
+                @moveUp="moveUp"
             />
         </ul>
     </div>

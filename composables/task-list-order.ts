@@ -58,12 +58,20 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
      * @param removedItem The item to be removed
      * @param addedIndex The position to add the item
      */
-    function reorderItems(removedItem: SelectTask, addedIndex: number) {
+    function reorderItems(itemId: string, addedIndex: number) {
         const orders = itemsSorted.value.map((item) => item.index)
         const minPosition = Math.min(...orders)
         const maxPosition = Math.max(...orders)
 
-        const removedPosition = removedItem.index
+        const itemToReorder = itemsSorted.value.find(
+            (item) => item.id === itemId,
+        )
+        if (!itemToReorder) {
+            console.error('Item to reorder not found', itemId)
+            return
+        }
+
+        const removedPosition = itemToReorder.index
 
         // Checks for errors
         if (!isBetween(removedPosition, minPosition, maxPosition)) {
@@ -90,7 +98,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
 
         // Add the removed item to the new position
         updatedItems.push({
-            ...removedItem,
+            ...itemToReorder,
             index: addedIndex,
         })
 
