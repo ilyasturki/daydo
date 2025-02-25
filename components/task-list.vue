@@ -40,7 +40,7 @@ const addEmptyTask = () => {
 
 <template>
     <div
-        class="flex flex-col gap-3 rounded border-1 border-gray-700 bg-gray-900 p-3 sm:w-md lg:w-lg xl:w-xl"
+        class="flex flex-col gap-3 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
     >
         <header class="flex items-center justify-center gap-4">
             <UiButton

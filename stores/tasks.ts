@@ -93,7 +93,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             taskList.value[taskIndex] = taskBeforeUpdate
         }
 
-        await debouncedPatchRequest(id, taskData, undo)
+        await patchRequest(id, taskData, undo)
     }
 
     async function patchRequest(
@@ -116,8 +116,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             },
         })
     }
-
-    const debouncedPatchRequest = debounce(patchRequest, 500)
 
     return {
         taskList,
