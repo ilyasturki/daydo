@@ -15,17 +15,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         tasksLoaded.value = true
     })
 
-    const { data: streamedTasksStr, close } =
-        useEventSource('/api/tasks/stream')
-    // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
-    useEventListener('beforeunload', () => {
-        close()
-    })
-
-    const streamedTasks = computed(() => {
-        return streamedTasksStr.value ? JSON.parse(streamedTasksStr.value) : []
-    })
-    watch(streamedTasks, (newTasks) => {
+    useSSE('/api/tasks/stream', (newTasks) => {
         log('Tasks SSE', newTasks)
         taskList.value = newTasks
     })
