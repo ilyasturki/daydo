@@ -37,6 +37,11 @@ export default defineEventHandler(async (event) => {
 
     const insertData = forceUserId(body, user.id)
 
+    // throw createError({
+    //     statusCode: 400,
+    //     statusMessage: 'Forced error',
+    // })
+
     const result = safeParse(TaskInsertSchema, insertData)
     if (!result.success) {
         throw createError({

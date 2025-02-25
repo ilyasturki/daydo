@@ -21,29 +21,29 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     })
 
     async function addTask(task: InsertTask) {
-        taskList.value.push({
+        const newTask = {
             id: crypto.randomUUID(),
             createdAt: Temporal.Now.instant().epochSeconds,
             ...task,
-            index: task.index ?? null,
             title: task.title ?? null,
             description: task.description ?? null,
             status: task.status ?? null,
-        })
-        await $fetch('/api/tasks', {
-            method: 'POST',
-            body: task,
-            async onResponse({ response }) {
-                // Check if response is successful
-                if (response.ok && response._data.success) {
-                    log('task added')
-                    return
-                }
+        }
+        taskList.value.push(newTask)
+        const undo = () => {
+            const index = taskList.value.findIndex((t) => t.id === newTask.id)
+            if (index !== -1) {
+                taskList.value.splice(index, 1)
+            }
+        }
 
-                console.error('Error adding task :', response.statusText)
-                taskList.value = taskList.value.filter((t) => t.id !== task.id)
-            },
+        const { success } = await safeFetch('/api/tasks', {
+            method: 'POST',
+            body: newTask,
         })
+        if (!success) {
+            undo()
+        }
     }
     async function deleteTask(id: string) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
@@ -56,20 +56,12 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             taskList.value.splice(taskIndex, 0, removedTasks)
         }
 
-        await $fetch(`/api/tasks/${id}`, {
-            // Must use as any until it's resolved https://github.com/nuxt/nuxt/issues/19077
+        const { success } = await safeFetch(`/api/tasks/${id}`, {
             method: 'DELETE',
-            async onResponse({ response }) {
-                // Check if response is successful
-                if (response.ok && response._data.success) {
-                    log('task deleted')
-                    return
-                }
-
-                console.error('Error deleting task :', response.statusText)
-                undo()
-            },
         })
+        if (!success) {
+            undo()
+        }
     }
 
     async function updateTask(id: string, taskData: UpdateTask) {
@@ -133,40 +125,26 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         taskData: UpdateTask,
         undo: () => void,
     ) {
-        await $fetch(`/api/tasks/${id}`, {
+        const { success } = await safeFetch(`/api/tasks/${id}`, {
             method: 'PATCH',
             body: taskData,
-            async onResponse({ response }) {
-                // Check if response is successful
-                if (response.ok && response._data.success) {
-                    log('task updated')
-                    return
-                }
-
-                console.error('Error updating task :', response.statusText)
-                undo()
-            },
         })
+        if (!success) {
+            undo()
+        }
     }
 
     async function batchPatchRequest(
         batchTaskPayload: BatchUpdateTasks,
         undo: () => void,
     ) {
-        await $fetch(`/api/tasks/batch-update`, {
+        const { success } = await safeFetch(`/api/tasks/batch-update`, {
             method: 'POST',
             body: batchTaskPayload,
-            async onResponse({ response }) {
-                // Check if response is successful
-                if (response.ok) {
-                    log('batch tasks updated')
-                    return
-                }
-
-                console.error('Error updating tasks :', response.statusText)
-                undo()
-            },
         })
+        if (!success) {
+            undo()
+        }
     }
 
     return {
