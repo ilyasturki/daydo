@@ -8,7 +8,7 @@ export async function safeFetch(url: string, options?: OfetchOptions) {
         onResponse({ response }) {
             if (response.ok && response._data.success) {
                 // successful api call
-                console.log('response', response)
+                // console.log('response', response)
                 success = true
                 return
             }

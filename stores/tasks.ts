@@ -20,6 +20,13 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         taskList.value = newTasks
     })
 
+    const {
+        optimisticPush,
+        optimisticRemove,
+        optimisticUpdate,
+        optimisticBatchUpdate,
+    } = useOptimisticPattern(taskList)
+
     async function addTask(task: InsertTask) {
         const newTask = {
             id: crypto.randomUUID(),
@@ -29,122 +36,66 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             description: task.description ?? null,
             status: task.status ?? null,
         }
-        taskList.value.push(newTask)
-        const undo = () => {
-            const index = taskList.value.findIndex((t) => t.id === newTask.id)
-            if (index !== -1) {
-                taskList.value.splice(index, 1)
-            }
-        }
 
-        const { success } = await safeFetch('/api/tasks', {
-            method: 'POST',
-            body: newTask,
-        })
-        if (!success) {
-            undo()
-        }
+        await optimisticPush(newTask, () =>
+            safeFetch('/api/tasks', {
+                method: 'POST',
+                body: newTask,
+            }),
+        )
     }
+
     async function deleteTask(id: string) {
-        const taskIndex = taskList.value.findIndex((t) => t.id === id)
-        if (taskIndex === -1) {
-            console.error('Task not found for deletion')
+        const index = taskList.value.findIndex((t) => t.id === id)
+        if (index === -1) {
+            console.error('Cannot remove task. Task not found', id)
             return
         }
-        const [removedTasks] = taskList.value.splice(taskIndex, 1)
-        const undo = () => {
-            taskList.value.splice(taskIndex, 0, removedTasks)
-        }
 
-        const { success } = await safeFetch(`/api/tasks/${id}`, {
-            method: 'DELETE',
-        })
-        if (!success) {
-            undo()
-        }
+        await optimisticRemove(index, () =>
+            safeFetch(`/api/tasks/${id}`, {
+                method: 'DELETE',
+            }),
+        )
     }
 
-    async function updateTask(id: string, taskData: UpdateTask) {
+    async function updateTask(id: string, fields: UpdateTask) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
-            console.error('Task not found for update')
+            console.error('Cannot update task. Task not found', id)
             return
         }
 
-        const taskBeforeUpdate = { ...taskList.value[taskIndex] }
-        taskList.value[taskIndex] = {
-            ...taskBeforeUpdate,
-            ...taskData,
-        }
-        const undo = () => {
-            taskList.value[taskIndex] = taskBeforeUpdate
-        }
-
-        await patchRequest(id, taskData, undo)
+        await optimisticUpdate(taskIndex, fields, () =>
+            safeFetch(`/api/tasks/${id}`, {
+                method: 'PATCH',
+                body: fields,
+            }),
+        )
     }
 
     async function updateTasks(batchTaskPayload: BatchUpdateTasks) {
-        const undoFunctions: Array<() => void> = []
-        const validUpdates: BatchUpdateTasks = []
-
-        // Loop through each update request
+        const validUpdates: Array<{
+            index: number
+            fields: UpdateTask
+        }> = []
         for (const { id, taskData } of batchTaskPayload) {
             const taskIndex = taskList.value.findIndex((t) => t.id === id)
             if (taskIndex === -1) {
+                // Skip updates for non-existing tasks
                 console.error(`Task not found for update: ${id}`)
-                continue // Skip updates for non-existing tasks
+                continue
             }
-
-            // Make a shallow copy of the task for potential rollback
-            const taskBeforeUpdate = { ...taskList.value[taskIndex] }
-
-            // Update the task locally
-            taskList.value[taskIndex] = {
-                ...taskBeforeUpdate,
-                ...taskData,
-            }
-
-            // Record the valid update and its undo action
-            validUpdates.push({ id, taskData })
-            undoFunctions.push(() => {
-                taskList.value[taskIndex] = taskBeforeUpdate
-            })
+            // Record the valid update
+            validUpdates.push({ index: taskIndex, fields: taskData })
         }
 
-        // Create a combined undo function for all updates
-        const undo = () => {
-            undoFunctions.forEach((fn) => fn())
-        }
-
-        // Perform the batch patch request with the valid updates
-        await batchPatchRequest(validUpdates, undo)
-    }
-
-    async function patchRequest(
-        id: string,
-        taskData: UpdateTask,
-        undo: () => void,
-    ) {
-        const { success } = await safeFetch(`/api/tasks/${id}`, {
-            method: 'PATCH',
-            body: taskData,
-        })
-        if (!success) {
-            undo()
-        }
-    }
-
-    async function batchPatchRequest(
-        batchTaskPayload: BatchUpdateTasks,
-        undo: () => void,
-    ) {
-        const { success } = await safeFetch(`/api/tasks/batch-update`, {
-            method: 'POST',
-            body: batchTaskPayload,
-        })
-        if (!success) {
-            undo()
-        }
+        await optimisticBatchUpdate(validUpdates, () =>
+            safeFetch(`/api/tasks/batch-update`, {
+                method: 'POST',
+                body: validUpdates,
+            }),
+        )
     }
 
     return {
