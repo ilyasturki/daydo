@@ -41,5 +41,10 @@ export default defineEventHandler(async (event) => {
         })
     }
 
+    broadcastEvent(user.id, {
+        action: 'update',
+        payload: updateData,
+    })
+
     return { success: true }
 })

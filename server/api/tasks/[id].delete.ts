@@ -27,5 +27,10 @@ export default defineEventHandler(async (event) => {
         })
     }
 
+    broadcastEvent(user.id, {
+        action: 'remove',
+        payload: { id: idParam },
+    })
+
     return { success: true }
 })

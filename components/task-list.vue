@@ -20,8 +20,9 @@ const {
     reorderItems,
 } = useTaskListOrder(taskList)
 
+const { language } = useNavigatorLanguage()
 const formatedDate = computed(() => {
-    return props.date.toLocaleString(navigator.language || 'en-US', {
+    return props.date.toLocaleString(language.value || 'en-US', {
         weekday: 'short',
         year: 'numeric',
         month: 'short',

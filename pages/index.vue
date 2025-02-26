@@ -1,9 +1,10 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
+const { language } = useNavigatorLanguage()
 const currentDate = ref(Temporal.Now.plainDateISO())
 const fullFormatedDate = computed(() => {
-    return currentDate.value.toLocaleString(navigator.language || 'en-US', {
+    return currentDate.value.toLocaleString(language.value || 'en-US', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',

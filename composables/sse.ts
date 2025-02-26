@@ -1,6 +1,8 @@
-export const useSSE = <T>(
+import type { SSETasksPayload } from '~/server/types/sse'
+
+export const useSSE = (
     url: MaybeRefOrGetter<string | URL | undefined>,
-    onMessage: (data: T | undefined) => void,
+    onMessage: (event: SSETasksPayload) => void,
 ) => {
     const { data, close } = useEventSource(url)
     // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
@@ -9,9 +11,15 @@ export const useSSE = <T>(
     })
 
     const parsedData = computed(() => {
-        return data.value ? (JSON.parse(data.value) as T) : undefined
+        return data.value ?
+                (JSON.parse(data.value) as SSETasksPayload)
+            :   undefined
     })
     watch(parsedData, () => {
+        if (!parsedData.value) {
+            logger.warn('SSE Issue')
+            return
+        }
         onMessage(parsedData.value)
     })
 }

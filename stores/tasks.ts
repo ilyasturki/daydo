@@ -21,14 +21,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             logger.error('Failed to fetch tasks', error)
         })
 
-    useSSE<SelectTask[]>('/api/tasks/stream', (newTasks) => {
-        if (!newTasks) {
-            logger.error('Failed to parse SSE event')
-            return
-        }
-
-        taskList.value = newTasks
-        logger.info('SSE Event received')
+    useSSE('/api/tasks/stream', (event) => {
+        // taskList.value = newTasks
+        logger.info('SSE Event received', event)
     })
 
     const {
@@ -95,7 +90,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             const taskIndex = taskList.value.findIndex((t) => t.id === id)
             if (taskIndex === -1) {
                 // Skip updates for non-existing tasks
-                console.error(`Task not found for update: ${id}`)
+                logger.error(`Task not found for update: ${id}`)
                 continue
             }
             // Record the valid update

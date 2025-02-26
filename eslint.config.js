@@ -40,6 +40,15 @@ export default [
         },
     },
     {
+        name: 'typescript-eslint-overrides',
+        rules: {
+            // Too many false positives
+            '@typescript-eslint/no-unsafe-call': 'off',
+            '@typescript-eslint/no-unsafe-member-access': 'off',
+            '@typescript-eslint/no-unsafe-assignment': 'off',
+        },
+    },
+    {
         name: 'typescript-eslint-for-vue',
         files: ['**/*.vue'],
         rules: {
