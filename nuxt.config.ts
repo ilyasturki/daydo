@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     },
     // ssr: false,
     modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts', '@nuxt/icon'],
+    // TailwindCSS v4
     css: ['@/assets/css/main.css'],
     nitro: {
         experimental: {

@@ -1,6 +1,6 @@
 export const useSSE = (
     url: MaybeRefOrGetter<string | URL | undefined>,
-    onMessage: (data: any) => void,
+    onMessage: (data: []) => void,
 ) => {
     const { data, close } = useEventSource(url)
     // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed

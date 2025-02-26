@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { InputTypeHTMLAttribute } from 'vue'
 
 const model = defineModel()
-interface InputVariantProps extends VariantProps<typeof inputVariants> {}
+type InputVariantProps = VariantProps<typeof inputVariants>
 interface Props {
     placeholder: string
     type?: InputTypeHTMLAttribute

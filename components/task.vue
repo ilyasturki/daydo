@@ -31,7 +31,7 @@ function updateDescription(description: string) {
         />
         <UiInput
             placeholder="Description"
-            v-model="props.task.description"
+            :model-value="props.task.description"
             @update:model-value="updateDescription"
         />
         <p>{{ props.task.date }}</p>

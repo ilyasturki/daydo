@@ -32,7 +32,12 @@ export const TaskUpdateSchema = createUpdateSchema(
     wrapExactOptional(taskSchema),
 )
 
-function wrapExactOptional<T extends Record<string, any>>(
+function wrapExactOptional<
+    T extends Record<
+        string,
+        v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>
+    >,
+>(
     schema: T,
 ): {
     [K in keyof T]: ReturnType<typeof v.exactOptional>

@@ -4,9 +4,10 @@
     "type": "module",
     "scripts": {
         "dev": "nuxt dev",
-        "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",
-        "check": "nuxt typecheck"
+        "check": "nuxt typecheck",
+        "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
+        "eslint": "eslint"
     },
     "dependencies": {
         "@nuxt/fonts": "^0.10.3",
@@ -29,7 +30,9 @@
         "vue-router": "^4.5.0"
     },
     "devDependencies": {
+        "@eslint/js": "^9.21.0",
         "@iconify-json/tabler": "^1.2.16",
+        "@nuxt/eslint-plugin": "^1.1.0",
         "@nuxt/icon": "^1.10.3",
         "@types/bcrypt": "^5.0.2",
         "@types/lodash-es": "^4.17.12",
@@ -38,8 +41,13 @@
         "@vueuse/nuxt": "^12.5.0",
         "better-sqlite3": "^11.8.1",
         "drizzle-kit": "^0.30.4",
+        "eslint": "^9.21.0",
+        "eslint-config-prettier": "^10.0.2",
+        "eslint-plugin-vue": "^9.32.0",
+        "globals": "^16.0.0",
         "lodash-es": "^4.17.21",
         "prettier": "^3.5.1",
-        "prettier-plugin-tailwindcss": "^0.6.11"
+        "prettier-plugin-tailwindcss": "^0.6.11",
+        "typescript-eslint": "^8.25.0"
     }
 }

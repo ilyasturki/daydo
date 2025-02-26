@@ -5,6 +5,7 @@
 @param id — id of the store (must be unique)
 @param storeSetup — function that defines the store
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function defineStoreComposable<Id extends string, SS extends () => any>(
     id: Id,
     storeSetup: SS,
@@ -17,7 +18,6 @@ export function defineStoreComposable<Id extends string, SS extends () => any>(
         const composable = {} as ReturnType<SS>
 
         for (const key in store) {
-            // console.log(key)
             if (key in storeRefs) {
                 composable[key] = storeRefs[key]
             } else {

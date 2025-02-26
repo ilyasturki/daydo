@@ -29,5 +29,4 @@ export const buttonVariants = cva(
     },
 )
 
-export interface ButtonVariantProps
-    extends VariantProps<typeof buttonVariants> {}
+export type ButtonVariantProps = VariantProps<typeof buttonVariants>

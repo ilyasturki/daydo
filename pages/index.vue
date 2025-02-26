@@ -1,11 +1,6 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
-async function signOut() {
-    await $fetch('/api/auth/sign-out', { method: 'POST' })
-    navigateTo('/auth')
-}
-
 const currentDate = ref(Temporal.Now.plainDateISO())
 const fullFormatedDate = computed(() => {
     return currentDate.value.toLocaleString(navigator?.language || 'en-US', {

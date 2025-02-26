@@ -5,6 +5,7 @@
         "bradlc.vscode-tailwindcss",
         "antfu.goto-alias",
         "webmania.vue-mess-detector",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
     ]
 }

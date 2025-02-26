@@ -2,7 +2,7 @@
 import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
-interface TextVariantProps extends VariantProps<typeof textVariants> {}
+type TextVariantProps = VariantProps<typeof textVariants>
 
 // Define props
 const props = withDefaults(

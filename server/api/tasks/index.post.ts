@@ -47,6 +47,7 @@ export default defineEventHandler(async (event) => {
     }
 
     // as any because it only seems to accept arrays and not objects
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { success } = await database.insert(tasks).values(insertData as any)
 
     if (!success) {
