@@ -13,7 +13,16 @@ export default defineEventHandler(async (event) => {
 
     const user = await getCurrentUser(event)
 
-    return await database
+    const { success } = await database
         .delete(tasks)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, idParam)))
+
+    if (!success) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to delete task',
+        })
+    }
+
+    return { success: true }
 })

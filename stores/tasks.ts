@@ -77,9 +77,10 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     async function updateTasks(batchTaskPayload: BatchUpdateTasks) {
         const validUpdates: Array<{
             index: number
+            id: string
             fields: UpdateTask
         }> = []
-        for (const { id, taskData } of batchTaskPayload) {
+        for (const { id, fields } of batchTaskPayload) {
             const taskIndex = taskList.value.findIndex((t) => t.id === id)
             if (taskIndex === -1) {
                 // Skip updates for non-existing tasks
@@ -87,7 +88,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 continue
             }
             // Record the valid update
-            validUpdates.push({ index: taskIndex, fields: taskData })
+            validUpdates.push({ id, index: taskIndex, fields })
         }
 
         await optimisticBatchUpdate(validUpdates, () =>

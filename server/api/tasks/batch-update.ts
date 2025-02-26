@@ -17,7 +17,6 @@ export default defineEventHandler(async (event) => {
     const batchUpdateData: BatchUpdateTasks = await readBody(event)
     const result = safeParse(TaskBatchUpdateSchema, batchUpdateData)
     if (!result.success) {
-        console.error(result.issues)
         throw createError({
             statusCode: 400,
             statusMessage:
@@ -26,9 +25,16 @@ export default defineEventHandler(async (event) => {
     }
 
     for (const update of batchUpdateData) {
-        await database
+        const result = await database
             .update(tasks)
-            .set(update.taskData)
+            .set(update.fields)
             .where(and(eq(tasks.userId, user.id), eq(tasks.id, update.id)))
+
+        if (!result.success) {
+            throw createError({
+                statusCode: 401,
+                statusMessage: "You don't have permission to update this task.",
+            })
+        }
     }
 })

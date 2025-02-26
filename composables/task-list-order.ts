@@ -163,7 +163,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
         updateTasks(
             updatedItems.map((item) => ({
                 id: item.id,
-                taskData: { index: item.index },
+                fields: { index: item.index },
             })),
         )
     }

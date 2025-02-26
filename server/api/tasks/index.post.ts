@@ -37,11 +37,6 @@ export default defineEventHandler(async (event) => {
 
     const insertData = forceUserId(body, user.id)
 
-    // throw createError({
-    //     statusCode: 400,
-    //     statusMessage: 'Forced error',
-    // })
-
     const result = safeParse(TaskInsertSchema, insertData)
     if (!result.success) {
         throw createError({
@@ -52,5 +47,14 @@ export default defineEventHandler(async (event) => {
     }
 
     // as any because it only seems to accept arrays and not objects
-    return await database.insert(tasks).values(insertData as any)
+    const { success } = await database.insert(tasks).values(insertData as any)
+
+    if (!success) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to create task',
+        })
+    }
+
+    return { success: true }
 })

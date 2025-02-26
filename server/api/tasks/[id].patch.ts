@@ -26,8 +26,17 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    return await database
+    const { success } = await database
         .update(tasks)
         .set(updateData)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, idParam)))
+
+    if (!success) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to update task',
+        })
+    }
+
+    return { success: true }
 })

@@ -43,21 +43,31 @@ function addEmptyTask() {
 function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
-        console.error('Task not found')
+        console.error('Task not found', id)
         return
     }
 
-    reorderItems(id, task.index + 1)
+    const newIndex = task.index + 1
+    if (newIndex >= taskListSorted.value.length) {
+        return
+    }
+
+    reorderItems(id, newIndex)
 }
 
 function moveUp(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
-        console.error('Task not found')
+        console.error('Task not found', id)
         return
     }
 
-    reorderItems(id, task.index - 1)
+    const newIndex = task.index - 1
+    if (newIndex < 0) {
+        return
+    }
+
+    reorderItems(id, newIndex)
 }
 </script>
 

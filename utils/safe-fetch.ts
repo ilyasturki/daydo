@@ -6,14 +6,14 @@ export async function safeFetch(url: string, options?: OfetchOptions) {
     await $fetch(url, {
         ...options,
         onResponse({ response }) {
-            if (response.ok && response._data.success) {
-                // successful api call
-                // console.log('response', response)
-                success = true
+            if (!response.ok) {
+                // console.error('ERROR adding task :', response.statusText)
                 return
             }
 
-            // console.error('ERROR adding task :', response.statusText)
+            // successful api call
+            // console.log('response', response)
+            success = true
         },
         // useless
         onResponseError() {},
