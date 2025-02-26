@@ -14,11 +14,11 @@ export default defineEventHandler(async (event) => {
             .select()
             .from(tasks)
             .where(eq(tasks.userId, user.id))
-        await eventStream.push(`${JSON.stringify(data)}`)
+        await eventStream.push(JSON.stringify(data))
     }
 
     const interval = setInterval(() => {
-        sendTasks().catch((error) => {
+        sendTasks().catch((error: unknown) => {
             logger.error('SSE: Failed to send tasks', error)
         })
     }, 1000)

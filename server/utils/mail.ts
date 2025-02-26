@@ -6,9 +6,14 @@ export async function sendVerificationMail(
     verificationToken: string,
     expirationHours: number,
 ) {
+    const host = process.env.SMTP_HOST
+    if (!host) {
+        throw new Error('SMTP_HOST is not set')
+    }
+
     // Create a transporter with your SMTP server credentials
     const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
+        host: host,
         port: 465,
         secure: true,
         auth: {
@@ -22,11 +27,11 @@ export async function sendVerificationMail(
 
     // Send email
     await transporter.sendMail({
-        from: `Dailine <${process.env.SMTP_FROM}>`,
+        from: `Dailine <${host}>`,
         to: email,
         subject: 'Verify Your Email',
         html: `<p>Click the link below to verify your email</p>
            <a href="${verificationUrl}">${verificationUrl}</a>
-           <p>This link will expire in ${expirationHours} hours.</p>`,
+           <p>This link will expire in ${expirationHours.toString()} hours.</p>`,
     })
 }

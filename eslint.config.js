@@ -28,20 +28,22 @@ export default [
         },
     },
     ...tseslint.configs.strictTypeChecked,
-    // {
-    //     name: 'typescript-eslint-for-vue',
-    //     files: ['**/*.vue'],
-    //     rules: {
-    //         '@typescript-eslint/no-invalid-void-type': 'off',
-    //     },
-    // },
     {
+        // Enable type checking rules
+        name: 'typescript-eslint-parser',
         languageOptions: {
             parserOptions: {
                 projectService: true,
                 tsconfigRootDir: import.meta.dirname,
                 extraFileExtensions: ['.vue'],
             },
+        },
+    },
+    {
+        name: 'typescript-eslint-for-vue',
+        files: ['**/*.vue'],
+        rules: {
+            '@typescript-eslint/no-invalid-void-type': 'off',
         },
     },
     ...pluginVue.configs['flat/recommended'],
@@ -53,7 +55,7 @@ export default [
         },
     },
     {
-        name: 'vue-tseslint',
+        name: 'vue-tseslint-parser',
         files: ['**/*.vue'],
         languageOptions: {
             parserOptions: {

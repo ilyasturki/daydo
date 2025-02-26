@@ -3,7 +3,7 @@ import { Temporal } from 'temporal-polyfill'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
 const fullFormatedDate = computed(() => {
-    return currentDate.value.toLocaleString(navigator?.language || 'en-US', {
+    return currentDate.value.toLocaleString(navigator.language || 'en-US', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',

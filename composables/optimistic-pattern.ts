@@ -61,7 +61,9 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
 
         // Create a combined rollback function for all updates
         return () => {
-            rollbackFunctions.forEach((fn) => fn())
+            rollbackFunctions.forEach((fn) => {
+                fn()
+            })
         }
     }
 

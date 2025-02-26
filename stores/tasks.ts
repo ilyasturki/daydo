@@ -17,7 +17,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
             logger.start('Initialisation tasks fetched')
         })
-        .catch((error) => {
+        .catch((error: unknown) => {
             logger.error('Failed to fetch tasks', error)
         })
 

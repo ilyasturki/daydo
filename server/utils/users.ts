@@ -1,13 +1,10 @@
 import database from '@/server/db/database'
 import { sessions, users } from '../db/schema'
-import type { EventHandlerRequest, H3Event } from 'h3'
+import type { H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
-export async function signIn(
-    userId: string,
-    event: H3Event<EventHandlerRequest>,
-) {
+export async function signIn(userId: string, event: H3Event) {
     const expirationDays = 90
 
     const sessionId = crypto.randomUUID()
@@ -29,7 +26,7 @@ export async function signIn(
     })
 }
 
-export async function getActiveSession(event: H3Event<EventHandlerRequest>) {
+export async function getActiveSession(event: H3Event) {
     const sessionId = getCookie(event, 'session')
 
     if (!sessionId) {
@@ -54,7 +51,7 @@ export async function getActiveSession(event: H3Event<EventHandlerRequest>) {
     return sessionRecord
 }
 
-export async function getCurrentUser(event: H3Event<EventHandlerRequest>) {
+export async function getCurrentUser(event: H3Event) {
     const session = await getActiveSession(event)
     if (!session) {
         throw createError({

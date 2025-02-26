@@ -1,6 +1,6 @@
 import { createDatabase } from 'db0'
-import sqlite from 'db0/connectors/better-sqlite3'
 import { drizzle } from 'db0/integrations/drizzle'
+import sqlite from 'db0/connectors/better-sqlite3'
 
 // Initialize the db0 instance with the SQLite connector.
 const db = createDatabase(sqlite({}))

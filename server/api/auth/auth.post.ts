@@ -50,6 +50,8 @@ async function fetchOrCreateUser(email: string) {
     )
 
     // Return the user if it exists
+    // type error because of https://github.com/unjs/db0/issues/96
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (user) return user
 
     // Create a new user if it does not exist
