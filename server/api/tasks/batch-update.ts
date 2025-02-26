@@ -4,7 +4,7 @@ import { and, eq } from 'drizzle-orm'
 import { safeParse } from 'valibot'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
 import * as v from 'valibot'
-import { BatchUpdateTasks } from '~/server/db/types'
+import type { BatchUpdateTasks } from '~/server/db/types'
 
 const TaskBatchUpdateSchema = v.array(
     TaskUpdateSchema,

@@ -3,7 +3,7 @@
 @theme {
     --default-font-family: 'DM Sans', 'sans-serif';
 
-    /* Rename color zinx to color gray */
+    /* Rename color zinc to color gray */
     --color-gray-50: oklch(0.985 0 0);
     --color-gray-100: oklch(0.967 0.001 286.375);
     --color-gray-200: oklch(0.92 0.004 286.32);

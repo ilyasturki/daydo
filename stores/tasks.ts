@@ -13,11 +13,14 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     useFetch(`/api/tasks`).then((data) => {
         taskList.value = data.data.value ?? []
         tasksLoaded.value = true
+
+        logger.start('Initialisation tasks fetched')
     })
 
     useSSE('/api/tasks/stream', (newTasks) => {
-        log('Tasks SSE', newTasks)
         taskList.value = newTasks
+
+        logger.info('SSE Event received')
     })
 
     const {
