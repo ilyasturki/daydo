@@ -21,7 +21,7 @@ const {
 } = useTaskListOrder(taskList)
 
 const formatedDate = computed(() => {
-    return props.date.toLocaleString(navigator?.language || 'en-US', {
+    return props.date.toLocaleString(navigator.language || 'en-US', {
         weekday: 'short',
         year: 'numeric',
         month: 'short',
@@ -29,7 +29,7 @@ const formatedDate = computed(() => {
     })
 })
 
-function addEmptyTask() {
+async function addEmptyTask() {
     const task = {
         id: crypto.randomUUID(),
         index: 0,
@@ -37,10 +37,10 @@ function addEmptyTask() {
         description: '',
         date: props.date.toString(),
     }
-    addItem(task)
+    await addItem(task)
 }
 
-function moveDown(id: string) {
+async function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         console.error('Task not found', id)
@@ -52,10 +52,10 @@ function moveDown(id: string) {
         return
     }
 
-    reorderItems(id, newIndex)
+    await reorderItems(id, newIndex)
 }
 
-function moveUp(id: string) {
+async function moveUp(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         console.error('Task not found', id)
@@ -67,7 +67,7 @@ function moveUp(id: string) {
         return
     }
 
-    reorderItems(id, newIndex)
+    await reorderItems(id, newIndex)
 }
 </script>
 
@@ -77,9 +77,9 @@ function moveUp(id: string) {
     >
         <header class="flex items-center justify-center gap-4">
             <UiButton
+                v-tooltip="`Previous day`"
                 icon="tabler:caret-left-filled"
                 variant="secondary"
-                v-tooltip="`Previous day`"
                 @click="emit('previousDate')"
             />
             <UiText
@@ -89,9 +89,9 @@ function moveUp(id: string) {
                 >{{ formatedDate }}
             </UiText>
             <UiButton
+                v-tooltip="`Next day`"
                 icon="tabler:caret-right-filled"
                 variant="secondary"
-                v-tooltip="`Next day`"
                 @click="emit('nextDate')"
             />
         </header>
@@ -106,8 +106,8 @@ function moveUp(id: string) {
                 :key="task.id"
                 :task="task"
                 @delete="deleteItem"
-                @moveDown="moveDown"
-                @moveUp="moveUp"
+                @move-down="moveDown"
+                @move-up="moveUp"
             />
         </ul>
     </div>

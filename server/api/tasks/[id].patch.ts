@@ -2,7 +2,9 @@ import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { safeParse } from 'valibot'
+import { UpdateTask } from '~/server/db/types'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
+import { DBOperationStatus } from '~/server/types/database'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -15,10 +17,9 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const updateData = await readBody(event)
+    const updateData = await readBody<UpdateTask>(event)
     const result = safeParse(TaskUpdateSchema, updateData)
     if (!result.success) {
-        console.error(result.issues)
         throw createError({
             statusCode: 400,
             statusMessage:
@@ -26,10 +27,12 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const { success } = await database
+    const { success } = (await database
         .update(tasks)
         .set(updateData)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, idParam)))
+        .where(
+            and(eq(tasks.userId, user.id), eq(tasks.id, idParam)),
+        )) as DBOperationStatus
 
     if (!success) {
         throw createError({

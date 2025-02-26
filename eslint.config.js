@@ -1,5 +1,5 @@
 import globals from 'globals'
-import pluginJs from '@eslint/js'
+import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import pluginVue from 'eslint-plugin-vue'
 import pluginNuxt from '@nuxt/eslint-plugin'
@@ -20,26 +20,47 @@ export default [
         languageOptions: { globals: globals.browser },
     },
     {
-        ...pluginJs.configs.recommended,
-        name: 'jsEslintParser',
+        ...eslint.configs.recommended,
+        name: 'javascript-eslint',
         rules: {
             // Issue with nuxt. Typescript handle this anyway
             'no-undef': 'off',
         },
     },
-    ...tseslint.configs.recommended,
-    ...pluginVue.configs['flat/essential'],
+    ...tseslint.configs.strictTypeChecked,
+    // {
+    //     name: 'typescript-eslint-for-vue',
+    //     files: ['**/*.vue'],
+    //     rules: {
+    //         '@typescript-eslint/no-invalid-void-type': 'off',
+    //     },
+    // },
+    {
+        languageOptions: {
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                extraFileExtensions: ['.vue'],
+            },
+        },
+    },
+    ...pluginVue.configs['flat/recommended'],
     {
         name: 'vue-overrides',
         rules: {
             'vue/multi-word-component-names': 'off',
+            'vue/require-default-prop': 'off',
         },
     },
     {
         name: 'vue-tseslint',
         files: ['**/*.vue'],
         languageOptions: {
-            parserOptions: { parser: tseslint.parser },
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                parser: tseslint.parser,
+            },
         },
     },
     {

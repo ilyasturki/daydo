@@ -34,8 +34,8 @@ async function auth() {
         <h1>Authentication</h1>
         <form @submit.prevent="auth">
             <input
-                type="email"
                 v-model="email"
+                type="email"
                 placeholder="Email"
             />
             <p>{{ errorEmail }}</p>

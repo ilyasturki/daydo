@@ -14,7 +14,7 @@ function forceHideTooltip() {
 
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.vueApp.directive('tooltip', {
-        mounted(el, binding) {
+        mounted(el: HTMLElement, binding: { value: string }) {
             el._showTooltipHandler = () => showTooltip(binding.value, el)
 
             el.addEventListener('click', forceHideTooltip)
@@ -26,7 +26,7 @@ export default defineNuxtPlugin((nuxtApp) => {
             el.addEventListener('touchend', hideTooltip)
             el.addEventListener('touchcancel', hideTooltip)
         },
-        unmounted(el) {
+        unmounted(el: HTMLElement) {
             // Ensure the tooltip is hidden
             hideTooltip()
 

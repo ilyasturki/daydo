@@ -2,7 +2,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { InputTypeHTMLAttribute } from 'vue'
 
-const model = defineModel()
+const model = defineModel<string>({ required: true })
 type InputVariantProps = VariantProps<typeof inputVariants>
 interface Props {
     placeholder: string

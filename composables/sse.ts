@@ -1,6 +1,6 @@
-export const useSSE = (
+export const useSSE = <T>(
     url: MaybeRefOrGetter<string | URL | undefined>,
-    onMessage: (data: []) => void,
+    onMessage: (data: T | undefined) => void,
 ) => {
     const { data, close } = useEventSource(url)
     // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
@@ -9,7 +9,7 @@ export const useSSE = (
     })
 
     const parsedData = computed(() => {
-        return data.value ? JSON.parse(data.value) : []
+        return data.value ? (JSON.parse(data.value) as T) : undefined
     })
     watch(parsedData, () => {
         onMessage(parsedData.value)

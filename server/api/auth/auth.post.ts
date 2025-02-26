@@ -3,6 +3,39 @@ import { users, verificationTokens } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
+type Body = {
+    email: string
+}
+
+export default defineEventHandler(async (event) => {
+    const { email } = await readBody<Body>(event)
+
+    if (!email) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'Email is required for authentication',
+        })
+    }
+
+    const user = await fetchOrCreateUser(email)
+
+    const expirationHours = 2
+    const verificationToken = await generateVerificationToken(
+        user.id,
+        expirationHours,
+    )
+
+    const url = getRequestURL(event)
+    await sendVerificationMail(
+        url.origin,
+        email,
+        verificationToken,
+        expirationHours,
+    )
+
+    return { message: 'Verification email sent' }
+})
+
 async function fetchOrCreateUser(email: string) {
     const fetchedUser = await database
         .select()
@@ -51,33 +84,3 @@ async function generateVerificationToken(
 
     return verificationToken
 }
-
-export default defineEventHandler(async (event) => {
-    const body = await readBody(event)
-    const { email } = body
-
-    if (!email) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Email is required for authentication',
-        })
-    }
-
-    const user = await fetchOrCreateUser(email)
-
-    const expirationHours = 2
-    const verificationToken = await generateVerificationToken(
-        user.id,
-        expirationHours,
-    )
-
-    const url = getRequestURL(event)
-    await sendVerificationMail(
-        url.origin,
-        email,
-        verificationToken,
-        expirationHours,
-    )
-
-    return { message: 'Verification email sent' }
-})

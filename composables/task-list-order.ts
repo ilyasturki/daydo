@@ -31,15 +31,15 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
     const { addTask, deleteTask, updateTasks, tasksLoaded } = useTasksStore()
 
     // Add a new item to the list
-    function addItem(task: InsertTask) {
+    async function addItem(task: InsertTask) {
         const updatedTasks = shiftOrder(itemsSorted.value, task.index, 1)
-        updateItems(updatedTasks)
+        await updateItems(updatedTasks)
 
-        addTask(task)
+        await addTask(task)
     }
 
     // Delete an item from the list
-    function deleteItem(id: string) {
+    async function deleteItem(id: string) {
         const index = itemsSorted.value.findIndex((task) => task.id === id)
         if (index === -1) {
             console.warn('Item not found', id)
@@ -49,8 +49,8 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
         const removedOrder = itemsSorted.value[index].index
         const updatedItems = shiftOrder(itemsSorted.value, removedOrder + 1, -1)
 
-        deleteTask(id)
-        updateItems(updatedItems)
+        await deleteTask(id)
+        await updateItems(updatedItems)
     }
 
     /**
@@ -58,7 +58,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
      * @param removedItem The item to be removed
      * @param addedIndex The position to add the item
      */
-    function reorderItems(itemId: string, addedIndex: number) {
+    async function reorderItems(itemId: string, addedIndex: number) {
         const orders = itemsSorted.value.map((item) => item.index)
         const minPosition = Math.min(...orders)
         const maxPosition = Math.max(...orders)
@@ -125,13 +125,13 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
             }
         })
 
-        updateItems(updatedItems)
+        await updateItems(updatedItems)
     }
 
     // Verify if the order of the items is correct
     // If not, normalize the order
     // The order should be 0, 1, 2, 3, ...
-    function normalize() {
+    async function normalize() {
         const updatedItems: SelectTask[] = []
 
         let index = 0
@@ -156,11 +156,11 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
 
         console.warn(`task order should be normalized`, updatedItems)
 
-        updateItems(updatedItems)
+        await updateItems(updatedItems)
     }
 
-    function updateItems(updatedItems: SelectTask[]) {
-        updateTasks(
+    async function updateItems(updatedItems: SelectTask[]) {
+        await updateTasks(
             updatedItems.map((item) => ({
                 id: item.id,
                 fields: { index: item.index },

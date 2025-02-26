@@ -10,16 +10,24 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<SelectTask[]>([])
     const tasksLoaded = ref(false)
 
-    useFetch(`/api/tasks`).then((data) => {
-        taskList.value = data.data.value ?? []
-        tasksLoaded.value = true
+    useFetch(`/api/tasks`)
+        .then((data) => {
+            taskList.value = data.data.value ?? []
+            tasksLoaded.value = true
 
-        logger.start('Initialisation tasks fetched')
-    })
+            logger.start('Initialisation tasks fetched')
+        })
+        .catch((error) => {
+            logger.error('Failed to fetch tasks', error)
+        })
 
-    useSSE('/api/tasks/stream', (newTasks) => {
+    useSSE<SelectTask[]>('/api/tasks/stream', (newTasks) => {
+        if (!newTasks) {
+            logger.error('Failed to parse SSE event')
+            return
+        }
+
         taskList.value = newTasks
-
         logger.info('SSE Event received')
     })
 

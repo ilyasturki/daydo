@@ -12,12 +12,12 @@ const emit = defineEmits<{
 
 const { updateTask } = useTasksStore()
 
-function updateTitle(title: string) {
-    updateTask(props.task.id, { title })
+async function updateTitle(title: string) {
+    await updateTask(props.task.id, { title })
 }
 
-function updateDescription(description: string) {
-    updateTask(props.task.id, { description })
+async function updateDescription(description: string) {
+    await updateTask(props.task.id, { description })
 }
 </script>
 
@@ -26,26 +26,26 @@ function updateDescription(description: string) {
         <p>#{{ props.task.index }}</p>
         <UiInput
             placeholder="Title"
-            :model-value="props.task.title"
+            :model-value="props.task.title || ''"
             @update:model-value="updateTitle"
         />
         <UiInput
             placeholder="Description"
-            :model-value="props.task.description"
+            :model-value="props.task.description || ''"
             @update:model-value="updateDescription"
         />
         <p>{{ props.task.date }}</p>
         <UiButton
-            @click="emit('delete', props.task.id)"
             label="Delete"
+            @click="emit('delete', props.task.id)"
         />
         <UiButton
-            @click="emit('moveDown', props.task.id)"
             label="Move Down"
+            @click="emit('moveDown', props.task.id)"
         />
         <UiButton
-            @click="emit('moveUp', props.task.id)"
             label="Move Up"
+            @click="emit('moveUp', props.task.id)"
         />
     </li>
 </template>

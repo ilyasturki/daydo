@@ -1,6 +1,7 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
+import { logger } from '~/utils/logger'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
@@ -8,18 +9,18 @@ export default defineEventHandler(async (event) => {
 
     const user = await getCurrentUser(event)
 
-    // Send initial data
-    // const initialData = await database.select().from(tasks).all()
-    // eventStream.push(`${JSON.stringify(initialData)}`)
-
-    // Send a tasks list every seconds
-    const interval = setInterval(async () => {
-        // TODO verify that user is signed in
+    const sendTasks = async () => {
         const data = await database
             .select()
             .from(tasks)
             .where(eq(tasks.userId, user.id))
         await eventStream.push(`${JSON.stringify(data)}`)
+    }
+
+    const interval = setInterval(() => {
+        sendTasks().catch((error) => {
+            logger.error('SSE: Failed to send tasks', error)
+        })
     }, 1000)
 
     // Cleanup the interval when the connection is terminated or the writer is closed

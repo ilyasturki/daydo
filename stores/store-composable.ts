@@ -1,11 +1,11 @@
 // FROM https://github.com/vuejs/pinia/issues/718
+/* eslint-disable */
 
 /**
 @description Creates a useStore function that retrieves the store instance
 @param id — id of the store (must be unique)
 @param storeSetup — function that defines the store
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function defineStoreComposable<Id extends string, SS extends () => any>(
     id: Id,
     storeSetup: SS,

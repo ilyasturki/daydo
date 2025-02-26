@@ -1,6 +1,7 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
+import { DBOperationStatus } from '~/server/types/database'
 
 export default defineEventHandler(async (event) => {
     const idParam = getRouterParam(event, 'id')
@@ -13,9 +14,11 @@ export default defineEventHandler(async (event) => {
 
     const user = await getCurrentUser(event)
 
-    const { success } = await database
+    const { success } = (await database
         .delete(tasks)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, idParam)))
+        .where(
+            and(eq(tasks.userId, user.id), eq(tasks.id, idParam)),
+        )) as DBOperationStatus
 
     if (!success) {
         throw createError({

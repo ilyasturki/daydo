@@ -3,9 +3,12 @@ import { verificationTokens, users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
+type Body = {
+    token: string
+}
+
 export default defineEventHandler(async (event) => {
-    const body = await readBody(event)
-    const { token } = body ?? {}
+    const { token } = await readBody<Body>(event)
 
     if (!token) {
         throw createError({
