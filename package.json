@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "nuxt dev",
+        "generate-types": "nuxt prepare",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",
         "check": "nuxt typecheck",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
