@@ -1,7 +1,7 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
-import { DBOperationStatus } from '~/server/types/database'
+import type { DBOperationStatus } from '~/server/types/database'
 
 export default defineEventHandler(async (event) => {
     const idParam = getRouterParam(event, 'id')

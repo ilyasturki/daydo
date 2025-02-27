@@ -2,9 +2,16 @@ import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { safeParse } from 'valibot'
-import { UpdateTask } from '~/server/db/types'
+import type { UpdateTask } from '~/server/db/types'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
-import { DBOperationStatus } from '~/server/types/database'
+import type { DBOperationStatus } from '~/server/types/database'
+import * as v from 'valibot'
+
+const QuerySchema = v.object({
+    clientUUID: v.exactOptional(
+        v.pipe(v.string(), v.uuid('The UUID is badly formatted.')),
+    ),
+})
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -16,6 +23,10 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'ID parameter is missing',
         })
     }
+
+    const queryResult = await getValidatedQuery(event, (query) =>
+        v.parse(QuerySchema, query),
+    )
 
     const updateData = await readBody<UpdateTask>(event)
     const result = safeParse(TaskUpdateSchema, updateData)
@@ -44,6 +55,7 @@ export default defineEventHandler(async (event) => {
     broadcastEvent(user.id, {
         action: 'update',
         payload: updateData,
+        clientId: queryResult.clientUUID,
     })
 
     return { success: true }

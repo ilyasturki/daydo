@@ -1,11 +1,15 @@
-import type { SSETasksPayloadClient } from '~/server/types/sse'
+import type { SSETasks } from '~/server/types/sse'
 
-export const useSSETasks = (
-    onMessage: (event: SSETasksPayloadClient) => void,
-) => {
-    const clientId = crypto.randomUUID()
-    console.log('clientId', clientId)
-    const url = `/api/tasks/stream/${encodeURIComponent(clientId)}`
+export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
+    const clientId = useClientId()
+    console.log('clientId', clientId.value)
+    const url = computed(() => {
+        if (!clientId.value) {
+            return undefined
+        }
+
+        return `/api/tasks/stream/${encodeURIComponent(clientId.value)}`
+    })
     const { data, close } = useEventSource(url)
     // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
     useEventListener('beforeunload', () => {
@@ -13,9 +17,7 @@ export const useSSETasks = (
     })
 
     const parsedData = computed(() => {
-        return data.value ?
-                (JSON.parse(data.value) as SSETasksPayloadClient)
-            :   undefined
+        return data.value ? (JSON.parse(data.value) as SSETasks) : undefined
     })
     watch(parsedData, () => {
         if (!parsedData.value) {

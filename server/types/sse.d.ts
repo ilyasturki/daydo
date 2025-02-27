@@ -5,9 +5,9 @@ import {
     UpdateTask,
 } from '../db/types'
 
-export type SSETasksPayloadServer =
+export type SSETasks = (
     | { action: 'add'; payload: InsertTask }
     | { action: 'remove'; payload: RemoveTask }
     | { action: 'update'; payload: UpdateTask }
     | { action: 'batch-update'; payload: BatchUpdateTasks }
-export type SSETasksPayloadClient = SSETasksPayloadServer & { clientId: string }
+) & { clientId?: string }

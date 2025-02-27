@@ -1,7 +1,7 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { safeParse } from 'valibot'
-import { InsertTask } from '~/server/db/types'
+import type { InsertTask } from '~/server/db/types'
 import { TaskInsertSchema } from '~/server/db/valibot-schema'
 
 export default defineEventHandler(async (event) => {
