@@ -10,19 +10,22 @@ const sseClients: Map<string, SSEClient> = new Map()
 export function addSSEClient(streamId: string, sseClient: SSEClient) {
     if (sseClients.has(streamId)) {
         logger.warn(`SSE client already exists: ${streamId}`)
-        return
     }
 
     sseClients.set(streamId, sseClient)
-    logger.info(`Added SSE client: ${streamId}`)
+    logger.info(
+        `Added SSE client. Total clients: ${sseClients.size.toString()}`,
+    )
 }
 
 /**
  * Removes a client (SSE connection) from the list.
  */
 export function removeSSEClient(streamId: string) {
-    logger.info(`Removed SSE client: ${streamId}`)
     sseClients.delete(streamId)
+    logger.info(
+        `Removed SSE client. Remaining clients: ${sseClients.size.toString()}`,
+    )
 }
 
 /**

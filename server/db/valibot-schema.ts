@@ -12,7 +12,7 @@ const UserSchema = {
 export const UserInsertSchema = createInsertSchema(users, UserSchema)
 
 const TaskSchema = {
-    index: v.pipe(v.number(), v.toMinValue(10)),
+    index: v.pipe(v.number(), v.minValue(0), v.integer()),
     title: v.string('The title must be a string.'),
     description: v.string('The description must be a string.'),
     date: v.pipe(
