@@ -1,22 +1,21 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
+import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
-    const idParam = getRouterParam(event, 'id')
-    if (!idParam) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'ID parameter is missing',
-        })
-    }
-
     const user = await getCurrentUser(event)
+
+    const query = await getValidatedQuery(event, (query) =>
+        parse(QuerySchema, query),
+    )
+    const param = await getValidatedRouterParams(event, (params) =>
+        parse(IDParamSchema, params),
+    )
 
     const { success } = await database
         .delete(tasks)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, idParam)))
-
+        .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
     if (!success) {
         throw createError({
             statusCode: 500,
@@ -26,7 +25,8 @@ export default defineEventHandler(async (event) => {
 
     broadcastEvent(user.id, {
         action: 'remove',
-        payload: { id: idParam },
+        payload: { id: param.id },
+        clientId: query.clientUUID,
     })
 
     return { success: true }

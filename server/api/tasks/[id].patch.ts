@@ -1,28 +1,20 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
+import { parse } from 'valibot'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
-import * as v from 'valibot'
-
-const UUIDSchema = v.pipe(v.string(), v.uuid('The UUID is badly formatted.'))
-const QuerySchema = v.object({
-    clientUUID: v.exactOptional(UUIDSchema),
-})
-const IDParamSchema = v.object({
-    id: UUIDSchema,
-})
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
 
     const query = await getValidatedQuery(event, (query) =>
-        v.parse(QuerySchema, query),
+        parse(QuerySchema, query),
     )
     const param = await getValidatedRouterParams(event, (params) =>
-        v.parse(IDParamSchema, params),
+        parse(IDParamSchema, params),
     )
     const fields = await readValidatedBody(event, (body) =>
-        v.parse(TaskUpdateSchema, body),
+        parse(TaskUpdateSchema, body),
     )
 
     const { success } = await database
