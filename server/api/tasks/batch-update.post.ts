@@ -5,7 +5,6 @@ import { safeParse } from 'valibot'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
 import * as v from 'valibot'
 import type { BatchUpdateTasks } from '~/server/db/types'
-import type { DBOperationStatus } from '~/server/types/database'
 
 const TaskBatchUpdateSchema = v.array(
     TaskUpdateSchema,
@@ -26,13 +25,10 @@ export default defineEventHandler(async (event) => {
     }
 
     for (const update of batchUpdateData) {
-        const result = (await database
+        const result = await database
             .update(tasks)
             .set(update.fields)
-            .where(
-                and(eq(tasks.userId, user.id), eq(tasks.id, update.id)),
-            )) as DBOperationStatus
-
+            .where(and(eq(tasks.userId, user.id), eq(tasks.id, update.id)))
         if (!result.success) {
             throw createError({
                 statusCode: 401,

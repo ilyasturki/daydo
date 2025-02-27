@@ -2,7 +2,6 @@ import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { TaskUpdateSchema } from '~/server/db/valibot-schema'
-import type { DBOperationStatus } from '~/server/types/database'
 import * as v from 'valibot'
 
 const UUIDSchema = v.pipe(v.string(), v.uuid('The UUID is badly formatted.'))
@@ -26,13 +25,10 @@ export default defineEventHandler(async (event) => {
         v.parse(TaskUpdateSchema, body),
     )
 
-    const { success } = (await database
+    const { success } = await database
         .update(tasks)
         .set(fields)
-        .where(
-            and(eq(tasks.userId, user.id), eq(tasks.id, param.id)),
-        )) as DBOperationStatus
-
+        .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
     if (!success) {
         throw createError({
             statusCode: 500,
