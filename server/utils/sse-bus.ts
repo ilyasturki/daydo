@@ -1,5 +1,5 @@
 import type { EventStream } from 'h3'
-import { SSETasksPayload } from '../types/sse'
+import { SSETasksPayloadClient, SSETasksPayloadServer } from '../types/sse'
 
 type SSEClient = { userId: string; stream: EventStream }
 const sseClients: Map<string, SSEClient> = new Map()
@@ -21,15 +21,21 @@ export function removeSSEClient(streamId: string) {
 /**
  * Broadcasts a JSON-encoded payload to all connected clients.
  */
-export async function broadcastEvent(
+export function broadcastEvent(
     userId: string,
-    eventPayload: SSETasksPayload,
+    eventPayload: SSETasksPayloadServer,
 ) {
-    const dataString = JSON.stringify(eventPayload)
-    for (const [, sseClient] of sseClients.entries()) {
+    for (const [clientId, sseClient] of sseClients.entries()) {
         if (sseClient.userId !== userId) {
             continue
         }
-        await sseClient.stream.push(dataString)
+
+        const data: SSETasksPayloadClient = {
+            ...eventPayload,
+            clientId,
+        }
+        sseClient.stream.push(JSON.stringify(data)).catch((error: unknown) => {
+            logger.error('Failed to push data to SSE client', error)
+        })
     }
 }

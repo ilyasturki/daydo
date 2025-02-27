@@ -41,5 +41,10 @@ export default defineEventHandler(async (event) => {
         }
     }
 
+    broadcastEvent(user.id, {
+        action: 'batch-update',
+        payload: batchUpdateData,
+    })
+
     return { success: true }
 })

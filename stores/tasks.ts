@@ -21,7 +21,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             logger.error('Failed to fetch tasks', error)
         })
 
-    useSSE('/api/tasks/stream', (event) => {
+    useSSETasks((event) => {
         // taskList.value = newTasks
         logger.info('SSE Event received', event)
     })

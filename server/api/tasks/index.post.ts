@@ -21,7 +21,6 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    // as any because it only seems to accept arrays and not objects
     const { success } = await database.insert(tasks).values(fullInsertTask)
 
     if (!success) {
