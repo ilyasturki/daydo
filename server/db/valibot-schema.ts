@@ -17,12 +17,17 @@ const PlainDateSchema = v.custom<`${number}-${number}-${number}`>(
     "The date must be in the format 'YYYY-MM-DD'.",
 )
 const taskSchema = {
+    index: v.pipe(v.number(), v.toMinValue(10)),
     title: v.string('The title must be a string.'),
     description: v.string('The description must be a string.'),
     date: v.pipe(
         v.string('The date must be a string.'),
         v.nonEmpty('Please enter the date.'),
         PlainDateSchema,
+    ),
+    status: v.pipe(
+        v.string(),
+        v.union([v.literal('pending'), v.literal('completed')]),
     ),
 }
 
@@ -37,15 +42,12 @@ function wrapExactOptional<
         string,
         v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>
     >,
->(
-    schema: T,
-): {
-    [K in keyof T]: ReturnType<typeof v.exactOptional>
-} {
-    return Object.fromEntries(
-        Object.entries(schema).map(([key, value]) => [
-            key,
-            v.exactOptional(value),
-        ]),
-    ) as { [K in keyof T]: ReturnType<typeof v.exactOptional> }
+>(schema: T): { [K in keyof T]: v.ExactOptionalSchema<T[K], undefined> } {
+    const result = {} as {
+        [K in keyof T]: v.ExactOptionalSchema<T[K], undefined>
+    }
+    for (const key in schema) {
+        result[key] = v.exactOptional(schema[key])
+    }
+    return result
 }
