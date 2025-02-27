@@ -20,9 +20,12 @@ const TaskSchema = {
         v.nonEmpty('Please enter the date.'),
         PlainDateSchema,
     ),
-    status: v.pipe(
-        v.string(),
-        v.union([v.literal('pending'), v.literal('completed')]),
+    status: v.optional(
+        v.pipe(
+            v.string(),
+            v.union([v.literal('pending'), v.literal('completed')]),
+        ),
+        'pending',
     ),
 }
 
