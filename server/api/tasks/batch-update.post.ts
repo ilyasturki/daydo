@@ -1,7 +1,8 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
-import { TaskUpdateSchema } from '~/server/db/valibot-schema'
+import { TaskUpdateSchema } from '~/shared/valibot/task-schema'
+import { QuerySchema } from '~/shared/valibot/utils'
 import * as v from 'valibot'
 
 const TaskBatchUpdateSchema = v.array(

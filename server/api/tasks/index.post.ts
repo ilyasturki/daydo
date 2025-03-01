@@ -1,7 +1,8 @@
 import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { parse } from 'valibot'
-import { TaskInsertSchema } from '~/server/db/valibot-schema'
+import { TaskInsertServerSchema } from '~/shared/valibot/task-schema'
+import { QuerySchema } from '~/shared/valibot/utils'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -10,13 +11,9 @@ export default defineEventHandler(async (event) => {
         parse(QuerySchema, query),
     )
     const task = await readValidatedBody(event, (body) => {
-        if (typeof body === 'object') {
-            body = {
-                ...body,
-                userId: user.id,
-            }
-        }
-        return parse(TaskInsertSchema, body)
+        const bodyObj = body as Record<string, unknown>
+        bodyObj.userId = user.id
+        return parse(TaskInsertServerSchema, bodyObj)
     })
 
     const { success } = await database.insert(tasks).values(task)

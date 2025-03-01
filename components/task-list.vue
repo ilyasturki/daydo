@@ -1,9 +1,8 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
-import type { SelectTask } from '@/server/db/types'
 
 const props = defineProps<{
-    taskList: SelectTask[]
+    taskList: TaskSelect[]
     date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{

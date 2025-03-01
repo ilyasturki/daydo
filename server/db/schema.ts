@@ -29,16 +29,14 @@ export const verificationTokens = sqliteTable('verification_tokens', {
 })
 
 export const tasks = sqliteTable('tasks', {
-    id: text()
-        .primaryKey()
-        .$defaultFn(() => crypto.randomUUID()),
+    id: text().primaryKey().notNull(),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().default(sql`(unixepoch())`),
+    createdAt: integer().notNull(),
     index: integer().notNull(),
     title: text(),
     description: text(),
-    date: text().notNull(), // in the format "2025-02-17" (YYYY-MM-DD)
-    status: text({ enum: ['pending', 'completed'] }).default('pending'),
+    date: text().notNull(),
+    status: text().notNull(),
 })

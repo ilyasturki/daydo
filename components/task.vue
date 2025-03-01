@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { SelectTask } from '@/server/db/types'
-
 const props = defineProps<{
-    task: SelectTask
+    task: TaskSelect
 }>()
 const emit = defineEmits<{
     delete: [id: string]

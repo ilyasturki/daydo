@@ -1,13 +1,8 @@
-import { Temporal } from 'temporal-polyfill'
-import type {
-    BatchUpdateTasks,
-    InsertTask,
-    SelectTask,
-    UpdateTask,
-} from '@/server/db/types'
+import { parse } from 'valibot'
+import { TaskInsertClientSchema } from '~/shared/valibot/task-schema'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
-    const taskList = ref<SelectTask[]>([])
+    const taskList = ref<TaskSelect[]>([])
     const tasksLoaded = ref(false)
 
     useFetch(`/api/tasks`)
@@ -22,7 +17,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         })
 
     useSSETasks((event) => {
-        // taskList.value = newTasks
         logger.info('SSE Event received', event)
     })
 
@@ -33,20 +27,12 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         optimisticBatchUpdate,
     } = useOptimisticPattern(taskList)
 
-    async function addTask(task: InsertTask) {
-        const newTask = {
-            id: crypto.randomUUID(),
-            createdAt: Temporal.Now.instant().epochSeconds,
-            ...task,
-            // title: task.title ?? null,
-            // description: task.description ?? null,
-            // status: task.status ?? null,
-        }
-
-        await optimisticPush(newTask, () =>
+    async function addTask(task: TaskInsert) {
+        const parsedTask = parse(TaskInsertClientSchema, task)
+        await optimisticPush(parsedTask, () =>
             safeFetch('/api/tasks', {
                 method: 'POST',
-                body: newTask,
+                body: parsedTask,
             }),
         )
     }
@@ -65,7 +51,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function updateTask(id: string, fields: UpdateTask) {
+    async function updateTask(id: string, fields: TaskUpdate) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
             console.error('Cannot update task. Task not found', id)
@@ -80,12 +66,20 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function updateTasks(batchTaskPayload: BatchUpdateTasks) {
+    async function batchUpdateTasks(batchTaskPayload: TaskBatchUpdate) {
         const validUpdates: Array<{
             index: number
             id: string
-            fields: UpdateTask
+            fields: TaskUpdate
         }> = []
+        if (batchTaskPayload.length === 0) {
+            return
+        }
+        if (batchTaskPayload.length === 1) {
+            await updateTask(batchTaskPayload[0].id, batchTaskPayload[0].fields)
+            return
+        }
+
         for (const { id, fields } of batchTaskPayload) {
             const taskIndex = taskList.value.findIndex((t) => t.id === id)
             if (taskIndex === -1) {
@@ -112,6 +106,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         addTask,
         deleteTask,
         updateTask,
-        updateTasks,
+        updateTasks: batchUpdateTasks,
     }
 })

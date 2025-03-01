@@ -2,6 +2,7 @@ import database from '@/server/db/database'
 import { tasks } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
+import { IDParamSchema, QuerySchema } from '~/shared/valibot/utils'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)

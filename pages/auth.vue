@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { safeParse } from 'valibot'
-import { UserInsertSchema } from '~/server/db/valibot-schema'
+import { UserInsertSchema } from '~/shared/valibot/user-schema'
 
 const email = ref('')
 const errorEmail = ref<string | undefined>(undefined)

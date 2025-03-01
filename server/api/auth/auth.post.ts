@@ -2,22 +2,14 @@ import database from '@/server/db/database'
 import { users, verificationTokens } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
-
-type Body = {
-    email: string
-}
+import { parse } from 'valibot'
+import { UserInsertSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { email } = await readBody<Body>(event)
-
-    if (!email) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Email is required for authentication',
-        })
-    }
-
-    const user = await fetchOrCreateUser(email)
+    const userData = await readValidatedBody(event, (body) => {
+        return parse(UserInsertSchema, body)
+    })
+    const user = await fetchOrCreateUser(userData.email)
 
     const expirationHours = 2
     const verificationToken = await generateVerificationToken(
@@ -28,7 +20,7 @@ export default defineEventHandler(async (event) => {
     const url = getRequestURL(event)
     await sendVerificationMail(
         url.origin,
-        email,
+        user.email,
         verificationToken,
         expirationHours,
     )
@@ -42,12 +34,6 @@ async function fetchOrCreateUser(email: string) {
         .from(users)
         .where(eq(users.email, email))
     const user = fetchedUser[0]
-
-    console.assert(
-        fetchedUser.length <= 1,
-        'Two or more users have the same email',
-        fetchedUser,
-    )
 
     // Return the user if it exists
     // type error because of https://github.com/unjs/db0/issues/96

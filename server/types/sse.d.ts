@@ -1,13 +1,13 @@
 import {
-    BatchUpdateTasks,
-    InsertTask,
-    RemoveTask,
-    UpdateTask,
-} from '../db/types'
+    TaskBatchUpdate,
+    TaskDelete,
+    TaskInsert,
+    TaskUpdate,
+} from '~/types/tasks'
 
 export type SSETasks = (
-    | { action: 'add'; payload: InsertTask }
-    | { action: 'remove'; payload: RemoveTask }
-    | { action: 'update'; payload: UpdateTask }
-    | { action: 'batch-update'; payload: BatchUpdateTasks }
+    | { action: 'add'; payload: TaskInsert }
+    | { action: 'remove'; payload: TaskDelete }
+    | { action: 'update'; payload: TaskUpdate }
+    | { action: 'batch-update'; payload: TaskBatchUpdate }
 ) & { clientId?: string }

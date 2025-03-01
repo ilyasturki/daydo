@@ -1,5 +1,6 @@
 import type { EventStream } from 'h3'
 import { parse } from 'valibot'
+import { QuerySchema } from '~/shared/valibot/utils'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {

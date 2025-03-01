@@ -1,11 +1,9 @@
-import type { InsertTask, SelectTask } from '~/server/db/types'
-
 function shiftOrder(
-    items: SelectTask[],
+    items: TaskSelect[],
     startIndex: number,
     shiftValue: number,
 ) {
-    const updatedItems: SelectTask[] = []
+    const updatedItems: TaskSelect[] = []
 
     items
         .filter((item) => item.index >= startIndex)
@@ -25,13 +23,13 @@ function shiftOrder(
     return updatedItems
 }
 
-export function useTaskListOrder(items: Ref<SelectTask[]>) {
+export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     const itemsSorted = useSorted(items, (a, b) => a.index - b.index)
 
     const { addTask, deleteTask, updateTasks, tasksLoaded } = useTasksStore()
 
     // Add a new item to the list
-    async function addItem(task: InsertTask) {
+    async function addItem(task: TaskInsert) {
         const updatedTasks = shiftOrder(itemsSorted.value, task.index, 1)
         await updateItems(updatedTasks)
 
@@ -94,7 +92,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
             return
         }
 
-        const updatedItems: SelectTask[] = []
+        const updatedItems: TaskSelect[] = []
 
         // Add the removed item to the new position
         updatedItems.push({
@@ -132,7 +130,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
     // If not, normalize the order
     // The order should be 0, 1, 2, 3, ...
     async function normalize() {
-        const updatedItems: SelectTask[] = []
+        const updatedItems: TaskSelect[] = []
 
         let index = 0
         for (const item of itemsSorted.value) {
@@ -159,7 +157,7 @@ export function useTaskListOrder(items: Ref<SelectTask[]>) {
         await updateItems(updatedItems)
     }
 
-    async function updateItems(updatedItems: SelectTask[]) {
+    async function updateItems(updatedItems: TaskSelect[]) {
         await updateTasks(
             updatedItems.map((item) => ({
                 id: item.id,
