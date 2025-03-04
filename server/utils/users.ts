@@ -2,7 +2,6 @@ import database from '@/server/db/database'
 import { sessions, users } from '../db/schema'
 import type { H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
-import { Temporal } from 'temporal-polyfill'
 
 export async function signIn(userId: string, event: H3Event) {
     const expirationDays = 90

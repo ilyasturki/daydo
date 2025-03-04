@@ -1,7 +1,6 @@
 import database from '@/server/db/database'
 import { users, verificationTokens } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
-import { Temporal } from 'temporal-polyfill'
 import { parse } from 'valibot'
 import { UserInsertSchema } from '~/shared/valibot/user-schema'
 

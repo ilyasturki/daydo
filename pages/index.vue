@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
-
 const { language } = useNavigatorLanguage()
 const currentDate = ref(Temporal.Now.plainDateISO())
 const fullFormatedDate = computed(() => {

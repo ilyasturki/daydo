@@ -1,5 +1,14 @@
 import tailwindcss from '@tailwindcss/vite'
 
+const temporalImportPreset = {
+    from: 'temporal-polyfill/global',
+    imports: [
+        {
+            name: 'default',
+        },
+    ],
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2024-11-01',
@@ -10,6 +19,7 @@ export default defineNuxtConfig({
     modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts', '@nuxt/icon'],
     imports: {
         dirs: ['types'],
+        presets: [temporalImportPreset],
     },
     // TailwindCSS v4
     css: ['@/assets/css/main.css'],
@@ -17,6 +27,9 @@ export default defineNuxtConfig({
         experimental: {
             // sqlite database embedded in the nitro server
             database: true,
+        },
+        imports: {
+            presets: [temporalImportPreset],
         },
     },
     vite: {

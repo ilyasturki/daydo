@@ -106,6 +106,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         addTask,
         deleteTask,
         updateTask,
-        updateTasks: batchUpdateTasks,
+        batchUpdateTasks,
     }
 })

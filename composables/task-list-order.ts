@@ -26,7 +26,8 @@ function shiftOrder(
 export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     const itemsSorted = useSorted(items, (a, b) => a.index - b.index)
 
-    const { addTask, deleteTask, updateTasks, tasksLoaded } = useTasksStore()
+    const { addTask, deleteTask, batchUpdateTasks, tasksLoaded } =
+        useTasksStore()
 
     // Add a new item to the list
     async function addItem(task: TaskInsert) {
@@ -158,7 +159,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     }
 
     async function updateItems(updatedItems: TaskSelect[]) {
-        await updateTasks(
+        await batchUpdateTasks(
             updatedItems.map((item) => ({
                 id: item.id,
                 fields: { index: item.index },

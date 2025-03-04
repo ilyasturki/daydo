@@ -1,7 +1,6 @@
 import database from '@/server/db/database'
 import { verificationTokens, users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
-import { Temporal } from 'temporal-polyfill'
 
 type Body = {
     token: string

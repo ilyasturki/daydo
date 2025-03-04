@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
-
 const props = defineProps<{
     taskList: TaskSelect[]
     date: Temporal.PlainDate
@@ -9,6 +7,9 @@ const emit = defineEmits<{
     previousDate: []
     nextDate: []
 }>()
+
+const currentDate = ref(Temporal.Now.plainDateISO())
+console.log('currentDate', currentDate.value)
 
 // Keep taskList reactivity
 const { taskList } = toRefs(props)
