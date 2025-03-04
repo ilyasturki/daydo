@@ -1,4 +1,4 @@
-import type { EventStream } from 'h3'
+// import type { EventStream } from 'h3'
 import { parse } from 'valibot'
 import { QuerySchema } from '~/shared/valibot/utils'
 
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
         parse(QuerySchema, query),
     )
 
-    const eventStream: EventStream = createEventStream(event)
+    const eventStream = createEventStream(event)
 
     const clientId = query.clientUUID || crypto.randomUUID()
     addSSEClient(clientId, {
@@ -18,6 +18,7 @@ export default defineEventHandler(async (event) => {
     })
 
     eventStream.onClosed(async () => {
+        console.log('SSE client closed', clientId)
         removeSSEClient(clientId)
         await eventStream.close()
     })

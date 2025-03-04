@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-// Manual import for type inference
+// Manual import for ide type inference
 import { Temporal } from '#imports'
 
 const props = defineProps<{
@@ -10,9 +10,6 @@ const emit = defineEmits<{
     previousDate: []
     nextDate: []
 }>()
-
-const currentDate = ref(Temporal.Now.plainDateISO())
-console.log('currentDate', currentDate.value)
 
 // Keep taskList reactivity
 const { taskList } = toRefs(props)
