@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+// Manual import for type inference
+import { Temporal } from '#imports'
+
 const props = defineProps<{
     taskList: TaskSelect[]
     date: Temporal.PlainDate

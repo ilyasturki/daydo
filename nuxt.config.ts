@@ -1,12 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 
 const temporalImportPreset = {
-    from: 'temporal-polyfill/global',
-    imports: [
-        {
-            name: 'default',
-        },
-    ],
+    from: 'temporal-polyfill',
+    imports: ['Temporal'],
 }
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
