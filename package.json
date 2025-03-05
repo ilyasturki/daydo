@@ -4,6 +4,8 @@
     "type": "module",
     "scripts": {
         "dev": "nuxt dev",
+        "build": "nuxt build",
+        "run": "env-cmd -f .env node .output/server/index.mjs",
         "generate-types": "nuxt prepare",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",
         "check": "nuxt typecheck",
@@ -43,6 +45,7 @@
         "@vueuse/nuxt": "^12.7.0",
         "better-sqlite3": "^11.8.1",
         "drizzle-kit": "^0.30.5",
+        "env-cmd": "^10.1.0",
         "eslint": "^9.21.0",
         "eslint-config-prettier": "^10.0.2",
         "eslint-plugin-vue": "^9.32.0",
