@@ -23,6 +23,12 @@ export default defineNuxtConfig({
         dirs: ['types', 'shared/utils'],
         presets: [temporalImportPreset],
     },
+    runtimeConfig: {
+        smtpUser: 'resend',
+        smtpPassword: '',
+        smtpHost: 'smtp.resend.com',
+        smtpFrom: 'auth@notify.dailine.app',
+    },
     // TailwindCSS v4
     css: ['@/assets/css/main.css'],
     nitro: {

@@ -6,11 +6,13 @@ export async function sendVerificationMail(
     verificationToken: string,
     expirationHours: number,
 ) {
-    const host = process.env.SMTP_HOST
+    const config = useRuntimeConfig()
+
+    const host = config.smtpHost
     if (!host) {
         throw new Error('SMTP_HOST is not set')
     }
-    const from = process.env.SMTP_FROM
+    const from = config.smtpFrom
     if (!from) {
         throw new Error('SMTP_FROM is not set')
     }
@@ -21,8 +23,8 @@ export async function sendVerificationMail(
         port: 465,
         secure: true,
         auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD,
+            user: config.smtpUser,
+            pass: config.smtpPassword,
         },
     })
 

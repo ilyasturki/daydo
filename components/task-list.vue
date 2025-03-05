@@ -34,8 +34,6 @@ async function addEmptyTask() {
     const task = {
         id: crypto.randomUUID(),
         index: 0,
-        title: '',
-        description: '',
         date: props.date.toString(),
     }
     await addItem(task)
