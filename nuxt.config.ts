@@ -20,7 +20,7 @@ export default defineNuxtConfig({
         '@nuxt/icon',
     ],
     imports: {
-        dirs: ['types'],
+        dirs: ['types', 'shared/utils'],
         presets: [temporalImportPreset],
     },
     // TailwindCSS v4
@@ -31,6 +31,7 @@ export default defineNuxtConfig({
             database: true,
         },
         imports: {
+            dirs: ['shared/utils'],
             presets: [temporalImportPreset],
         },
     },
