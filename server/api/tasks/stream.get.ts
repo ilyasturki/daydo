@@ -18,7 +18,6 @@ export default defineEventHandler(async (event) => {
     })
 
     eventStream.onClosed(async () => {
-        console.log('SSE client closed', clientId)
         removeSSEClient(clientId)
         await eventStream.close()
     })

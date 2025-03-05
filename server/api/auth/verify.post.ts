@@ -28,10 +28,6 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    console.log(tokenData[0].expiresAt)
-    console.log(Date.now())
-    console.log(new Date(tokenData[0].expiresAt))
-
     // Check if token is expired
     if (tokenData[0].expiresAt < Temporal.Now.instant().epochSeconds) {
         throw createError({

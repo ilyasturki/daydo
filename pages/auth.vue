@@ -14,7 +14,6 @@ async function auth() {
     clearErrors()
     const result = safeParse(UserInsertSchema, { email: email.value })
     if (!result.success) {
-        // console.log('result', result)
         errorEmail.value = result.issues[0].message
         return
     }

@@ -23,6 +23,7 @@ export default [
         ...eslint.configs.recommended,
         name: 'javascript-eslint',
         rules: {
+            'no-console': 'warn',
             // Issue with nuxt. Typescript handle this anyway
             'no-undef': 'off',
         },

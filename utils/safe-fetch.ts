@@ -7,12 +7,10 @@ export async function safeFetch(url: string, options?: OfetchOptions) {
         ...options,
         onResponse({ response }) {
             if (!response.ok) {
-                // console.error('ERROR adding task :', response.statusText)
                 return
             }
 
             // successful api call
-            // console.log('response', response)
             success = true
         },
         // useless

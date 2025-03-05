@@ -11,7 +11,7 @@ function shiftOrder(
             const newIndex = item.index + shiftValue
 
             if (newIndex < 0) {
-                console.error('Task order out of range', item)
+                logger.error('Task order out of range', item)
             }
 
             updatedItems.push({
@@ -41,7 +41,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     async function deleteItem(id: string) {
         const index = itemsSorted.value.findIndex((task) => task.id === id)
         if (index === -1) {
-            console.warn('Item not found', id)
+            logger.warn('Item not found', id)
             return
         }
 
@@ -66,7 +66,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
             (item) => item.id === itemId,
         )
         if (!itemToReorder) {
-            console.error('Item to reorder not found', itemId)
+            logger.error('Item to reorder not found', itemId)
             return
         }
 
@@ -74,7 +74,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
 
         // Checks for errors
         if (!isBetween(removedPosition, minPosition, maxPosition)) {
-            console.error(
+            logger.error(
                 'Removed position out of range',
                 removedPosition,
                 minPosition,
@@ -83,7 +83,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
 
             return
         } else if (!isBetween(addedIndex, minPosition, maxPosition)) {
-            console.error(
+            logger.error(
                 'Added position out of range',
                 addedIndex,
                 minPosition,
@@ -153,7 +153,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
             return
         }
 
-        console.warn(`task order should be normalized`, updatedItems)
+        logger.warn(`task order should be normalized`, updatedItems)
 
         await updateItems(updatedItems)
     }

@@ -44,7 +44,7 @@ async function addEmptyTask() {
 async function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
-        console.error('Task not found', id)
+        logger.error('Task not found', id)
         return
     }
 
@@ -59,7 +59,7 @@ async function moveDown(id: string) {
 async function moveUp(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
-        console.error('Task not found', id)
+        logger.error('Task not found', id)
         return
     }
 

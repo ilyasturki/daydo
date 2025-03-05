@@ -6,7 +6,7 @@ export function isBetween(
 ): boolean {
     // swap if min > max
     if (min > max) {
-        console.error('isBetween min > max', min, max)
+        logger.error('isBetween min > max', min, max)
         ;[min, max] = [max, min]
     }
 

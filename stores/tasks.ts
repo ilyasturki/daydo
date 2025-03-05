@@ -40,7 +40,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     async function deleteTask(id: string) {
         const index = taskList.value.findIndex((t) => t.id === id)
         if (index === -1) {
-            console.error('Cannot remove task. Task not found', id)
+            logger.error('Cannot remove task. Task not found', id)
             return
         }
 
@@ -54,7 +54,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     async function updateTask(id: string, fields: TaskUpdate) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
-            console.error('Cannot update task. Task not found', id)
+            logger.error('Cannot update task. Task not found', id)
             return
         }
 
