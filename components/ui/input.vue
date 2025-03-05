@@ -27,7 +27,7 @@ const inputVariants = cva(
             },
             variant: {
                 default:
-                    'bg-gray-200 dark:bg-gray-800 placeholder:text-gray-400 dark:placeholder:text-gray-500 dark:hover:bg-gray-700 hover:bg-gray-300 focus:bg-gray-300 dark:focus:bg-gray-700',
+                    'bg-gray-200 placeholder:text-gray-400 hover:bg-gray-300 focus:bg-gray-300 dark:bg-gray-800 dark:placeholder:text-gray-500 dark:hover:bg-gray-700 dark:focus:bg-gray-700',
             },
         },
     },

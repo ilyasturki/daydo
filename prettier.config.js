@@ -14,7 +14,7 @@ const config = {
     // prettier-plugin-tailwindcss
     plugins: ['prettier-plugin-tailwindcss'],
     tailwindStylesheet: './assets/css/main.css',
-    tailwindFunctions: ['tw'],
+    tailwindFunctions: ['tw', 'cva'],
 }
 
 export default config
