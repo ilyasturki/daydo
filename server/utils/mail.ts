@@ -16,6 +16,14 @@ export async function sendVerificationMail(
     if (!from) {
         throw new Error('SMTP_FROM is not set')
     }
+    const user = config.smtpUser
+    if (!user) {
+        throw new Error('SMTP_USER is not set')
+    }
+    const password = config.smtpPassword
+    if (!password) {
+        throw new Error('SMTP_PASSWORD is not set')
+    }
 
     // Create a transporter with your SMTP server credentials
     const transporter = nodemailer.createTransport({

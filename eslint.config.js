@@ -3,6 +3,7 @@ import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import pluginVue from 'eslint-plugin-vue'
 import pluginNuxt from '@nuxt/eslint-plugin'
+import drizzle from 'eslint-plugin-drizzle'
 import eslintConfigPrettier from 'eslint-config-prettier'
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -85,6 +86,28 @@ export default [
         },
         rules: {
             'nuxt/prefer-import-meta': 'error',
+        },
+    },
+    {
+        // https://github.com/drizzle-team/drizzle-orm/issues/2491
+        name: 'drizzle',
+        plugins: {
+            drizzle,
+        },
+        rules: {
+            ...drizzle.configs.all.rules,
+            'drizzle/enforce-update-with-where': [
+                'error',
+                {
+                    drizzleObjectName: ['db', 'database'],
+                },
+            ],
+            'drizzle/enforce-delete-with-where': [
+                'error',
+                {
+                    drizzleObjectName: ['db', 'database'],
+                },
+            ],
         },
     },
     {

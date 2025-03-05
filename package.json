@@ -10,7 +10,8 @@
         "clear": "rm -rf .nuxt/ .output/ node_modules/",
         "check": "nuxt typecheck",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
-        "eslint": "eslint"
+        "eslint": "eslint",
+        "full-check": "npm run check; npm run eslint"
     },
     "dependencies": {
         "@nuxt/fonts": "^0.10.3",
@@ -48,6 +49,7 @@
         "env-cmd": "^10.1.0",
         "eslint": "^9.21.0",
         "eslint-config-prettier": "^10.0.2",
+        "eslint-plugin-drizzle": "^0.2.3",
         "eslint-plugin-vue": "^9.32.0",
         "globals": "^16.0.0",
         "lodash-es": "^4.17.21",
