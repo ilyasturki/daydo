@@ -18,6 +18,7 @@ export default defineNuxtConfig({
         '@vueuse/nuxt',
         '@nuxt/fonts',
         '@nuxt/icon',
+        'nuxt-security',
     ],
     imports: {
         dirs: ['types', 'shared/utils'],
@@ -43,6 +44,14 @@ export default defineNuxtConfig({
     },
     vite: {
         plugins: [tailwindcss()],
+    },
+    security: {
+        headers: {
+            contentSecurityPolicy: {
+                // Firefox removes fallback
+                'script-src': ["'strict-dynamic'", "'nonce-{{nonce}}'"],
+            },
+        },
     },
     fonts: {
         experimental: {

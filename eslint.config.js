@@ -4,6 +4,8 @@ import tseslint from 'typescript-eslint'
 import pluginVue from 'eslint-plugin-vue'
 import pluginNuxt from '@nuxt/eslint-plugin'
 import drizzle from 'eslint-plugin-drizzle'
+import securityNode from 'eslint-plugin-security-node'
+import antiTrojanSource from 'eslint-plugin-anti-trojan-source'
 import eslintConfigPrettier from 'eslint-config-prettier'
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -86,6 +88,24 @@ export default [
         },
         rules: {
             'nuxt/prefer-import-meta': 'error',
+        },
+    },
+    {
+        name: 'security-node',
+        plugins: {
+            'security-node': securityNode,
+        },
+        rules: {
+            ...securityNode.configs.recommended.rules,
+        },
+    },
+    {
+        name: 'anti-trojan-source',
+        plugins: {
+            'anti-trojan-source': antiTrojanSource,
+        },
+        rules: {
+            ...antiTrojanSource.configs.recommended.rules,
         },
     },
     {
