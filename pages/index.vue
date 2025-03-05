@@ -28,12 +28,13 @@ const taskListFiltered = useArrayFilter(taskList, (task) => {
 
 <template>
     <main class="flex flex-col items-center gap-4">
-        <UiButton
-            v-tooltip="fullFormatedDate"
-            label="Today"
-            variant="secondary"
-            @click="resetDate"
-        />
+        <UiTooltip :content="fullFormatedDate">
+            <UiButton
+                label="Today"
+                variant="secondary"
+                @click="resetDate"
+            />
+        </UiTooltip>
         <TaskList
             :date="currentDate"
             :task-list="taskListFiltered"

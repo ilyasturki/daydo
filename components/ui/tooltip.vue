@@ -1,70 +1,34 @@
 <script setup lang="ts">
-const { isVisible, label, targetRect } = useTooltipStore()
+const props = defineProps<{
+    content: string
+}>()
 
-const tooltip = useTemplateRef('tooltip')
-const marginPx = 4
-
-let tooltipOffsetWidth = ref(0)
-useResizeObserver(tooltip, () => {
-    tooltipOffsetWidth.value = tooltip.value?.offsetWidth || 0
-})
-
-const position = computed(() => {
-    if (!targetRect.value) {
-        return {
-            left: 0,
-            top: 0,
-        }
-    }
-
-    // Bottom center
-    let left =
-        targetRect.value.left
-        + targetRect.value.width / 2
-        - tooltipOffsetWidth.value / 2
-    const top = targetRect.value.bottom + marginPx
-
-    // Ensure tooltip does not overflow on the left side
-    if (left < 0) {
-        left = 0
-    }
-
-    return {
-        left,
-        top,
-    }
-})
+defineSlots<{
+    default: void
+}>()
 </script>
 
 <template>
-    <Teleport to="body">
-        <Transition name="fade">
-            <div
-                v-if="isVisible"
-                ref="tooltip"
-                class="pointer-events-none absolute z-50 rounded bg-gray-800 px-2 py-1 text-xs text-gray-100 shadow dark:bg-gray-100 dark:text-gray-900"
-                :style="{
-                    left: `${position.left}px`,
-                    top: `${position.top}px`,
-                }"
-            >
-                {{ label }}
-            </div>
-        </Transition>
-    </Teleport>
-</template>
+    <TooltipRoot>
+        <TooltipTrigger>
+            <slot />
+        </TooltipTrigger>
 
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-    @apply transform transition-[opacity,scale] duration-100;
-}
-.fade-enter-from,
-.fade-leave-to {
-    @apply scale-90 opacity-0;
-}
-.fade-enter-to,
-.fade-leave-from {
-    @apply scale-100 opacity-100;
-}
-</style>
+        <TooltipPortal>
+            <TooltipContent
+                class="animate-in rounded bg-gray-800 px-2 py-1 text-gray-100 shadow-md fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 dark:bg-gray-100 dark:text-gray-900"
+            >
+                <UiText
+                    as="p"
+                    variant="caption"
+                >
+                    {{ props.content }}
+                </UiText>
+                <TooltipArrow
+                    class="text-gray-800 dark:text-gray-100"
+                    fill="currentColor"
+                />
+            </TooltipContent>
+        </TooltipPortal>
+    </TooltipRoot>
+</template>

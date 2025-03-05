@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* https://github.com/Wombosvideo/tailwindcss-animate-v4 */
+@import './tailwindcss-animate.css';
 
 @theme {
     --default-font-family: 'DM Sans', 'sans-serif';

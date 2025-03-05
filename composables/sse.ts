@@ -18,14 +18,15 @@ export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
         logger.log('Closing SSE connection')
         close()
     })
-    useEventListener('unload', () => {
-        logger.log('Closing SSE connection')
-        close()
-    })
-    onBeforeUnmount(() => {
-        logger.log('Closing SSE connection')
-        close()
-    })
+    // useEventListener('unload', () => {
+    //     logger.log('Closing SSE connection')
+    //     close()
+    // })
+    // TODO it's better to use onBeforeUnmount I think
+    // onBeforeUnmount(() => {
+    //     logger.log('Closing SSE connection')
+    //     close()
+    // })
 
     watch(error, () => {
         if (error.value) {

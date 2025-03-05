@@ -25,8 +25,9 @@ const textVariants = cva('', {
     },
     variants: {
         variant: {
-            default: '',
-            subheading: 'text-xl text-gray-900 dark:text-gray-100',
+            default: 'text-base',
+            subheading: 'text-xl',
+            caption: 'text-xs',
         },
     },
 })

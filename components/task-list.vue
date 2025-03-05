@@ -77,24 +77,26 @@ async function moveUp(id: string) {
         class="flex flex-col gap-3 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
     >
         <header class="flex items-center justify-center gap-4">
-            <UiButton
-                v-tooltip="`Previous day`"
-                icon="tabler:caret-left-filled"
-                variant="secondary"
-                @click="emit('previousDate')"
-            />
+            <UiTooltip content="Previous day">
+                <UiButton
+                    icon="tabler:caret-left-filled"
+                    variant="secondary"
+                    @click="emit('previousDate')"
+                />
+            </UiTooltip>
             <UiText
                 as="h2"
                 variant="subheading"
                 class="w-48 text-center"
                 >{{ formatedDate }}
             </UiText>
-            <UiButton
-                v-tooltip="`Next day`"
-                icon="tabler:caret-right-filled"
-                variant="secondary"
-                @click="emit('nextDate')"
-            />
+            <UiTooltip content="Next day">
+                <UiButton
+                    icon="tabler:caret-right-filled"
+                    variant="secondary"
+                    @click="emit('nextDate')"
+                />
+            </UiTooltip>
         </header>
         <ul>
             <UiButton

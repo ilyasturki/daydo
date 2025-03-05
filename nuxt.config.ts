@@ -12,7 +12,13 @@ export default defineNuxtConfig({
         enabled: true,
     },
     ssr: false,
-    modules: ['@vueuse/nuxt', '@pinia/nuxt', '@nuxt/fonts', '@nuxt/icon'],
+    modules: [
+        '@pinia/nuxt',
+        'reka-ui/nuxt',
+        '@vueuse/nuxt',
+        '@nuxt/fonts',
+        '@nuxt/icon',
+    ],
     imports: {
         dirs: ['types'],
         presets: [temporalImportPreset],
