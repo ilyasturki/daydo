@@ -1,11 +1,17 @@
 import nodemailer from 'nodemailer'
+import { Temporal } from 'temporal-polyfill'
 
 export async function sendVerificationMail(
     originUrl: string,
     email: string,
     verificationToken: string,
-    expirationHours: number,
+    expiration: Temporal.ZonedDateTime,
 ) {
+    if (import.meta.dev) {
+        logger.info('Verification token: ', verificationToken)
+        return
+    }
+
     const config = useRuntimeConfig()
 
     const host = config.smtpHost
@@ -38,6 +44,7 @@ export async function sendVerificationMail(
 
     // Email verification link
     const verificationUrl = `${originUrl}/verify-email?token=${verificationToken}`
+    const durationFormat = await formatExpiration(expiration)
 
     // Send email
     await transporter.sendMail({
@@ -46,6 +53,33 @@ export async function sendVerificationMail(
         subject: 'Verify Your Email',
         html: `<p>Click the link below to verify your email</p>
         <a href="${verificationUrl}">${verificationUrl}</a>
-        <p>This link will expire in ${expirationHours.toString()} hours.</p>`,
+        <p>This link will expire in ${durationFormat} hours.</p>`,
     })
+}
+
+import { shouldPolyfill } from '@formatjs/intl-durationformat/should-polyfill'
+// Dynamically load the polyfill only if needed:
+export async function polyfillDurationFormat() {
+    // Check if the environment supports the requested locale
+    const unsupportedLocale = shouldPolyfill()
+    if (!unsupportedLocale) {
+        return
+    }
+    await import('@formatjs/intl-durationformat/polyfill-force')
+}
+
+async function formatExpiration(expiration: Temporal.ZonedDateTime) {
+    const instant = Temporal.Now.instant()
+    const duration = instant.until(expiration.toInstant())
+    const roundedDuration = duration.round({
+        largestUnit: 'hour',
+        smallestUnit: 'minute',
+        roundingIncrement: 1,
+    })
+    await polyfillDurationFormat()
+    // @ts-expect-error Intl.DurationFormat has been imported
+    const format = new Intl.DurationFormat('en-US', { style: 'long' }).format(
+        roundedDuration,
+    )
+    return format
 }

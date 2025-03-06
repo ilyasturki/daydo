@@ -2,7 +2,7 @@
 import { safeParse } from 'valibot'
 import { UserInsertSchema } from '~/shared/valibot/user-schema'
 
-const email = ref('')
+const email = ref('yassoilyas0@gmail.com')
 const errorEmail = ref<string | undefined>(undefined)
 function clearErrors() {
     errorEmail.value = undefined

@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         '@nuxt/fonts',
         '@nuxt/icon',
         'nuxt-security',
+        'nuxt-auth-utils',
     ],
     imports: {
         dirs: ['types', 'shared/utils'],

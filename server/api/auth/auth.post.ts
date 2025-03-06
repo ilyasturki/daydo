@@ -1,19 +1,27 @@
 import database from '@/server/db/database'
-import { users, verificationTokens } from '@/server/db/schema'
+import { users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
 import { UserInsertSchema } from '~/shared/valibot/user-schema'
+import { Temporal } from 'temporal-polyfill'
 
 export default defineEventHandler(async (event) => {
+    const session = await getUserSession(event)
+    logger.log('session', session)
+
     const userData = await readValidatedBody(event, (body) => {
         return parse(UserInsertSchema, body)
     })
     const user = await fetchOrCreateUser(userData.email)
 
-    const expirationHours = 2
+    const expiration = Temporal.Now.instant()
+        .add({
+            hours: 2,
+        })
+        .toZonedDateTimeISO('UTC')
     const verificationToken = await generateVerificationToken(
         user.id,
-        expirationHours,
+        expiration,
     )
 
     const url = getRequestURL(event)
@@ -21,7 +29,7 @@ export default defineEventHandler(async (event) => {
         url.origin,
         user.email,
         verificationToken,
-        expirationHours,
+        expiration,
     )
 
     return { message: 'Verification email sent' }
@@ -48,26 +56,4 @@ async function fetchOrCreateUser(email: string) {
         .returning()
     const newUser = result[0]
     return newUser
-}
-
-// Generate a unique verification token
-async function generateVerificationToken(
-    userId: string,
-    expirationHours: number,
-) {
-    const verificationToken = crypto.randomUUID()
-
-    const expiresAtTemporal = Temporal.Now.instant().add({
-        hours: expirationHours,
-    })
-    const expiresAt = expiresAtTemporal.epochSeconds
-
-    // Store token in the database
-    await database.insert(verificationTokens).values({
-        userId: userId,
-        token: verificationToken,
-        expiresAt,
-    })
-
-    return verificationToken
 }

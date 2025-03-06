@@ -1,6 +1,4 @@
 import * as v from 'valibot'
-import { users } from '@/server/db/schema'
-import { createInsertSchema } from 'drizzle-valibot'
 
 const UserSchema = {
     email: v.pipe(
@@ -9,4 +7,5 @@ const UserSchema = {
         v.email('The email address is badly formatted.'),
     ),
 }
-export const UserInsertSchema = createInsertSchema(users, UserSchema)
+// export const UserInsertSchema = createInsertSchema(users, UserSchema)
+export const UserInsertSchema = v.object(UserSchema)
