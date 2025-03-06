@@ -2,7 +2,6 @@ import nodemailer from 'nodemailer'
 import { Temporal } from 'temporal-polyfill'
 
 export async function sendVerificationMail(
-    originUrl: string,
     email: string,
     verificationToken: string,
     expiration: Temporal.ZonedDateTime,
@@ -43,17 +42,16 @@ export async function sendVerificationMail(
     })
 
     // Email verification link
-    const verificationUrl = `${originUrl}/verify-email?token=${verificationToken}`
     const durationFormat = await formatExpiration(expiration)
 
     // Send email
     await transporter.sendMail({
         from: `Dailine <${from}>`,
         to: email,
-        subject: 'Verify Your Email',
-        html: `<p>Click the link below to verify your email</p>
-        <a href="${verificationUrl}">${verificationUrl}</a>
-        <p>This link will expire in ${durationFormat} hours.</p>`,
+        subject: 'Verification Email',
+        html: `<p>Copy the following token to verify your email:</p>
+        <p>${verificationToken}</p>
+        <p>This token will expire in ${durationFormat}.</p>`,
     })
 }
 

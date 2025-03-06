@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { safeParse } from 'valibot'
-import { UserInsertSchema } from '~/shared/valibot/user-schema'
+import { EmailObjectSchema } from '~/shared/valibot/user-schema'
 
 const email = ref('yassoilyas0@gmail.com')
 const errorEmail = ref<string | undefined>(undefined)
@@ -12,13 +12,13 @@ const hasVerificationBeenSent = ref(false)
 
 async function auth() {
     clearErrors()
-    const result = safeParse(UserInsertSchema, { email: email.value })
+    const result = safeParse(EmailObjectSchema, { email: email.value })
     if (!result.success) {
         errorEmail.value = result.issues[0].message
         return
     }
 
-    await $fetch('/api/auth/auth', {
+    await $fetch('/api/auth/send-verification-token', {
         method: 'POST',
         body: { email: email.value },
     })

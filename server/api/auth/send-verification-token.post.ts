@@ -2,35 +2,19 @@ import database from '@/server/db/database'
 import { users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { UserInsertSchema } from '~/shared/valibot/user-schema'
-import { Temporal } from 'temporal-polyfill'
+import { EmailObjectSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const session = await getUserSession(event)
     logger.log('session', session)
 
     const userData = await readValidatedBody(event, (body) => {
-        return parse(UserInsertSchema, body)
+        return parse(EmailObjectSchema, body)
     })
     const user = await fetchOrCreateUser(userData.email)
 
-    const expiration = Temporal.Now.instant()
-        .add({
-            hours: 2,
-        })
-        .toZonedDateTimeISO('UTC')
-    const verificationToken = await generateVerificationToken(
-        user.id,
-        expiration,
-    )
-
-    const url = getRequestURL(event)
-    await sendVerificationMail(
-        url.origin,
-        user.email,
-        verificationToken,
-        expiration,
-    )
+    const { token, expiration } = await generateVerificationToken(user.id)
+    await sendVerificationMail(user.email, token, expiration)
 
     return { message: 'Verification email sent' }
 })

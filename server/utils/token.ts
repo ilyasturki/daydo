@@ -1,6 +1,5 @@
 import database from '@/server/db/database'
 import { randomInt } from 'crypto'
-import { Temporal } from 'temporal-polyfill'
 import { verificationTokens } from '@/server/db/schema'
 
 function generateOTP() {
@@ -8,18 +7,20 @@ function generateOTP() {
 }
 
 // Generate a unique verification token
-export async function generateVerificationToken(
-    userId: string,
-    expiration: Temporal.ZonedDateTime,
-) {
-    const verificationToken = generateOTP()
+export async function generateVerificationToken(userId: string) {
+    const token = generateOTP()
+    const expiration = Temporal.Now.instant()
+        .add({
+            hours: 2,
+        })
+        .toZonedDateTimeISO('UTC')
 
     // Store token in the database
     await database.insert(verificationTokens).values({
-        userId: userId,
-        token: verificationToken,
+        userId,
+        token,
         expiresAt: expiration.epochSeconds,
     })
 
-    return verificationToken
+    return { token, expiration }
 }
