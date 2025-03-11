@@ -1,4 +1,24 @@
-<script setup lang="ts">
+<script
+    setup
+    lang="ts"
+    generic="
+        Schema extends ObjectSchema<
+            {
+                [key: string]: SchemaWithPipe<
+                    [
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        BaseSchema<any, unknown, BaseIssue<unknown>>,
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        ...PipeItem<any, unknown, BaseIssue<unknown>>[],
+                    ]
+                >
+            },
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            any
+        >
+    "
+>
+import { flatten, safeParse } from 'valibot'
 import type {
     InferInput,
     ObjectSchema,
@@ -9,20 +29,11 @@ import type {
 } from 'valibot'
 
 const props = defineProps<{
-    schema: ObjectSchema<
-        {
-            [key: string]: SchemaWithPipe<
-                [
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    BaseSchema<any, unknown, BaseIssue<unknown>>,
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    ...PipeItem<any, unknown, BaseIssue<unknown>>[],
-                ]
-            >
-        },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        any
-    >
+    schema: Schema
+    submitLabel: string
+}>()
+const emit = defineEmits<{
+    submit: [values: FormSchemaData]
 }>()
 
 // For parsing the schema.entries object
@@ -39,11 +50,11 @@ function initValueFromType(expects: string) {
     }
 }
 
-type FormSchemaData = InferInput<typeof props.schema>
+type FormSchemaData = InferInput<Schema>
 
 function initFormData() {
     const entries = props.schema.entries
-    const initialized: FormSchemaData = {}
+    const initialized: Record<string, unknown> = {}
     for (const key in entries) {
         initialized[key] = initValueFromType(entries[key].expects)
     }
@@ -51,10 +62,45 @@ function initFormData() {
     return initialized
 }
 
+function initFormErrors() {
+    const initialized: Record<string, unknown> = {}
+    for (const key in props.schema.entries) {
+        initialized[key] = undefined
+    }
+    return initialized
+}
+
 const formData = ref<FormSchemaData>(initFormData())
+const formErrors = ref<FormSchemaData>(initFormErrors())
+
+function takeFirstValues<
+    T extends Record<string, [string, ...string[]] | undefined>,
+>(obj: T): { [K in keyof T]: string } {
+    const result = {} as { [K in keyof T]: string }
+
+    for (const key in obj) {
+        result[key] = obj[key] ? obj[key][0] : 'Unknown error'
+    }
+
+    return result
+}
 
 function handleSubmit() {
-    logger.log('Form submitted', formData.value)
+    formErrors.value = initFormErrors()
+
+    const result = safeParse(props.schema, formData.value)
+    if (result.success) {
+        emit('submit', formData.value)
+        return
+    }
+
+    const errorObj = flatten<typeof props.schema>(result.issues).nested
+    if (!errorObj) {
+        logger.error('Unknown form errors', result.issues)
+        return
+    }
+
+    formErrors.value = takeFirstValues(errorObj)
 }
 </script>
 
@@ -72,6 +118,7 @@ function handleSubmit() {
                 v-model="formData[fieldName]"
                 :name="fieldName"
                 :schema-entry="fieldSchema"
+                :error-message="formErrors[fieldName]"
             />
             <input
                 v-else
@@ -81,7 +128,7 @@ function handleSubmit() {
 
         <UiButton
             type="submit"
-            label="Authenticate"
+            :label="submitLabel"
         />
     </form>
 </template>
