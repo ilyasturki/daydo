@@ -16,6 +16,7 @@ export default defineNuxtConfig({
         '@pinia/nuxt',
         'reka-ui/nuxt',
         '@vueuse/nuxt',
+        '@vee-validate/nuxt',
         '@nuxt/fonts',
         '@nuxt/icon',
         'nuxt-security',
@@ -53,6 +54,9 @@ export default defineNuxtConfig({
                 'script-src': ["'strict-dynamic'", "'nonce-{{nonce}}'"],
             },
         },
+    },
+    veeValidate: {
+        autoImports: false,
     },
     fonts: {
         experimental: {

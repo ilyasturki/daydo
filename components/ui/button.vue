@@ -4,6 +4,7 @@ import { NuxtLink } from '#components'
 interface Props {
     label?: string
     link?: string | { name: string; query: Record<string, string> }
+    type?: 'button' | 'submit' | 'reset'
     icon?: string
     iconPosition?: 'start' | 'end'
 
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+    type: 'button',
     iconPosition: 'start',
 })
 
@@ -28,7 +30,7 @@ const component = computed(() => {
     return props.link ? NuxtLink : 'button'
 })
 
-const type = computed(() => (props.link ? undefined : 'button'))
+const type = computed(() => (props.link ? undefined : props.type))
 </script>
 
 <template>

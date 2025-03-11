@@ -5,6 +5,9 @@ const UserSchema = {
         v.string('Your email must be a string.'),
         v.nonEmpty('Please enter your email.'),
         v.email('The email address is badly formatted.'),
+        v.metadata({
+            autocomplete: 'email',
+        }),
     ),
 }
 const TokenSchema = {

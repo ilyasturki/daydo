@@ -1,17 +1,18 @@
 <script lang="ts" setup>
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { InputTypeHTMLAttribute } from 'vue'
 
 const model = defineModel<string>({ required: true })
 type InputVariantProps = VariantProps<typeof inputVariants>
-interface Props {
+export interface InputProps {
     placeholder: string
-    type?: InputTypeHTMLAttribute
+    autocomplete?: string
+    required?: boolean
     size?: InputVariantProps['size']
     variant?: InputVariantProps['variant']
 }
-const props = withDefaults(defineProps<Props>(), {
-    type: 'text',
+const props = withDefaults(defineProps<InputProps>(), {
+    autocomplete: 'off',
+    required: false,
 })
 
 const inputVariants = cva(
@@ -48,8 +49,10 @@ defineExpose({
     <input
         ref="input"
         v-model="model"
-        :type="props.type"
-        :placeholder="placeholder"
+        type="text"
+        :placeholder="props.placeholder"
+        :required="props.required"
+        :autocomplete="props.autocomplete"
         :class="
             cn(
                 inputVariants({

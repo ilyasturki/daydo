@@ -3,26 +3,28 @@ import { sessions, users } from '../db/schema'
 import type { H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
 
-export async function signIn(userId: string, event: H3Event) {
-    const expirationDays = 90
-
+export async function signIn(event: H3Event, userId: string) {
+    const sessionDuration = Temporal.Duration.from({ days: 60 })
+    const sessionExpiration =
+        Temporal.Now.zonedDateTimeISO().add(sessionDuration)
     const sessionId = crypto.randomUUID()
-    const expiresAtTemporal = Temporal.Now.zonedDateTimeISO().add({
-        days: expirationDays,
-    })
-    const expiresAt = expiresAtTemporal.epochSeconds
 
-    await database
-        .insert(sessions)
-        .values({ id: sessionId, userId: userId, expiresAt })
-
-    setCookie(event, 'session', sessionId, {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'lax',
-        path: '/',
-        maxAge: 60 * 60 * 24 * expirationDays,
+    await database.insert(sessions).values({
+        id: sessionId,
+        userId: userId,
+        expiresAt: sessionExpiration.epochSeconds,
     })
+
+    await setUserSession(
+        event,
+        {
+            userId,
+        },
+        {
+            generateId: () => sessionId,
+            maxAge: sessionDuration.total('seconds'),
+        },
+    )
 }
 
 export async function getActiveSession(event: H3Event) {

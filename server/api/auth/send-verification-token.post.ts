@@ -8,13 +8,13 @@ export default defineEventHandler(async (event) => {
     const session = await getUserSession(event)
     logger.log('session', session)
 
-    const userData = await readValidatedBody(event, (body) => {
+    const { email } = await readValidatedBody(event, (body) => {
         return parse(EmailObjectSchema, body)
     })
-    const user = await fetchOrCreateUser(userData.email)
+    const user = await fetchOrCreateUser(email)
 
     const { token, expiration } = await generateVerificationToken(user.id)
-    await sendVerificationMail(user.email, token, expiration)
+    await sendVerificationMail(email, token, expiration)
 
     return { message: 'Verification email sent' }
 })

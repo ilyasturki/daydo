@@ -2,7 +2,7 @@ import database from '@/server/db/database'
 import { verificationTokens, users } from '@/server/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { VerificationSchema } from '~/shared/valibot/user-schema'
+import { VerificationSchema } from '@/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { token, email } = await readValidatedBody(event, (body) => {
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
         .where(eq(users.id, user.id))
 
     // Sign in the user after email verification
-    await signIn(user.id, event)
+    await signIn(event, user.id)
 
     return {
         message: 'Email verified successfully! User has been signed in.',
