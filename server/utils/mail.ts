@@ -1,18 +1,17 @@
 import nodemailer from 'nodemailer'
 import { Temporal } from 'temporal-polyfill'
 
-export async function sendVerificationMail(
+export async function sendVerificationTokenByMail(
     email: string,
     verificationToken: string,
     expiration: Temporal.ZonedDateTime,
 ) {
     if (import.meta.dev) {
-        logger.info('Verification token: ', verificationToken)
+        logger.info(`Verification token: ${verificationToken}`)
         return
     }
 
     const config = useRuntimeConfig()
-
     const host = config.smtpHost
     if (!host) {
         throw new Error('SMTP_HOST is not set')
@@ -53,6 +52,8 @@ export async function sendVerificationMail(
         <p>${verificationToken}</p>
         <p>This token will expire in ${durationFormat}.</p>`,
     })
+
+    logger.info(`Verification token sent to ${email}`)
 }
 
 import { shouldPolyfill } from '@formatjs/intl-durationformat/should-polyfill'

@@ -1,26 +1,14 @@
 <script setup lang="ts">
-import { safeParse } from 'valibot'
 import { EmailObjectSchema } from '~/shared/valibot/user-schema'
+import type { InferInput } from 'valibot'
+type AuthData = InferInput<typeof EmailObjectSchema>
 
 const { loggedIn, user, session } = useUserSession()
 
-const email = ref('yassoilyas0@gmail.com')
-const errorEmail = ref<string | undefined>(undefined)
-function clearErrors() {
-    errorEmail.value = undefined
-}
-
-async function sendVerificationToken() {
-    clearErrors()
-    const result = safeParse(EmailObjectSchema, { email: email.value })
-    if (!result.success) {
-        errorEmail.value = result.issues[0].message
-        return
-    }
-
+async function sendVerificationToken(values: AuthData) {
     await $fetch('/api/auth/send-verification-token', {
         method: 'POST',
-        body: { email: email.value },
+        body: values,
     })
 }
 </script>
@@ -31,16 +19,11 @@ async function sendVerificationToken() {
     <p>session '{{ session }}'</p>
 
     <h1>Authentication</h1>
-    <form @submit.prevent="sendVerificationToken">
-        <UiInput
-            v-model="email"
-            type="email"
-            placeholder="Email"
-        />
-        <p>{{ errorEmail }}</p>
-        <UiButton
-            type="submit"
-            label="Authenticate"
-        />
-    </form>
+    <UiForm
+        :schema="EmailObjectSchema"
+        submit-label="Authenticate"
+        @submit="sendVerificationToken"
+    />
+
+    <UiPinInput @complete="console.log" />
 </template>

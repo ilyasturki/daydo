@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     const user = await fetchOrCreateUser(email)
 
     const { token, expiration } = await generateVerificationToken(user.id)
-    await sendVerificationMail(email, token, expiration)
+    await sendVerificationTokenByMail(email, token, expiration)
 
     return { message: 'Verification email sent' }
 })
