@@ -1,5 +1,4 @@
 import * as v from 'valibot'
-import { users } from '~/server/database/schema'
 import { createSelectSchema } from 'drizzle-valibot'
 
 export const UserSchema = createSelectSchema(users)

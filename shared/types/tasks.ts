@@ -1,9 +1,4 @@
 import type { InferInput, InferOutput } from 'valibot'
-import {
-    TaskInsertClientSchema,
-    TaskSelectClientSchema,
-    TaskUpdateSchema,
-} from '~/shared/valibot/task-schema'
 
 // TODO il n'y pas de typage sur certains attribut -> status par exemple
 export type TaskSelect = InferInput<typeof TaskSelectClientSchema>

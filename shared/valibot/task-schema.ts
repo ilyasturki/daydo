@@ -4,8 +4,6 @@ import {
     createUpdateSchema,
 } from 'drizzle-valibot'
 import * as v from 'valibot'
-import { tasks } from '~/server/database/schema'
-import { UUIDSchema, wrapExactOptional } from './utils'
 
 const TaskSchema = {
     id: v.optional(UUIDSchema, () => crypto.randomUUID()),
