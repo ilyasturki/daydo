@@ -1,8 +1,4 @@
-import database from '@/server/db/database'
-import { users } from '@/server/db/schema'
-import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { AuthSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const session = await getUserSession(event)
@@ -20,19 +16,17 @@ export default defineEventHandler(async (event) => {
 })
 
 async function fetchOrCreateUser(email: string) {
-    const fetchedUser = await database
+    const fetchedUser = await useDB()
         .select()
         .from(users)
         .where(eq(users.email, email))
     const user = fetchedUser[0]
 
     // Return the user if it exists
-    // type error because of https://github.com/unjs/db0/issues/96
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (user) return user
 
     // Create a new user if it does not exist
-    const result = await database
+    const result = await useDB()
         .insert(users)
         .values({
             email,

@@ -4,7 +4,7 @@ import {
     createUpdateSchema,
 } from 'drizzle-valibot'
 import * as v from 'valibot'
-import { tasks } from '@/server/db/schema'
+import { tasks } from '~/server/database/schema'
 import { UUIDSchema, wrapExactOptional } from './utils'
 
 const TaskSchema = {
@@ -33,4 +33,12 @@ export const TaskInsertClientSchema = v.omit(TaskInsertServerSchema, ['userId'])
 export const TaskUpdateSchema = createUpdateSchema(
     tasks,
     wrapExactOptional(TaskSchema),
+)
+
+export const TaskBatchUpdateSchema = v.array(
+    v.object({
+        id: v.string(),
+        fields: TaskUpdateSchema,
+    }),
+    'The batch update must be an array of task updates.',
 )

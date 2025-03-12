@@ -1,5 +1,5 @@
 import * as v from 'valibot'
-import { users } from '~/server/db/schema'
+import { users } from '~/server/database/schema'
 import { createSelectSchema } from 'drizzle-valibot'
 
 export const UserSchema = createSelectSchema(users)
@@ -14,7 +14,6 @@ export const AuthSchema = v.object({
         }),
     ),
 })
-export type AuthData = v.InferInput<typeof AuthSchema>
 
 export const SignInSchema = v.object({
     ...AuthSchema.entries,
@@ -27,7 +26,6 @@ export const SignInSchema = v.object({
         v.regex(/[0-9]/, 'Your password must contain a number.'),
     ),
 })
-export type SignInData = v.InferInput<typeof SignInSchema>
 
 export const VerificationSchema = v.object({
     ...v.pick(UserSchema, ['id']).entries,
@@ -38,4 +36,3 @@ export const VerificationSchema = v.object({
         v.length(6, 'The token must be 6 digits long.'),
     ),
 })
-export type VerificationData = v.InferInput<typeof VerificationSchema>

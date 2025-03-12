@@ -1,5 +1,4 @@
 import type { EventStream } from 'h3'
-import type { SSETasks } from '../types/sse'
 
 type SSEClient = { userId: string; stream: EventStream }
 const sseClients: Map<string, SSEClient> = new Map()

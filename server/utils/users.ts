@@ -1,7 +1,4 @@
-import database from '@/server/db/database'
-import { sessions, users } from '../db/schema'
 import type { H3Event } from 'h3'
-import { eq } from 'drizzle-orm'
 
 export async function signIn(event: H3Event, userId: string) {
     const sessionDuration = Temporal.Duration.from({ days: 60 })
@@ -9,7 +6,7 @@ export async function signIn(event: H3Event, userId: string) {
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
     const sessionId = crypto.randomUUID()
 
-    await database.insert(sessions).values({
+    await useDB().insert(sessions).values({
         id: sessionId,
         userId: userId,
         expiresAt: sessionExpiration.epochSeconds,
@@ -34,7 +31,7 @@ export async function getActiveSession(event: H3Event) {
         return undefined
     }
 
-    const sessionRecord = await database
+    const sessionRecord = await useDB()
         .select()
         .from(sessions)
         .where(eq(sessions.id, sessionId))
@@ -45,7 +42,7 @@ export async function getActiveSession(event: H3Event) {
     }
 
     if (sessionRecord.expiresAt < Temporal.Now.instant().epochSeconds) {
-        await database.delete(sessions).where(eq(sessions.id, sessionId))
+        await useDB().delete(sessions).where(eq(sessions.id, sessionId))
         return undefined
     }
 
@@ -60,7 +57,7 @@ export async function getCurrentUser(event: H3Event) {
             statusMessage: 'Unauthorized. User not authenticated',
         })
     }
-    const userRecord = await database
+    const userRecord = await useDB()
         .select()
         .from(users)
         .where(eq(users.id, session.userId))

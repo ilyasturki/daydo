@@ -1,6 +1,5 @@
-import database from '@/server/db/database'
 import { randomInt } from 'crypto'
-import { verificationTokens } from '@/server/db/schema'
+import { verificationTokens } from '~/server/database/schema'
 
 function generateOTP() {
     return randomInt(100000, 999999).toString()
@@ -16,7 +15,7 @@ export async function generateVerificationToken(userId: string) {
         .toZonedDateTimeISO('UTC')
 
     // Store token in the database
-    await database.insert(verificationTokens).values({
+    await useDB().insert(verificationTokens).values({
         userId,
         token,
         expiresAt: expiration.epochSeconds,

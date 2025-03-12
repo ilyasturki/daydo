@@ -6,4 +6,4 @@ import sqlite from 'db0/connectors/better-sqlite3'
 const db = createDatabase(sqlite({}))
 
 // Create the drizzle instance based on the db0 connection.
-export default drizzle(db)
+export const useDB = () => drizzle(db)

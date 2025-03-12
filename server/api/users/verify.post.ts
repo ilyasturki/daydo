@@ -1,8 +1,4 @@
-import database from '@/server/db/database'
-import { verificationTokens, users } from '@/server/db/schema'
-import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { VerificationSchema } from '@/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { token, id } = await readValidatedBody(event, (body) => {
@@ -12,7 +8,7 @@ export default defineEventHandler(async (event) => {
     await requireTokenVerification(token, id)
 
     // Mark the user as verified
-    const fetchedUser = await database
+    const fetchedUser = await useDB()
         .update(users)
         .set({ isEmailVerified: true })
         .where(eq(users.id, id))
@@ -35,7 +31,7 @@ export default defineEventHandler(async (event) => {
 
 async function requireTokenVerification(token: string, userId: string) {
     // Find token in the database
-    const fetchedToken = await database
+    const fetchedToken = await useDB()
         .select()
         .from(verificationTokens)
         .where(
@@ -45,7 +41,6 @@ async function requireTokenVerification(token: string, userId: string) {
             ),
         )
     const tokenData = fetchedToken[0]
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!tokenData) {
         throw createError({
             statusCode: 400,
@@ -54,7 +49,7 @@ async function requireTokenVerification(token: string, userId: string) {
     }
 
     // Delete the verification token
-    await database
+    await useDB()
         .delete(verificationTokens)
         .where(eq(verificationTokens.id, tokenData.id))
 

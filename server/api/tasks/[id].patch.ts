@@ -1,9 +1,4 @@
-import database from '@/server/db/database'
-import { tasks } from '@/server/db/schema'
-import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { TaskUpdateSchema } from '~/shared/valibot/task-schema'
-import { IDParamSchema, QuerySchema } from '~/shared/valibot/utils'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -18,7 +13,7 @@ export default defineEventHandler(async (event) => {
         parse(TaskUpdateSchema, body),
     )
 
-    const { success } = await database
+    const { success } = await useDB()
         .update(tasks)
         .set(fields)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))

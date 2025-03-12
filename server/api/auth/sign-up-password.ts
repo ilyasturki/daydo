@@ -1,15 +1,11 @@
-import database from '@/server/db/database'
-import { users } from '@/server/db/schema'
-import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { SignInSchema } from '@/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { email, password } = await readValidatedBody(event, (body) => {
         return parse(SignInSchema, body)
     })
 
-    const fetchedUser = await database
+    const fetchedUser = await useDB()
         .select()
         .from(users)
         .where(eq(users.email, email))
@@ -34,7 +30,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const hashedPassword = await hashPassword(password)
-    const { success } = await database
+    const { success } = await useDB()
         .update(users)
         .set({ hashedPassword })
         .where(eq(users.id, user.id))

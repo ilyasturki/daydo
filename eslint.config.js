@@ -31,7 +31,7 @@ export default [
             'no-undef': 'off',
         },
     },
-    ...tseslint.configs.strictTypeChecked,
+    ...tseslint.configs.strict,
     {
         // Enable type checking rules
         name: 'typescript-eslint-parser',

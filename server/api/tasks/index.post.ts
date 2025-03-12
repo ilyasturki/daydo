@@ -1,8 +1,4 @@
-import database from '@/server/db/database'
-import { tasks } from '@/server/db/schema'
 import { parse } from 'valibot'
-import { TaskInsertServerSchema } from '~/shared/valibot/task-schema'
-import { QuerySchema } from '~/shared/valibot/utils'
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -16,7 +12,7 @@ export default defineEventHandler(async (event) => {
         return parse(TaskInsertServerSchema, bodyObj)
     })
 
-    const { success } = await database.insert(tasks).values(task)
+    const { success } = await useDB().insert(tasks).values(task)
     if (!success) {
         throw createError({
             statusCode: 500,

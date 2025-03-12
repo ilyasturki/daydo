@@ -1,17 +1,4 @@
-import database from '@/server/db/database'
-import { tasks } from '@/server/db/schema'
-import { and, eq } from 'drizzle-orm'
-import { TaskUpdateSchema } from '~/shared/valibot/task-schema'
-import { QuerySchema } from '~/shared/valibot/utils'
 import * as v from 'valibot'
-
-const TaskBatchUpdateSchema = v.array(
-    v.object({
-        id: v.string(),
-        fields: TaskUpdateSchema,
-    }),
-    'The batch update must be an array of task updates.',
-)
 
 export default defineEventHandler(async (event) => {
     const user = await getCurrentUser(event)
@@ -24,7 +11,7 @@ export default defineEventHandler(async (event) => {
     )
 
     for (const updateData of batchUpdateData) {
-        const result = await database
+        const result = await useDB()
             .update(tasks)
             .set(updateData.fields)
             .where(and(eq(tasks.userId, user.id), eq(tasks.id, updateData.id)))
