@@ -1,22 +1,24 @@
-<script setup lang="ts">
+<script
+    setup
+    lang="ts"
+    generic="
+        Schema extends SchemaWithPipe<
+            readonly [GenericSchema, ...GenericPipeItem[]]
+        >
+    "
+>
 import type {
-    BaseSchema,
-    BaseIssue,
     SchemaWithPipe,
     MetadataAction,
-    PipeItem,
+    GenericSchema,
+    GenericPipeItem,
 } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
 
 const model = defineModel<string>({ required: true })
 const props = defineProps<{
     name: string
-    schemaEntry: SchemaWithPipe<
-        [
-            BaseSchema<unknown, unknown, BaseIssue<unknown>>,
-            ...PipeItem<unknown, unknown, BaseIssue<unknown>>[],
-        ]
-    >
+    schemaEntry: Schema
     errorMessage?: string
 }>()
 

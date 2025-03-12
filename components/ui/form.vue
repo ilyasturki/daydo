@@ -4,17 +4,11 @@
     generic="
         Schema extends ObjectSchema<
             {
-                [key: string]: SchemaWithPipe<
-                    [
-                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                        BaseSchema<any, unknown, BaseIssue<unknown>>,
-                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                        ...PipeItem<any, unknown, BaseIssue<unknown>>[],
-                    ]
+                readonly [key: string]: SchemaWithPipe<
+                    readonly [GenericSchema, ...GenericPipeItem[]]
                 >
             },
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            any
+            undefined
         >
     "
 >
@@ -23,9 +17,8 @@ import type {
     InferInput,
     ObjectSchema,
     SchemaWithPipe,
-    BaseSchema,
-    BaseIssue,
-    PipeItem,
+    GenericSchema,
+    GenericPipeItem,
 } from 'valibot'
 
 type FormSchemaData = InferInput<Schema>
