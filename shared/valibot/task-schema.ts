@@ -1,3 +1,4 @@
+import { tasks } from '@/server/database/schema'
 import {
     createInsertSchema,
     createSelectSchema,
