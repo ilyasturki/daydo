@@ -5,49 +5,33 @@ import { parse } from 'valibot'
 import { VerificationSchema } from '@/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { token, email } = await readValidatedBody(event, (body) => {
+    const { token, id } = await readValidatedBody(event, (body) => {
         return parse(VerificationSchema, body)
     })
 
-    const user = await getUser(email)
-    await requireTokenVerification(token, user.id)
+    await requireTokenVerification(token, id)
 
     // Mark the user as verified
-    await database
+    const fetchedUser = await database
         .update(users)
         .set({ isEmailVerified: true })
-        .where(eq(users.id, user.id))
+        .where(eq(users.id, id))
+        .returning()
+    const user = fetchedUser.length > 0 ? fetchedUser[0] : undefined
+    if (!user) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'User does not exist',
+        })
+    }
 
     // Sign in the user after email verification
     await signIn(event, user.id)
 
     return {
-        message: 'Email verified successfully! User has been signed in.',
+        hasPassword: !!user.hashedPassword,
     }
 })
-
-async function getUser(email: string) {
-    const fetchedUser = await database
-        .select()
-        .from(users)
-        .where(eq(users.email, email))
-    const user = fetchedUser[0]
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (!user) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: `User with email ${email} not found`,
-        })
-    }
-    if (user.isEmailVerified) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Email already verified',
-        })
-    }
-
-    return user
-}
 
 async function requireTokenVerification(token: string, userId: string) {
     // Find token in the database

@@ -2,21 +2,21 @@ import database from '@/server/db/database'
 import { users } from '@/server/db/schema'
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { EmailObjectSchema } from '~/shared/valibot/user-schema'
+import { AuthSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const session = await getUserSession(event)
     logger.log('session', session)
 
     const { email } = await readValidatedBody(event, (body) => {
-        return parse(EmailObjectSchema, body)
+        return parse(AuthSchema, body)
     })
     const user = await fetchOrCreateUser(email)
 
     const { token, expiration } = await generateVerificationToken(user.id)
     await sendVerificationTokenByMail(email, token, expiration)
 
-    return { message: 'Verification email sent' }
+    return { userId: user.id }
 })
 
 async function fetchOrCreateUser(email: string) {

@@ -23,7 +23,7 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
     ],
     imports: {
-        dirs: ['types', 'shared/utils'],
+        dirs: ['types', 'shared/types', 'shared/utils'],
         presets: [temporalImportPreset],
     },
     runtimeConfig: {
@@ -40,7 +40,7 @@ export default defineNuxtConfig({
             database: true,
         },
         imports: {
-            dirs: ['shared/utils'],
+            dirs: ['shared/types', 'shared/utils'],
             presets: [temporalImportPreset],
         },
     },
