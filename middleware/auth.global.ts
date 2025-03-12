@@ -1,4 +1,4 @@
-export default defineNuxtRouteMiddleware(async (to) => {
+export default defineNuxtRouteMiddleware(async (/* to */) => {
     // const isAuth = await isAuthenticated()
     // const authPages = ['/auth', '/verify-email']
     // // If the user is not logged in and trying to access a protected page, redirect to login
