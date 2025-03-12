@@ -5,10 +5,9 @@ import { parse } from 'valibot'
 import { AuthSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { email } = await getValidatedRouterParams(event, (params) => {
-        logger.debug('params', params)
-        return parse(AuthSchema, params)
-    })
+    const { email } = await getValidatedRouterParams(event, (params) =>
+        parse(AuthSchema, params),
+    )
 
     const fetchedUser = await database
         .select()

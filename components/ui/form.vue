@@ -28,10 +28,14 @@ import type {
     PipeItem,
 } from 'valibot'
 
+type FormSchemaData = InferInput<Schema>
+
 const props = defineProps<{
     schema: Schema
     submitLabel: string
+    defaultValues?: Partial<FormSchemaData>
 }>()
+
 const emit = defineEmits<{
     submit: [values: FormSchemaData]
 }>()
@@ -50,12 +54,15 @@ function initValueFromType(expects: string) {
     }
 }
 
-type FormSchemaData = InferInput<Schema>
-
 function initFormData() {
     const entries = props.schema.entries
     const initialized: Record<string, unknown> = {}
     for (const key in entries) {
+        const defaultValue = props.defaultValues?.[key]
+        if (defaultValue !== undefined) {
+            initialized[key] = defaultValue
+            continue
+        }
         initialized[key] = initValueFromType(entries[key].expects)
     }
 

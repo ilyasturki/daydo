@@ -1,0 +1,35 @@
+<script lang="ts" setup>
+import { AuthSchema } from '~/shared/valibot/user-schema'
+
+const emit = defineEmits<{
+    submit: [state: AuthState, userId: string]
+}>()
+
+async function handleEmailSubmit(values: AuthData) {
+    // https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
+    const { user } = await $fetch(`/api/users/${<' '>values.email}`)
+
+    if (user && user.isEmailVerified) {
+        emit('submit', AuthState.SignIn, user.id)
+        return
+    }
+
+    const result = await $fetch('/api/auth/send-verification-token', {
+        method: 'POST',
+        body: values,
+    })
+    emit('submit', AuthState.Verification, result.userId)
+}
+</script>
+
+<template>
+    <div>
+        <h1>Authentication</h1>
+        <UiForm
+            :schema="AuthSchema"
+            submit-label="Authenticate"
+            :default-values="{ email: 'yassoilyas0@gmail.com' }"
+            @submit="handleEmailSubmit"
+        />
+    </div>
+</template>

@@ -1,34 +1,14 @@
 <script setup lang="ts">
-import { AuthSchema, SignInSchema } from '~/shared/valibot/user-schema'
+import { SignInSchema } from '~/shared/valibot/user-schema'
 
 const { loggedIn, user, session } = useUserSession()
-
-enum AuthState {
-    Email,
-    Verification,
-    SignIn,
-    CreatePassword,
-}
 
 const state = ref<AuthState>(AuthState.Email)
 const userId = ref<string | undefined>(undefined)
 
-async function handleEmailSubmit(values: AuthData) {
-    // https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
-    const { user } = await $fetch(`/api/users/${<' '>values.email}`)
-
-    if (user && user.isEmailVerified) {
-        userId.value = user.id
-        state.value = AuthState.SignIn
-        return
-    }
-
-    state.value = AuthState.Verification
-    const result = await $fetch('/api/auth/send-verification-token', {
-        method: 'POST',
-        body: values,
-    })
-    userId.value = result.userId
+function handleEmailForm(newState: AuthState, id: string) {
+    state.value = newState
+    userId.value = id
 }
 async function handleTokenSubmit(token: number) {
     if (!userId.value) {
@@ -41,6 +21,9 @@ async function handleTokenSubmit(token: number) {
     const { hasPassword } = await $fetch(`/api/users/verify`, {
         method: 'POST',
         body: { token, id: userId.value },
+        onResponseError({ response }) {
+            logger.error('Unknown error', response)
+        },
     })
     state.value = hasPassword ? AuthState.SignIn : AuthState.CreatePassword
 }
@@ -65,14 +48,9 @@ async function handleCreatePasswordSubmit(values: SignInData) {
     <p>user '{{ user }}'</p>
     <p>session '{{ session }}'</p>
 
-    <div v-if="state === AuthState.Email">
-        <h1>Authentication</h1>
-        <UiForm
-            :schema="AuthSchema"
-            submit-label="Authenticate"
-            @submit="handleEmailSubmit"
-        />
-    </div>
+    <template v-if="state === AuthState.Email">
+        <EmailForm @submit="handleEmailForm" />
+    </template>
     <div v-else-if="state === AuthState.Verification">
         <UiPinInput @complete="handleTokenSubmit" />
     </div>
