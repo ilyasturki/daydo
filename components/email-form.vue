@@ -5,7 +5,7 @@ const emit = defineEmits<{
     submit: [state: AuthState, userId: string]
 }>()
 
-async function handleEmailSubmit(values: AuthData) {
+async function handleSubmit(values: AuthData) {
     // https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
     const { user } = await $fetch(`/api/users/${<' '>values.email}`)
 
@@ -29,7 +29,7 @@ async function handleEmailSubmit(values: AuthData) {
             :schema="AuthSchema"
             submit-label="Authenticate"
             :default-values="{ email: 'yassoilyas0@gmail.com' }"
-            @submit="handleEmailSubmit"
+            @submit="handleSubmit"
         />
     </div>
 </template>
