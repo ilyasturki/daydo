@@ -44,6 +44,10 @@ const hasRequiredItem = computed(() => {
     )
 })
 
+const isReadonly = computed(() =>
+    pipe.value?.some((item: any) => item.type === 'readonly'),
+)
+
 const metadataPipe = computed(() =>
     pipe.value?.find((item: any) => item.kind === 'metadata'),
 )
@@ -64,7 +68,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
 
 <template>
     <div>
-        hasRequiredItem: {{ hasRequiredItem }}
+        isReadonly: {{ isReadonly }}
         <Label :for="id">{{ capitalName }}</Label>
         <UiInputText
             :id="id"
@@ -74,6 +78,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             :placeholder="capitalName"
             :autocomplete="autocomplete"
             :required="hasRequiredItem"
+            :readonly="isReadonly"
             :aria-invalid="isInvalid"
             :aria-describedby="ariaDescribedBy"
         />

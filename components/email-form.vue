@@ -30,8 +30,9 @@ async function handleSubmit(values: AuthData) {
         <UiForm
             :schema="AuthSchema"
             submit-label="Authenticate"
-            :default-values="{ email: 'yassoilyas0@gmail.com' }"
+            :fake-password-input="true"
             @submit="handleSubmit"
         />
+        <!-- :default-values="{ email: 'yassoilyas0@gmail.com' }" -->
     </div>
 </template>
