@@ -1,10 +1,15 @@
 <script setup lang="ts">
 const emit = defineEmits<{
     complete: [value: number]
+    update: [value: number]
 }>()
 function handleComplete(values: string[]) {
     const value = parseInt(values.join(''), 10)
     emit('complete', value)
+}
+function handleUpdate(values: string[]) {
+    const value = parseInt(values.join(''), 10)
+    emit('update', value)
 }
 </script>
 
@@ -12,8 +17,9 @@ function handleComplete(values: string[]) {
     <PinInputRoot
         type="number"
         placeholder="○"
-        class="m-5 flex items-center"
+        class="flex items-center"
         @complete="handleComplete"
+        @update:model-value="handleUpdate"
     >
         <PinInputInput
             v-for="(id, index) in 6"

@@ -7,11 +7,17 @@ const emit = defineEmits<{
     submit: [state: AuthState]
 }>()
 
+const errorMessage = ref<string | undefined>(undefined)
+function resetError() {
+    errorMessage.value = undefined
+}
+
 async function handleSubmit(token: number) {
+    resetError()
+
     if (props.userId === undefined) {
-        logger.error(
-            'Cannot verify email. Issue with sending verification token',
-        )
+        errorMessage.value =
+            'Cannot verify email. Issue with sending verification token'
         return
     }
 
@@ -19,9 +25,11 @@ async function handleSubmit(token: number) {
         method: 'POST',
         body: { token, id: props.userId },
         onResponseError({ response }) {
-            logger.error('Unknown error', response)
+            errorMessage.value =
+                response._data.message || 'An unknown error occurred.'
         },
     })
+
     const state = hasPassword ? AuthState.SignIn : AuthState.CreatePassword
     emit('submit', state)
 }
@@ -30,6 +38,16 @@ async function handleSubmit(token: number) {
 <template>
     <div>
         <h1>Authentication</h1>
-        <UiPinInput @complete="handleSubmit" />
+        <UiPinInput
+            @update="resetError"
+            @complete="handleSubmit"
+        />
+        <UiText
+            v-if="errorMessage"
+            variant="caption"
+            class="text-red-500"
+        >
+            {{ errorMessage }}
+        </UiText>
     </div>
 </template>
