@@ -68,7 +68,6 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
 
 <template>
     <div>
-        isReadonly: {{ isReadonly }}
         <Label :for="id">{{ capitalName }}</Label>
         <UiInputText
             :id="id"

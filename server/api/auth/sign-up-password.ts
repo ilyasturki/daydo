@@ -1,14 +1,14 @@
 import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
-    const { email, password } = await readValidatedBody(event, (body) => {
-        return parse(SignInSchema, body)
+    const { id, password } = await readValidatedBody(event, (body) => {
+        return parse(SignUpSchemaServer, body)
     })
 
     const fetchedUser = await useDB()
         .select()
         .from(users)
-        .where(eq(users.email, email))
+        .where(eq(users.id, id))
     const user = fetchedUser.length > 0 ? fetchedUser[0] : undefined
     if (!user) {
         throw createError({

@@ -16,8 +16,7 @@ export const AuthSchema = v.object({
     ),
 })
 
-export const SignInSchema = v.object({
-    email: v.pipe(AuthSchema.entries.email, v.readonly()),
+export const SignInSchemaClient = v.object({
     password: v.pipe(
         v.string('Your password must be a string.'),
         v.minLength(8, 'Your password is too short.'),
@@ -31,6 +30,26 @@ export const SignInSchema = v.object({
         }),
     ),
 })
+export const SignInSchemaServer = v.object(
+    v.entriesFromObjects([SignInSchemaClient, v.object({ id: UUIDSchema })]),
+)
+export const SignUpSchemaClient = v.object({
+    password: v.pipe(
+        v.string('Your password must be a string.'),
+        v.minLength(8, 'Your password is too short.'),
+        v.maxLength(50, 'Your password is too long.'),
+        v.regex(/[a-z]/, 'Your password must contain a lowercase letter.'),
+        v.regex(/[A-Z]/, 'Your password must contain an uppercase letter.'),
+        v.regex(/[0-9]/, 'Your password must contain a number.'),
+        v.metadata({
+            type: 'password',
+            autocomplete: 'new-password',
+        }),
+    ),
+})
+export const SignUpSchemaServer = v.object(
+    v.entriesFromObjects([SignUpSchemaClient, v.object({ id: UUIDSchema })]),
+)
 
 export const VerificationSchema = v.object({
     ...v.pick(UserSchema, ['id']).entries,

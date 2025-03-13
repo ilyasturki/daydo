@@ -9,10 +9,8 @@ async function handleSubmit(values: AuthData) {
     // https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
     const { user } = await $fetch(`/api/users/${<' '>values.email}`)
 
-    if (user && user.isEmailVerified) {
-        const state =
-            !!user.hashedPassword ? AuthState.SignIn : AuthState.CreatePassword
-        emit('submit', state, user.id)
+    if (user && user.isEmailVerified && !!user.hashedPassword) {
+        emit('submit', AuthState.SignIn, user.id)
         return
     }
 
@@ -31,8 +29,8 @@ async function handleSubmit(values: AuthData) {
             :schema="AuthSchema"
             submit-label="Authenticate"
             :fake-password-input="true"
+            :initial-values="{ email: 'yassoilyas0@gmail.com' }"
             @submit="handleSubmit"
         />
-        <!-- :default-values="{ email: 'yassoilyas0@gmail.com' }" -->
     </div>
 </template>

@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+    middleware: 'auth',
+})
+
 const { language } = useNavigatorLanguage()
 const currentDate = ref(Temporal.Now.plainDateISO())
 const fullFormatedDate = computed(() => {

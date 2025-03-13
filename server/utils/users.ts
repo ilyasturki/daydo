@@ -1,27 +1,39 @@
 import type { H3Event } from 'h3'
 
 export async function signIn(event: H3Event, userId: string) {
+    logger.debug('Signing in user', userId)
     const sessionDuration = Temporal.Duration.from({ days: 60 })
     const sessionExpiration =
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
     const sessionId = crypto.randomUUID()
 
-    await useDB().insert(sessions).values({
+    const { success } = await useDB().insert(sessions).values({
         id: sessionId,
         userId: userId,
         expiresAt: sessionExpiration.epochSeconds,
     })
+    if (!success) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to create session',
+        })
+    }
 
     await setUserSession(
         event,
         {
-            userId,
+            user: {
+                id: userId,
+            },
         },
         {
             generateId: () => sessionId,
             maxAge: sessionDuration.total('seconds'),
         },
     )
+
+    const session = await getUserSession(event)
+    logger.debug('session', session)
 }
 
 export async function getActiveSession(event: H3Event) {

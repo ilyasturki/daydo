@@ -12,7 +12,9 @@ const props = withDefaults(
     defineProps<{
         schema: Schema
         submitLabel: string
-        defaultValues?: Partial<FormSchemaData>
+        globalError?: string
+        errors?: Record<string, string>
+        initialValues?: Partial<FormSchemaData>
         fakePasswordInput?: boolean
     }>(),
     {
@@ -43,7 +45,7 @@ function initFormData() {
     const entries = props.schema.entries
     const initialized: Record<string, unknown> = {}
     for (const key in entries) {
-        const defaultValue = props.defaultValues?.[key]
+        const defaultValue = props.initialValues?.[key]
         if (defaultValue !== undefined) {
             initialized[key] = defaultValue
             continue
@@ -94,6 +96,10 @@ function handleSubmit() {
 
     formErrors.value = takeFirstValues(errorObj)
 }
+
+function serverError(field: string) {
+    return props.errors?.[field] || ''
+}
 </script>
 
 <template>
@@ -110,7 +116,7 @@ function handleSubmit() {
                 v-model="formData[fieldName]"
                 :name="fieldName"
                 :schema-entry="fieldSchema"
-                :error-message="formErrors[fieldName]"
+                :error-message="formErrors[fieldName] || serverError(fieldName)"
             />
             <input
                 v-else
@@ -124,6 +130,14 @@ function handleSubmit() {
             type="password"
             autocomplete="current-password"
         />
+
+        <UiText
+            v-if="props.globalError"
+            variant="caption"
+            class="text-red-500"
+        >
+            {{ props.globalError }}
+        </UiText>
 
         <UiButton
             type="submit"
