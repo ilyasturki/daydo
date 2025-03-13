@@ -1,25 +1,10 @@
 <script
     setup
     lang="ts"
-    generic="
-        Schema extends ObjectSchema<
-            {
-                readonly [key: string]: SchemaWithPipe<
-                    readonly [GenericSchema, ...GenericPipeItem[]]
-                >
-            },
-            undefined
-        >
-    "
+    generic="Schema extends ObjectSchema<ObjectEntries, undefined>"
 >
 import { flatten, safeParse } from 'valibot'
-import type {
-    InferInput,
-    ObjectSchema,
-    SchemaWithPipe,
-    GenericSchema,
-    GenericPipeItem,
-} from 'valibot'
+import type { InferInput, ObjectSchema, ObjectEntries } from 'valibot'
 
 type FormSchemaData = InferInput<Schema>
 

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 const emit = defineEmits<{
-    complete: [value: number]
-    update: [value: number]
+    complete: [value: string]
+    update: [value: string]
 }>()
 function handleComplete(values: string[]) {
-    const value = parseInt(values.join(''), 10)
+    const value = values.join('')
     emit('complete', value)
 }
 function handleUpdate(values: string[]) {
-    const value = parseInt(values.join(''), 10)
+    const value = values.join('')
     emit('update', value)
 }
 </script>

@@ -18,7 +18,7 @@ async function handleSubmit(values: SignInData) {
         <h1>Create Password</h1>
         <UiForm
             :schema="SignInSchema"
-            submit-label="Create Password"
+            submit-label="Sign Up"
             @submit="handleSubmit"
         />
     </div>

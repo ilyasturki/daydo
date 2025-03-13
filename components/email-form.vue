@@ -10,7 +10,9 @@ async function handleSubmit(values: AuthData) {
     const { user } = await $fetch(`/api/users/${<' '>values.email}`)
 
     if (user && user.isEmailVerified) {
-        emit('submit', AuthState.SignIn, user.id)
+        const state =
+            !!user.hashedPassword ? AuthState.SignIn : AuthState.CreatePassword
+        emit('submit', state, user.id)
         return
     }
 

@@ -1,18 +1,10 @@
+<!-- eslint-disable @typescript-eslint/no-explicit-any -->
 <script
     setup
     lang="ts"
-    generic="
-        Schema extends SchemaWithPipe<
-            readonly [GenericSchema, ...GenericPipeItem[]]
-        >
-    "
+    generic="Schema extends BaseSchema<unknown, unknown, BaseIssue<unknown>>"
 >
-import type {
-    SchemaWithPipe,
-    MetadataAction,
-    GenericSchema,
-    GenericPipeItem,
-} from 'valibot'
+import type { BaseSchema, BaseIssue } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
 
 const model = defineModel<string>({ required: true })
@@ -22,25 +14,44 @@ const props = defineProps<{
     errorMessage?: string
 }>()
 
+logger.debug('schemaEntry', props.schemaEntry)
+
 const capitalName = useChangeCase(props.name, 'capitalCase')
 
-const isRequired = computed(() =>
-    props.schemaEntry.pipe.some((item) => item.type === 'non_empty'),
+const pipe = computed(() => {
+    const entry = props.schemaEntry as any
+    if (entry.pipe !== undefined) {
+        return entry.pipe
+    }
+    return undefined
+})
+
+function isItemRequired(item: any) {
+    return (
+        item.type === 'non_empty'
+        || (item.type === 'min_length' && item.requirement > 0)
+    )
+}
+
+const hasRequiredItem = computed(() => {
+    return (
+        pipe.value?.some((item: any) => {
+            const itemRequired = isItemRequired(item)
+            const nestedRequired = item.pipe?.some(isItemRequired) ?? false
+
+            return itemRequired || nestedRequired
+        }) ?? false
+    )
+})
+
+const metadataPipe = computed(() =>
+    pipe.value?.find((item: any) => item.kind === 'metadata'),
 )
-const type = computed(
-    () =>
-        props.schemaEntry.pipe.find(
-            (item) => item.type === 'email' || item.type === 'number',
-        )?.type,
+
+const type = computed(() => metadataPipe.value?.metadata?.type || 'text')
+const autocomplete = computed(
+    () => metadataPipe.value?.metadata?.autocomplete || 'off',
 )
-const metadataPipe = computed(
-    () =>
-        props.schemaEntry.pipe.find(
-            (item) => item.kind === 'metadata',
-            // Obliger de mettre as, car BaseMetadata ne contient pas de propriété metadata
-        ) as MetadataAction<string, Record<string, string | undefined>>,
-)
-const autocomplete = computed(() => metadataPipe.value.metadata.autocomplete)
 
 // ERROR HANDLING
 const uniqueId = useId()
@@ -53,6 +64,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
 
 <template>
     <div>
+        hasRequiredItem: {{ hasRequiredItem }}
         <Label :for="id">{{ capitalName }}</Label>
         <UiInputText
             :id="id"
@@ -61,7 +73,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             :type="type"
             :placeholder="capitalName"
             :autocomplete="autocomplete"
-            :required="isRequired"
+            :required="hasRequiredItem"
             :aria-invalid="isInvalid"
             :aria-describedby="ariaDescribedBy"
         />

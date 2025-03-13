@@ -12,7 +12,7 @@ function resetError() {
     errorMessage.value = undefined
 }
 
-async function handleSubmit(token: number) {
+async function handleSubmit(token: string) {
     resetError()
 
     if (props.userId === undefined) {
@@ -21,14 +21,20 @@ async function handleSubmit(token: number) {
         return
     }
 
-    const { hasPassword } = await $fetch(`/api/users/verify`, {
-        method: 'POST',
-        body: { token, id: props.userId },
-        onResponseError({ response }) {
-            errorMessage.value =
-                response._data.message || 'An unknown error occurred.'
-        },
-    })
+    let hasPassword = undefined
+    try {
+        const result = await $fetch(`/api/users/verify`, {
+            method: 'POST',
+            body: { token, id: props.userId },
+            onResponseError({ response }) {
+                errorMessage.value =
+                    response._data.message || 'An unknown error occurred.'
+            },
+        })
+        hasPassword = result.hasPassword
+    } catch {
+        return
+    }
 
     const state = hasPassword ? AuthState.SignIn : AuthState.CreatePassword
     emit('submit', state)
