@@ -20,7 +20,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     function handleApiError(responseData: any) {
-        logger.debug('responseData', responseData)
+        // logger.debug('responseData', responseData)
 
         if (responseData.issues === undefined) {
             globalError.value = responseData.message
@@ -28,7 +28,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
         }
 
         const flatErrors = flatten(responseData.issues)
-        logger.debug('flatErrors', flatErrors.nested)
+        // logger.debug('flatErrors', flatErrors.nested)
 
         const errorMessage = responseData.message
 
@@ -39,12 +39,12 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
         objectError.value = simplifyErrors(flatErrors.nested)
 
-        logger.debug('objectError.value', objectError.value)
+        // logger.debug('objectError.value', objectError.value)
         const isSameError = Object.values(objectError.value).some(
             (value) => value === errorMessage,
         )
 
-        logger.debug('isSameError', isSameError)
+        // logger.debug('isSameError', isSameError)
         if (isSameError) {
             globalError.value = errorMessage
         }

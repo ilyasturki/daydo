@@ -4,10 +4,10 @@ const emit = defineEmits<{
 }>()
 
 const { globalError, objectError, handleSubmit, handleApiError } =
-    useForm<SignInData>(onSubmit)
+    useForm<SignUpData>(onSubmit)
 const { user } = useUserSession()
 
-async function onSubmit(values: SignInData) {
+async function onSubmit(values: SignUpData) {
     if (user.value === null) {
         globalError.value = 'User not logged in'
         return
