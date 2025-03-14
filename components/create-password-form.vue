@@ -39,9 +39,11 @@ async function onSubmit(values: SignUpData) {
         <h1>Create Password</h1>
         <UiForm
             :schema="SignUpSchemaClient"
-            submit-label="Sign Up"
+            submit-label="Create Password"
             :errors="errors"
             @submit="handleSubmit"
         />
+
+        <UiButton link="/">Skip Creating Password</UiButton>
     </div>
 </template>

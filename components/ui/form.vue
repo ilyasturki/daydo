@@ -8,19 +8,12 @@ import type { InferInput, ObjectSchema, ObjectEntries } from 'valibot'
 
 type FormSchemaData = InferInput<Schema>
 
-const props = withDefaults(
-    defineProps<{
-        schema: Schema
-        submitLabel: string
-        errors?: FormErrors
-        initialValues?: Partial<FormSchemaData>
-        fakePasswordInput?: boolean
-    }>(),
-    {
-        // For single email autocompletion to work
-        fakePasswordInput: false,
-    },
-)
+const props = defineProps<{
+    schema: Schema
+    submitLabel: string
+    errors?: FormErrors
+    initialValues?: Partial<FormSchemaData>
+}>()
 
 const emit = defineEmits<{
     submit: [values: FormSchemaData]
@@ -122,13 +115,6 @@ function serverError(field: string) {
                 v-model="formData[fieldName]"
             />
         </template>
-
-        <input
-            v-if="props.fakePasswordInput"
-            v-show="false"
-            type="password"
-            autocomplete="current-password"
-        />
 
         <UiText
             v-if="props.errors?.global"

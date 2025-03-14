@@ -54,6 +54,7 @@ const type = computed(() => (props.link ? undefined : props.type))
             :name="props.icon"
         />
         {{ props.label }}
+        <slot />
         <Icon
             v-if="props.icon && props.iconPosition === 'end'"
             :name="props.icon"

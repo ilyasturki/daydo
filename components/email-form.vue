@@ -36,7 +36,6 @@ async function onSubmit(values: AuthData) {
             :schema="AuthSchema"
             submit-label="Authenticate"
             :errors="errors"
-            :fake-password-input="true"
             :initial-values="{ email: 'yassoilyas0@gmail.com' }"
             @submit="handleSubmit"
         />

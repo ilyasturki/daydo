@@ -7,45 +7,42 @@ const emit = defineEmits<{
     submit: [state: AuthState]
 }>()
 
-const errorMessage = ref<string | undefined>(undefined)
-function resetError() {
-    errorMessage.value = undefined
-}
+const { errors, handleSubmit, handleApiError, resetErrors } =
+    useForm<string>(onSubmit)
 
-async function handleSubmit(token: string) {
-    resetError()
+const { fetch: refresh } = useUserSession()
 
+async function onSubmit(token: string) {
     if (props.userId === undefined) {
-        errorMessage.value =
+        errors.value.global =
             'Cannot verify email. Issue with sending verification token'
         return
     }
 
-    let hasPassword = undefined
-    try {
-        const result = await $fetch(`/api/users/verify`, {
-            method: 'POST',
-            body: { token, id: props.userId },
-            onResponseError({ response }) {
-                errorMessage.value =
-                    response._data.message || 'An unknown error occurred.'
-            },
-        })
-        hasPassword = result.hasPassword
-    } catch {
-        return
-    }
+    const { hasPassword } = await $fetch(`/api/users/verify`, {
+        method: 'POST',
+        body: { token, id: props.userId },
+        onResponseError({ response }) {
+            handleApiError(response._data)
+        },
+    })
+
+    await refresh()
 
     const state = hasPassword ? AuthState.SignIn : AuthState.CreatePassword
     emit('submit', state)
 }
+
+const errorMessage = computed(() => {
+    return errors.value.global || errors.value.fields.token
+})
 </script>
 
 <template>
     <div>
         <h1>Authentication</h1>
         <UiPinInput
-            @update="resetError"
+            @update="resetErrors"
             @complete="handleSubmit"
         />
         <UiText

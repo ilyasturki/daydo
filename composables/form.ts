@@ -3,7 +3,7 @@ import { flatten } from 'valibot'
 export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
     const errors = ref<FormErrors>({ global: undefined, fields: {} })
 
-    function resetError() {
+    function resetErrors() {
         errors.value = { global: undefined, fields: {} }
     }
 
@@ -50,7 +50,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
     }
 
     async function handleSubmit(values: T) {
-        resetError()
+        resetErrors()
 
         try {
             await onSubmit(values)
@@ -62,6 +62,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
     return {
         errors,
+        resetErrors,
         handleSubmit,
         handleApiError,
     }
