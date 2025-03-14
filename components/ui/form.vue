@@ -12,8 +12,7 @@ const props = withDefaults(
     defineProps<{
         schema: Schema
         submitLabel: string
-        globalError?: string
-        errors?: Record<string, string>
+        errors?: FormErrors
         initialValues?: Partial<FormSchemaData>
         fakePasswordInput?: boolean
     }>(),
@@ -98,7 +97,7 @@ function handleSubmit() {
 }
 
 function serverError(field: string) {
-    return props.errors?.[field] || ''
+    return props.errors?.fields?.[field] || ''
 }
 </script>
 
@@ -132,11 +131,11 @@ function serverError(field: string) {
         />
 
         <UiText
-            v-if="props.globalError"
+            v-if="props.errors?.global"
             variant="caption"
             class="text-red-500"
         >
-            {{ props.globalError }}
+            {{ props.errors.global }}
         </UiText>
 
         <UiButton

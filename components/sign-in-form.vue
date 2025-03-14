@@ -3,13 +3,13 @@ const emit = defineEmits<{
     submit: []
 }>()
 
-const { globalError, objectError, handleSubmit, handleApiError } =
-    useForm<SignInData>(onSubmit)
+const { errors, handleSubmit, handleApiError } = useForm<SignInData>(onSubmit)
+
 const userIdSession = useSessionStorage<string | undefined>('userId', undefined)
 
 async function onSubmit(values: SignInData) {
     if (userIdSession.value === undefined) {
-        globalError.value = 'No user to sign in'
+        errors.value.global = 'No user to sign in'
         return
     }
 
@@ -35,8 +35,7 @@ async function onSubmit(values: SignInData) {
         <UiForm
             :schema="SignInSchemaClient"
             submit-label="Authenticate"
-            :global-error="globalError"
-            :errors="objectError"
+            :errors="errors"
             @submit="handleSubmit"
         />
     </div>

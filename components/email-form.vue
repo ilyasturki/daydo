@@ -3,8 +3,7 @@ const emit = defineEmits<{
     submit: [state: AuthState, userId: string]
 }>()
 
-const { globalError, objectError, handleSubmit, handleApiError } =
-    useForm<AuthData>(onSubmit)
+const { errors, handleSubmit, handleApiError } = useForm<AuthData>(onSubmit)
 
 async function onSubmit(values: AuthData) {
     // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
@@ -36,8 +35,7 @@ async function onSubmit(values: AuthData) {
         <UiForm
             :schema="AuthSchema"
             submit-label="Authenticate"
-            :global-error="globalError"
-            :errors="objectError"
+            :errors="errors"
             :fake-password-input="true"
             :initial-values="{ email: 'yassoilyas0@gmail.com' }"
             @submit="handleSubmit"

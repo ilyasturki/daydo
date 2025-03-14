@@ -1,11 +1,10 @@
 import { flatten } from 'valibot'
 
 export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
-    const globalError = ref<string | undefined>(undefined)
-    const objectError = ref<Record<string, string> | undefined>(undefined)
+    const errors = ref<FormErrors>({ global: undefined, fields: {} })
+
     function resetError() {
-        globalError.value = undefined
-        objectError.value = undefined
+        errors.value = { global: undefined, fields: {} }
     }
 
     function simplifyErrors<
@@ -23,7 +22,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
         // logger.debug('responseData', responseData)
 
         if (responseData.issues === undefined) {
-            globalError.value = responseData.message
+            errors.value.global = responseData.message
             return
         }
 
@@ -33,20 +32,20 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
         const errorMessage = responseData.message
 
         if (flatErrors.nested === undefined) {
-            globalError.value = errorMessage
+            errors.value.global = errorMessage
             return
         }
 
-        objectError.value = simplifyErrors(flatErrors.nested)
+        errors.value.fields = simplifyErrors(flatErrors.nested)
 
         // logger.debug('objectError.value', objectError.value)
-        const isSameError = Object.values(objectError.value).some(
+        const isSameError = Object.values(errors.value.fields).some(
             (value) => value === errorMessage,
         )
 
         // logger.debug('isSameError', isSameError)
         if (isSameError) {
-            globalError.value = errorMessage
+            errors.value.global = errorMessage
         }
     }
 
@@ -62,8 +61,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
     }
 
     return {
-        globalError,
-        objectError,
+        errors,
         handleSubmit,
         handleApiError,
     }
