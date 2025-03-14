@@ -6,6 +6,8 @@ const emit = defineEmits<{
 const { errors, handleSubmit, handleApiError } = useForm<SignUpData>(onSubmit)
 const { user } = useUserSession()
 
+const { fetch: refresh } = useUserSession()
+
 async function onSubmit(values: SignUpData) {
     if (user.value === null) {
         errors.value.global = 'User not logged in'
@@ -23,8 +25,12 @@ async function onSubmit(values: SignUpData) {
         },
     })
 
+    await refresh()
+
     logger.info('Password successfully created')
     emit('submit')
+
+    await navigateTo('/')
 }
 </script>
 

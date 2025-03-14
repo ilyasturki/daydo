@@ -7,6 +7,8 @@ const { errors, handleSubmit, handleApiError } = useForm<SignInData>(onSubmit)
 
 const userIdSession = useSessionStorage<string | undefined>('userId', undefined)
 
+const { fetch: refresh } = useUserSession()
+
 async function onSubmit(values: SignInData) {
     if (userIdSession.value === undefined) {
         errors.value.global = 'No user to sign in'
@@ -24,8 +26,12 @@ async function onSubmit(values: SignInData) {
         },
     })
 
+    await refresh()
+
     logger.info('User successfully signed in')
     emit('submit')
+
+    await navigateTo('/')
 }
 </script>
 
