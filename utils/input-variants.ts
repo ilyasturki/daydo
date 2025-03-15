@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const inputVariants = cva(
-    'flex w-full border-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+    'focus flex w-full border-2 font-semibold shadow-brutal transition-all focus:shadow-brutal-md focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
     {
         defaultVariants: {
             size: 'medium',
@@ -15,7 +15,7 @@ export const inputVariants = cva(
             },
             variant: {
                 default:
-                    'bg-gray-100 font-semibold shadow-brutal placeholder:text-gray-400 focus:border-sky-400 focus:shadow-sky-400',
+                    'bg-gray-100 placeholder:text-gray-400 focus:border-teal-700 focus:bg-white',
             },
             type: {
                 default: 'rounded',

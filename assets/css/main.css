@@ -20,7 +20,8 @@
 }
 
 @theme inline {
-    --shadow-brutal: 4px 4px 0px 0px var(--color-gray-800);
+    --shadow-brutal: 3px 3px 0px 0px var(--color-gray-800);
+    --shadow-brutal-md: 6px 6px 0px 0px var(--color-gray-800);
 }
 
 @layer base {

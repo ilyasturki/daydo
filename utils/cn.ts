@@ -6,7 +6,7 @@ const twMerge = extendTailwindMerge({
     extend: {
         theme: {
             color: ['gray'],
-            shadow: ['brutal'],
+            shadow: ['brutal', 'brutal-md'],
         },
     },
 })
