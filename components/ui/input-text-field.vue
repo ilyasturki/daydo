@@ -68,7 +68,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
 
 <template>
     <div>
-        <Label :for="id">{{ capitalName }}</Label>
+        <!-- <Label :for="id">{{ capitalName }}</Label> -->
         <UiInputText
             :id="id"
             v-model="model"

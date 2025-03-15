@@ -97,6 +97,7 @@ function serverError(field: string) {
 <template>
     <form
         novalidate
+        class="flex flex-col items-center gap-15"
         @submit.prevent="handleSubmit"
     >
         <template
@@ -109,6 +110,7 @@ function serverError(field: string) {
                 :name="fieldName"
                 :schema-entry="fieldSchema"
                 :error-message="formErrors[fieldName] || serverError(fieldName)"
+                class="w-full"
             />
             <input
                 v-else
@@ -116,17 +118,16 @@ function serverError(field: string) {
             />
         </template>
 
-        <UiText
-            v-if="props.errors?.global"
-            variant="caption"
-            class="text-red-500"
-        >
-            {{ props.errors.global }}
-        </UiText>
+        <div>
+            <UiText
+                v-if="props.errors?.global"
+                variant="caption"
+                class="text-red-500"
+            >
+                {{ props.errors.global }}
+            </UiText>
 
-        <UiButton
-            type="submit"
-            :label="submitLabel"
-        />
+            <UiButton :label="submitLabel" />
+        </div>
     </form>
 </template>

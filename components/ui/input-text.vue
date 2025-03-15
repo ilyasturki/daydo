@@ -2,7 +2,7 @@
 const model = defineModel<string>({ required: true })
 
 export interface InputProps {
-    type: 'text' | 'password' | 'email'
+    type?: 'text' | 'password' | 'email'
     placeholder: string
     autocomplete?: string
     required?: boolean

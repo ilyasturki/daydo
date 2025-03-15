@@ -30,14 +30,11 @@ async function onSubmit(values: AuthData) {
 </script>
 
 <template>
-    <div>
-        <h1>Authentication</h1>
-        <UiForm
-            :schema="AuthSchema"
-            submit-label="Authenticate"
-            :errors="errors"
-            :initial-values="{ email: 'yassoilyas0@gmail.com' }"
-            @submit="handleSubmit"
-        />
-    </div>
+    <UiForm
+        :schema="AuthSchema"
+        submit-label="Continue"
+        :errors="errors"
+        :initial-values="{ email: 'yassoilyas0@gmail.com' }"
+        @submit="handleSubmit"
+    />
 </template>
