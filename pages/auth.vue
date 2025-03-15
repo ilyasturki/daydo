@@ -21,7 +21,7 @@ function updateState(newState: AuthState) {
     <p>user '{{ user }}'</p>
     <p>session '{{ session }}'</p> -->
 
-    <div class="mx-10 flex h-screen items-center justify-center">
+    <div class="mx-7 flex h-screen items-center justify-center">
         <UiFormCard>
             <EmailForm
                 v-if="state === AuthState.Email"

@@ -2,7 +2,7 @@
 
 <template>
     <main
-        class="flex w-full flex-col gap-15 rounded-md border-2 bg-gray-200 p-5 shadow-brutal"
+        class="flex w-full flex-col gap-15 rounded-md border-2 bg-gray-200 p-5 shadow-brutal sm:w-md"
     >
         <header class="space-y-2">
             <h1 class="text-3xl font-extrabold">Welcome,</h1>
