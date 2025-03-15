@@ -1,44 +1,48 @@
 <script setup lang="ts">
-// const { loggedIn, user, session } = useUserSession()
+definePageMeta({
+    layout: 'form',
+})
+const { errors, handleSubmit, handleApiError } = useForm<AuthData>(onSubmit)
+const userId = useFormUserId()
 
-const state = ref<AuthState>(AuthState.Email)
-const userId = ref<string | undefined>(undefined)
+async function onSubmit(values: AuthData) {
+    // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
+    const { user } = await $fetch(`/api/users/${<' '>values.email}`, {
+        onResponseError({ response }) {
+            handleApiError(response._data)
+        },
+    })
 
-const userIdSession = useSessionStorage<string | undefined>('userId', undefined)
+    if (user && user.isEmailVerified && !!user.hashedPassword) {
+        userId.value = user.id
+        await navigateTo('/sign-in')
+        return
+    }
 
-function handleEmailForm(newState: AuthState, id: string) {
-    state.value = newState
-    userId.value = id
-    userIdSession.value = id
-}
-function updateState(newState: AuthState) {
-    state.value = newState
+    const result = await $fetch('/api/auth/send-verification-token', {
+        method: 'POST',
+        body: values,
+        onResponseError({ response }) {
+            handleApiError(response._data)
+        },
+    })
+
+    userId.value = result.userId
+    await navigateTo('/auth-verification')
 }
 </script>
 
 <template>
-    <!-- <p>loggedIn '{{ loggedIn }}'</p>
-    <p>user '{{ user }}'</p>
-    <p>session '{{ session }}'</p> -->
-
-    <div class="mx-7 flex h-screen items-center justify-center">
-        <UiFormCard>
-            <EmailForm
-                v-if="state === AuthState.Email"
-                @submit="handleEmailForm"
-            />
-            <TokenForm
-                v-if="state === AuthState.Verification"
-                :user-id="userId"
-                @submit="updateState"
-            />
-            <SignInForm
-                v-else-if="state === AuthState.SignIn"
-                :user-id="userId"
-            />
-            <CreatePasswordForm
-                v-else-if="state === AuthState.CreatePassword"
-            />
-        </UiFormCard>
-    </div>
+    <UiFormCard
+        title="Welcome"
+        subtitle="Enter your email"
+    >
+        <UiForm
+            :schema="AuthSchema"
+            submit-label="Continue"
+            :errors="errors"
+            :initial-values="{ email: 'yassoilyas0@gmail.com' }"
+            @submit="handleSubmit"
+        />
+    </UiFormCard>
 </template>

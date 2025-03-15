@@ -127,7 +127,10 @@ function serverError(field: string) {
                 {{ props.errors.global }}
             </UiText>
 
-            <UiButton :label="submitLabel" />
+            <UiButton
+                type="submit"
+                :label="submitLabel"
+            />
         </div>
     </form>
 </template>

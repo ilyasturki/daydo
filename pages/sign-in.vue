@@ -1,16 +1,15 @@
-<script lang="ts" setup>
-const emit = defineEmits<{
-    submit: []
-}>()
+<script setup lang="ts">
+definePageMeta({
+    layout: 'form',
+})
 
 const { errors, handleSubmit, handleApiError } = useForm<SignInData>(onSubmit)
-
-const userIdSession = useSessionStorage<string | undefined>('userId', undefined)
+const userId = useFormUserId()
 
 const { fetch: refresh } = useUserSession()
 
 async function onSubmit(values: SignInData) {
-    if (userIdSession.value === undefined) {
+    if (userId.value === undefined) {
         errors.value.global = 'No user to sign in'
         return
     }
@@ -18,7 +17,7 @@ async function onSubmit(values: SignInData) {
     await $fetch(`/api/auth/sign-in-password`, {
         method: 'POST',
         body: {
-            id: userIdSession.value,
+            id: userId.value,
             password: values.password,
         },
         onResponseError({ response }) {
@@ -29,20 +28,26 @@ async function onSubmit(values: SignInData) {
     await refresh()
 
     logger.info('User successfully signed in')
-    emit('submit')
-
     await navigateTo('/')
 }
 </script>
 
 <template>
-    <div>
-        <h1>Sign In</h1>
+    <UiFormCard
+        title="Sign In"
+        subtitle="Use your password to Sign In"
+    >
         <UiForm
             :schema="SignInSchemaClient"
-            submit-label="Authenticate"
+            submit-label="Here we go !"
             :errors="errors"
             @submit="handleSubmit"
         />
-    </div>
+    </UiFormCard>
+
+    <UiButton
+        link="/auth"
+        variant="link"
+        >Change Email</UiButton
+    >
 </template>

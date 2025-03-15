@@ -19,8 +19,6 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     function handleApiError(responseData: any) {
-        // logger.debug('responseData', responseData)
-
         if (responseData.issues === undefined) {
             errors.value.global = responseData.message
             return
@@ -54,8 +52,8 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
         try {
             await onSubmit(values)
-        } catch {
-            logger.error('error submitting form')
+        } catch (error) {
+            logger.error('Issue when submitting form.\n', error)
             return
         }
     }
