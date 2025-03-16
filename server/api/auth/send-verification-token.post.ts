@@ -1,9 +1,6 @@
 import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
-    const session = await getUserSession(event)
-    logger.log('session', session)
-
     const { email } = await readValidatedBody(event, (body) => {
         return parse(AuthSchema, body)
     })
@@ -16,22 +13,28 @@ export default defineEventHandler(async (event) => {
 })
 
 async function fetchOrCreateUser(email: string) {
-    const fetchedUser = await useDB()
-        .select()
-        .from(users)
-        .where(eq(users.email, email))
-    const user = fetchedUser[0]
+    const user = getSingle(
+        await useDB().select().from(users).where(eq(users.email, email)),
+    )
 
     // Return the user if it exists
-    if (user) return user
+    if (user !== undefined) return user
 
     // Create a new user if it does not exist
-    const result = await useDB()
-        .insert(users)
-        .values({
-            email,
+    const newUser = getSingle(
+        await useDB()
+            .insert(users)
+            .values({
+                email,
+            })
+            .returning(),
+    )
+    if (newUser === undefined) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to create a new user',
         })
-        .returning()
-    const newUser = result[0]
+    }
+
     return newUser
 }

@@ -27,7 +27,7 @@ async function onSubmit(values: SignInData) {
     >
         <UiForm
             v-model:errors="errors"
-            :schema="SignInSchemaClient"
+            :schema="SignInSchema"
             submit-label="Here we go !"
             :initial-values="{ email: email }"
             @submit="handleSubmit"

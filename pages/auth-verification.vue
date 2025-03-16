@@ -19,7 +19,7 @@ async function onSubmit(token: string) {
 
     const { hasPassword } = await formFetch(`/api/users/verify`, {
         method: 'POST',
-        body: { token, email: email },
+        body: { token, email: email.value },
     })
 
     await refresh()
@@ -35,8 +35,7 @@ const errorMessage = computed(() => {
     return errors.value.global || errors.value.fields.token
 })
 
-const emailSchema = pick(SignInSchemaClient, ['email']).entries.email
-logger.log(emailSchema)
+const emailSchema = pick(VerificationSchema, ['email']).entries.email
 </script>
 
 <template>
@@ -54,18 +53,20 @@ logger.log(emailSchema)
                 class="w-full"
             />
 
-            <div>
-                <UiText
-                    as-child
-                    variant="placeholder"
-                >
-                    <label for="token">Token</label>
-                </UiText>
-                <UiPinInput
-                    id="token"
-                    @update="resetErrors"
-                    @complete="handleSubmit"
-                />
+            <div class="flex flex-col gap-3">
+                <div>
+                    <UiText
+                        as-child
+                        variant="placeholder"
+                    >
+                        <label for="token">Token</label>
+                    </UiText>
+                    <UiPinInput
+                        id="token"
+                        @update="resetErrors"
+                        @complete="handleSubmit"
+                    />
+                </div>
                 <UiText
                     v-if="errorMessage"
                     variant="error"

@@ -1,15 +1,15 @@
 import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
-    const { id, password } = await readValidatedBody(event, (body) => {
-        return parse(SignUpSchemaServer, body)
+    // TODO verifier que le user est déjà sign in
+
+    const { email, password } = await readValidatedBody(event, (body) => {
+        return parse(SignUpSchema, body)
     })
 
-    const fetchedUser = await useDB()
-        .select()
-        .from(users)
-        .where(eq(users.id, id))
-    const user = fetchedUser.length > 0 ? fetchedUser[0] : undefined
+    const user = getSingle(
+        await useDB().select().from(users).where(eq(users.email, email)),
+    )
     if (!user) {
         throw createError({
             statusCode: 400,
@@ -40,6 +40,4 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Failed to set password',
         })
     }
-
-    await signIn(event, user.id)
 })

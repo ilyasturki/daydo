@@ -36,8 +36,8 @@ async function onSubmit(values: AuthData) {
             :schema="AuthSchema"
             submit-label="Continue"
             :errors="errors"
+            :initial-values="{ email: email }"
             @submit="handleSubmit"
         />
-        <!-- :initial-values="{ email: 'yassoilyas0@gmail.com' }" -->
     </UiFormCard>
 </template>
