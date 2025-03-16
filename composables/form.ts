@@ -58,10 +58,16 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
         }
     }
 
+    const formFetch = $fetch.create({
+        onResponseError({ response }) {
+            handleApiError(response._data)
+        },
+    })
+
     return {
         errors,
         resetErrors,
         handleSubmit,
-        handleApiError,
+        formFetch,
     }
 }

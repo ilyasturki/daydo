@@ -2,17 +2,13 @@
 definePageMeta({
     layout: 'form',
 })
-const { errors, handleSubmit, handleApiError } = useForm<AuthData>(onSubmit)
+const { errors, handleSubmit, formFetch } = useForm<AuthData>(onSubmit)
 const userId = useFormUserId()
 const email = useFormEmail()
 
 async function onSubmit(values: AuthData) {
     // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
-    const { user } = await $fetch(`/api/users/${<' '>values.email}`, {
-        onResponseError({ response }) {
-            handleApiError(response._data)
-        },
-    })
+    const { user } = await formFetch(`/api/users/${<' '>values.email}`)
 
     if (user && user.isEmailVerified && !!user.hashedPassword) {
         userId.value = user.id
@@ -21,12 +17,9 @@ async function onSubmit(values: AuthData) {
         return
     }
 
-    const result = await $fetch('/api/auth/send-verification-token', {
+    const result = await formFetch('/api/auth/send-verification-token', {
         method: 'POST',
         body: values,
-        onResponseError({ response }) {
-            handleApiError(response._data)
-        },
     })
 
     userId.value = result.userId
