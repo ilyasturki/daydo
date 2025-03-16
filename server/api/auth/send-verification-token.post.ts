@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     const { token, expiration } = await generateVerificationToken(user.id)
     await sendVerificationTokenByMail(email, token, expiration)
 
-    return { userId: user.id }
+    return { email: user.email }
 })
 
 async function fetchOrCreateUser(email: string) {

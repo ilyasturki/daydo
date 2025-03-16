@@ -3,7 +3,6 @@ definePageMeta({
     layout: 'form',
 })
 const { errors, handleSubmit, formFetch } = useForm<AuthData>(onSubmit)
-const userId = useFormUserId()
 const email = useFormEmail()
 
 async function onSubmit(values: AuthData) {
@@ -11,7 +10,6 @@ async function onSubmit(values: AuthData) {
     const { user } = await formFetch(`/api/users/${<' '>values.email}`)
 
     if (user && user.isEmailVerified && !!user.hashedPassword) {
-        userId.value = user.id
         email.value = user.email
         await navigateTo('/sign-in')
         return
@@ -22,7 +20,7 @@ async function onSubmit(values: AuthData) {
         body: values,
     })
 
-    userId.value = result.userId
+    email.value = result.email
     await navigateTo('/auth-verification')
 }
 </script>
