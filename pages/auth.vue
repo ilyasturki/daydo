@@ -31,9 +31,9 @@ async function onSubmit(values: AuthData) {
         subtitle="Enter your email"
     >
         <UiForm
+            v-model:errors="errors"
             :schema="AuthSchema"
             submit-label="Continue"
-            :errors="errors"
             :initial-values="{ email: email }"
             @submit="handleSubmit"
         />
