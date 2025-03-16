@@ -67,25 +67,36 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
 </script>
 
 <template>
-    <div>
-        <!-- <Label :for="id">{{ capitalName }}</Label> -->
-        <UiInputText
-            :id="id"
-            v-model="model"
-            :name="props.name"
-            :type="type"
-            :placeholder="capitalName"
-            :autocomplete="autocomplete"
-            :required="hasRequiredItem"
-            :readonly="isReadonly"
-            :aria-invalid="isInvalid"
-            :aria-describedby="ariaDescribedBy"
-        />
+    <div class="flex flex-col gap-3">
+        <div class="relative">
+            <UiInputText
+                :id="id"
+                v-model="model"
+                :name="props.name"
+                :type="type"
+                :autocomplete="autocomplete"
+                placeholder=" "
+                :required="hasRequiredItem"
+                :readonly="isReadonly"
+                :aria-invalid="isInvalid"
+                :aria-describedby="ariaDescribedBy"
+                size="large"
+                class="peer pt-4"
+            />
+            <UiText
+                as="label"
+                :for="id"
+                variant="placeholder"
+                class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
+                >{{ capitalName }}</UiText
+            >
+        </div>
+
         <UiText
             v-if="props.errorMessage"
             :id="errorId"
-            variant="caption"
-            class="text-red-500"
+            variant="error"
+            class="px-3"
         >
             {{ props.errorMessage }}
         </UiText>

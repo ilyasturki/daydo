@@ -27,7 +27,9 @@ const textVariants = cva('', {
         variant: {
             default: 'text-base',
             subheading: 'text-xl',
-            caption: 'text-xs',
+
+            placeholder: 'font-semibold text-gray-400',
+            error: 'text-sm font-medium text-red-600',
         },
     },
 })

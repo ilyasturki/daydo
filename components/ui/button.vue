@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { NuxtLink } from '#components'
+import type { HTMLAttributes } from 'vue'
 
 interface Props {
     label?: string
@@ -11,6 +12,7 @@ interface Props {
     form?: ButtonVariantProps['form']
     size?: ButtonVariantProps['size']
     variant?: ButtonVariantProps['variant']
+    class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -45,7 +47,7 @@ const type = computed(() => (props.link ? undefined : props.type))
                     size: computedSize,
                     form: props.form,
                 }),
-                useAttrs().class ?? '',
+                props.class,
             )
         "
     >
