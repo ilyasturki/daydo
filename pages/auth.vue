@@ -4,6 +4,7 @@ definePageMeta({
 })
 const { errors, handleSubmit, handleApiError } = useForm<AuthData>(onSubmit)
 const userId = useFormUserId()
+const email = useFormEmail()
 
 async function onSubmit(values: AuthData) {
     // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
@@ -15,6 +16,7 @@ async function onSubmit(values: AuthData) {
 
     if (user && user.isEmailVerified && !!user.hashedPassword) {
         userId.value = user.id
+        email.value = user.email
         await navigateTo('/sign-in')
         return
     }

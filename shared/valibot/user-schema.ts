@@ -17,6 +17,16 @@ export const AuthSchema = v.object({
 })
 
 export const SignInSchemaClient = v.object({
+    email: v.pipe(
+        v.string('Your email must be a string.'),
+        v.nonEmpty('Please enter your email.'),
+        v.email('The email address is badly formatted.'),
+        v.metadata({
+            type: 'email',
+            autocomplete: 'email',
+        }),
+        v.readonly(),
+    ),
     password: v.pipe(
         v.string('Your password must be a string.'),
         v.minLength(8, 'Your password is too short.'),

@@ -5,6 +5,7 @@ definePageMeta({
 
 const { errors, handleSubmit, handleApiError } = useForm<SignInData>(onSubmit)
 const userId = useFormUserId()
+const email = useFormEmail()
 
 const { fetch: refresh } = useUserSession()
 
@@ -41,6 +42,7 @@ async function onSubmit(values: SignInData) {
             :schema="SignInSchemaClient"
             submit-label="Here we go !"
             :errors="errors"
+            :initial-values="{ email: email }"
             @submit="handleSubmit"
         />
     </UiFormCard>
@@ -48,6 +50,8 @@ async function onSubmit(values: SignInData) {
     <UiButton
         link="/auth"
         variant="link"
-        >Change Email</UiButton
-    >
+        icon="tabler:arrow-back"
+        icon-position="end"
+        label="Change Email"
+    />
 </template>

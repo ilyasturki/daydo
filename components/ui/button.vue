@@ -48,12 +48,14 @@ const type = computed(() => (props.link ? undefined : props.type))
                     form: props.form,
                 }),
                 props.class,
+                'flex gap-1',
             )
         "
     >
         <Icon
             v-if="props.icon && props.iconPosition === 'start'"
             :name="props.icon"
+            class="text-gray-800"
         />
         {{ props.label }}
         <slot />

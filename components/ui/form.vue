@@ -100,29 +100,32 @@ function serverError(field: string) {
         class="flex flex-col items-center gap-15"
         @submit.prevent="handleSubmit"
     >
-        <template
-            v-for="[fieldName, fieldSchema] in schemaEntries"
-            :key="fieldName"
-        >
-            <UiInputTextField
-                v-if="typeof formData[fieldName] === 'string'"
-                v-model="formData[fieldName]"
-                :name="fieldName"
-                :schema-entry="fieldSchema"
-                :error-message="formErrors[fieldName] || serverError(fieldName)"
-                class="w-full"
-            />
-            <input
-                v-else
-                v-model="formData[fieldName]"
-            />
-        </template>
+        <div class="flex w-full flex-col gap-4">
+            <template
+                v-for="[fieldName, fieldSchema] in schemaEntries"
+                :key="fieldName"
+            >
+                <UiInputTextField
+                    v-if="typeof formData[fieldName] === 'string'"
+                    v-model="formData[fieldName]"
+                    :name="fieldName"
+                    :schema-entry="fieldSchema"
+                    :error-message="
+                        formErrors[fieldName] || serverError(fieldName)
+                    "
+                    class="w-full"
+                />
+                <input
+                    v-else
+                    v-model="formData[fieldName]"
+                />
+            </template>
+        </div>
 
         <div>
             <UiText
                 v-if="props.errors?.global"
-                variant="caption"
-                class="text-red-500"
+                variant="error"
             >
                 {{ props.errors.global }}
             </UiText>

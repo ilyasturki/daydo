@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const inputVariants = cva(
-    'flex w-full border-2 font-semibold shadow-brutal transition-all focus:shadow-brutal-md focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+    'flex w-full border-2 font-semibold shadow-brutal transition-all autofill:!shadow-brutal focus:not-read-only:shadow-brutal-md autofill:focus:!shadow-brutal-md focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
     {
         defaultVariants: {
             size: 'medium',
@@ -17,7 +17,7 @@ export const inputVariants = cva(
             variant: {
                 // autofill https://github.com/tailwindlabs/tailwindcss/discussions/8679
                 default:
-                    'bg-gray-100 placeholder:text-gray-400 autofill:!shadow-brutal focus:border-teal-700 focus:bg-white autofill:focus:!shadow-brutal-md',
+                    'bg-gray-100 read-only:border-gray-500 read-only:bg-gray-300 read-only:text-gray-600 read-only:shadow-gray-600 focus:bg-gray-50 focus:not-read-only:border-teal-700',
             },
             type: {
                 default: 'rounded',
