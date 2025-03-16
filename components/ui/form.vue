@@ -8,10 +8,11 @@ import type { InferInput, ObjectSchema, ObjectEntries } from 'valibot'
 
 type FormSchemaData = InferInput<Schema>
 
+const errors = defineModel<FormErrors>('errors', { required: true })
 const props = defineProps<{
     schema: Schema
     submitLabel: string
-    errors?: FormErrors
+    // errors?: FormErrors
     initialValues?: Partial<FormSchemaData>
 }>()
 
@@ -89,8 +90,16 @@ function handleSubmit() {
     formErrors.value = takeFirstValues(errorObj)
 }
 
-function serverError(field: string) {
-    return props.errors?.fields?.[field] || ''
+function errorField(field: string) {
+    return formErrors.value[field] || errors.value?.fields?.[field] || undefined
+}
+
+function resetErrorField(field: string) {
+    const { [field]: _removedClient, ...clientFields } = formErrors.value
+    formErrors.value = clientFields
+
+    const { [field]: _removedServer, ...serverFields } = errors.value.fields
+    errors.value.fields = serverFields
 }
 </script>
 
@@ -110,10 +119,9 @@ function serverError(field: string) {
                     v-model="formData[fieldName]"
                     :name="fieldName"
                     :schema-entry="fieldSchema"
-                    :error-message="
-                        formErrors[fieldName] || serverError(fieldName)
-                    "
+                    :error-message="errorField(fieldName)"
                     class="w-full"
+                    @update:model-value="resetErrorField(fieldName)"
                 />
                 <input
                     v-else
@@ -124,10 +132,10 @@ function serverError(field: string) {
 
         <div>
             <UiText
-                v-if="props.errors?.global"
+                v-if="errors?.global"
                 variant="error"
             >
-                {{ props.errors.global }}
+                {{ errors.global }}
             </UiText>
 
             <UiButton

@@ -39,9 +39,9 @@ async function onSubmit(values: SignInData) {
         subtitle="Use your password to Sign In"
     >
         <UiForm
+            v-model:errors="errors"
             :schema="SignInSchemaClient"
             submit-label="Here we go !"
-            :errors="errors"
             :initial-values="{ email: email }"
             @submit="handleSubmit"
         />

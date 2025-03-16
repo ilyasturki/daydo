@@ -17,7 +17,7 @@ export const inputVariants = cva(
             variant: {
                 // autofill https://github.com/tailwindlabs/tailwindcss/discussions/8679
                 default:
-                    'bg-gray-100 read-only:border-gray-500 read-only:bg-gray-300 read-only:text-gray-600 read-only:shadow-gray-600 focus:bg-gray-50 focus:not-read-only:border-teal-700',
+                    'bg-gray-100 read-only:border-gray-500 read-only:bg-gray-300 read-only:text-gray-600 read-only:shadow-gray-600 focus:not-read-only:border-teal-700 focus:not-read-only:bg-gray-50 aria-invalid:border-red-700 aria-invalid:shadow-red-900 aria-invalid:focus:border-red-600',
             },
             type: {
                 default: 'rounded',

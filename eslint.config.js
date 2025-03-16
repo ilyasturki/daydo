@@ -46,6 +46,20 @@ export default [
     {
         name: 'typescript-eslint-overrides',
         rules: {
+            // Variable starting with '_' will be ignored
+            '@typescript-eslint/no-unused-vars': [
+                'error',
+                {
+                    args: 'all',
+                    argsIgnorePattern: '^_',
+                    caughtErrors: 'all',
+                    caughtErrorsIgnorePattern: '^_',
+                    destructuredArrayIgnorePattern: '^_',
+                    varsIgnorePattern: '^_',
+                    ignoreRestSiblings: true,
+                },
+            ],
+
             // Too many false positives
             // '@typescript-eslint/no-unsafe-call': 'off',
             // '@typescript-eslint/no-unsafe-member-access': 'off',

@@ -1,19 +1,20 @@
 <script lang="ts" setup>
+import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
+import type { HTMLAttributes } from 'vue'
 
 type TextVariantProps = VariantProps<typeof textVariants>
+type TextProps = PrimitiveProps & {
+    as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'label' | 'p'
 
-// Define props
-const props = withDefaults(
-    defineProps<{
-        as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'label' | 'p'
-        variant?: TextVariantProps['variant']
-    }>(),
-    {
-        as: 'p',
-    },
-)
+    variant?: TextVariantProps['variant']
+    class?: HTMLAttributes['class']
+}
+
+const props = withDefaults(defineProps<TextProps>(), {
+    as: 'p',
+})
 
 defineSlots<{
     default: void
@@ -36,12 +37,11 @@ const textVariants = cva('', {
 </script>
 
 <template>
-    <component
-        :is="props.as"
-        :class="
-            cn(textVariants({ variant: props.variant }), useAttrs().class ?? '')
-        "
+    <Primitive
+        :as="props.as"
+        :as-child="props.asChild"
+        :class="cn(textVariants({ variant: props.variant }), props.class)"
     >
         <slot />
-    </component>
+    </Primitive>
 </template>
