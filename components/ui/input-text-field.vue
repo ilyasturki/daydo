@@ -94,7 +94,6 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             v-show="props.errorMessage"
             :id="errorId"
             variant="error"
-            class="flex items-center gap-1"
         >
             <Icon name="line-md:alert-circle-loop" />
             {{ props.errorMessage }}

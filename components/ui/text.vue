@@ -20,7 +20,7 @@ defineSlots<{
     default: void
 }>()
 
-const textVariants = cva('', {
+const textVariants = cva('flex items-center gap-1', {
     defaultVariants: {
         variant: 'default',
     },

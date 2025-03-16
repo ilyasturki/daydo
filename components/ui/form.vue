@@ -130,11 +130,12 @@ function resetErrorField(field: string) {
             </template>
         </div>
 
-        <div>
+        <div class="flex flex-col items-center gap-3">
             <UiText
                 v-if="errors?.global"
                 variant="error"
             >
+                <Icon name="line-md:alert-circle-loop" />
                 {{ errors.global }}
             </UiText>
 

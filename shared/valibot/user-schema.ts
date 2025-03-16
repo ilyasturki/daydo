@@ -29,7 +29,7 @@ export const SignInSchemaClient = v.object({
     ),
     password: v.pipe(
         v.string('Your password must be a string.'),
-        v.nonEmpty('Please entre your password'),
+        v.nonEmpty('Please enter your password'),
         v.metadata({
             type: 'password',
             autocomplete: 'current-password',
