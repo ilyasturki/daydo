@@ -14,8 +14,6 @@ const props = defineProps<{
     errorMessage?: string
 }>()
 
-logger.debug('schemaEntry', props.schemaEntry)
-
 const capitalName = useChangeCase(props.name, 'capitalCase')
 
 const pipe = computed(() => {
