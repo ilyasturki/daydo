@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { pick } from 'valibot'
+
 definePageMeta({
     layout: 'form',
 })
@@ -32,25 +34,47 @@ async function onSubmit(token: string) {
 const errorMessage = computed(() => {
     return errors.value.global || errors.value.fields.token
 })
+
+const emailSchema = pick(SignInSchemaClient, ['email']).entries.email
+logger.log(emailSchema)
 </script>
 
 <template>
     <UiFormCard
         title="Email Verification"
         subtitle="Enter the verification code sent to your email address"
+        class="pb-20"
     >
-    
-        <UiPinInput
-            @update="resetErrors"
-            @complete="handleSubmit"
-        />
-        <UiText
-            v-if="errorMessage"
-            variant="error"
-        >
-            <Icon name="line-md:alert-circle-loop" />
-            {{ errorMessage }}
-        </UiText>
+        <div class="flex w-full flex-col gap-4">
+            <UiInputTextField
+                v-if="email"
+                :model-value="email"
+                name="email"
+                :schema-entry="emailSchema"
+                class="w-full"
+            />
+
+            <div>
+                <UiText
+                    as-child
+                    variant="placeholder"
+                >
+                    <label for="token">Token</label>
+                </UiText>
+                <UiPinInput
+                    id="token"
+                    @update="resetErrors"
+                    @complete="handleSubmit"
+                />
+                <UiText
+                    v-if="errorMessage"
+                    variant="error"
+                >
+                    <Icon name="line-md:alert-circle-loop" />
+                    {{ errorMessage }}
+                </UiText>
+            </div>
+        </div>
     </UiFormCard>
 
     <UiButton
