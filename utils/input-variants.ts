@@ -21,7 +21,7 @@ export const inputVariants = cva(
             },
             type: {
                 default: 'rounded',
-                pin: 'border-l-0 first:rounded-l first:border-l-1 focus:z-10 nth-last-2:rounded-r',
+                pin: 'not-first:border-l-0 first:rounded-l focus:z-10 nth-last-2:rounded-r',
             },
         },
     },

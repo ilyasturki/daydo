@@ -3,8 +3,8 @@ definePageMeta({
     layout: 'form',
 })
 
-const { errors, handleSubmit, formFetch } = useForm<SignInData>(onSubmit)
 const email = useRequiredFormEmail()
+const { errors, handleSubmit, formFetch } = useForm<SignInData>(onSubmit)
 const { fetch: refresh } = useUserSession()
 
 async function onSubmit(values: SignInData) {
