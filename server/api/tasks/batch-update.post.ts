@@ -1,7 +1,7 @@
 import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
-    const user = await getCurrentUser(event)
+    const { user } = await requireUserSession(event)
 
     const query = await getValidatedQuery(event, (query) =>
         parse(TaskQuerySchema, query),

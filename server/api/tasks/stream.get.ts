@@ -2,7 +2,8 @@ import { parse } from 'valibot'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
-    const user = await getCurrentUser(event)
+    const { user } = await requireUserSession(event)
+
     const query = await getValidatedQuery(event, (query) =>
         parse(TaskQuerySchema, query),
     )
