@@ -1,13 +1,12 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: 'form',
-    middleware: 'no-auth',
 })
 
-const { errors, handleSubmit, formFetch } = useForm<SignUpData>(onSubmit)
-const email = useRequiredFormEmail()
+const { errors, handleSubmit, formFetch } =
+    useForm<CreatePasswordData>(onSubmit)
 
-async function onSubmit(values: SignUpData) {
+async function onSubmit(values: CreatePasswordData) {
     await formFetch(`/api/auth/create-password`, {
         method: 'POST',
         body: values,
@@ -20,13 +19,12 @@ async function onSubmit(values: SignUpData) {
 <template>
     <UiFormCard
         title="Create Password"
-        subtitle="You don't have a password yet. Create one now."
+        subtitle="You don't have a password yet. Create one now so you can sign in faster."
     >
         <UiForm
             v-model:errors="errors"
             :schema="CreatePasswordSchema"
             submit-label="Create"
-            :initial-values="{ email: email }"
             @submit="handleSubmit"
         />
     </UiFormCard>

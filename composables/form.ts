@@ -25,7 +25,6 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
         }
 
         const flatErrors = flatten(responseData.issues)
-        // logger.debug('flatErrors', flatErrors.nested)
 
         const errorMessage = responseData.message
 
@@ -36,12 +35,10 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
         errors.value.fields = simplifyErrors(flatErrors.nested)
 
-        // logger.debug('objectError.value', objectError.value)
         const isSameError = Object.values(errors.value.fields).some(
             (value) => value === errorMessage,
         )
 
-        // logger.debug('isSameError', isSameError)
         if (isSameError) {
             errors.value.global = errorMessage
         }

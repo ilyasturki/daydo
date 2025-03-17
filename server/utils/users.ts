@@ -1,7 +1,6 @@
 import type { H3Event } from 'h3'
 
 export async function signIn(event: H3Event, userId: string) {
-    logger.debug('Signing in user', userId)
     const sessionDuration = Temporal.Duration.from({ days: 60 })
     const sessionExpiration =
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
@@ -31,9 +30,6 @@ export async function signIn(event: H3Event, userId: string) {
             maxAge: sessionDuration.total('seconds'),
         },
     )
-
-    const session = await getUserSession(event)
-    logger.debug('session', session)
 }
 
 export async function getActiveSession(event: H3Event) {

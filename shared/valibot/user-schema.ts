@@ -44,31 +44,20 @@ export const SignInSchema = v.object(
         }),
     ]),
 )
-export const CreatePasswordSchema = v.object(
-    v.entriesFromObjects([
-        EmailReadonly,
-        v.object({
-            password: v.pipe(
-                v.string('Your password must be a string.'),
-                v.minLength(8, 'Your password is too short.'),
-                v.maxLength(50, 'Your password is too long.'),
-                v.regex(
-                    /[a-z]/,
-                    'Your password must contain a lowercase letter.',
-                ),
-                v.regex(
-                    /[A-Z]/,
-                    'Your password must contain an uppercase letter.',
-                ),
-                v.regex(/[0-9]/, 'Your password must contain a number.'),
-                v.metadata({
-                    type: 'password',
-                    autocomplete: 'new-password',
-                }),
-            ),
+export const CreatePasswordSchema = v.object({
+    password: v.pipe(
+        v.string('Your password must be a string.'),
+        v.minLength(8, 'Your password is too short.'),
+        v.maxLength(50, 'Your password is too long.'),
+        v.regex(/[a-z]/, 'Your password must contain a lowercase letter.'),
+        v.regex(/[A-Z]/, 'Your password must contain an uppercase letter.'),
+        v.regex(/[0-9]/, 'Your password must contain a number.'),
+        v.metadata({
+            type: 'password',
+            autocomplete: 'new-password',
         }),
-    ]),
-)
+    ),
+})
 
 export const VerificationSchema = v.object(
     v.entriesFromObjects([
