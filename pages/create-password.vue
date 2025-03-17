@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: 'form',
+    middleware: 'no-auth',
 })
 
 const { errors, handleSubmit, formFetch } = useForm<SignUpData>(onSubmit)

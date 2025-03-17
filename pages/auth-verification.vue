@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { pick } from 'valibot'
-
 definePageMeta({
     layout: 'form',
+    middleware: 'no-auth',
 })
+import { pick } from 'valibot'
 
 const email = useRequiredFormEmail()
 const { errors, handleSubmit, formFetch, resetErrors } =

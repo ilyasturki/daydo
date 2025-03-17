@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
     layout: 'form',
+    middleware: 'no-auth',
 })
 
 const email = useRequiredFormEmail()
