@@ -7,7 +7,7 @@ const { errors, handleSubmit, formFetch } = useForm<SignUpData>(onSubmit)
 const email = useRequiredFormEmail()
 
 async function onSubmit(values: SignUpData) {
-    await formFetch(`/api/auth/sign-up-password`, {
+    await formFetch(`/api/auth/create-password`, {
         method: 'POST',
         body: values,
     })
@@ -23,7 +23,7 @@ async function onSubmit(values: SignUpData) {
     >
         <UiForm
             v-model:errors="errors"
-            :schema="SignUpSchema"
+            :schema="CreatePasswordSchema"
             submit-label="Create"
             :initial-values="{ email: email }"
             @submit="handleSubmit"
@@ -35,6 +35,7 @@ async function onSubmit(values: SignUpData) {
         variant="link"
         icon="line-md:chevron-small-triple-right"
         icon-position="end"
-        label="Skip Creating Password"
+        label="Skip password creation"
+        class="font-medium"
     />
 </template>

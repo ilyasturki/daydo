@@ -44,7 +44,7 @@ export const SignInSchema = v.object(
         }),
     ]),
 )
-export const SignUpSchema = v.object(
+export const CreatePasswordSchema = v.object(
     v.entriesFromObjects([
         EmailReadonly,
         v.object({
