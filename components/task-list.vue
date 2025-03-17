@@ -74,11 +74,10 @@ async function moveUp(id: string) {
     <div
         class="flex flex-col gap-3 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
     >
-        <header class="flex items-center justify-center gap-4">
+        <header class="flex items-center justify-center gap-5">
             <UiTooltip content="Previous day">
                 <UiButton
                     icon="tabler:caret-left-filled"
-                    variant="secondary"
                     @click="emit('previousDate')"
                 />
             </UiTooltip>
@@ -91,25 +90,29 @@ async function moveUp(id: string) {
             <UiTooltip content="Next day">
                 <UiButton
                     icon="tabler:caret-right-filled"
-                    variant="secondary"
                     @click="emit('nextDate')"
                 />
             </UiTooltip>
         </header>
-        <ul>
+
+        <div class="flex flex-col gap-5">
+            <ul class="flex flex-col gap-5">
+                <Task
+                    v-for="task in taskListSorted"
+                    :key="task.id"
+                    :task="task"
+                    @delete="deleteItem"
+                    @move-down="moveDown"
+                    @move-up="moveUp"
+                />
+            </ul>
+
             <UiButton
                 label="Add Task"
-                variant="secondary"
+                icon="base-icon:plus"
+                size="sm"
                 @click="addEmptyTask"
             />
-            <Task
-                v-for="task in taskListSorted"
-                :key="task.id"
-                :task="task"
-                @delete="deleteItem"
-                @move-down="moveDown"
-                @move-up="moveUp"
-            />
-        </ul>
+        </div>
     </div>
 </template>

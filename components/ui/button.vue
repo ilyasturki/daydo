@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const computedSize = computed(() => {
     if (props.icon && !props.label && !props.size) {
-        return 'icon'
+        return 'icon-md'
     }
 
     return props.size

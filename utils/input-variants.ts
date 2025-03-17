@@ -4,15 +4,18 @@ export const inputVariants = cva(
     'flex w-full border-2 font-semibold shadow-brutal transition-all autofill:!shadow-brutal focus:not-read-only:shadow-brutal-md autofill:focus:!shadow-brutal-md focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
     {
         defaultVariants: {
-            size: 'medium',
+            size: 'md',
             variant: 'default',
             type: 'default',
         },
         variants: {
             size: {
-                medium: 'h-10 px-2',
-                squared: 'h-10 w-10 text-center',
-                large: 'h-12 px-2.5',
+                xs: 'h-6 px-1.5 text-xs',
+                sm: 'h-8 px-2',
+                md: 'h-10 px-2',
+                lg: 'h-12 px-2.5',
+
+                'squared-md': 'size-10 text-center',
             },
             variant: {
                 // autofill https://github.com/tailwindlabs/tailwindcss/discussions/8679
