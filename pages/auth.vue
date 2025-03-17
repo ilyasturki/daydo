@@ -8,20 +8,20 @@ const email = useFormEmail()
 
 async function onSubmit(values: AuthData) {
     // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
-    const { user } = await formFetch(`/api/users/${<' '>values.email}`)
+    const { canSignIn } = await formFetch(`/api/users/${<' '>values.email}`)
 
-    if (user && user.isEmailVerified && !!user.hashedPassword) {
-        email.value = user.email
+    if (canSignIn) {
+        email.value = values.email
         await navigateTo('/sign-in')
         return
     }
 
-    const result = await formFetch('/api/auth/send-verification-token', {
+    await formFetch('/api/auth/send-verification-token', {
         method: 'POST',
         body: values,
     })
 
-    email.value = result.email
+    email.value = values.email
     await navigateTo('/auth-verification')
 }
 </script>

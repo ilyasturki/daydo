@@ -9,5 +9,8 @@ export default defineEventHandler(async (event) => {
         await useDB().select().from(users).where(eq(users.email, email)),
     )
 
-    return { user: user }
+    return {
+        canSignIn:
+            user !== undefined && user.isEmailVerified && !!user.hashedPassword,
+    }
 })
