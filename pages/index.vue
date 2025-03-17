@@ -35,7 +35,6 @@ const taskListFiltered = useArrayFilter(taskList, (task) => {
         <UiTooltip :content="fullFormatedDate">
             <UiButton
                 label="Today"
-                variant="secondary"
                 @click="resetDate"
             />
         </UiTooltip>
@@ -46,4 +45,9 @@ const taskListFiltered = useArrayFilter(taskList, (task) => {
             @next-date="next"
         />
     </main>
+
+    <UiButton
+        label="User"
+        link="/user"
+    />
 </template>

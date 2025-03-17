@@ -23,5 +23,9 @@ async function signOut() {
             label="Sign Out"
             @click="signOut"
         />
+        <UiButton
+            label="Home"
+            link="/"
+        />
     </div>
 </template>

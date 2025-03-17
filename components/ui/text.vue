@@ -27,6 +27,7 @@ const textVariants = cva('flex items-center gap-1', {
     variants: {
         variant: {
             default: 'text-base',
+            'page-title': 'text-3xl font-bold',
             subheading: 'text-xl',
 
             tooltip: 'text-sm font-medium',
