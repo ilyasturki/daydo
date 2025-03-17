@@ -22,12 +22,12 @@ async function updateDescription(description: string) {
 <template>
     <li>
         <p>#{{ props.task.index }}</p>
-        <UiInput
+        <UiInputText
             placeholder="Title"
             :model-value="props.task.title || ''"
             @update:model-value="updateTitle"
         />
-        <UiInput
+        <UiInputText
             placeholder="Description"
             :model-value="props.task.description || ''"
             @update:model-value="updateDescription"
@@ -38,11 +38,13 @@ async function updateDescription(description: string) {
             @click="emit('delete', props.task.id)"
         />
         <UiButton
-            label="Move Down"
+            icon="base-icon:chevron-down"
+            icon-size="1.8em"
             @click="emit('moveDown', props.task.id)"
         />
         <UiButton
-            label="Move Up"
+            icon="base-icon:chevron-up"
+            icon-size="1.8em"
             @click="emit('moveUp', props.task.id)"
         />
     </li>

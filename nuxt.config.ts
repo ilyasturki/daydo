@@ -60,6 +60,16 @@ export default defineNuxtConfig({
             },
         },
     },
+    icon: {
+        provider: 'server',
+        componentName: 'NuxtIcon',
+        customCollections: [
+            {
+                prefix: 'base-icon',
+                dir: './assets/icons',
+            },
+        ],
+    },
     fonts: {
         experimental: {
             // Required for TailwindCSS v4. You can enable support for processing CSS variables for font family names. This may have a performance impact.

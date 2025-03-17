@@ -71,7 +71,7 @@ const emailSchema = pick(VerificationSchema, ['email']).entries.email
                     v-if="errorMessage"
                     variant="error"
                 >
-                    <Icon name="line-md:alert-circle-loop" />
+                    <UiIcon name="line-md:alert-circle-loop" />
                     {{ errorMessage }}
                 </UiText>
             </div>

@@ -7,6 +7,7 @@ interface Props {
     link?: string | { name: string; query: Record<string, string> }
     type?: 'button' | 'submit' | 'reset'
     icon?: string
+    iconSize?: string
     iconPosition?: 'start' | 'end'
 
     form?: ButtonVariantProps['form']
@@ -52,16 +53,17 @@ const type = computed(() => (props.link ? undefined : props.type))
             )
         "
     >
-        <Icon
+        <UiIcon
             v-if="props.icon && props.iconPosition === 'start'"
             :name="props.icon"
-            class="text-gray-800"
+            :size="props.iconSize"
         />
         {{ props.label }}
         <slot />
-        <Icon
+        <UiIcon
             v-if="props.icon && props.iconPosition === 'end'"
             :name="props.icon"
+            :size="props.iconSize"
         />
     </component>
 </template>
