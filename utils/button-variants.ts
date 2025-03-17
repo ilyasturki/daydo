@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const buttonVariants = cva(
-    'inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex cursor-pointer items-center justify-center gap-1 font-semibold whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50',
     {
         defaultVariants: {
             form: 'rounded',

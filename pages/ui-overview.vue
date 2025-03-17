@@ -1,4 +1,8 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+definePageMeta({
+    middleware: 'only-dev',
+})
+</script>
 
 <template>
     <div class="m-5 flex w-lg flex-col items-center justify-center gap-5">
@@ -10,39 +14,29 @@
             <h1>Buttons</h1>
         </UiText>
 
-        <!-- 1. Default button with a label -->
         <UiButton label="Default Button" />
 
-        <!-- 2. Button with a different type (submit) -->
-        <UiButton
-            label="Submit Button"
-            type="submit"
-        />
-
-        <!-- 3. Button acting as a link (using NuxtLink) -->
+        <!-- Link -->
         <UiButton
             label="Go to Home"
             link="/auth"
         />
 
-        <!-- 4. Button with an icon at the start -->
         <UiButton
             label="Icon at Start"
             icon="tabler:check"
             icon-position="start"
         />
 
-        <!-- 5. Button with an icon at the end -->
         <UiButton
             label="Icon at End"
             icon="tabler:arrow-big-right-line"
             icon-position="end"
         />
 
-        <!-- 6. Icon-only button -->
+        <!-- 6. Icon-only -->
         <UiButton icon="tabler:info-hexagon" />
 
-        <!-- 7. Button with custom icon size -->
         <UiButton
             label="Custom Icon Size"
             icon="tabler:star"
@@ -53,19 +47,16 @@
             label="Small Button"
             size="xs"
         />
-
         <UiButton
             label="Large Button"
             size="lg"
         />
 
-        <!-- 9. Button with extra Tailwind classes -->
         <UiButton
             label="Extra Styled"
             class="bg-purple-600 text-white hover:bg-purple-700"
         />
 
-        <!-- 10. Button with slot content -->
         <UiButton label="Slot Example">
             <span class="ml-2 text-sm italic">(Additional Slot Content)</span>
         </UiButton>

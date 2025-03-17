@@ -2,7 +2,7 @@
 import { NuxtLink } from '#components'
 import type { HTMLAttributes } from 'vue'
 
-interface Props {
+interface ButtonProps {
     label?: string
     link?: string | { name: string; query: Record<string, string> }
     type?: 'button' | 'submit' | 'reset'
@@ -16,7 +16,7 @@ interface Props {
     class?: HTMLAttributes['class']
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ButtonProps>(), {
     type: 'button',
     iconPosition: 'start',
 })
@@ -49,7 +49,6 @@ const type = computed(() => (props.link ? undefined : props.type))
                     form: props.form,
                 }),
                 props.class,
-                'flex gap-1',
             )
         "
     >
