@@ -18,8 +18,9 @@ export default defineNuxtConfig({
         '@vueuse/nuxt',
         '@nuxt/fonts',
         '@nuxt/icon',
-        'nuxt-security',
         'nuxt-auth-utils',
+        'nuxt-security',
+        '@formkit/auto-animate/nuxt',
     ],
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],

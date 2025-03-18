@@ -96,7 +96,10 @@ async function moveUp(id: string) {
         </header>
 
         <div class="flex flex-col gap-5">
-            <ul class="flex flex-col gap-5">
+            <ul
+                v-auto-animate
+                class="flex flex-col gap-5"
+            >
                 <Task
                     v-for="task in taskListSorted"
                     :key="task.id"
