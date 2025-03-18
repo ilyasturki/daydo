@@ -18,6 +18,7 @@ type SelectProps = {
     form?: ButtonVariantProps['form']
     size?: ButtonVariantProps['size']
     variant?: ButtonVariantProps['variant']
+
     class?: HTMLAttributes['class']
 }
 

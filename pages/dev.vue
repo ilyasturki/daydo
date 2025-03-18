@@ -16,6 +16,11 @@ const fruitItems = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry']
             :items="fruitItems"
         />
 
+        <UiSeparator
+            orientation="horizontal"
+            class="my-5"
+        />
+
         <div class="flex-1 bg-teal-700 p-4">Item 1</div>
 
         <div class="m-5 flex gap-4 divide-x-4 divide-gray-900">
