@@ -1,7 +1,14 @@
 <script lang="ts" setup>
-const props = defineProps<{
+type TaskProps = {
     task: TaskSelect
-}>()
+    isFirst?: boolean
+    isLast?: boolean
+}
+
+const props = withDefaults(defineProps<TaskProps>(), {
+    isFirst: false,
+    isLast: false,
+})
 const emit = defineEmits<{
     delete: [id: string]
     moveDown: [id: string]
@@ -35,12 +42,14 @@ async function updateDescription(description: string) {
                 icon="base-icon:chevron-down"
                 icon-size="1.8em"
                 size="icon-sm"
+                :disabled="props.isLast"
                 @click="emit('moveDown', props.task.id)"
             />
             <UiButton
                 icon="base-icon:chevron-up"
                 icon-size="1.8em"
                 size="icon-sm"
+                :disabled="props.isFirst"
                 @click="emit('moveUp', props.task.id)"
             />
             <UiButton

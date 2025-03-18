@@ -104,6 +104,8 @@ async function moveUp(id: string) {
                     v-for="task in taskListSorted"
                     :key="task.id"
                     :task="task"
+                    :is-first="task.index === 0"
+                    :is-last="task.index === taskListSorted.length - 1"
                     @delete="deleteItem"
                     @move-down="moveDown"
                     @move-up="moveUp"
