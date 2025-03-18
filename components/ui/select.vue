@@ -60,57 +60,52 @@ const selectItems = computed(() => {
         </SelectTrigger>
 
         <SelectPortal>
-            <Transition
-                name="fade"
-                leave-active-class="motion-opacity-out-0 motion-duration-300"
+            <SelectContent
+                class="min-w-(--reka-select-trigger-width) rounded border-2 bg-gray-50"
+                position="popper"
+                side="bottom"
+                :side-offset="5"
             >
-                <SelectContent
-                    class="min-w-(--reka-select-trigger-width) motion-opacity-in-0 rounded border-2 bg-gray-50 motion-duration-500"
-                    position="popper"
-                    side="bottom"
-                    :side-offset="5"
-                >
-                    <SelectArrow
-                        v-if="showArrow"
-                        class="text-gray-800"
+                <SelectArrow
+                    v-if="showArrow"
+                    class="text-gray-800"
+                />
+
+                <SelectScrollUpButton as-child>
+                    <UiButton
+                        icon="base-icons:chevron-up"
+                        size="xs"
                     />
+                </SelectScrollUpButton>
 
-                    <SelectScrollUpButton as-child>
-                        <UiButton
-                            icon="base-icons:chevron-up"
-                            size="xs"
-                        />
-                    </SelectScrollUpButton>
-
-                    <SelectViewport>
-                        <SelectGroup>
-                            <SelectItem
-                                v-for="(item, index) in selectItems"
-                                :key="index"
-                                class="flex h-8 cursor-pointer items-center gap-2 ps-8 pe-3 font-medium select-none data-[disabled]:pointer-events-none data-[highlighted]:bg-gray-200 data-[highlighted]:outline-none"
-                                :value="item.value"
+                <SelectViewport>
+                    <SelectGroup>
+                        <SelectItem
+                            v-for="(item, index) in selectItems"
+                            :key="index"
+                            class="flex h-8 cursor-pointer items-center gap-2 ps-8 pe-3 font-medium select-none data-[disabled]:pointer-events-none data-[highlighted]:bg-gray-200 data-[highlighted]:outline-none"
+                            :value="item.value"
+                        >
+                            <SelectItemIndicator
+                                as-child
+                                class="absolute left-1"
                             >
-                                <SelectItemIndicator
-                                    as-child
-                                    class="absolute left-1"
-                                >
-                                    <UiIcon name="base-icon:check" />
-                                </SelectItemIndicator>
-                                <SelectItemText>
-                                    {{ item.label }}
-                                </SelectItemText>
-                            </SelectItem>
-                        </SelectGroup>
-                    </SelectViewport>
+                                <UiIcon name="base-icon:check" />
+                            </SelectItemIndicator>
+                            <SelectItemText>
+                                {{ item.label }}
+                            </SelectItemText>
+                        </SelectItem>
+                    </SelectGroup>
+                </SelectViewport>
 
-                    <SelectScrollDownButton as-child>
-                        <UiButton
-                            icon="base-icons:chevron-down"
-                            size="xs"
-                        />
-                    </SelectScrollDownButton>
-                </SelectContent>
-            </Transition>
+                <SelectScrollDownButton as-child>
+                    <UiButton
+                        icon="base-icons:chevron-down"
+                        size="xs"
+                    />
+                </SelectScrollDownButton>
+            </SelectContent>
         </SelectPortal>
     </SelectRoot>
 </template>
