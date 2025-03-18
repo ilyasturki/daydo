@@ -3,7 +3,8 @@ import type { HTMLAttributes } from 'vue'
 
 const model = defineModel<string>({ required: true })
 
-export interface InputProps {
+export type InputProps = {
+    name: string | undefined
     type?: 'text' | 'password' | 'email'
     placeholder?: string
     autocomplete?: string
@@ -38,6 +39,7 @@ defineExpose({
     <input
         ref="input"
         v-model="model"
+        :name="props.name"
         :type="props.type"
         :placeholder="props.placeholder"
         :required="props.required"

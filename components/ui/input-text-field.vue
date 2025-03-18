@@ -78,7 +78,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
                 :readonly="isReadonly"
                 :aria-invalid="isInvalid"
                 :aria-describedby="ariaDescribedBy"
-                size="large"
+                size="lg"
                 class="peer pt-4"
             />
             <UiText

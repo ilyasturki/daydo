@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { TestButtons, TestEmpty } from '#components'
+import { TestButtons, TestEmpty, TestInputs } from '#components'
 
 definePageMeta({
     middleware: 'only-dev',
@@ -12,8 +12,8 @@ const component = computed(() => {
     switch (componentName.value) {
         case 'Buttons':
             return TestButtons
-        // case 'Inputs':
-        //     return Inpu
+        case 'Inputs':
+            return TestInputs
         default:
             return TestEmpty
     }
