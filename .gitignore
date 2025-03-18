@@ -24,4 +24,5 @@ logs
 !.env.example
 
 # Local dev files
-pages/dev.vue
+# Can't use it in gitignore because of tailwindcss : https://github.com/tailwindlabs/tailwindcss/issues/16920
+# pages/dev.vue

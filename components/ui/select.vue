@@ -88,9 +88,12 @@ const selectItems = computed(() => {
                         >
                             <SelectItemIndicator
                                 as-child
-                                class="absolute left-1"
+                                class="absolute left-2"
                             >
-                                <UiIcon name="base-icon:check" />
+                                <UiIcon
+                                    name="base-icon:check"
+                                    size="1em"
+                                />
                             </SelectItemIndicator>
                             <SelectItemText>
                                 {{ item.label }}

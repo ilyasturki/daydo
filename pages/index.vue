@@ -45,7 +45,6 @@ const taskListFiltered = useArrayFilter(taskList, (task) => {
             @next-date="next"
         />
     </main>
-
     <UiButton
         label="User"
         link="/user"
