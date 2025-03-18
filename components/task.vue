@@ -26,6 +26,7 @@ async function updateDescription(description: string) {
         <div class="task-component-top flex">
             <UiInputText
                 :model-value="props.task.title || ''"
+                name="task-title"
                 placeholder="Title"
                 size="sm"
                 @update:model-value="updateTitle"
@@ -51,6 +52,7 @@ async function updateDescription(description: string) {
         </div>
         <UiInputText
             :model-value="props.task.description || ''"
+            name="task-description"
             placeholder="Description"
             size="sm"
             class="task-component-bottom"
@@ -66,8 +68,12 @@ async function updateDescription(description: string) {
         @apply relative;
     }
 
+    .task-component-top > * {
+        @apply rounded-b-none border-b-0 not-first:rounded-s-none not-first:border-l-0 not-last:rounded-e-none;
+    }
+
     .task-component-bottom {
-        @apply border-t-0;
+        @apply rounded-t-none;
     }
 }
 </style>
