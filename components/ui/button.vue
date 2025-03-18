@@ -10,8 +10,8 @@ type ButtonProps = {
     iconSize?: string
     iconPosition?: 'start' | 'end'
 
-    size?: ButtonVariantProps['size']
     intent?: ButtonVariantProps['intent']
+    size?: ButtonVariantProps['size']
 
     class?: HTMLAttributes['class']
 }

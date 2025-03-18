@@ -24,6 +24,8 @@ async function updateTitle(title: string) {
 async function updateDescription(description: string) {
     await updateTask(props.task.id, { description })
 }
+
+const isDone = ref(false)
 </script>
 
 <template>
@@ -31,6 +33,11 @@ async function updateDescription(description: string) {
         <!-- <p>#{{ props.task.index }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
         <div class="task-component-top flex">
+            <UiCheckbox
+                v-model="isDone"
+                size="sm"
+                name="task-is-done"
+            />
             <UiInputText
                 :model-value="props.task.title || ''"
                 name="task-title"
