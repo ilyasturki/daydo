@@ -48,7 +48,7 @@ async function updateDescription(description: string) {
             <UiButton
                 icon="base-icon:chevron-up"
                 icon-size="1.8em"
-                size="icon-sm"
+                size="sm"
                 :disabled="props.isFirst"
                 @click="emit('moveUp', props.task.id)"
             />

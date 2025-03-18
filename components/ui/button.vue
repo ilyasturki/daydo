@@ -10,9 +10,8 @@ interface ButtonProps {
     iconSize?: string
     iconPosition?: 'start' | 'end'
 
-    form?: ButtonVariantProps['form']
     size?: ButtonVariantProps['size']
-    variant?: ButtonVariantProps['variant']
+    intent?: ButtonVariantProps['intent']
     class?: HTMLAttributes['class']
 }
 
@@ -21,12 +20,8 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     iconPosition: 'start',
 })
 
-const computedSize = computed(() => {
-    if (props.icon && !props.label && !props.size) {
-        return 'icon-md'
-    }
-
-    return props.size
+const isSquared = computed(() => {
+    return props.icon && !props.label ? true : false
 })
 
 const component = computed(() => {
@@ -44,9 +39,9 @@ const type = computed(() => (props.link ? undefined : props.type))
         :class="
             cn(
                 buttonVariants({
-                    variant: props.variant,
-                    size: computedSize,
-                    form: props.form,
+                    intent: props.intent,
+                    size: props.size,
+                    isSquared,
                 }),
                 props.class,
             )
