@@ -2,7 +2,7 @@
 import { NuxtLink } from '#components'
 import type { HTMLAttributes } from 'vue'
 
-interface ButtonProps {
+type ButtonProps = {
     label?: string
     link?: string | { name: string; query: Record<string, string> }
     type?: 'button' | 'submit' | 'reset'
@@ -12,6 +12,7 @@ interface ButtonProps {
 
     size?: ButtonVariantProps['size']
     intent?: ButtonVariantProps['intent']
+
     class?: HTMLAttributes['class']
 }
 

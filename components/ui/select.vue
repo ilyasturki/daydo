@@ -16,7 +16,7 @@ type SelectProps = {
     showArrow?: boolean
 
     size?: ButtonVariantProps['size']
-    variant?: ButtonVariantProps['variant']
+    intent?: ButtonVariantProps['intent']
 
     class?: HTMLAttributes['class']
 }
@@ -47,7 +47,7 @@ const selectItems = computed(() => {
             :class="
                 cn(
                     buttonVariants({
-                        variant: props.variant,
+                        intent: props.intent,
                         size: props.size,
                     }),
                     props.class,

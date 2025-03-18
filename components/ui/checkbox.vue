@@ -17,12 +17,19 @@ const model = defineModel<CheckboxModel>({ required: true })
         <CheckboxRoot
             v-model="model"
             :name="props.name"
-            :class="cn(buttonVariants(), props.class)"
+            :class="
+                cn(
+                    buttonVariants({
+                        isSquared: true,
+                    }),
+                    props.class,
+                )
+            "
         >
             <CheckboxIndicator>
                 <UiIcon
                     name="base-icon:check"
-                    class="text-grass9 h-5 w-5"
+                    class="text-grass9 h-5 w-5 scale-125"
                 />
             </CheckboxIndicator>
         </CheckboxRoot>
