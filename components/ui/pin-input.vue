@@ -38,6 +38,7 @@ function handleUpdate(values: string[]) {
             :key="id"
             :index="index"
             :otp="true"
+            autocomplete="off"
             :class="
                 cn(
                     inputVariants({

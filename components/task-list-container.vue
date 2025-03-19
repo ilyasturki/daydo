@@ -86,7 +86,18 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
             @change-status="onTaskChangeStatus"
         />
 
-        <UiSeparator orientation="horizontal" />
+        <div
+            v-if="completedTasks.length > 0"
+            class="flex items-center gap-3"
+        >
+            <UiSeparator orientation="horizontal" />
+            <UiText
+                class="text-sm font-medium text-gray-500 dark:text-gray-400"
+            >
+                COMPLETED
+            </UiText>
+            <UiSeparator orientation="horizontal" />
+        </div>
 
         <TaskList
             ref="completedTaskList"
