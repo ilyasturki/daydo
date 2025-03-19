@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 definePageMeta({
-    middleware: 'auth',
+    middleware: 'only-authenticated',
 })
 
 const { fetch: refresh, clear } = useUserSession()

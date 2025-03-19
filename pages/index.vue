@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 definePageMeta({
-    middleware: 'auth',
+    middleware: 'only-authenticated',
 })
 
 const { language } = useNavigatorLanguage()

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 definePageMeta({
     layout: 'form',
-    middleware: 'no-auth',
+    middleware: 'exclude-authenticated',
 })
 import { pick } from 'valibot'
 
