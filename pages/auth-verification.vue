@@ -36,6 +36,10 @@ const errorMessage = computed(() => {
 })
 
 const emailSchema = pick(VerificationSchema, ['email']).entries.email
+
+const isTokenInvalid = computed(() => {
+    return !!errorMessage.value
+})
 </script>
 
 <template>
@@ -63,6 +67,7 @@ const emailSchema = pick(VerificationSchema, ['email']).entries.email
                     </UiText>
                     <UiPinInput
                         id="token"
+                        :aria-invalid="isTokenInvalid"
                         @update="resetErrors"
                         @complete="handleSubmit"
                     />
@@ -80,7 +85,7 @@ const emailSchema = pick(VerificationSchema, ['email']).entries.email
 
     <UiButton
         link="/auth"
-        variant="link"
+        intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
         label="Change Email"

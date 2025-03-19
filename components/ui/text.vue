@@ -33,7 +33,7 @@ const textVariants = cva('flex items-center gap-1', {
             tooltip: 'text-sm font-medium',
 
             placeholder: 'font-semibold text-gray-400',
-            error: 'text-sm font-medium text-red-600',
+            error: 'text-sm font-medium text-red-600 dark:text-red-400',
         },
     },
 })

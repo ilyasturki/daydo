@@ -37,7 +37,7 @@ async function onSubmit(values: SignInData) {
 
     <UiButton
         link="/auth"
-        variant="link"
+        intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
         label="Change Email"

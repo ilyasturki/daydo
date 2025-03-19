@@ -52,14 +52,14 @@
     <UiButton
         label="Go To Overview"
         link="/ui-overview"
-        variant="link"
+        intent="link"
     />
 
     <UiButton
         label="Link with Icon"
         link="/ui-overview"
         icon="tabler:external-link"
-        variant="link"
+        intent="link"
     />
 
     <UiButton

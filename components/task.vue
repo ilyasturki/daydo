@@ -36,7 +36,9 @@ function updateStatus(value: boolean) {
     <li class="task-component">
         <!-- <p>#{{ props.task.index }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
-        <div class="task-component-top flex">
+        <div
+            class="flex *:relative *:rounded-b-none *:border-b-0 *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
+        >
             <UiCheckbox
                 :model-value="isChecked"
                 size="sm"
@@ -78,25 +80,8 @@ function updateStatus(value: boolean) {
             name="task-description"
             placeholder="Description"
             size="sm"
-            class="task-component-bottom"
+            class="relative rounded-t-none"
             @update:model-value="updateDescription"
         />
     </li>
 </template>
-
-<style scoped>
-.task-component {
-    .task-component-top > *,
-    .task-component-bottom {
-        @apply relative;
-    }
-
-    .task-component-top > * {
-        @apply rounded-b-none border-b-0 not-first:rounded-s-none not-first:border-l-0 not-last:rounded-e-none;
-    }
-
-    .task-component-bottom {
-        @apply rounded-t-none;
-    }
-}
-</style>

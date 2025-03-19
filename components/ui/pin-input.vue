@@ -4,6 +4,10 @@ import type { HTMLAttributes } from 'vue'
 type PinInputProps = {
     class?: HTMLAttributes['class']
 }
+
+defineOptions({
+    inheritAttrs: false,
+})
 const props = defineProps<PinInputProps>()
 
 const emit = defineEmits<{
@@ -30,16 +34,16 @@ function handleUpdate(values: string[]) {
     >
         <PinInputInput
             v-for="(id, index) in 6"
+            v-bind="$attrs"
             :key="id"
             :index="index"
             :otp="true"
             :class="
                 cn(
                     inputVariants({
-                        size: 'md',
-                        variant: 'default',
                         type: 'pin',
                     }),
+                    'text-center',
                     props.class,
                 )
             "

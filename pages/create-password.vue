@@ -37,7 +37,7 @@ async function onSubmit(values: CreatePasswordData) {
 
     <UiButton
         link="/"
-        variant="link"
+        intent="link"
         icon="line-md:chevron-small-triple-right"
         icon-position="end"
         label="Skip password creation"
