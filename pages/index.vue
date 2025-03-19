@@ -3,16 +3,7 @@ definePageMeta({
     middleware: 'only-authenticated',
 })
 
-const { language } = useNavigatorLanguage()
 const currentDate = ref(Temporal.Now.plainDateISO())
-const fullFormatedDate = computed(() => {
-    return currentDate.value.toLocaleString(language.value || 'en-US', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-    })
-})
 function goToPreviousDay() {
     currentDate.value = currentDate.value.subtract({ days: 1 })
 }
@@ -34,14 +25,9 @@ const taskListFiltered = computed(() => {
 </script>
 
 <template>
-    <main class="flex flex-col items-center gap-4">
-        <UiTooltip :content="fullFormatedDate">
-            <UiButton
-                label="Today"
-                @click="goToCurrentDay"
-            />
-        </UiTooltip>
+    <main class="flex items-center justify-center">
         <TaskList
+            class="m-5 w-full xs:w-sm"
             :date="currentDate"
             :task-list="taskListFiltered"
             @to-current-day="goToCurrentDay"

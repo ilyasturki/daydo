@@ -18,6 +18,9 @@
     --color-gray-800: oklch(0.274 0.006 286.033);
     --color-gray-900: oklch(0.21 0.006 285.885);
     --color-gray-950: oklch(0.141 0.005 285.823);
+
+    /* Custom Breakpoint */
+    --breakpoint-xs: 30rem;
 }
 
 @theme inline {

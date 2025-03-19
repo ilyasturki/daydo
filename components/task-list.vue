@@ -72,9 +72,7 @@ function moveUp(id: string) {
 </script>
 
 <template>
-    <div
-        class="flex flex-col gap-5 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
-    >
+    <div :class="cn('flex flex-col gap-5 rounded', useAttrs().class ?? '')">
         <TaskListHeader
             :formated-date="formatedDate"
             @to-current-day="emit('toCurrentDay')"
