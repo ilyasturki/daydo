@@ -15,7 +15,8 @@ const emit = defineEmits<{
     >
         <UiTooltip content="Previous day">
             <UiButton
-                icon="tabler:caret-left-filled"
+                icon="base-icon:chevron-left"
+                icon-size="1.8em"
                 @click="emit('toPreviousDay')"
             />
         </UiTooltip>
@@ -26,7 +27,8 @@ const emit = defineEmits<{
         </UiButton>
         <UiTooltip content="Next day">
             <UiButton
-                icon="tabler:caret-right-filled"
+                icon="base-icon:chevron-right"
+                icon-size="1.8em"
                 @click="emit('toNextDay')"
             />
         </UiTooltip>

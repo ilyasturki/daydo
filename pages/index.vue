@@ -44,9 +44,9 @@ const taskListFiltered = computed(() => {
         <TaskList
             :date="currentDate"
             :task-list="taskListFiltered"
-            @to-current-date="goToCurrentDay"
-            @to-previous-date="goToPreviousDay"
-            @to-next-date="goToNextDay"
+            @to-current-day="goToCurrentDay"
+            @to-previous-day="goToPreviousDay"
+            @to-next-day="goToNextDay"
         />
     </main>
     <UiButton
