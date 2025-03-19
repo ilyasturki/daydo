@@ -1,15 +1,14 @@
 function shiftOrder(
-    items: TaskSelect[],
+    items: TaskSelectClient[],
     startIndex: number,
     shiftValue: number,
 ) {
-    const updatedItems: TaskSelect[] = []
+    const updatedItems: TaskSelectClient[] = []
 
     items
         .filter((item) => item.index >= startIndex)
         .forEach((item) => {
             const newIndex = item.index + shiftValue
-
             if (newIndex < 0) {
                 logger.error('Task order out of range', item)
             }
@@ -23,16 +22,19 @@ function shiftOrder(
     return updatedItems
 }
 
-export function useTaskListOrder(items: Ref<TaskSelect[]>) {
-    const itemsSorted = useSorted(items, (a, b) => a.index - b.index)
+export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
+    const itemsWithIndex = useArrayFilter(
+        items,
+        (item): item is TaskSelectClient => item.index !== undefined,
+    )
+    const itemsSorted = useSorted(itemsWithIndex, (a, b) => a.index - b.index)
 
     const { addTask, deleteTask, batchUpdateTasks, isFetched } = useTasksStore()
 
     // Add a new item to the list
     async function addItem(task: TaskInsertClient) {
-        const updatedTasks = shiftOrder(itemsSorted.value, task.index, 1)
+        const updatedTasks = shiftOrder(itemsSorted.value, task.index || 0, 1)
         await updateItems(updatedTasks)
-
         await addTask(task)
     }
 
@@ -61,15 +63,17 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
         const minPosition = Math.min(...orders)
         const maxPosition = Math.max(...orders)
 
-        const itemToReorder = itemsSorted.value.find(
-            (item) => item.id === itemId,
-        )
+        const itemToReorder = items.value.find((item) => item.id === itemId)
         if (!itemToReorder) {
             logger.error('Item to reorder not found', itemId)
             return
         }
 
         const removedPosition = itemToReorder.index
+        if (removedPosition === undefined) {
+            logger.warn("Item doesn't have an index", itemToReorder)
+            return
+        }
 
         // Checks for errors
         if (!isBetween(removedPosition, minPosition, maxPosition)) {
@@ -92,7 +96,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
             return
         }
 
-        const updatedItems: TaskSelect[] = []
+        const updatedItems: TaskSelectClient[] = []
 
         // Add the removed item to the new position
         updatedItems.push({
@@ -130,7 +134,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     // If not, normalize the order
     // The order should be 0, 1, 2, 3, ...
     async function normalize() {
-        const updatedItems: TaskSelect[] = []
+        const updatedItems: TaskSelectClient[] = []
 
         let index = 0
         for (const item of itemsSorted.value) {
@@ -157,7 +161,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
         await updateItems(updatedItems)
     }
 
-    async function updateItems(updatedItems: TaskSelect[]) {
+    async function updateItems(updatedItems: TaskSelectClient[]) {
         await batchUpdateTasks(
             updatedItems.map((item) => ({
                 id: item.id,

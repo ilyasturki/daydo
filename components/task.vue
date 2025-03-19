@@ -13,6 +13,7 @@ const emit = defineEmits<{
     remove: [id: string]
     moveDown: [id: string]
     moveUp: [id: string]
+    changeStatus: [id: string, status: TaskStatus]
 }>()
 
 const { updateTask } = useTasksStore()
@@ -26,29 +27,21 @@ async function updateDescription(description: string) {
 }
 
 const isChecked = computed(() => props.task.status === 'completed')
-async function onCheck() {
-    await updateTask(props.task.id, {
-        status: 'completed',
-    })
-}
-async function onUncheck() {
-    await updateTask(props.task.id, {
-        status: 'pending',
-    })
+function updateStatus(value: boolean) {
+    emit('changeStatus', props.task.id, value ? 'completed' : 'pending')
 }
 </script>
 
 <template>
     <li class="task-component">
-        <!-- <p>#{{ props.task.index }}</p> -->
+        <p>#{{ props.task.index }}</p>
         <!-- <p>{{ props.task.date }}</p> -->
         <div class="task-component-top flex">
             <UiCheckbox
                 :model-value="isChecked"
                 size="sm"
                 name="task-is-done"
-                @check="onCheck"
-                @uncheck="onUncheck"
+                @update:model-value="updateStatus"
             />
             <UiInputText
                 :model-value="props.task.title || ''"

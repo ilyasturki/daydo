@@ -37,7 +37,7 @@ export const tasks = sqliteTable('tasks', {
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     createdAt: integer().notNull(),
-    index: integer().notNull(),
+    index: integer(),
     title: text(),
     description: text(),
     date: text().notNull(),

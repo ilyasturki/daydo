@@ -2,13 +2,22 @@
 const props = defineProps<{
     taskList: TaskSelect[]
 }>()
+const emit = defineEmits<{
+    changeStatus: [id: string, status: TaskStatus]
+}>()
 
 const { taskList } = toRefs(props)
 const {
     itemsSorted: taskListSorted,
+    addItem,
     deleteItem,
     reorderItems,
 } = useTaskListOrder(taskList)
+
+defineExpose({
+    addItem,
+    deleteItem,
+})
 
 function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
@@ -39,6 +48,10 @@ function moveUp(id: string) {
 
     reorderItems(id, newIndex)
 }
+
+function changeStatus(id: string, status: TaskStatus) {
+    emit('changeStatus', id, status)
+}
 </script>
 
 <template>
@@ -55,6 +68,7 @@ function moveUp(id: string) {
             @remove="deleteItem"
             @move-down="moveDown"
             @move-up="moveUp"
+            @change-status="changeStatus"
         />
     </ul>
 </template>

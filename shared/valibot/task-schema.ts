@@ -7,7 +7,7 @@ export const TaskInsertSchema = v.strictObject({
         v.pipe(v.number(), v.minValue(0), v.integer()),
         () => Temporal.Now.instant().epochSeconds,
     ),
-    index: v.pipe(v.number(), v.minValue(0), v.integer()),
+    index: v.optional(v.pipe(v.number(), v.minValue(0), v.integer())),
     title: v.optional(v.string('The title must be a string.')),
     description: v.optional(v.string('The description must be a string.')),
     date: v.pipe(

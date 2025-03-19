@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 // Manual import for ide type inference
-import { Temporal } from '#imports'
+import { Temporal, type TaskInsertClient } from '#imports'
 
 const props = defineProps<{
     taskList: TaskSelect[]
@@ -22,23 +22,45 @@ const formatedDate = computed(() => {
     })
 })
 
-// const pendingTasks = computed(() =>
-//     taskList.value.filter((task) => task.status === 'pending'),
-// )
-// const completedTasks = computed(() =>
-//     taskList.value.filter((task) => task.status === 'completed'),
-// )
+const pendingTasks = computed(() =>
+    props.taskList.filter((task) => task.status === 'pending'),
+)
+const completedTasks = computed(() =>
+    props.taskList.filter((task) => task.status === 'completed'),
+)
 
-// Keep taskList reactivity
-const { taskList } = toRefs(props)
-const { addItem } = useTaskListOrder(taskList)
-function addEmptyTask() {
-    const task = {
+const pendingTaskList = useTemplateRef('pendingTaskList')
+const completedTaskList = useTemplateRef('completedTaskList')
+function addPendingTask() {
+    const task: TaskInsertClient = {
         id: crypto.randomUUID(),
         index: 0,
         date: props.date.toString(),
+        status: 'pending',
     }
-    addItem(task)
+    pendingTaskList.value?.addItem(task)
+}
+
+function onTaskChangeStatus(id: string, status: TaskStatus) {
+    const task = props.taskList.find((task) => task.id === id)
+    if (task === undefined) {
+        logger.error("Can't change status, task not found", id)
+        return
+    }
+
+    const [removeList, addList] =
+        status === 'pending' ?
+            [completedTaskList.value, pendingTaskList.value]
+        :   [pendingTaskList.value, completedTaskList.value]
+
+    if (removeList === null || addList === null) {
+        logger.error('Component not full mounted')
+        return
+    }
+
+    removeList.deleteItem(id)
+    const newTask = { ...task, index: 0, status }
+    addList.addItem(newTask)
 }
 </script>
 
@@ -55,9 +77,21 @@ function addEmptyTask() {
             label="Add Task"
             icon="base-icon:plus"
             size="sm"
-            @click="addEmptyTask"
+            @click="addPendingTask"
         />
 
-        <TaskList :task-list="taskList" />
+        <TaskList
+            ref="pendingTaskList"
+            :task-list="pendingTasks"
+            @change-status="onTaskChangeStatus"
+        />
+
+        <UiSeparator orientation="horizontal" />
+
+        <TaskList
+            ref="completedTaskList"
+            :task-list="completedTasks"
+            @change-status="onTaskChangeStatus"
+        />
     </div>
 </template>
