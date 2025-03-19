@@ -4,7 +4,7 @@ import * as v from 'valibot'
 
 export const UserSchema = createSelectSchema(users)
 
-export const AuthSchema = v.object({
+export const AuthSchema = v.strictObject({
     email: v.pipe(
         v.string('Your email must be a string.'),
         v.nonEmpty('Please enter your email.'),
@@ -16,7 +16,7 @@ export const AuthSchema = v.object({
     ),
 })
 
-export const EmailReadonly = v.object({
+export const EmailReadonly = v.strictObject({
     email: v.pipe(
         v.string('Your email must be a string.'),
         v.nonEmpty('Please enter your email.'),
@@ -29,10 +29,10 @@ export const EmailReadonly = v.object({
     ),
 })
 
-export const SignInSchema = v.object(
+export const SignInSchema = v.strictObject(
     v.entriesFromObjects([
         EmailReadonly,
-        v.object({
+        v.strictObject({
             password: v.pipe(
                 v.string('Your password must be a string.'),
                 v.nonEmpty('Please enter your password'),
@@ -44,7 +44,7 @@ export const SignInSchema = v.object(
         }),
     ]),
 )
-export const CreatePasswordSchema = v.object({
+export const CreatePasswordSchema = v.strictObject({
     password: v.pipe(
         v.string('Your password must be a string.'),
         v.minLength(8, 'Your password is too short.'),
@@ -59,10 +59,10 @@ export const CreatePasswordSchema = v.object({
     ),
 })
 
-export const VerificationSchema = v.object(
+export const VerificationSchema = v.strictObject(
     v.entriesFromObjects([
         EmailReadonly,
-        v.object({
+        v.strictObject({
             token: v.pipe(
                 v.string('Your token must be a string.'),
                 v.nonEmpty('Please enter your token.'),

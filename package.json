@@ -7,7 +7,7 @@
     "scripts": {
         "dev": "nuxt dev",
         "build": "nuxt build",
-        "run": "env-cmd -f .env node .output/server/index.mjs",
+        "prod": "env-cmd -f .env node .output/server/index.mjs",
         "generate-types": "nuxt prepare",
         "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",

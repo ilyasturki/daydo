@@ -13,6 +13,14 @@ export default defineEventHandler(async (event) => {
         parse(TaskUpdateSchema, body),
     )
 
+    if (fields.userId && fields.userId !== user.id) {
+        throw createError({
+            statusCode: 400,
+            statusMessage:
+                'Not Authorized. You can only update tasks for yourself.',
+        })
+    }
+
     const { success } = await useDB()
         .update(tasks)
         .set(fields)

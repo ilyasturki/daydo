@@ -9,8 +9,16 @@ export default defineEventHandler(async (event) => {
     const task = await readValidatedBody(event, (body) => {
         const bodyObj = body as Record<string, unknown>
         bodyObj.userId = user.id
-        return parse(TaskInsertServerSchema, bodyObj)
+        return parse(TaskInsertSchema, bodyObj)
     })
+
+    if (task.userId !== user.id) {
+        throw createError({
+            statusCode: 400,
+            statusMessage:
+                'Not Authorized. You can only create tasks for yourself.',
+        })
+    }
 
     const { success } = await useDB().insert(tasks).values(task)
     if (!success) {

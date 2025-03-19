@@ -64,6 +64,7 @@ export async function polyfillDurationFormat() {
     if (!unsupportedLocale) {
         return
     }
+    logger.warn(`Polyfilling Intl.DurationFormat for ${unsupportedLocale}`)
     await import('@formatjs/intl-durationformat/polyfill-force')
 }
 
@@ -75,7 +76,7 @@ async function formatExpiration(expiration: Temporal.ZonedDateTime) {
         smallestUnit: 'minute',
         roundingIncrement: 1,
     })
-    await polyfillDurationFormat()
+    // await polyfillDurationFormat()
     // @ts-expect-error Intl.DurationFormat has been imported
     const format = new Intl.DurationFormat('en-US', { style: 'long' }).format(
         roundedDuration,

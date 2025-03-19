@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
 
     broadcastEvent(user.id, {
         action: 'remove',
-        payload: { id: param.id },
+        payload: param.id,
         clientId: query.clientUUID,
     })
 

@@ -1,5 +1,5 @@
 import { parse } from 'valibot'
-import { TaskInsertClientSchema } from '~/shared/valibot/task-schema'
+import omit from 'lodash-es/omit'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<TaskSelect[]>([])
@@ -20,15 +20,22 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         logger.info('SSE Event received', event)
     })
 
+    const user = useRequiredUser()
+
     const {
         optimisticPush,
         optimisticRemove,
         optimisticUpdate,
         optimisticBatchUpdate,
-    } = useOptimisticPattern(taskList)
+    } = useOptimisticPattern<TaskSelect>(taskList)
 
-    async function addTask(task: TaskInsert) {
-        const parsedTask = parse(TaskInsertClientSchema, task)
+    async function addTask(task: TaskInsertClient) {
+        const fullTask: TaskInsert = {
+            ...task,
+            userId: user.value.id,
+        }
+
+        const parsedTask = parse(TaskInsertSchema, fullTask)
         await optimisticPush(parsedTask, () =>
             safeFetch('/api/tasks', {
                 method: 'POST',
@@ -37,7 +44,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function deleteTask(id: string) {
+    async function deleteTask(id: TaskDelete) {
         const index = taskList.value.findIndex((t) => t.id === id)
         if (index === -1) {
             logger.error('Cannot remove task. Task not found', id)
@@ -51,7 +58,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function updateTask(id: string, fields: TaskUpdate) {
+    async function updateTask(id: string, fields: TaskUpdateClient) {
         const taskIndex = taskList.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
             logger.error('Cannot update task. Task not found', id)
@@ -66,7 +73,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function batchUpdateTasks(batchTaskPayload: TaskBatchUpdate) {
+    async function batchUpdateTasks(batchTaskPayload: TaskBatchUpdateClient) {
         const validUpdates: Array<{
             index: number
             id: string
@@ -91,10 +98,13 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             validUpdates.push({ id, index: taskIndex, fields })
         }
 
+        logger.debug('Batch update tasks', validUpdates)
+
         await optimisticBatchUpdate(validUpdates, () =>
             safeFetch(`/api/tasks/batch-update`, {
                 method: 'POST',
-                body: validUpdates,
+                // Don't need to send the index to the server
+                body: validUpdates.map((item) => omit(item, 'index')),
             }),
         )
     }

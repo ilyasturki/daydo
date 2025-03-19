@@ -30,7 +30,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
         useTasksStore()
 
     // Add a new item to the list
-    async function addItem(task: TaskInsert) {
+    async function addItem(task: TaskInsertClient) {
         const updatedTasks = shiftOrder(itemsSorted.value, task.index, 1)
         await updateItems(updatedTasks)
 
@@ -38,7 +38,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     }
 
     // Delete an item from the list
-    async function deleteItem(id: string) {
+    async function deleteItem(id: TaskDelete) {
         const index = itemsSorted.value.findIndex((task) => task.id === id)
         if (index === -1) {
             logger.warn('Item not found', id)

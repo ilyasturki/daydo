@@ -7,8 +7,10 @@ export const users = sqliteTable('users', {
         .$defaultFn(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     hashedPassword: text(),
-    isEmailVerified: integer({ mode: 'boolean' }).default(false),
-    createdAt: integer().default(sql`(unixepoch())`),
+    isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
+    createdAt: integer()
+        .notNull()
+        .default(sql`(unixepoch())`),
 })
 
 export const sessions = sqliteTable('sessions', {
@@ -39,5 +41,5 @@ export const tasks = sqliteTable('tasks', {
     title: text(),
     description: text(),
     date: text().notNull(),
-    status: text().notNull(),
+    status: text({ enum: ['pending', 'completed'] }).notNull(),
 })

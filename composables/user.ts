@@ -13,5 +13,9 @@ export const useRequiredUser = () => {
         return user.value
     })
 
+    watch(user, () => {
+        logger.debug('User changed', user.value)
+    })
+
     return requiredUser
 }

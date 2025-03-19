@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+
+type PinInputProps = {
+    class?: HTMLAttributes['class']
+}
+const props = defineProps<PinInputProps>()
+
 const emit = defineEmits<{
     complete: [value: string]
     update: [value: string]
@@ -29,11 +36,11 @@ function handleUpdate(values: string[]) {
             :class="
                 cn(
                     inputVariants({
-                        size: 'squared',
+                        size: 'md',
                         variant: 'default',
                         type: 'pin',
                     }),
-                    useAttrs().class ?? '',
+                    props.class,
                 )
             "
         />

@@ -11,14 +11,22 @@ export default defineEventHandler(async (event) => {
     )
 
     for (const updateData of batchUpdateData) {
+        if (updateData.fields.userId && updateData.fields.userId !== user.id) {
+            throw createError({
+                statusCode: 400,
+                statusMessage:
+                    'Not Authorized. You can only update tasks for yourself.',
+            })
+        }
+
         const { success } = await useDB()
             .update(tasks)
             .set(updateData.fields)
             .where(and(eq(tasks.userId, user.id), eq(tasks.id, updateData.id)))
         if (!success) {
             throw createError({
-                statusCode: 401,
-                statusMessage: "You don't have permission to update this task.",
+                statusCode: 500,
+                statusMessage: 'Failed to update task',
             })
         }
     }

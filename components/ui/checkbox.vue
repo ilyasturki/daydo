@@ -10,9 +10,9 @@ type CheckboxProps = {
 
     class?: HTMLAttributes['class']
 }
-const props = withDefaults(defineProps<CheckboxProps>(), {})
 
 const model = defineModel<CheckboxModel>({ required: true })
+const props = withDefaults(defineProps<CheckboxProps>(), {})
 </script>
 
 <template>
@@ -33,7 +33,7 @@ const model = defineModel<CheckboxModel>({ required: true })
         <CheckboxIndicator>
             <UiIcon
                 name="base-icon:check"
-                class="text-grass9 h-5 w-5 scale-110"
+                class="scale-110"
             />
         </CheckboxIndicator>
     </CheckboxRoot>
