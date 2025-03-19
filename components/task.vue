@@ -25,7 +25,17 @@ async function updateDescription(description: string) {
     await updateTask(props.task.id, { description })
 }
 
-const isDone = ref(false)
+const isChecked = computed(() => props.task.status === 'completed')
+async function onCheck() {
+    await updateTask(props.task.id, {
+        status: 'completed',
+    })
+}
+async function onUncheck() {
+    await updateTask(props.task.id, {
+        status: 'pending',
+    })
+}
 </script>
 
 <template>
@@ -34,9 +44,11 @@ const isDone = ref(false)
         <!-- <p>{{ props.task.date }}</p> -->
         <div class="task-component-top flex">
             <UiCheckbox
-                v-model="isDone"
+                :model-value="isChecked"
                 size="sm"
                 name="task-is-done"
+                @check="onCheck"
+                @uncheck="onUncheck"
             />
             <UiInputText
                 :model-value="props.task.title || ''"

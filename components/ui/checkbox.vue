@@ -13,6 +13,19 @@ type CheckboxProps = {
 
 const model = defineModel<CheckboxModel>({ required: true })
 const props = withDefaults(defineProps<CheckboxProps>(), {})
+
+const emit = defineEmits<{
+    check: []
+    uncheck: []
+}>()
+
+watch(model, (value) => {
+    if (value === true) {
+        emit('check')
+    } else if (value === false) {
+        emit('uncheck')
+    }
+})
 </script>
 
 <template>
