@@ -98,8 +98,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             validUpdates.push({ id, index: taskIndex, fields })
         }
 
-        logger.debug('Batch update tasks', validUpdates)
-
         await optimisticBatchUpdate(validUpdates, () =>
             $fetch(`/api/tasks/batch-update`, {
                 method: 'POST',

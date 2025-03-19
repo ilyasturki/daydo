@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<TaskProps>(), {
     isLast: false,
 })
 const emit = defineEmits<{
-    delete: [id: string]
+    remove: [id: string]
     moveDown: [id: string]
     moveUp: [id: string]
 }>()
@@ -75,7 +75,7 @@ async function onUncheck() {
                 icon="base-icon:close-circle"
                 icon-size="1.5em"
                 size="icon-sm"
-                @click="emit('delete', props.task.id)"
+                @click="emit('remove', props.task.id)"
             />
         </div>
         <UiInputText

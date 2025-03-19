@@ -33,7 +33,7 @@ const taskListFiltered = computed(() => {
     />
 
     <main class="flex items-center justify-center">
-        <TaskList
+        <TaskListContainer
             class="m-5 w-full xs:w-sm"
             :date="currentDate"
             :task-list="taskListFiltered"
