@@ -12,8 +12,8 @@ export type InputProps = {
     readonly?: boolean
     disabled?: boolean
 
+    intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
-    variant?: InputVariantProps['variant']
     class?: HTMLAttributes['class']
 }
 const props = withDefaults(defineProps<InputProps>(), {
@@ -49,8 +49,8 @@ defineExpose({
         :class="
             cn(
                 inputVariants({
+                    intent: props.intent,
                     size: props.size,
-                    variant: props.variant,
                 }),
                 props.class,
             )

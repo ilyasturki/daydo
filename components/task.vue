@@ -53,7 +53,7 @@ function updateStatus(value: boolean) {
             <UiButton
                 icon="base-icon:chevron-down"
                 icon-size="1.8em"
-                size="icon-sm"
+                size="sm"
                 :disabled="props.isLast"
                 @click="emit('moveDown', props.task.id)"
             />
@@ -67,7 +67,7 @@ function updateStatus(value: boolean) {
             <UiButton
                 icon="base-icon:close-circle"
                 icon-size="1.5em"
-                size="icon-sm"
+                size="sm"
                 @click="emit('remove', props.task.id)"
             />
         </div>

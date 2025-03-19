@@ -26,6 +26,7 @@
 @theme inline {
     --shadow-brutal: 3px 3px 0px 0px var(--color-gray-800);
     --shadow-brutal-md: 6px 6px 0px 0px var(--color-gray-800);
+    --shadow-brutal-lg: 9px 9px 0px 0px var(--color-gray-800);
 }
 
 @layer base {

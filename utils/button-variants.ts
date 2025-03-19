@@ -10,18 +10,17 @@ export const buttonVariants = cva(
         },
         variants: {
             intent: {
-                primary:
-                    'border-2 border-gray-800 bg-gray-50 text-gray-900 shadow-brutal hover:bg-gray-100 focus-visible:border-teal-700 focus-visible:text-teal-800 focus-visible:shadow-brutal-md focus-visible:outline-none active:translate-[3px] active:shadow-none disabled:bg-gray-200 disabled:text-gray-500',
+                primary: [
+                    'border-2 shadow-brutal focus-visible:-translate-[3px] focus-visible:shadow-brutal-lg focus-visible:outline-none active:translate-[3px] active:shadow-none',
+
+                    'border-gray-800 bg-gray-50 text-gray-900 hover:bg-gray-100 not-dark:focus-visible:border-teal-700 not-dark:focus-visible:text-teal-800 disabled:bg-gray-200 disabled:text-gray-500',
+
+                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700 dark:hover:shadow-gray-400 dark:focus-visible:border-gray-300 dark:focus-visible:text-gray-50 dark:focus-visible:shadow-gray-400 dark:disabled:bg-gray-700 dark:disabled:text-gray-500',
+                ],
 
                 link: 'px-0 font-normal text-gray-900 hover:underline focus-visible:px-2 focus-visible:outline-1 focus-visible:outline-gray-500',
             },
             size: {
-                'icon-xs': 'size-6 max-h-6 min-h-6 max-w-6 min-w-6 text-xs',
-                'icon-sm': 'size-8 max-h-8 min-h-8 max-w-8 min-w-8',
-                'icon-md': 'size-10 max-h-10 min-h-10 max-w-10 min-w-10',
-                'icon-lg':
-                    'size-12 max-h-12 min-h-12 max-w-12 min-w-12 text-lg',
-
                 xs: 'h-6 max-h-6 min-h-6 text-xs',
                 sm: 'h-8 max-h-8 min-h-8',
                 md: 'h-10 max-h-10 min-h-10',
