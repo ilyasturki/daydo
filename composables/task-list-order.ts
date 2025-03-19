@@ -26,8 +26,7 @@ function shiftOrder(
 export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     const itemsSorted = useSorted(items, (a, b) => a.index - b.index)
 
-    const { addTask, deleteTask, batchUpdateTasks, tasksLoaded } =
-        useTasksStore()
+    const { addTask, deleteTask, batchUpdateTasks, isFetched } = useTasksStore()
 
     // Add a new item to the list
     async function addItem(task: TaskInsertClient) {
@@ -168,7 +167,7 @@ export function useTaskListOrder(items: Ref<TaskSelect[]>) {
     }
 
     // Normalize the index of the items when the store has been loaded
-    whenever(tasksLoaded, normalize, {
+    whenever(isFetched, normalize, {
         immediate: true,
     })
 

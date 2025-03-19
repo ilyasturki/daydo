@@ -6,14 +6,13 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
      */
     async function executeOptimisticTransaction(
         updateFn: () => () => void,
-        asyncOp: () => Promise<{ success: boolean }>,
+        asyncOp: () => Promise<unknown>,
     ) {
         const rollback = updateFn()
-        const result = await asyncOp()
-        if (!result.success) {
+        await asyncOp().catch(() => {
+            logger.error('Failed to execute async operation. Rollback')
             rollback()
-        }
-        return result
+        })
     }
 
     function pushWithRollback(item: T) {

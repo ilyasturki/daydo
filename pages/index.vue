@@ -24,9 +24,12 @@ function resetDate() {
 }
 
 const { taskList } = useTasksStore()
-const taskListFiltered = useArrayFilter(taskList, (task) => {
-    const taskDate = Temporal.PlainDate.from(task.date)
-    return taskDate.equals(currentDate.value)
+// Can't use useArrayFilter because taskList is readonly
+const taskListFiltered = computed(() => {
+    return taskList.value.filter((task) => {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        return taskDate.equals(currentDate.value)
+    })
 })
 </script>
 

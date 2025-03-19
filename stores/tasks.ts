@@ -3,12 +3,12 @@ import omit from 'lodash-es/omit'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const taskList = ref<TaskSelect[]>([])
-    const tasksLoaded = ref(false)
+    const isFetched = ref(false)
 
     useFetch(`/api/tasks`)
         .then((data) => {
             taskList.value = data.data.value ?? []
-            tasksLoaded.value = true
+            isFetched.value = true
 
             logger.start('Initialisation tasks fetched')
         })
@@ -37,7 +37,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
         const parsedTask = parse(TaskInsertSchema, fullTask)
         await optimisticPush(parsedTask, () =>
-            safeFetch('/api/tasks', {
+            $fetch('/api/tasks', {
                 method: 'POST',
                 body: parsedTask,
             }),
@@ -52,7 +52,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         }
 
         await optimisticRemove(index, () =>
-            safeFetch(`/api/tasks/${id}`, {
+            $fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
             }),
         )
@@ -66,7 +66,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         }
 
         await optimisticUpdate(taskIndex, fields, () =>
-            safeFetch(`/api/tasks/${id}`, {
+            $fetch(`/api/tasks/${id}`, {
                 method: 'PATCH',
                 body: fields,
             }),
@@ -101,7 +101,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         logger.debug('Batch update tasks', validUpdates)
 
         await optimisticBatchUpdate(validUpdates, () =>
-            safeFetch(`/api/tasks/batch-update`, {
+            $fetch(`/api/tasks/batch-update`, {
                 method: 'POST',
                 // Don't need to send the index to the server
                 body: validUpdates.map((item) => omit(item, 'index')),
@@ -110,8 +110,8 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     }
 
     return {
-        taskList,
-        tasksLoaded,
+        taskList: readonly(taskList),
+        isFetched: readonly(isFetched),
 
         addTask,
         deleteTask,
