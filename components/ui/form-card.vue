@@ -7,7 +7,7 @@ const props = defineProps<{
 
 <template>
     <main
-        class="flex w-full flex-col gap-15 rounded-md border-2 bg-gray-200 p-5 shadow-brutal sm:w-md"
+        class="flex w-full flex-col gap-15 rounded-md border-2 bg-gray-200 p-5 shadow-brutal sm:w-md dark:border-gray-400 dark:bg-gray-800 dark:shadow-gray-300"
     >
         <header class="space-y-2">
             <h1 class="text-3xl font-extrabold">{{ props.title }},</h1>
