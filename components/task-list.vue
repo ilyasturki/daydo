@@ -7,8 +7,9 @@ const props = defineProps<{
     date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{
-    previousDate: []
-    nextDate: []
+    toCurrentDay: []
+    toPreviousDay: []
+    toNextDay: []
 }>()
 
 // Keep taskList reactivity
@@ -30,16 +31,16 @@ const formatedDate = computed(() => {
     })
 })
 
-async function addEmptyTask() {
+function addEmptyTask() {
     const task = {
         id: crypto.randomUUID(),
         index: 0,
         date: props.date.toString(),
     }
-    await addItem(task)
+    addItem(task)
 }
 
-async function moveDown(id: string) {
+function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         logger.error('Task not found', id)
@@ -51,10 +52,10 @@ async function moveDown(id: string) {
         return
     }
 
-    await reorderItems(id, newIndex)
+    reorderItems(id, newIndex)
 }
 
-async function moveUp(id: string) {
+function moveUp(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         logger.error('Task not found', id)
@@ -66,58 +67,42 @@ async function moveUp(id: string) {
         return
     }
 
-    await reorderItems(id, newIndex)
+    reorderItems(id, newIndex)
 }
 </script>
 
 <template>
     <div
-        class="flex flex-col gap-3 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
+        class="flex flex-col gap-5 rounded border-1 border-gray-300 p-3 sm:w-md lg:w-lg xl:w-xl dark:border-gray-700"
     >
-        <header class="flex items-center justify-center gap-5">
-            <UiTooltip content="Previous day">
-                <UiButton
-                    icon="tabler:caret-left-filled"
-                    @click="emit('previousDate')"
-                />
-            </UiTooltip>
-            <UiText
-                as="h2"
-                variant="subheading"
-                class="w-48 text-center"
-                >{{ formatedDate }}
-            </UiText>
-            <UiTooltip content="Next day">
-                <UiButton
-                    icon="tabler:caret-right-filled"
-                    @click="emit('nextDate')"
-                />
-            </UiTooltip>
-        </header>
+        <TaskListHeader
+            :formated-date="formatedDate"
+            @to-current-day="emit('toCurrentDay')"
+            @to-previous-day="emit('toPreviousDay')"
+            @to-next-day="emit('toNextDay')"
+        />
 
-        <div class="flex flex-col gap-5">
-            <ul
-                v-auto-animate
-                class="flex flex-col gap-5"
-            >
-                <Task
-                    v-for="task in taskListSorted"
-                    :key="task.id"
-                    :task="task"
-                    :is-first="task.index === 0"
-                    :is-last="task.index === taskListSorted.length - 1"
-                    @delete="deleteItem"
-                    @move-down="moveDown"
-                    @move-up="moveUp"
-                />
-            </ul>
+        <UiButton
+            label="Add Task"
+            icon="base-icon:plus"
+            size="sm"
+            @click="addEmptyTask"
+        />
 
-            <UiButton
-                label="Add Task"
-                icon="base-icon:plus"
-                size="sm"
-                @click="addEmptyTask"
+        <ul
+            v-auto-animate
+            class="flex flex-col gap-5"
+        >
+            <Task
+                v-for="task in taskListSorted"
+                :key="task.id"
+                :task="task"
+                :is-first="task.index === 0"
+                :is-last="task.index === taskListSorted.length - 1"
+                @delete="deleteItem"
+                @move-down="moveDown"
+                @move-up="moveUp"
             />
-        </div>
+        </ul>
     </div>
 </template>

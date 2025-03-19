@@ -13,13 +13,13 @@ const fullFormatedDate = computed(() => {
         year: 'numeric',
     })
 })
-function previous() {
+function goToPreviousDay() {
     currentDate.value = currentDate.value.subtract({ days: 1 })
 }
-function next() {
+function goToNextDay() {
     currentDate.value = currentDate.value.add({ days: 1 })
 }
-function resetDate() {
+function goToCurrentDay() {
     currentDate.value = Temporal.Now.plainDateISO()
 }
 
@@ -38,14 +38,15 @@ const taskListFiltered = computed(() => {
         <UiTooltip :content="fullFormatedDate">
             <UiButton
                 label="Today"
-                @click="resetDate"
+                @click="goToCurrentDay"
             />
         </UiTooltip>
         <TaskList
             :date="currentDate"
             :task-list="taskListFiltered"
-            @previous-date="previous"
-            @next-date="next"
+            @to-current-date="goToCurrentDay"
+            @to-previous-date="goToPreviousDay"
+            @to-next-date="goToNextDay"
         />
     </main>
     <UiButton

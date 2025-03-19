@@ -10,7 +10,7 @@ defineSlots<{
 
 <template>
     <TooltipRoot>
-        <TooltipTrigger>
+        <TooltipTrigger as-child>
             <slot />
         </TooltipTrigger>
 
