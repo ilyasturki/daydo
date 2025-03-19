@@ -19,7 +19,8 @@ const props = withDefaults(defineProps<SeparatorProps>(), {
         :decorative="props.decorative"
         :class="
             cn(
-                'bg-gray-300 data-[orientation=horizontal]:my-2 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:mx-2 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',
+                'bg-gray-300 dark:bg-gray-700',
+                'data-[orientation=horizontal]:my-2 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:mx-2 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',
                 props.class,
             )
         "

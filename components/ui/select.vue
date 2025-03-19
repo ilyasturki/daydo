@@ -60,7 +60,7 @@ const selectItems = computed(() => {
 
         <SelectPortal>
             <SelectContent
-                class="min-w-(--reka-select-trigger-width) rounded border-2 bg-gray-50"
+                class="min-w-(--reka-select-trigger-width) rounded border-2 bg-gray-50 shadow-sm dark:border-gray-300 dark:bg-gray-500"
                 position="popper"
                 side="bottom"
                 :side-offset="5"
@@ -82,7 +82,7 @@ const selectItems = computed(() => {
                         <SelectItem
                             v-for="(item, index) in selectItems"
                             :key="index"
-                            class="flex h-8 cursor-pointer items-center gap-2 ps-8 pe-3 font-medium select-none data-[disabled]:pointer-events-none data-[highlighted]:bg-gray-200 data-[highlighted]:outline-none"
+                            class="flex h-8 cursor-pointer items-center gap-2 ps-8 pe-3 font-medium select-none data-[disabled]:pointer-events-none data-[highlighted]:bg-gray-200 data-[highlighted]:outline-none dark:data-[highlighted]:bg-gray-600"
                             :value="item.value"
                         >
                             <SelectItemIndicator

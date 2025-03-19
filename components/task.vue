@@ -34,7 +34,7 @@ function updateStatus(value: boolean) {
 
 <template>
     <li class="task-component">
-        <p>#{{ props.task.index }}</p>
+        <!-- <p>#{{ props.task.index }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
         <div class="task-component-top flex">
             <UiCheckbox
@@ -51,17 +51,19 @@ function updateStatus(value: boolean) {
                 @update:model-value="updateTitle"
             />
             <UiButton
+                v-if="!props.isLast"
                 icon="base-icon:chevron-down"
                 icon-size="1.8em"
                 size="sm"
-                :disabled="props.isLast"
+                :class="{ 'min-w-16': props.isFirst }"
                 @click="emit('moveDown', props.task.id)"
             />
             <UiButton
+                v-if="!props.isFirst"
                 icon="base-icon:chevron-up"
                 icon-size="1.8em"
                 size="sm"
-                :disabled="props.isFirst"
+                :class="{ 'min-w-16': props.isLast }"
                 @click="emit('moveUp', props.task.id)"
             />
             <UiButton
