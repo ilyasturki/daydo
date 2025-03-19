@@ -25,6 +25,13 @@ const taskListFiltered = computed(() => {
 </script>
 
 <template>
+    <UiButton
+        class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
+        link="/user"
+        size="sm"
+        icon="base-icon:account"
+    />
+
     <main class="flex items-center justify-center">
         <TaskList
             class="m-5 w-full xs:w-sm"
@@ -35,8 +42,4 @@ const taskListFiltered = computed(() => {
             @to-next-day="goToNextDay"
         />
     </main>
-    <UiButton
-        label="User"
-        link="/user"
-    />
 </template>
