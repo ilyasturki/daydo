@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const inputVariants = cva(
-    'flex w-full font-semibold transition-all focus-visible:outline-none',
+    'flex w-full font-semibold transition-all select-none focus-visible:outline-none',
     {
         defaultVariants: {
             intent: 'primary',

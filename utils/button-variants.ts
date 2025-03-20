@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const buttonVariants = cva(
-    'inline-flex cursor-pointer items-center justify-center gap-1 rounded font-semibold whitespace-nowrap transition-all disabled:pointer-events-none',
+    'inline-flex cursor-pointer items-center justify-center gap-1 rounded font-semibold whitespace-nowrap transition-all select-none disabled:pointer-events-none',
     {
         defaultVariants: {
             intent: 'primary',
