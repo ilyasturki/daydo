@@ -62,6 +62,8 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     const newTask = { ...task, index: 0, status }
     addList.addItem(newTask)
 }
+
+const isThereAnyTask = computed(() => props.taskList.length > 0)
 </script>
 
 <template>
@@ -79,6 +81,24 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
             size="sm"
             @click="addPendingTask"
         />
+
+        <div
+            v-if="!isThereAnyTask"
+            class="mt-2 flex items-center justify-center gap-5 text-gray-500 dark:text-gray-400"
+        >
+            <div>
+                <UiIcon
+                    name="tabler:box-off"
+                    class="size-16"
+                />
+            </div>
+
+            <div>
+                <UiText class="font-medium text-gray-500 dark:text-gray-400">
+                    No Tasks Today
+                </UiText>
+            </div>
+        </div>
 
         <TaskList
             ref="pendingTaskList"
