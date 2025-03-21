@@ -1,11 +1,15 @@
 <script lang="ts" setup>
 // Manual import for ide type inference
-import { Temporal, type TaskInsertClient } from '#imports'
+import { Temporal } from '#imports'
 
-const props = defineProps<{
-    taskList: TaskSelect[]
-    date: Temporal.PlainDate
-}>()
+const props = withDefaults(
+    defineProps<{
+        taskList: TaskSelect[] | readonly TaskSelect[]
+        date: Temporal.PlainDate
+        isPreview?: boolean
+    }>(),
+    { isPreview: false },
+)
 const emit = defineEmits<{
     toCurrentDay: []
     toPreviousDay: []
@@ -22,11 +26,19 @@ const formatedDate = computed(() => {
     })
 })
 
+// Can't use useArrayFilter because taskList is readonly
+const taskListFiltered = computed(() => {
+    return props.taskList.filter((task) => {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        return taskDate.equals(props.date)
+    })
+})
+
 const pendingTasks = computed(() =>
-    props.taskList.filter((task) => task.status === 'pending'),
+    taskListFiltered.value.filter((task) => task.status === 'pending'),
 )
 const completedTasks = computed(() =>
-    props.taskList.filter((task) => task.status === 'completed'),
+    taskListFiltered.value.filter((task) => task.status === 'completed'),
 )
 
 const pendingTaskList = useTemplateRef('pendingTaskList')
@@ -42,7 +54,7 @@ function addPendingTask() {
 }
 
 function onTaskChangeStatus(id: string, status: TaskStatus) {
-    const task = props.taskList.find((task) => task.id === id)
+    const task = taskListFiltered.value.find((task) => task.id === id)
     if (task === undefined) {
         logger.error("Can't change status, task not found", id)
         return
@@ -63,19 +75,21 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     addList.addItem(newTask)
 }
 
-const isThereAnyTask = computed(() => props.taskList.length > 0)
+const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
 </script>
 
 <template>
-    <div :class="cn('flex flex-col gap-5 rounded', useAttrs().class ?? '')">
+    <div :class="cn('flex flex-col gap-5 xs:w-sm', useAttrs().class ?? '')">
         <TaskListHeader
             :formated-date="formatedDate"
+            :is-preview="props.isPreview"
             @to-current-day="emit('toCurrentDay')"
             @to-previous-day="emit('toPreviousDay')"
             @to-next-day="emit('toNextDay')"
         />
 
         <UiButton
+            v-if="!props.isPreview"
             label="Add Task"
             icon="base-icon:plus"
             size="sm"
@@ -103,6 +117,7 @@ const isThereAnyTask = computed(() => props.taskList.length > 0)
         <TaskList
             ref="pendingTaskList"
             :task-list="pendingTasks"
+            :is-preview="props.isPreview"
             @change-status="onTaskChangeStatus"
         />
 
@@ -122,6 +137,7 @@ const isThereAnyTask = computed(() => props.taskList.length > 0)
         <TaskList
             ref="completedTaskList"
             :task-list="completedTasks"
+            :is-preview="props.isPreview"
             @change-status="onTaskChangeStatus"
         />
     </div>

@@ -10,6 +10,7 @@ type ButtonProps = {
     iconSize?: string
     iconPosition?: 'start' | 'end'
 
+    appearance?: ButtonVariantProps['appearance']
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
 
@@ -40,6 +41,7 @@ const type = computed(() => (props.link ? undefined : props.type))
         :class="
             cn(
                 buttonVariants({
+                    appearance: props.appearance,
                     intent: props.intent,
                     size: props.size,
                     isSquared,

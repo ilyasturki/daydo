@@ -7,16 +7,17 @@ export const inputVariants = cva(
             intent: 'primary',
             size: 'md',
             type: 'default',
+            disabledContrast: false,
         },
         variants: {
             intent: {
                 // autofill https://github.com/tailwindlabs/tailwindcss/discussions/8679
                 primary: [
-                    'border-2 focus:border-2 disabled:opacity-50',
+                    'border-2 focus:border-2',
                     'shadow-brutal autofill:!shadow-brutal focus:not-read-only:shadow-brutal-md autofill:focus:!shadow-brutal-md',
 
                     // LIGHT MODE
-                    'border-gray-800 bg-gray-100 text-gray-800 read-only:border-gray-500 read-only:bg-gray-300 read-only:text-gray-600 read-only:shadow-gray-600 focus:not-read-only:border-teal-700 not-dark:focus:not-read-only:bg-gray-50',
+                    'border-gray-800 bg-gray-100 text-gray-800 read-only:not-disabled:border-gray-500 read-only:not-disabled:bg-gray-300 read-only:not-disabled:text-gray-600 read-only:not-disabled:shadow-gray-600 focus:not-read-only:border-teal-700 not-dark:focus:not-read-only:bg-gray-50',
 
                     // DARK MODE
                     'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-100 dark:shadow-gray-300 dark:read-only:border-gray-600 dark:read-only:bg-gray-800 dark:focus:not-read-only:border-gray-200 dark:focus:not-read-only:shadow-gray-400',
@@ -35,6 +36,14 @@ export const inputVariants = cva(
             type: {
                 default: 'rounded',
                 pin: 'not-first:border-l-0 first:rounded-l nth-last-2:rounded-r',
+            },
+            disabledContrast: {
+                true: [
+                    'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
+
+                    'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
+                ],
+                false: null,
             },
         },
     },

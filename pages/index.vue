@@ -3,6 +3,8 @@ definePageMeta({
     middleware: 'only-authenticated',
 })
 
+import { Temporal } from '#imports'
+
 const currentDate = ref(Temporal.Now.plainDateISO())
 function goToPreviousDay() {
     currentDate.value = currentDate.value.subtract({ days: 1 })
@@ -13,15 +15,11 @@ function goToNextDay() {
 function goToCurrentDay() {
     currentDate.value = Temporal.Now.plainDateISO()
 }
+function goToDay(date: Temporal.PlainDate) {
+    currentDate.value = date
+}
 
 const { taskList } = useTasksStore()
-// Can't use useArrayFilter because taskList is readonly
-const taskListFiltered = computed(() => {
-    return taskList.value.filter((task) => {
-        const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(currentDate.value)
-    })
-})
 </script>
 
 <template>
@@ -32,14 +30,37 @@ const taskListFiltered = computed(() => {
         icon="base-icon:account"
     />
 
-    <main class="flex items-center justify-center">
+    <main class="m-5 flex justify-center">
+        <DayTasksPreview
+            :date="currentDate.subtract({ days: 2 })"
+            :task-list="taskList"
+            class="mt-20 scale-60"
+            @to-day="goToDay"
+        />
+        <DayTasksPreview
+            :date="currentDate.subtract({ days: 1 })"
+            :task-list="taskList"
+            class="scale-80"
+            @to-day="goToDay"
+        />
         <TaskListContainer
-            class="m-5 w-full xs:w-sm"
             :date="currentDate"
-            :task-list="taskListFiltered"
+            :task-list="taskList"
             @to-current-day="goToCurrentDay"
             @to-previous-day="goToPreviousDay"
             @to-next-day="goToNextDay"
         />
+        <DayTasksPreview
+            :date="currentDate.add({ days: 1 })"
+            :task-list="taskList"
+            class="scale-80"
+            @to-day="goToDay"
+        />
+        <!-- <DayTasksPreview
+            :date="currentDate.add({ days: 2 })"
+            :task-list="taskList"
+            class="mt-20 scale-60"
+            @to-day="goToDay"
+        /> -->
     </main>
 </template>
