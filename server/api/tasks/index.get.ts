@@ -9,6 +9,7 @@ export default defineEventHandler(async (event) => {
     const taskSelect: TaskSelect[] = values.map((task) => {
         return {
             ...task,
+            index: task.index ?? undefined,
             title: task.title ?? undefined,
             description: task.description ?? undefined,
         }

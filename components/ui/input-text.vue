@@ -53,7 +53,6 @@ defineExpose({
                     size: props.size,
                 }),
                 props.class,
-                'pointer-events-none',
             )
         "
     />

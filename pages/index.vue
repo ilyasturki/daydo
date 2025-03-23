@@ -4,22 +4,26 @@ definePageMeta({
 })
 
 import { Temporal } from '#imports'
+import { breakpointsTailwind } from '@vueuse/core'
+
+const breakpoints = useBreakpoints(breakpointsTailwind)
 
 const currentDate = ref(Temporal.Now.plainDateISO())
-function goToPreviousDay() {
-    currentDate.value = currentDate.value.subtract({ days: 1 })
+const dateList = computed(() => {
+    const offset = breakpoints.smaller('sm').value ? 2 : 4
+    return Array.from({ length: offset * 2 + 1 }, (_, index) => {
+        const dayOffset = index - offset
+        return currentDate.value.add({ days: dayOffset })
+    })
+})
+
+function goToDay(date: Temporal.PlainDate) {
+    currentDate.value = date
 }
-function goToNextDay() {
-    currentDate.value = currentDate.value.add({ days: 1 })
-}
-function goToCurrentDay() {
-    currentDate.value = Temporal.Now.plainDateISO()
-}
-// function goToDay(date: Temporal.PlainDate) {
-//     currentDate.value = date
-// }
 
 const { taskList } = useTasksStore()
+
+// const previewClasses = tw`m-10`
 </script>
 
 <template>
@@ -30,19 +34,19 @@ const { taskList } = useTasksStore()
         icon="base-icon:account"
     />
 
-    <main class="m-5 flex justify-center">
-        <TaskListContainer
-            :date="currentDate"
-            :task-list="taskList"
-            @to-current-day="goToCurrentDay"
-            @to-previous-day="goToPreviousDay"
-            @to-next-day="goToNextDay"
-        />
-        <!-- <DayTasksPreview
-            :date="currentDate.add({ days: 1 })"
-            :task-list="taskList"
-            class="scale-80"
-            @to-day="goToDay"
-        /> -->
+    <main>
+        <ul
+            v-auto-animate="{ duration: 150, easing: 'ease-out' }"
+            class="flex h-screen justify-center gap-15 overflow-hidden p-5"
+        >
+            <DayTask
+                v-for="date in dateList"
+                :key="date.toString()"
+                :date="date"
+                :task-list="taskList"
+                :is-current-day="date.equals(currentDate)"
+                @to-day="goToDay"
+            />
+        </ul>
     </main>
 </template>

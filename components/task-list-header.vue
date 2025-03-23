@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const props = defineProps<{
     formatedDate: string
-    isPreview: boolean
+    showNavigation: boolean
 }>()
 const emit = defineEmits<{
     toCurrentDay: []
@@ -15,7 +15,7 @@ const emit = defineEmits<{
         class="flex justify-stretch *:relative *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
     >
         <UiTooltip
-            v-if="!props.isPreview"
+            v-if="showNavigation"
             content="Previous day"
         >
             <UiButton
@@ -25,13 +25,12 @@ const emit = defineEmits<{
             />
         </UiTooltip>
         <UiButton
-            :disabled="props.isPreview"
             class="flex-auto text-lg"
             @click="emit('toCurrentDay')"
             >{{ props.formatedDate }}
         </UiButton>
         <UiTooltip
-            v-if="!props.isPreview"
+            v-if="showNavigation"
             content="Next day"
         >
             <UiButton

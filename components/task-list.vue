@@ -56,7 +56,10 @@ function changeStatus(id: string, status: TaskStatus) {
 </script>
 
 <template>
-    <ul class="flex flex-col gap-5">
+    <ul
+        v-auto-animate="{ duration: 100, easing: 'ease-out' }"
+        class="flex flex-col gap-5"
+    >
         <Task
             v-for="task in taskListSorted"
             :key="task.id"
