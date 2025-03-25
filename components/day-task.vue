@@ -44,7 +44,7 @@ function addPendingTask() {
         ref="target"
         :class="
             cn(
-                'flex min-w-xs flex-col gap-5 transition-transform duration-300 xs:w-md xs:min-w-md',
+                'flex flex-col gap-5 transition-transform duration-300',
                 useAttrs().class ?? '',
             )
         "

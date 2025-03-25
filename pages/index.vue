@@ -37,7 +37,8 @@ const { taskList } = useTasksStore()
     <main>
         <ul
             v-auto-animate="{ duration: 150, easing: 'ease-out' }"
-            class="flex h-screen justify-center gap-15 overflow-hidden p-5"
+            class="grid h-screen grid-flow-col grid-cols-3 gap-5 overflow-hidden"
+            style="transform: translateX(-calc((250px + 16px) * 2))"
         >
             <DayTask
                 v-for="date in dateList"
