@@ -1,15 +1,14 @@
-import database from '@/server/db/database'
-import { users } from '@/server/db/schema'
+import { users } from '@/server/database/schema'
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { EmailObjectSchema } from '~/shared/valibot/user-schema'
+import { AuthSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { email } = await readValidatedBody(event, (body) => {
-        return parse(EmailObjectSchema, body)
+        return parse(AuthSchema, body)
     })
 
-    const fetchedUser = await database
+    const fetchedUser = await useDB()
         .select()
         .from(users)
         .where(eq(users.email, email))
