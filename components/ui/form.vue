@@ -145,7 +145,7 @@ function resetErrorField(field: string) {
                 intent="error"
             >
                 <UiIcon name="line-md:alert-circle-loop" />
-                {{ errors.global }}
+                <span>{{ errors.global }}</span>
             </UiText>
 
             <UiButton type="submit">

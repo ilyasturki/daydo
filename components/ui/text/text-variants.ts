@@ -2,7 +2,7 @@ import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
 export type TextVariantProps = VariantProps<typeof textVariants>
-export const textVariants = cva('', {
+export const textVariants = cva('inline-flex gap-1', {
     defaultVariants: {
         intent: 'default',
         size: 'md',
@@ -11,8 +11,9 @@ export const textVariants = cva('', {
         intent: {
             none: undefined,
             default: 'font-medium text-gray-900 dark:text-gray-100',
-            'page-title': 'font-bold text-gray-950',
-            subheading: 'text-gray-950 dark:text-gray-50',
+
+            title: 'font-bold text-gray-950 dark:text-white',
+            subtitle: 'font-semibold text-gray-950 dark:text-gray-50',
 
             accent: 'font-medium text-accent-700 dark:text-accent-200',
             muted: 'font-semibold text-gray-400 dark:text-gray-500',
