@@ -36,10 +36,11 @@ async function onSubmit(values: SignInData) {
     </UiFormCard>
 
     <UiButton
-        link="/auth"
+        href="/auth"
         intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
-        label="Change Email"
-    />
+    >
+        Change Email
+    </UiButton>
 </template>

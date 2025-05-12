@@ -27,7 +27,7 @@ const { taskList } = useTasksStore()
 <template>
     <UiButton
         class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
-        link="/user"
+        href="/user"
         size="sm"
         icon="base-icon:account"
     />

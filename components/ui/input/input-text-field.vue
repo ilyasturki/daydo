@@ -83,7 +83,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             />
             <UiText
                 as-child
-                variant="muted"
+                intent="muted"
                 class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all select-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
             >
                 <label :for="id">{{ capitalName }}</label>
@@ -93,7 +93,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
         <UiText
             v-show="props.errorMessage"
             :id="errorId"
-            variant="error"
+            intent="error"
         >
             <UiIcon name="line-md:alert-circle-loop" />
             {{ props.errorMessage }}

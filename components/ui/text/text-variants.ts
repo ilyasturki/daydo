@@ -10,7 +10,7 @@ export const textVariants = cva('', {
     variants: {
         intent: {
             none: undefined,
-            default: 'text-gray-900 dark:text-gray-100',
+            default: 'font-medium text-gray-900 dark:text-gray-100',
             'page-title': 'font-bold text-gray-950',
             subheading: 'text-gray-950 dark:text-gray-50',
 

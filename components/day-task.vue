@@ -59,11 +59,12 @@ function addPendingTask() {
 
         <UiButton
             v-if="!props.isPreview"
-            label="Add Task"
             icon="base-icon:plus"
             size="sm"
             @click="addPendingTask"
-        />
+        >
+            Add Task
+        </UiButton>
 
         <TaskListContainer
             ref="taskList"

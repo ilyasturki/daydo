@@ -61,7 +61,7 @@ const isTokenInvalid = computed(() => {
                 <div>
                     <UiText
                         as-child
-                        variant="placeholder"
+                        intent="muted"
                     >
                         <label for="token">Token</label>
                     </UiText>
@@ -74,7 +74,7 @@ const isTokenInvalid = computed(() => {
                 </div>
                 <UiText
                     v-if="errorMessage"
-                    variant="error"
+                    intent="error"
                 >
                     <UiIcon name="line-md:alert-circle-loop" />
                     {{ errorMessage }}
@@ -84,10 +84,11 @@ const isTokenInvalid = computed(() => {
     </UiFormCard>
 
     <UiButton
-        link="/auth"
+        href="/auth"
         intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
-        label="Change Email"
-    />
+    >
+        Change Email
+    </UiButton>
 </template>

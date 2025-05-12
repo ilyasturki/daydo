@@ -142,16 +142,15 @@ function resetErrorField(field: string) {
         <div class="flex flex-col items-center gap-3">
             <UiText
                 v-if="errors?.global"
-                variant="error"
+                intent="error"
             >
                 <UiIcon name="line-md:alert-circle-loop" />
                 {{ errors.global }}
             </UiText>
 
-            <UiButton
-                type="submit"
-                :label="submitLabel"
-            />
+            <UiButton type="submit">
+                {{ submitLabel }}
+            </UiButton>
         </div>
     </form>
 </template>

@@ -36,11 +36,12 @@ async function onSubmit(values: CreatePasswordData) {
     </UiFormCard>
 
     <UiButton
-        link="/"
+        href="/"
         intent="link"
         icon="line-md:chevron-small-triple-right"
         icon-position="end"
-        label="Skip password creation"
         class="font-medium"
-    />
+    >
+        Skip password creation
+    </UiButton>
 </template>
