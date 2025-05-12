@@ -6,8 +6,8 @@ export const dialogVariants = cva(
         'fixed z-50',
         'flex flex-col gap-5',
         'p-5',
-        'bg-primary-100 shadow-sm focus:outline-none dark:bg-primary-900',
-        'border-primary-400 dark:border-primary-700',
+        'bg-gray-100 shadow-sm focus:outline-none dark:bg-gray-900',
+        'border-gray-400 dark:border-gray-700',
         'motion-duration-200',
     ],
     {

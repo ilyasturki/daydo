@@ -14,7 +14,7 @@ export const separatorVariants = cva(
         variants: {
             color: {
                 none: undefined,
-                default: 'bg-primary-400 dark:bg-primary-500',
+                default: 'bg-gray-400 dark:bg-gray-500',
             },
             size: {
                 partial: [
@@ -35,7 +35,7 @@ export const labelSeparatorVariants = cva(
     [
         'flex flex-shrink-0 items-center justify-center',
         'absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2',
-        'bg-primary-100 dark:bg-primary-900',
+        'bg-gray-100 dark:bg-gray-900',
     ],
     {
         defaultVariants: {

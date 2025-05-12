@@ -41,10 +41,10 @@ const options = computed<ComboboxItem[]>(() => {
         class="relative"
     >
         <ComboboxAnchor
-            class="inline-flex h-fixed-10 items-center justify-between gap-1 border bg-primary-50 pr-1 pl-3 leading-none hover:bg-primary-100"
+            class="inline-flex h-fixed-10 items-center justify-between gap-1 border bg-gray-50 pr-1 pl-3 leading-none hover:bg-gray-100"
         >
             <ComboboxInput
-                class="h-full placeholder-primary-400 outline-none"
+                class="h-full placeholder-gray-400 outline-none"
                 :placeholder="props.placeholder"
             />
             <ComboboxTrigger as-child>
@@ -57,7 +57,7 @@ const options = computed<ComboboxItem[]>(() => {
             </ComboboxTrigger>
         </ComboboxAnchor>
 
-        <ComboboxContent class="z-10 mt-1 overflow-hidden border bg-primary-50">
+        <ComboboxContent class="z-10 mt-1 overflow-hidden border bg-gray-50">
             <ComboboxViewport>
                 <ComboboxEmpty class="py-2 text-center" />
 
@@ -66,7 +66,7 @@ const options = computed<ComboboxItem[]>(() => {
                         v-for="option in options"
                         :key="option.value"
                         :value="option.value"
-                        class="flex h-10 items-center justify-between px-3 leading-none select-none data-[highlighted]:bg-primary-200"
+                        class="flex h-10 items-center justify-between px-3 leading-none select-none data-[highlighted]:bg-gray-200"
                     >
                         <span>
                             {{ option.label }}

@@ -65,7 +65,7 @@ const contentPropsBinded = computed(() =>
         </DialogTrigger>
         <DialogPortal>
             <DialogOverlay
-                class="fixed inset-0 z-30 bg-primary-950/60 motion-duration-200 data-[state=closed]:motion-opacity-out-0 data-[state=open]:motion-opacity-in-0 dark:bg-primary-950/80"
+                class="fixed inset-0 z-30 bg-gray-950/60 motion-duration-200 data-[state=closed]:motion-opacity-out-0 data-[state=open]:motion-opacity-in-0 dark:bg-gray-950/80"
             />
             <DialogContent
                 v-bind="contentPropsBinded"

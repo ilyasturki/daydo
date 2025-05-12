@@ -91,14 +91,14 @@ function onSelectItem(
 
         <SelectPortal>
             <SelectContent
-                class="min-w-(--reka-select-trigger-width) border-1 border-primary-700 bg-primary-100 shadow-md dark:bg-primary-900"
+                class="min-w-(--reka-select-trigger-width) border-1 border-gray-700 bg-gray-100 shadow-md dark:bg-gray-900"
                 position="popper"
                 side="bottom"
                 :side-offset="4"
             >
                 <SelectArrow
                     v-if="showArrow"
-                    class="text-primary-800"
+                    class="text-gray-800"
                 />
 
                 <SelectScrollUpButton as-child>
