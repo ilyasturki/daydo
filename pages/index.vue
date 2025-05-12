@@ -22,8 +22,6 @@ function goToDay(date: Temporal.PlainDate) {
 }
 
 const { taskList } = useTasksStore()
-
-// const previewClasses = tw`m-10`
 </script>
 
 <template>
@@ -37,7 +35,7 @@ const { taskList } = useTasksStore()
     <main>
         <ul
             v-auto-animate="{ duration: 150, easing: 'ease-out' }"
-            class="grid h-screen grid-flow-col grid-cols-3 gap-5 overflow-hidden"
+            class="flex h-screen justify-center gap-5 overflow-hidden"
             style="transform: translateX(-calc((250px + 16px) * 2))"
         >
             <DayTask
@@ -46,6 +44,7 @@ const { taskList } = useTasksStore()
                 :date="date"
                 :task-list="taskList"
                 :is-current-day="date.equals(currentDate)"
+                class="min-w-md"
                 @to-day="goToDay"
             />
         </ul>
