@@ -1,8 +1,12 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import {
+    buttonVariants,
+    type ButtonVariantProps,
+} from './button/button-variants'
 
 type CheckboxModel = boolean
-type CheckboxProps = {
+export type CheckboxProps = {
     name: string
 
     intent?: ButtonVariantProps['intent']
@@ -12,7 +16,7 @@ type CheckboxProps = {
 }
 
 const model = defineModel<CheckboxModel>({ required: true })
-const props = withDefaults(defineProps<CheckboxProps>(), {})
+const props = withDefaults(defineProps<CheckboxProps>(), { intent: 'soft' })
 
 const emit = defineEmits<{
     check: []
@@ -45,7 +49,7 @@ watch(model, (value) => {
     >
         <CheckboxIndicator>
             <UiIcon
-                name="base-icon:check"
+                name="check"
                 class="scale-110"
             />
         </CheckboxIndicator>

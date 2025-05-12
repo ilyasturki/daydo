@@ -1,7 +1,10 @@
 <template>
-    <NuxtLayout>
-        <TooltipProvider>
-            <NuxtPage />
-        </TooltipProvider>
-    </NuxtLayout>
+    <ConfigProvider>
+        <NuxtRouteAnnouncer />
+        <NuxtLayout>
+            <TooltipProvider>
+                <NuxtPage />
+            </TooltipProvider>
+        </NuxtLayout>
+    </ConfigProvider>
 </template>

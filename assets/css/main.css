@@ -1,12 +1,14 @@
 @import 'tailwindcss';
 /* https://github.com/Wombosvideo/tailwindcss-animate-v4 */
+/* Remove that import and only use tailwindcss-motion  */
 @import './tailwindcss-animate.css';
 @plugin "tailwindcss-motion";
 
 @theme {
     --default-font-family: 'DM Sans', 'sans-serif';
+    --default-mono-font-family: 'Iosevka', 'monospace';
 
-    /* Rename color zinc to color gray */
+    /* ZINC */
     --color-gray-50: oklch(0.985 0 0);
     --color-gray-100: oklch(0.967 0.001 286.375);
     --color-gray-200: oklch(0.92 0.004 286.32);
@@ -19,6 +21,19 @@
     --color-gray-900: oklch(0.21 0.006 285.885);
     --color-gray-950: oklch(0.141 0.005 285.823);
 
+    /* INDIGO */
+    --color-accent-50: oklch(0.962 0.018 272.314);
+    --color-accent-100: oklch(0.93 0.034 272.788);
+    --color-accent-200: oklch(0.87 0.065 274.039);
+    --color-accent-300: oklch(0.785 0.115 274.713);
+    --color-accent-400: oklch(0.673 0.182 276.935);
+    --color-accent-500: oklch(0.585 0.233 277.117);
+    --color-accent-600: oklch(0.511 0.262 276.966);
+    --color-accent-700: oklch(0.457 0.24 277.023);
+    --color-accent-800: oklch(0.398 0.195 277.366);
+    --color-accent-900: oklch(0.359 0.144 278.697);
+    --color-accent-950: oklch(0.257 0.09 281.288);
+
     /* Custom Breakpoint */
     --breakpoint-xs: 30rem;
 }
@@ -29,8 +44,18 @@
     --shadow-brutal-lg: 9px 9px 0px 0px var(--color-gray-800);
 }
 
+@utility w-fixed-* {
+    width: calc(var(--spacing) * --value(number));
+    min-width: calc(var(--spacing) * --value(number));
+    max-width: calc(var(--spacing) * --value(number));
+}
+@utility h-fixed-* {
+    height: calc(var(--spacing) * --value(number));
+    min-height: calc(var(--spacing) * --value(number));
+    max-height: calc(var(--spacing) * --value(number));
+}
+
 @layer base {
-    /* Default background and text color */
     body {
         background-color: var(--color-gray-100);
         color: var(--color-gray-900);
@@ -39,6 +64,17 @@
         body {
             background-color: var(--color-gray-900);
             color: var(--color-gray-100);
+        }
+    }
+
+    ::selection {
+        background-color: var(--color-accent-200);
+        color: var(--color-gray-900);
+    }
+    @media (prefers-color-scheme: dark) {
+        ::selection {
+            background-color: var(--color-accent-200);
+            color: var(--color-gray-950);
         }
     }
 }

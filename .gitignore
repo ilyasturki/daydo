@@ -23,9 +23,6 @@ logs
 .env.*
 !.env.example
 
-# Vscode state files
-.vscode/save-restore-editors.json
-
 # Local dev files
 # Can't use it in gitignore because of tailwindcss : https://github.com/tailwindlabs/tailwindcss/issues/16920
 # pages/dev.vue

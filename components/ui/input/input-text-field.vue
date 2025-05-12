@@ -83,8 +83,8 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             />
             <UiText
                 as-child
-                variant="placeholder"
-                class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
+                variant="muted"
+                class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all select-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
             >
                 <label :for="id">{{ capitalName }}</label>
             </UiText>

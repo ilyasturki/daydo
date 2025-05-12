@@ -26,6 +26,25 @@ export default defineNuxtConfig({
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
         presets: [temporalImportPreset],
     },
+    components: {
+        dirs: [
+            // Auto import components in ~/components
+            {
+                path: '~/components',
+            },
+            // UI Components should contains the prefix + name of the component only. No folder name.
+            {
+                path: '~/components/ui',
+                prefix: 'Ui',
+                pathPrefix: false,
+            },
+            // Disable auto import for examples directory
+            {
+                path: '~/components/examples',
+                global: false,
+            },
+        ],
+    },
     runtimeConfig: {
         smtpUser: 'resend',
         smtpPassword: '',
@@ -35,35 +54,59 @@ export default defineNuxtConfig({
     // TailwindCSS v4
     css: ['@/assets/css/main.css'],
     nitro: {
-        experimental: {
-            // sqlite database embedded in the nitro server
-            database: true,
-        },
         imports: {
             dirs: [
                 'server/types',
                 'server/database',
+
+                // Shared directory auto import. Will be default in Nuxt 4.
                 'shared/types',
                 'shared/utils',
                 'shared/valibot',
             ],
             presets: [temporalImportPreset],
         },
+        experimental: {
+            // sqlite database embedded in the nitro server
+            database: true,
+        },
     },
     vite: {
         plugins: [tailwindcss()],
+        server: {
+            // Does not change automatically the focus to my browser
+            open: false,
+        },
     },
     security: {
         headers: {
             contentSecurityPolicy: {
                 // Firefox removes fallback
-                'script-src': ["'strict-dynamic'", "'nonce-{{nonce}}'"],
+                'script-src': [
+                    "'strict-dynamic'",
+                    "'nonce-{{nonce}}'",
+                    // "'unsafe-eval'",
+                ],
             },
         },
     },
     icon: {
         provider: 'server',
         componentName: 'NuxtIcon',
+        aliases: {
+            'chevron-left': 'iconamoon:arrow-left-2-light',
+            'chevron-right': 'iconamoon:arrow-right-2-light',
+            'chevron-up': 'iconamoon:arrow-up-2-light',
+            'chevron-down': 'iconamoon:arrow-down-2-light',
+            check: 'iconamoon:check-light',
+            copy: 'iconamoon:copy-light',
+            undo: 'iconamoon:do-undo-duotone',
+            'arrow-left': 'iconamoon:arrow-left-1',
+            info: 'iconamoon:information-circle-light',
+            menu: 'iconamoon:menu-burger-horizontal-light',
+            close: 'iconamoon:close-light',
+        },
+        // Custom SVG icons added
         customCollections: [
             {
                 prefix: 'base-icon',
@@ -72,10 +115,7 @@ export default defineNuxtConfig({
         ],
     },
     fonts: {
-        experimental: {
-            // Required for TailwindCSS v4. You can enable support for processing CSS variables for font family names. This may have a performance impact.
-            // https://fonts.nuxt.com/get-started/configuration#experimental
-            processCSSVariables: true,
-        },
+        // You can enable support for processing CSS variables for font family names.
+        processCSSVariables: true,
     },
 })

@@ -1,22 +1,26 @@
 <script setup lang="ts">
+import { capitalCase } from 'change-case'
+import type { AcceptableValue, SelectItemSelectEvent } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ButtonVariantProps } from './button/button-variants'
 
-type SelectItem = {
-    label: string
+export type SelectItem = {
     value: string
+    label?: string
+    link?: Link
 }
 
 type SelectModel = string | undefined
-type SelectProps = {
-    label: string
+export type SelectProps = {
+    label?: string
     placeholder: string
 
     items: SelectItem[] | string[]
 
     showArrow?: boolean
 
-    size?: ButtonVariantProps['size']
     intent?: ButtonVariantProps['intent']
+    size?: ButtonVariantProps['size']
 
     class?: HTMLAttributes['class']
 }
@@ -24,55 +28,82 @@ type SelectProps = {
 const model = defineModel<SelectModel>({ required: true })
 const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
+    intent: 'soft',
 })
 
-const selectItems = computed(() => {
+const isDialogOpen = ref(false)
+
+const selectItems = computed<SelectItem[]>(() => {
     return props.items.map((item) => {
         if (typeof item === 'string') {
             return {
-                label: item,
+                label: capitalCase(item),
                 value: item,
             }
+        }
+
+        if (item.label === undefined) {
+            item.label = capitalCase(item.value)
         }
 
         return item
     })
 })
+
+function onSelectItem(
+    event: SelectItemSelectEvent<AcceptableValue>,
+    item: SelectItem,
+) {
+    if (item.link) {
+        // Prevent the default select action if the item is a link
+        // and we want to navigate to an other item
+        if (item.value !== model.value) {
+            event.preventDefault()
+        }
+
+        // navigateTo doesn't work by default
+        navigateTo(item.link)
+    }
+}
 </script>
 
 <template>
-    <SelectRoot v-model="model">
+    <SelectRoot
+        v-model="model"
+        v-model:open="isDialogOpen"
+    >
         <SelectTrigger
             :aria-label="props.label"
-            :class="
-                cn(
-                    buttonVariants({
-                        intent: props.intent,
-                        size: props.size,
-                    }),
-                    props.class,
-                )
-            "
+            as-child
         >
-            <SelectValue :placeholder="props.placeholder" />
-            <UiIcon name="base-icon:chevron-down" />
+            <UiButton
+                icon="chevron-down"
+                icon-size="1.5em"
+                icon-position="end"
+                :intent="props.intent"
+                :size="props.size"
+                :class="props.class"
+                class="justify-between"
+            >
+                <SelectValue :placeholder="props.placeholder" />
+            </UiButton>
         </SelectTrigger>
 
         <SelectPortal>
             <SelectContent
-                class="min-w-(--reka-select-trigger-width) rounded border-2 bg-gray-50 shadow-sm dark:border-gray-300 dark:bg-gray-500"
+                class="min-w-(--reka-select-trigger-width) border-1 border-primary-700 bg-primary-100 shadow-md dark:bg-primary-900"
                 position="popper"
                 side="bottom"
-                :side-offset="5"
+                :side-offset="4"
             >
                 <SelectArrow
                     v-if="showArrow"
-                    class="text-gray-800"
+                    class="text-primary-800"
                 />
 
                 <SelectScrollUpButton as-child>
                     <UiButton
-                        icon="base-icons:chevron-up"
+                        icon="chevron-up"
                         size="xs"
                     />
                 </SelectScrollUpButton>
@@ -82,28 +113,33 @@ const selectItems = computed(() => {
                         <SelectItem
                             v-for="(item, index) in selectItems"
                             :key="index"
-                            class="flex h-8 cursor-pointer items-center gap-2 ps-8 pe-3 font-medium select-none data-[disabled]:pointer-events-none data-[highlighted]:bg-gray-200 data-[highlighted]:outline-none dark:data-[highlighted]:bg-gray-600"
                             :value="item.value"
+                            as-child
+                            @select="onSelectItem($event, item)"
                         >
-                            <SelectItemIndicator
-                                as-child
-                                class="absolute left-2"
+                            <UiButton
+                                :intent="props.intent"
+                                :size="props.size"
+                                :href="item.link"
+                                class="flex w-full justify-between border-none leading-none data-[highlighted]:outline-none"
                             >
-                                <UiIcon
-                                    name="base-icon:check"
-                                    size="1em"
-                                />
-                            </SelectItemIndicator>
-                            <SelectItemText>
-                                {{ item.label }}
-                            </SelectItemText>
+                                <SelectItemText>
+                                    {{ item.label }}
+                                </SelectItemText>
+                                <SelectItemIndicator as-child>
+                                    <UiIcon
+                                        name="check"
+                                        size="1.3em"
+                                    />
+                                </SelectItemIndicator>
+                            </UiButton>
                         </SelectItem>
                     </SelectGroup>
                 </SelectViewport>
 
                 <SelectScrollDownButton as-child>
                     <UiButton
-                        icon="base-icons:chevron-down"
+                        icon="chevron-down"
                         size="xs"
                     />
                 </SelectScrollDownButton>

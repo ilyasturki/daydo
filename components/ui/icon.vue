@@ -5,7 +5,7 @@ interface IconProps {
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
-    size: '1.2em',
+    size: '1.5em',
 })
 
 function restartAnimation(event: MouseEvent) {

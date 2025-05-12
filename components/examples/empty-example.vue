@@ -3,7 +3,12 @@
 <template>
     <div class="flex flex-col items-center justify-center gap-5 p-5">
         <div>
-            <UiText variant="page-title">Empty</UiText>
+            <UiText
+                intent="title"
+                size="lg"
+            >
+                Empty
+            </UiText>
         </div>
         <div>
             <UiIcon

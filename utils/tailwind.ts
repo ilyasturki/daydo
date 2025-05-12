@@ -5,8 +5,7 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const twMerge = extendTailwindMerge({
     extend: {
         theme: {
-            color: ['gray'],
-            shadow: ['brutal', 'brutal-md'],
+            color: ['primary'],
         },
     },
 })
@@ -14,3 +13,7 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
 }
+
+export const tw = <T extends TemplateStringsArray | string>(
+    tailwindClasses: T,
+) => tailwindClasses

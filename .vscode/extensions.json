@@ -3,9 +3,8 @@
         "vue.volar",
         "nuxtr.nuxtr-vscode",
         "bradlc.vscode-tailwindcss",
-        "antfu.goto-alias",
-        "webmania.vue-mess-detector",
         "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint"
+        "dbaeumer.vscode-eslint",
+        "antfu.goto-alias",
     ]
 }

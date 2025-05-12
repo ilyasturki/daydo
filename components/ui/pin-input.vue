@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
-
-type PinInputProps = {
-    class?: HTMLAttributes['class']
-}
+import { inputVariants } from '@/components/ui/input/input-variants'
 
 defineOptions({
     inheritAttrs: false,
 })
-const props = defineProps<PinInputProps>()
 
+type PinInputProps = {
+    class?: HTMLAttributes['class']
+}
+const props = defineProps<PinInputProps>()
 const emit = defineEmits<{
     complete: [value: string]
     update: [value: string]
 }>()
+
 function handleComplete(values: string[]) {
     const value = values.join('')
     emit('complete', value)
@@ -28,7 +29,7 @@ function handleUpdate(values: string[]) {
     <PinInputRoot
         type="number"
         placeholder="○"
-        class="flex items-center"
+        class="flex *:not-first:rounded-l-none *:not-nth-last-2:rounded-r-none"
         @complete="handleComplete"
         @update:model-value="handleUpdate"
     >
@@ -42,7 +43,8 @@ function handleUpdate(values: string[]) {
             :class="
                 cn(
                     inputVariants({
-                        type: 'pin',
+                        intent: 'primary',
+                        isGrouped: true,
                     }),
                     'text-center',
                     props.class,
