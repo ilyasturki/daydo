@@ -3,106 +3,102 @@ import { cva, type VariantProps } from 'class-variance-authority'
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
 export const buttonVariants = cva(
-    [
-        'inline-flex items-center justify-center',
-        'font-normal whitespace-nowrap',
-        'transition-colors',
-        'disabled:pointer-events-none',
-        'focus-visible:border-none focus-visible:outline-2',
-        // "[&_svg:not([class*='size-'])]:size-8.5",
-    ],
+    'cursor-pointer rounded whitespace-nowrap transition-all select-none disabled:pointer-events-none',
     {
         defaultVariants: {
-            intent: 'solid',
-            size: 'lg',
+            appearance: 'default',
+            intent: 'primary',
+            size: 'md',
             isSquared: false,
+            disabledContrast: false,
         },
         variants: {
+            appearance: {
+                default:
+                    'inline-flex cursor-pointer items-center justify-center gap-1 font-semibold',
+                none: null,
+            },
             intent: {
-                none: undefined,
+                primary: [
+                    'border-2 shadow-brutal focus-visible:-translate-[3px] focus-visible:border-2 focus-visible:shadow-brutal-lg focus-visible:outline-none active:translate-[3px] active:shadow-none',
 
-                solid: [
-                    'bg-primary-800 text-primary-50 [&:hover,&[data-highlighted]]:bg-primary-600',
-                    'dark:bg-primary-50 dark:text-primary-900 dark:[&:hover,&[data-highlighted]]:bg-primary-300',
+                    'border-gray-800 bg-gray-50 text-gray-900 hover:bg-gray-100 not-dark:focus-visible:border-teal-700 not-dark:focus-visible:text-teal-800',
 
-                    'focus-visible:outline-offset-2',
-                    'focus-visible:outline-primary-800',
-                    'dark:focus-visible:outline-primary-100',
-                ],
-
-                accent: [
-                    'border-1',
-                    'border-accent-950/40 bg-accent-200 text-accent-950 [&:hover,&[data-highlighted]]:bg-accent-100',
-                    'dark:border-accent-100/40 dark:bg-accent-900 dark:text-accent-100 dark:[&:hover,&[data-highlighted]]:bg-accent-700',
-
-                    'focus-visible:outline-accent-950',
-                    'dark:focus-visible:outline-accent-200',
-                ],
-
-                soft: [
-                    'border-1',
-                    'border-primary-950/40 bg-primary-200 text-primary-950 [&:hover,&[data-highlighted]]:bg-primary-100',
-                    'dark:border-primary-100/40 dark:bg-primary-700 dark:text-primary-50 dark:[&:hover,&[data-highlighted]]:bg-primary-500',
-
-                    'focus-visible:outline-primary-700',
-                    'dark:focus-visible:outline-primary-100',
-                ],
-
-                outline: [
-                    'border-1',
-                    'border-primary-300 text-primary-900 [&:hover,&[data-highlighted]]:bg-primary-900/5',
-                    'dark:border-primary-700 dark:text-primary-100 dark:[&:hover,&[data-highlighted]]:bg-primary-50/10',
-
-                    'focus-visible:outline-primary-600',
-                    'dark:focus-visible:outline-primary-100',
-                ],
-
-                ghost: [
-                    'text-primary-900 [&:hover,&[data-highlighted]]:bg-primary-200',
-                    'dark:text-primary-100 dark:[&:hover,&[data-highlighted]]:bg-primary-50/10',
-
-                    'focus-visible:outline-primary-600',
-                    'dark:focus-visible:outline-primary-100',
-                ],
-
-                destructive: [
-                    'border-1',
-                    'border-red-950/40 bg-red-200 text-red-950 [&:hover,&[data-highlighted]]:bg-red-100',
-                    'dark:border-red-100/40 dark:bg-red-900 dark:text-white dark:[&:hover,&[data-highlighted]]:bg-red-700',
-
-                    'focus-visible:outline-red-950',
-                    'dark:focus-visible:outline-red-100',
+                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700 dark:hover:shadow-gray-400 dark:focus-visible:border-gray-300 dark:focus-visible:text-gray-50 dark:focus-visible:shadow-gray-400',
                 ],
 
                 link: [
-                    'hover:underline',
-                    'text-primary-700 hover:text-primary-950',
-                    'dark:text-primary-200 dark:hover:text-white',
+                    'px-0 font-normal hover:underline focus-visible:px-2 focus-visible:outline-1',
 
-                    'focus-visible:outline-primary-500',
-                    'dark:focus-visible:outline-primary-100',
+                    'text-gray-900 focus-visible:outline-gray-500',
+
+                    'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
                 ],
 
-                lighted: [
-                    'text-primary-400 hover:text-primary-950',
-                    'dark:text-primary-500 dark:hover:text-primary-50',
-
-                    'focus-visible:text-primary-950',
-                    'dark:focus-visible:text-primary-50',
-                ],
+                none: null,
             },
             size: {
-                none: undefined,
-                xs: 'h-fixed-6 gap-0.5 px-1.5 text-xs',
-                sm: 'h-fixed-7 gap-1 px-1.5 text-sm',
-                md: 'h-fixed-8.5 gap-1 px-2 text-base',
-                lg: 'h-fixed-10 gap-1 px-3 text-lg',
-                xl: 'h-fixed-12 gap-1 px-3 text-xl',
+                xs: 'h-6 max-h-6 min-h-6 text-xs',
+                sm: 'h-8 max-h-8 min-h-8',
+                md: 'h-10 max-h-10 min-h-10',
+                lg: 'h-12 max-h-12 min-h-12 text-lg',
+
+                none: null,
             },
             isSquared: {
-                true: 'aspect-square p-0',
-                false: undefined,
+                true: null,
+                false: 'gap-0 p-0',
+            },
+            disabledContrast: {
+                true: [
+                    'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
+
+                    'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
+                ],
+                false: null,
             },
         },
+        compoundVariants: [
+            {
+                size: 'xs',
+                isSquared: true,
+                class: 'w-6 max-w-6 min-w-6',
+            },
+            {
+                size: 'sm',
+                isSquared: true,
+                class: 'w-8 max-w-8 min-w-8',
+            },
+            {
+                size: 'md',
+                isSquared: true,
+                class: 'w-10 max-w-10 min-w-10',
+            },
+            {
+                size: 'lg',
+                isSquared: true,
+                class: 'w-12 max-w-12 min-w-12',
+            },
+            {
+                size: 'xs',
+                isSquared: false,
+                class: 'gap-0.5 px-1.5',
+            },
+            {
+                size: 'sm',
+                isSquared: false,
+                class: 'gap-2 px-5',
+            },
+            {
+                size: 'md',
+                isSquared: false,
+                class: 'gap-2 px-5',
+            },
+            {
+                size: 'lg',
+                isSquared: false,
+                class: 'gap-2 px-6',
+            },
+        ],
     },
 )

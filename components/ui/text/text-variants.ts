@@ -10,14 +10,13 @@ export const textVariants = cva('', {
     variants: {
         intent: {
             none: undefined,
-            default: 'font-light text-primary-900 dark:text-primary-100',
+            default: 'text-gray-900 dark:text-gray-100',
+            'page-title': 'font-bold text-gray-950',
+            subheading: 'text-gray-950 dark:text-gray-50',
 
-            title: 'font-semibold text-primary-950 dark:text-white',
-            subtitle: 'font-medium text-primary-950 dark:text-primary-50',
-
-            accent: 'text-accent-700 dark:text-accent-200',
-            muted: 'text-primary-400 dark:text-primary-500',
-            error: 'text-red-600 dark:text-red-400',
+            accent: 'font-medium text-accent-700 dark:text-accent-200',
+            muted: 'font-semibold text-gray-400 dark:text-gray-500',
+            error: 'font-medium text-red-600 dark:text-red-400',
         },
         size: {
             xs: 'text-xs',
@@ -25,7 +24,8 @@ export const textVariants = cva('', {
             md: 'text-base',
             lg: 'text-lg',
             xl: 'text-xl',
-            xxl: 'text-2xl',
+            '2xl': 'text-2xl',
+            '3xl': 'text-3xl',
         },
     },
 })
