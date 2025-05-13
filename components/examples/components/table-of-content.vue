@@ -24,7 +24,6 @@ const props = withDefaults(
             <component
                 :is="props.buttonComponent"
                 :href="props.title.link"
-                intent="ghost"
                 size="sm"
                 class="justify-start text-base font-medium"
             >

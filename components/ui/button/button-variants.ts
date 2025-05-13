@@ -23,8 +23,10 @@ export const buttonVariants = cva({
             outline: [
                 'border-2 shadow-brutal',
 
+                // LIGHT
                 'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 hover:bg-gray-200',
 
+                // DARK
                 'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700',
 
                 // FOCUS VISIBLE

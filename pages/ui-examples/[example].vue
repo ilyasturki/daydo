@@ -134,7 +134,6 @@ const isHomeButtonSquared = computed(() => {
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
                     :items="selectExamples"
-                    size="lg"
                     class="w-fit min-w-50"
                 />
             </h1>
