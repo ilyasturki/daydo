@@ -1,8 +1,8 @@
-import type { VariantProps } from 'class-variance-authority'
-import { cva } from 'class-variance-authority'
+import { cva, type VariantProps } from 'cva-extended'
 
 export type TextVariantProps = VariantProps<typeof textVariants>
-export const textVariants = cva('inline-flex gap-1', {
+export const textVariants = cva({
+    base: 'inline-flex gap-1',
     defaultVariants: {
         intent: 'default',
         size: 'md',

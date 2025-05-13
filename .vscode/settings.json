@@ -6,10 +6,10 @@
         // tw helper support
         "tw`(.*?)`",
         "tw\\('(.*?)'\\)",
-        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)",
+        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
         // cva support : https://cva.style/docs/getting-started/installation
-        ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
-        ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+        // ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+        // ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
     ],
 
     // tailwindcss intellisense on css files
@@ -22,5 +22,9 @@
         "vue-html": "html"
     },
     // vue files warning @apply
-    "css.lint.unknownAtRules": "ignore"
+    "css.lint.unknownAtRules": "ignore",
+
+    // https://beta.cva.style/getting-started/installation#tab-4
+    // Class variance authority proper support
+    "tailwindCSS.classFunctions": ["cva", "cx"]
 }

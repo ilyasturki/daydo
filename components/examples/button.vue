@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
+import { buttonVariants } from '../ui/button/button-variants'
 </script>
 
 <template>
@@ -8,23 +9,24 @@ import WithIndicator from './components/with-indicator.vue'
         <UiButton>Default Button</UiButton>
     </ExampleSection>
 
-    <ExampleSection name="types">
-        <UiButton intent="solid">Solid Button</UiButton>
-        <UiButton intent="accent">Accent Button</UiButton>
-        <UiButton intent="soft">Soft Button</UiButton>
-        <UiButton intent="outline">Outline Button</UiButton>
-        <UiButton intent="ghost">Ghost Button</UiButton>
-        <UiButton intent="destructive">Destructive Button</UiButton>
-        <UiButton intent="link">Link Button</UiButton>
-        <UiButton intent="lighted">Lighted Button</UiButton>
+    <ExampleSection name="intents">
+        <UiButton
+            v-for="intent in buttonVariants.variants.intent"
+            :key="intent"
+            :intent="intent"
+        >
+            <span class="capitalize">{{ intent }}</span> Button
+        </UiButton>
     </ExampleSection>
 
     <ExampleSection name="sizes">
-        <UiButton size="xs">XS Button</UiButton>
-        <UiButton size="sm">SM Button</UiButton>
-        <UiButton size="md">MD Button</UiButton>
-        <UiButton size="lg">LG Button</UiButton>
-        <UiButton size="xl">XL Button</UiButton>
+        <UiButton
+            v-for="size in buttonVariants.variants.size"
+            :key="size"
+            :size="size"
+        >
+            <span class="uppercase">{{ size }}</span> Button
+        </UiButton>
     </ExampleSection>
 
     <ExampleSection name="icons">
