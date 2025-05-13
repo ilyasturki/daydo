@@ -7,7 +7,7 @@ import InputExamples from '@/components/examples/input.vue'
 import TextExamples from '@/components/examples/text.vue'
 import SwitchExamples from '@/components/examples/switch.vue'
 import DialogExamples from '@/components/examples/dialog.vue'
-import ComboboxExamples from '@/components/examples/combobox.vue'
+// import ComboboxExamples from '@/components/examples/combobox.vue'
 
 import type { SelectItem } from '@/components/ui/select.vue'
 import TableOfContent, {
@@ -29,7 +29,7 @@ const selectExamples: SelectItem[] = [
     { value: 'checkbox', link: '/ui-examples/checkbox' },
     { value: 'switch', link: '/ui-examples/switch' },
     { value: 'dialog', link: '/ui-examples/dialog' },
-    { value: 'combobox', link: '/ui-examples/combobox' },
+    // { value: 'combobox', link: '/ui-examples/combobox' },
 ]
 
 const examplesRouteParameters = selectExamples.map((item) => item.value)
@@ -70,8 +70,8 @@ const component = computed(() => {
             return SwitchExamples
         case 'dialog':
             return DialogExamples
-        case 'combobox':
-            return ComboboxExamples
+        // case 'combobox':
+        //     return ComboboxExamples
         default:
             return EmptyExample
     }

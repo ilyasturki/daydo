@@ -3,28 +3,36 @@ import { cva, type VariantProps } from 'class-variance-authority'
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
 export const buttonVariants = cva(
-    'cursor-pointer rounded whitespace-nowrap transition-all select-none disabled:pointer-events-none',
+    [
+        'inline-flex items-center justify-center',
+        'whitespace-nowrap select-none',
+        'disabled:pointer-events-none',
+
+        'transition-colors',
+        'gap-1 rounded-sm font-semibold',
+    ],
     {
         defaultVariants: {
-            appearance: 'default',
-            intent: 'primary',
+            intent: 'outline',
             size: 'md',
             isSquared: false,
-            disabledContrast: false,
+            // disabledContrast: false,
         },
         variants: {
-            appearance: {
-                default:
-                    'inline-flex cursor-pointer items-center justify-center gap-1 font-semibold',
-                none: null,
-            },
             intent: {
-                primary: [
-                    'border-2 shadow-brutal focus-visible:-translate-[3px] focus-visible:border-2 focus-visible:shadow-brutal-lg focus-visible:outline-none active:translate-[3px] active:shadow-none',
+                outline: [
+                    'border-2 shadow-brutal',
 
-                    'border-gray-800 bg-gray-50 text-gray-900 hover:bg-gray-100 not-dark:focus-visible:border-teal-700 not-dark:focus-visible:text-teal-800',
+                    'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 hover:bg-gray-200',
 
-                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700 dark:hover:shadow-gray-400 dark:focus-visible:border-gray-300 dark:focus-visible:text-gray-50 dark:focus-visible:shadow-gray-400',
+                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700',
+
+                    // FOCUS VISIBLE
+                    'focus-visible:-translate-[3px] focus-visible:border-2 focus-visible:shadow-brutal-lg focus-visible:outline-none',
+                    'focus-visible:border-accent-700 focus-visible:text-accent-800',
+                    'dark:focus-visible:border-gray-300 dark:focus-visible:text-gray-50 dark:focus-visible:shadow-gray-400',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
                 ],
 
                 link: [
@@ -49,14 +57,14 @@ export const buttonVariants = cva(
                 true: null,
                 false: 'gap-0 p-0',
             },
-            disabledContrast: {
-                true: [
-                    'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
+            // disabledContrast: {
+            //     true: [
+            //         'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
 
-                    'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
-                ],
-                false: null,
-            },
+            //         'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
+            //     ],
+            //     false: null,
+            // },
         },
         compoundVariants: [
             {

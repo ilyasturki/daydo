@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 /* https://github.com/Wombosvideo/tailwindcss-animate-v4 */
 /* Remove that import and only use tailwindcss-motion  */
-@import './tailwindcss-animate.css';
+/* @import './tailwindcss-animate.css'; */
 @plugin "tailwindcss-motion";
 
 @theme {
@@ -36,13 +36,14 @@
 
     /* Custom Breakpoint */
     --breakpoint-xs: 30rem;
+
+    --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);
+    --shadow-brutal-md: 6px 6px 0px 0px var(--tw-shadow-color);
+    --shadow-brutal-lg: 8px 8px 0px 0px var(--tw-shadow-color);
 }
 
-@theme inline {
-    --shadow-brutal: 3px 3px 0px 0px var(--color-gray-800);
-    --shadow-brutal-md: 6px 6px 0px 0px var(--color-gray-800);
-    --shadow-brutal-lg: 9px 9px 0px 0px var(--color-gray-800);
-}
+/* @theme inline {
+} */
 
 @utility w-fixed-* {
     width: calc(var(--spacing) * --value(number));
@@ -59,9 +60,7 @@
     body {
         background-color: var(--color-gray-100);
         color: var(--color-gray-900);
-    }
-    @media (prefers-color-scheme: dark) {
-        body {
+        @variant dark {
             background-color: var(--color-gray-900);
             color: var(--color-gray-100);
         }
@@ -70,9 +69,7 @@
     ::selection {
         background-color: var(--color-accent-200);
         color: var(--color-gray-900);
-    }
-    @media (prefers-color-scheme: dark) {
-        ::selection {
+        @variant dark {
             background-color: var(--color-accent-200);
             color: var(--color-gray-950);
         }

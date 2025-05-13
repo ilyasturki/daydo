@@ -5,7 +5,8 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const twMerge = extendTailwindMerge({
     extend: {
         theme: {
-            color: ['primary'],
+            color: ['gray', 'accent'],
+            shadow: ['brutal'],
         },
     },
 })

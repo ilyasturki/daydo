@@ -51,7 +51,7 @@ const options = computed<ComboboxItem[]>(() => {
                 <UiButton
                     icon="chevron-down"
                     icon-size="1.5em"
-                    intent="ghost"
+                    intent="link"
                     size="sm"
                 />
             </ComboboxTrigger>
