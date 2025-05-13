@@ -28,7 +28,6 @@ export type SelectProps = {
 const model = defineModel<SelectModel>({ required: true })
 const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
-    intent: 'soft',
 })
 
 const isDialogOpen = ref(false)
@@ -121,8 +120,9 @@ function onSelectItem(
                                 :intent="props.intent"
                                 :size="props.size"
                                 :href="item.link"
-                                class="flex w-full justify-between border-none leading-none data-[highlighted]:outline-none"
+                                class="flex w-full justify-between"
                             >
+                                <!-- border-none leading-none data-[highlighted]:outline-none -->
                                 <SelectItemText>
                                     {{ item.label }}
                                 </SelectItemText>

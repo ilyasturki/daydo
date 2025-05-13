@@ -117,7 +117,6 @@ const contentPropsBinded = computed(() =>
                     v-if="closeButton"
                     aria-label="Close"
                     icon="close"
-                    intent="ghost"
                     size="md"
                     :is-squared="true"
                     class="absolute top-2 right-2"

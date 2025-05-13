@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
+import { buttonVariants } from '../ui/button/button-variants'
+import { capitalCase, constantCase } from 'change-case'
 
 const fruit = ref()
 const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
@@ -16,81 +18,32 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
         />
     </ExampleSection>
 
-    <ExampleSection name="types">
+    <ExampleSection name="intents">
         <UiSelect
+            v-for="intent in buttonVariants.variants.intent"
+            :key="intent"
             v-model="fruit"
             :items="items"
-            placeholder="Solid Selection ..."
-            intent="solid"
+            :placeholder="`${capitalCase(intent)} Selection ...`"
+            :intent="intent"
             class="min-w-60"
-        />
-
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="Accent Selection ..."
-            intent="accent"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="Soft Selection ..."
-            intent="soft"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="Outline Selection ..."
-            intent="outline"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="Link Selection ..."
-            intent="link"
-            class="min-w-60"
-        />
+        >
+            <span class="capitalize">{{ intent }}</span> Button
+        </UiSelect>
     </ExampleSection>
 
     <ExampleSection name="sizes">
         <UiSelect
+            v-for="size in buttonVariants.variants.size"
+            :key="size"
             v-model="fruit"
             :items="items"
-            placeholder="XS Selection ..."
-            size="xs"
+            :placeholder="`${constantCase(size)} Selection ...`"
+            :size="size"
             class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="SM Selection ..."
-            size="sm"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="MD Selection ..."
-            size="md"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="LG Selection ..."
-            size="lg"
-            class="min-w-60"
-        />
-        <UiSelect
-            v-model="fruit"
-            :items="items"
-            placeholder="XL Selection ..."
-            size="xl"
-            class="min-w-60"
-        />
+        >
+            <span class="capitalize">{{ size }}</span> Button
+        </UiSelect>
     </ExampleSection>
 
     <ExampleSection name="miscellaneous">

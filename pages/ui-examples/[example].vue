@@ -120,7 +120,6 @@ const isHomeButtonSquared = computed(() => {
         <header class="grid w-full grid-cols-3 justify-items-center">
             <UiButton
                 aria-label="Return to Home"
-                intent="ghost"
                 icon="undo"
                 href="/"
                 :is-squared="isHomeButtonSquared"
@@ -135,7 +134,6 @@ const isHomeButtonSquared = computed(() => {
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
                     :items="selectExamples"
-                    intent="soft"
                     size="lg"
                     class="w-fit min-w-50"
                 />
@@ -148,7 +146,6 @@ const isHomeButtonSquared = computed(() => {
                 :show-description="false"
                 :trigger-props="{
                     'aria-label': 'Open table of content',
-                    intent: 'ghost',
                     icon: 'menu',
                     isSquared: true,
                     class: 'justify-self-end md:hidden',

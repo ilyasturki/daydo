@@ -42,6 +42,15 @@ export const buttonVariants = cva({
 
                 'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
             ],
+
+            lighted: [
+                'text-gray-400 hover:text-gray-950',
+                'dark:text-gray-500 dark:hover:text-gray-50',
+
+                'focus-visible:underline focus-visible:outline-none',
+                'focus-visible:text-gray-950',
+                'dark:focus-visible:text-gray-50',
+            ],
         },
         size: {
             xs: 'h-fixed-6 gap-0.5 px-1.5 text-xs',

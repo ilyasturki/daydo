@@ -44,7 +44,6 @@ function handleUpdate(values: string[]) {
                 cn(
                     inputVariants({
                         intent: 'primary',
-                        isGrouped: true,
                     }),
                     'text-center',
                     props.class,

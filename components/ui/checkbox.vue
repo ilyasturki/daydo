@@ -16,7 +16,7 @@ export type CheckboxProps = {
 }
 
 const model = defineModel<CheckboxModel>({ required: true })
-const props = withDefaults(defineProps<CheckboxProps>(), { intent: 'soft' })
+const props = withDefaults(defineProps<CheckboxProps>(), {})
 
 const emit = defineEmits<{
     check: []
