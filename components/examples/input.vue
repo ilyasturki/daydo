@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import ExampleSection from './components/example-section.vue'
+import { inputVariants } from '../ui/input/input-variants'
+import { constantCase } from 'change-case'
 
 const value = ref('')
 const email = ref('test@example.com')
@@ -93,28 +95,12 @@ const isTextareaAutoResized = ref(false)
 
     <ExampleSection name="sizes">
         <UiInputText
+            v-for="size in Object.keys(inputVariants.variants.size)"
+            :key="size"
             v-model="value"
             :name="undefined"
-            placeholder="Extra Small input"
-            size="xs"
-        />
-        <UiInputText
-            v-model="value"
-            :name="undefined"
-            placeholder="Small input"
-            size="sm"
-        />
-        <UiInputText
-            v-model="value"
-            :name="undefined"
-            placeholder="Medium input"
-            size="md"
-        />
-        <UiInputText
-            v-model="value"
-            :name="undefined"
-            placeholder="Large input"
-            size="lg"
+            :placeholder="`${constantCase(size)} input`"
+            :size="size"
         />
     </ExampleSection>
 </template>

@@ -1,7 +1,7 @@
-import { cva, type VariantProps } from 'cva-extended'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 export type InputVariantProps = VariantProps<typeof inputVariants>
-export const inputVariants = cva({
+export const inputVariants = tv({
     base: [
         'flex w-full',
         'select-none focus-visible:outline-none disabled:cursor-not-allowed',
@@ -24,7 +24,7 @@ export const inputVariants = cva({
                 'border-gray-800 bg-gray-100 text-gray-800 shadow-gray-800 hover:bg-gray-50 focus:shadow-accent-950 focus:not-read-only:border-accent-700',
 
                 // DARK MODE
-                'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-100 dark:shadow-gray-300 dark:read-only:border-gray-600 dark:read-only:bg-gray-800 dark:focus:not-read-only:border-gray-200 dark:focus:not-read-only:shadow-gray-400',
+                'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-100 dark:shadow-gray-300 dark:hover:bg-gray-700 dark:focus:shadow-gray-400 dark:focus:not-read-only:border-gray-200',
 
                 // INVALID
                 'aria-invalid:border-red-700 aria-invalid:shadow-red-900 aria-invalid:focus:border-red-600 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200 dark:aria-invalid:focus:border-red-200 dark:aria-invalid:focus:shadow-red-100',
@@ -38,7 +38,6 @@ export const inputVariants = cva({
             ],
         },
         size: {
-            xs: 'h-6 px-1.5 text-xs',
             sm: 'h-8 px-2',
             md: 'h-10 px-2',
             lg: 'h-12 px-2.5',
@@ -46,13 +45,5 @@ export const inputVariants = cva({
         isGrouped: {
             true: 'not-first:border-l-0 first:rounded-l nth-last-2:rounded-r',
         },
-        // disabledContrast: {
-        //     true: [
-        //         'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
-
-        //         'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
-        //     ],
-        //     false: null,
-        // },
     },
 })

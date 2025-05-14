@@ -60,14 +60,14 @@ import { buttonVariants } from '../ui/button/button-variants'
 
     <ExampleSection name="links">
         <UiButton
-            href="/ui-examples/button"
+            href="/ui/button"
             intent="link"
         >
             Go To Overview
         </UiButton>
 
         <UiButton
-            href="/ui-examples/button"
+            href="/ui/button"
             icon="chevron-left"
             intent="link"
         >

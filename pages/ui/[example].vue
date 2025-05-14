@@ -19,7 +19,7 @@ import { breakpointsTailwind } from '@vueuse/core'
 
 const route = useRoute()
 
-const emptyExample = { value: 'empty', link: '/ui-examples/empty' }
+const emptyExample = { value: 'empty', link: '/ui/empty' }
 
 const selectExamples: SelectItem[] = [
     { value: 'button', link: '/ui/button' },
@@ -37,7 +37,7 @@ const examplesRouteParameters = selectExamples.map((item) => item.value)
 const selectedComponent = ref(route.params.example as string)
 if (!examplesRouteParameters.includes(selectedComponent.value)) {
     logger.warn('No component passed as paramater, defaulting to Button.')
-    await navigateTo('/ui-examples/button')
+    await navigateTo('/ui/button')
 }
 
 const selectedExample = computed(() => {

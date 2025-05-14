@@ -48,13 +48,11 @@ defineExpose({
         :readonly="props.readonly"
         :disabled="props.disabled"
         :class="
-            cn(
-                inputVariants({
-                    intent: props.intent,
-                    size: props.size,
-                }),
-                props.class,
-            )
+            inputVariants({
+                intent: props.intent,
+                size: props.size,
+                class: props.class,
+            })
         "
     />
 </template>
