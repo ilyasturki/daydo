@@ -1,5 +1,3 @@
-import { tv, type VariantProps } from 'tailwind-variants'
-
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
 export const buttonVariants = tv({

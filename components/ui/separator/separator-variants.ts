@@ -1,6 +1,5 @@
-import { tv, type VariantProps } from 'tailwind-variants'
-
 export type SeparatorVariantProps = VariantProps<typeof separatorVariants>
+
 export const separatorVariants = tv({
     base: [
         'relative shrink-0',

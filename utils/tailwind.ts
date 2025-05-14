@@ -1,9 +1,9 @@
 import type { ClassValue } from 'clsx'
 import { clsx } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
-import { defaultConfig } from 'tailwind-variants'
+import { createTV } from 'tailwind-variants'
 
-defaultConfig.twMergeConfig = {
+const twMergeConfig = {
     theme: {
         color: ['gray', 'accent'],
         shadow: ['brutal', 'brutal-md', 'brutal-lg'],
@@ -11,13 +11,12 @@ defaultConfig.twMergeConfig = {
 }
 
 const twMerge = extendTailwindMerge({
-    extend: {
-        theme: {
-            color: ['gray', 'accent'],
-            shadow: ['brutal', 'brutal-md', 'brutal-lg'],
-        },
-    },
+    extend: twMergeConfig,
 })
+export const tv = createTV({
+    twMergeConfig,
+})
+export type { VariantProps } from 'tailwind-variants'
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))

@@ -1,5 +1,3 @@
-import { tv, type VariantProps } from 'tailwind-variants'
-
 export type DialogVariantProps = VariantProps<typeof dialogVariants>
 export const dialogVariants = tv({
     base: [

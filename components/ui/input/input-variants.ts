@@ -1,5 +1,3 @@
-import { tv, type VariantProps } from 'tailwind-variants'
-
 export type InputVariantProps = VariantProps<typeof inputVariants>
 
 export const inputVariants = tv({

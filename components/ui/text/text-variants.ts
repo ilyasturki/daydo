@@ -1,6 +1,5 @@
-import { tv, type VariantProps } from 'tailwind-variants'
-
 export type TextVariantProps = VariantProps<typeof textVariants>
+
 export const textVariants = tv({
     base: 'inline-flex gap-1',
     defaultVariants: {

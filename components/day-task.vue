@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 // Manual import for ide type inference
 import { Temporal } from '#imports'
+import type { HTMLAttributes } from 'vue'
 
 const props = withDefaults(
     defineProps<{
@@ -8,6 +9,7 @@ const props = withDefaults(
         date: Temporal.PlainDate
         isCurrentDay: boolean
         isPreview?: boolean
+        class?: HTMLAttributes['class']
     }>(),
     { isPreview: false },
 )
@@ -43,10 +45,9 @@ function addPendingTask() {
     <li
         ref="target"
         :class="
-            cn(
-                'flex flex-col gap-5 transition-transform duration-300',
-                useAttrs().class ?? '',
-            )
+            tv({
+                base: 'flex flex-col gap-5 transition-transform duration-300',
+            })({ class: props.class })
         "
     >
         <TaskListHeader
