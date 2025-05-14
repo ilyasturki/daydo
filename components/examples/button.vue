@@ -2,17 +2,11 @@
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 import { buttonVariants } from '../ui/button/button-variants'
-
-const log = () => logger.debug('clicked', crypto.randomUUID())
-
-logger.debug('variants.variants', buttonVariants.variants)
-logger.debug('variants.variants.intent', buttonVariants.variants.intent)
-logger.debug('variants.variantKeys', buttonVariants.variantKeys)
 </script>
 
 <template>
     <ExampleSection name="default">
-        <UiButton @click="log">Default Button</UiButton>
+        <UiButton>Default Button</UiButton>
     </ExampleSection>
 
     <ExampleSection name="intents">

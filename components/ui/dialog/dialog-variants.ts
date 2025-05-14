@@ -1,7 +1,7 @@
-import { cva, type VariantProps } from 'cva-extended'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 export type DialogVariantProps = VariantProps<typeof dialogVariants>
-export const dialogVariants = cva({
+export const dialogVariants = tv({
     base: [
         'fixed z-50',
         'flex flex-col gap-5',

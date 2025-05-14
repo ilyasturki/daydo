@@ -26,7 +26,6 @@
         "change-case": "^5.4.4",
         "clsx": "^2.1.1",
         "consola": "^3.4.0",
-        "cva-extended": "^2.0.0",
         "drizzle-orm": "^0.40.0",
         "drizzle-valibot": "^0.4.0",
         "nodemailer": "^6.10.0",

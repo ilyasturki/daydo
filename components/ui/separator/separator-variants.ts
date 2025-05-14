@@ -1,7 +1,7 @@
-import { cva, type VariantProps } from 'cva-extended'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 export type SeparatorVariantProps = VariantProps<typeof separatorVariants>
-export const separatorVariants = cva({
+export const separatorVariants = tv({
     base: [
         'relative shrink-0',
         'data-[orientation=horizontal]:my-2 data-[orientation=horizontal]:h-[1px] data-[orientation=vertical]:mx-2 data-[orientation=vertical]:w-[1px]',
@@ -29,7 +29,7 @@ export const separatorVariants = cva({
 export type LabelSeparatorVariantProps = VariantProps<
     typeof labelSeparatorVariants
 >
-export const labelSeparatorVariants = cva({
+export const labelSeparatorVariants = tv({
     base: [
         'flex flex-shrink-0 items-center justify-center',
         'absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2',

@@ -34,20 +34,20 @@ const forwardedProps = useForwardProps(
     <Separator
         v-bind="forwardedProps"
         :class="
-            cn(
-                separatorVariants({
-                    size: props.size,
-                    color: props.color,
-                }),
-                props.class,
-            )
+            separatorVariants({
+                size: props.size,
+                color: props.color,
+                class: props.class,
+            })
         "
     >
         <UiText
             v-if="props.label"
             v-bind="props.labelProps"
             :class="
-                cn(labelSeparatorVariants({ orientation: props.orientation }))
+                labelSeparatorVariants({
+                    orientation: props.orientation,
+                })
             "
         >
             {{ props.label }}

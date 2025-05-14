@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ButtonProps } from '@/components/ui/button/button.vue'
-
 import { Transition, type HTMLAttributes } from 'vue'
 import { dialogVariants, type DialogVariantProps } from './dialog-variants'
 import { VisuallyHidden } from 'reka-ui'
@@ -70,12 +69,10 @@ const contentPropsBinded = computed(() =>
             <DialogContent
                 v-bind="contentPropsBinded"
                 :class="
-                    cn(
-                        dialogVariants({
-                            position: props.position,
-                        }),
-                        props.class,
-                    )
+                    dialogVariants({
+                        position: props.position,
+                        class: props.class,
+                    })
                 "
                 @close-auto-focus="onCloseAutoFocus"
             >

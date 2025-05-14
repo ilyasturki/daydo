@@ -25,10 +25,11 @@ defineSlots<{
         :as="props.as"
         :as-child="props.asChild"
         :class="
-            cn(
-                textVariants({ intent: props.intent, size: props.size }),
-                props.class,
-            )
+            textVariants({
+                intent: props.intent,
+                size: props.size,
+                class: props.class,
+            })
         "
     >
         <slot />
