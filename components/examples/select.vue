@@ -20,7 +20,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
     <ExampleSection name="intents">
         <UiSelect
-            v-for="intent in buttonVariants.variants.intent"
+            v-for="intent in typedObjectKeys(buttonVariants.variants.intent)"
             :key="intent"
             v-model="fruit"
             :items="items"
@@ -34,7 +34,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
     <ExampleSection name="sizes">
         <UiSelect
-            v-for="size in buttonVariants.variants.size"
+            v-for="size in typedObjectKeys(buttonVariants.variants.size)"
             :key="size"
             v-model="fruit"
             :items="items"
