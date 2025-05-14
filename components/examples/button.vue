@@ -11,7 +11,7 @@ import { buttonVariants } from '../ui/button/button-variants'
 
     <ExampleSection name="intents">
         <UiButton
-            v-for="intent in buttonVariants.variants.intent"
+            v-for="intent in Object.keys(buttonVariants.variants.intent)"
             :key="intent"
             :intent="intent"
         >
@@ -21,7 +21,7 @@ import { buttonVariants } from '../ui/button/button-variants'
 
     <ExampleSection name="sizes">
         <UiButton
-            v-for="size in buttonVariants.variants.size"
+            v-for="size in Object.keys(buttonVariants.variants.size)"
             :key="size"
             :size="size"
         >

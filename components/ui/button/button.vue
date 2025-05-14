@@ -59,14 +59,12 @@ const type = computed(() => (props.href ? undefined : props.type))
         :type="type"
         :to="props.href"
         :class="
-            cn(
-                buttonVariants({
-                    intent: props.intent,
-                    size: props.size,
-                    isSquared: isSquared,
-                }),
-                props.class,
-            )
+            buttonVariants({
+                intent: props.intent,
+                size: props.size,
+                isSquared: isSquared,
+                class: props.class,
+            })
         "
     >
         <UiIcon

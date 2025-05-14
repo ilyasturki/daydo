@@ -1,8 +1,8 @@
-import { cva, type VariantProps } from 'cva-extended'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
-export const buttonVariants = cva({
+export const buttonVariants = tv({
     base: [
         'inline-flex items-center justify-center',
         'whitespace-nowrap select-none',
