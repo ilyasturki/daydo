@@ -6,7 +6,10 @@
         // tw helper support
         "tw`(.*?)`",
         "tw\\('(.*?)'\\)",
-        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)",
+        // tailwind-variants support
+        // https://www.tailwind-variants.org/docs/getting-started#headlessui-tabs-tab-:r6:
+        ["([\"'`][^\"'`]*.*?[\"'`])", "[\"'`]([^\"'`]*).*?[\"'`]"]
         // cva support : https://cva.style/docs/getting-started/installation
         // ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
         // ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
@@ -26,5 +29,5 @@
 
     // https://beta.cva.style/getting-started/installation#tab-4
     // Class variance authority proper support
-    "tailwindCSS.classFunctions": ["cva", "cx"]
+    "tailwindCSS.classFunctions": ["cva", "cx", "tv"]
 }

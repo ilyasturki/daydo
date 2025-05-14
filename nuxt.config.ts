@@ -9,7 +9,7 @@ const temporalImportPreset = {
 export default defineNuxtConfig({
     compatibilityDate: '2024-11-01',
     devtools: {
-        enabled: true,
+        enabled: false,
     },
     ssr: false,
     modules: [

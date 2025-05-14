@@ -1,10 +1,12 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
 import { useForwardProps, type SwitchRootProps } from 'reka-ui'
+import { switchVariants } from './switch/switch-variants'
 
 type SwitchModel = boolean
 export type SwitchProps = SwitchRootProps & {
     class?: HTMLAttributes['class']
+    thumbClass?: HTMLAttributes['class']
 }
 
 const switchStateModel = defineModel<SwitchModel>({ required: true })
@@ -12,31 +14,16 @@ const props = defineProps<SwitchProps>()
 const forwardedProps = useForwardProps(
     reactiveOmit(props, 'class', 'modelValue'),
 )
+
+const { root, thumb } = switchVariants()
 </script>
 
 <template>
     <SwitchRoot
         v-model="switchStateModel"
         v-bind="forwardedProps"
-        :class="
-            cn(
-                'flex h-5 w-10 p-[3px]',
-                'transition-all',
-                'bg-gray-300 data-[state=checked]:bg-gray-800',
-                'dark:bg-gray-700 data-[state=checked]:dark:bg-gray-200',
-                props.class,
-            )
-        "
+        :class="root({ class: props.class })"
     >
-        <SwitchThumb
-            :class="
-                cn(
-                    'w-3.5',
-                    'transition-all data-[state=checked]:translate-x-5',
-                    'bg-white data-[state=checked]:bg-white',
-                    'dark:bg-gray-200 data-[state=checked]:dark:bg-gray-900',
-                )
-            "
-        />
+        <SwitchThumb :class="thumb({ class: props.thumbClass })" />
     </SwitchRoot>
 </template>
