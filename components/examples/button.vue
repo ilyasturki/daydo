@@ -2,16 +2,22 @@
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 import { buttonVariants } from '../ui/button/button-variants'
+
+const log = () => logger.debug('clicked', crypto.randomUUID())
+
+logger.debug('variants.variants', buttonVariants.variants)
+logger.debug('variants.variants.intent', buttonVariants.variants.intent)
+logger.debug('variants.variantKeys', buttonVariants.variantKeys)
 </script>
 
 <template>
     <ExampleSection name="default">
-        <UiButton>Default Button</UiButton>
+        <UiButton @click="log">Default Button</UiButton>
     </ExampleSection>
 
     <ExampleSection name="intents">
         <UiButton
-            v-for="intent in Object.keys(buttonVariants.variants.intent)"
+            v-for="intent in typedObjectKeys(buttonVariants.variants.intent)"
             :key="intent"
             :intent="intent"
         >
@@ -21,7 +27,7 @@ import { buttonVariants } from '../ui/button/button-variants'
 
     <ExampleSection name="sizes">
         <UiButton
-            v-for="size in Object.keys(buttonVariants.variants.size)"
+            v-for="size in typedObjectKeys(buttonVariants.variants.size)"
             :key="size"
             :size="size"
         >

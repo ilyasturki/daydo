@@ -95,7 +95,7 @@ const isTextareaAutoResized = ref(false)
 
     <ExampleSection name="sizes">
         <UiInputText
-            v-for="size in Object.keys(inputVariants.variants.size)"
+            v-for="size in typedObjectKeys(inputVariants.variants.size)"
             :key="size"
             v-model="value"
             :name="undefined"
