@@ -29,6 +29,26 @@ export default [
             'no-console': 'warn',
             // Issue with nuxt. Typescript handle this anyway
             'no-undef': 'off',
+            // Always uses @ or ./ for import
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        {
+                            // ban anything starting with "~/"
+                            group: ['~/*'],
+                            message:
+                                "❌ Please import from '@/…' instead of '~/…'",
+                        },
+                        {
+                            // ban relative parent imports
+                            group: ['../*'],
+                            message:
+                                "❌ Please use '@/…' imports rather than relative paths",
+                        },
+                    ],
+                },
+            ],
         },
     },
     ...tseslint.configs.strict,
@@ -84,6 +104,12 @@ export default [
         rules: {
             'vue/multi-word-component-names': 'off',
             'vue/require-default-prop': 'off',
+            'vue/block-order': [
+                'error',
+                {
+                    order: ['script', 'template', 'style'],
+                },
+            ],
         },
     },
     {
