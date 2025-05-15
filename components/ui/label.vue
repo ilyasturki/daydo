@@ -25,11 +25,14 @@ defineSlots<{
     <Label
         v-bind="forwardedProps"
         :class="
-            cn(
-                textVariants({ intent: props.intent, size: props.size }),
-                'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
-                props.class,
-            )
+            textVariants({
+                intent: props.intent,
+                size: props.size,
+                class: cn(
+                    'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+                    props.class,
+                ),
+            })
         "
     >
         <slot />

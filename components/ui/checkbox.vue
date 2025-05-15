@@ -10,7 +10,6 @@ export type CheckboxProps = {
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
-
     class?: HTMLAttributes['class']
 }
 
