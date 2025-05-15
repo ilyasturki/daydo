@@ -15,6 +15,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
             :items="items"
             placeholder="Choose Fruit ..."
             class="min-w-60"
+            :root="{ defaultOpen: true }"
         />
     </ExampleSection>
 

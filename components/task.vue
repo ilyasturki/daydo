@@ -35,6 +35,7 @@ function updateStatus(value: boolean) {
 </script>
 
 <template>
+    <!-- TODO: remove the class task-component -->
     <li class="task-component">
         <!-- <p>#{{ props.task.index }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->

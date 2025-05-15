@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { capitalCase } from 'change-case'
-import type { AcceptableValue, SelectItemSelectEvent } from 'reka-ui'
+import type {
+    AcceptableValue,
+    SelectItemSelectEvent,
+    SelectRootProps,
+} from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
-import type { ButtonVariantProps } from './button/button-variants'
+import { type ButtonVariantProps } from './button/button-variants'
 
 export type SelectItem = {
     value: string
@@ -19,6 +23,8 @@ export type SelectProps = {
 
     showArrow?: boolean
 
+    root?: SelectRootProps
+
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
 
@@ -29,8 +35,6 @@ const model = defineModel<SelectModel>({ required: true })
 const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
 })
-
-const isDialogOpen = ref(false)
 
 const selectItems = computed<SelectItem[]>(() => {
     return props.items.map((item) => {
@@ -64,12 +68,60 @@ function onSelectItem(
         navigateTo(item.link)
     }
 }
+
+const selectVariants = tv({
+    slots: {
+        content: ['min-w-[calc(var(--reka-select-trigger-width)+32px)]'],
+        group: 'mx-4 mb-4 shadow-lg',
+        item: [
+            'flex w-full items-center justify-between',
+            'whitespace-nowrap select-none',
+            'disabled:pointer-events-none',
+            'focus-visible:outline-none',
+            'relative',
+
+            'transition-colors',
+            'rounded-sm font-semibold',
+        ],
+    },
+    defaultVariants: {
+        intent: 'outline',
+        size: 'md',
+    },
+    variants: {
+        intent: {
+            outline: {
+                item: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 data-[highlighted]:bg-gray-200',
+
+                    // DARK
+                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:data-[highlighted]:border-gray-500 dark:data-[highlighted]:bg-gray-700',
+
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+
+                    'not-first:rounded-t-none not-last:rounded-b-none not-last:border-b-0',
+                ],
+            },
+        },
+        size: {
+            md: {
+                item: 'h-fixed-10 gap-1 px-2 text-base',
+            },
+        },
+    },
+})
+
+const { content, group, item: itemVariants } = selectVariants()
 </script>
 
 <template>
     <SelectRoot
         v-model="model"
-        v-model:open="isDialogOpen"
+        v-bind="props.root"
     >
         <SelectTrigger
             :aria-label="props.label"
@@ -77,12 +129,11 @@ function onSelectItem(
         >
             <UiButton
                 icon="chevron-down"
-                icon-size="1.5em"
+                icon-size="1.8em"
                 icon-position="end"
                 :intent="props.intent"
                 :size="props.size"
-                :class="props.class"
-                class="justify-between"
+                :class="cn(props.class, 'justify-between')"
             >
                 <SelectValue :placeholder="props.placeholder" />
             </UiButton>
@@ -90,8 +141,9 @@ function onSelectItem(
 
         <SelectPortal>
             <SelectContent
-                class="min-w-(--reka-select-trigger-width) border-1 border-gray-700 bg-gray-100 shadow-md dark:bg-gray-900"
+                :class="content()"
                 position="popper"
+                align="center"
                 side="bottom"
                 :side-offset="4"
             >
@@ -108,31 +160,23 @@ function onSelectItem(
                 </SelectScrollUpButton>
 
                 <SelectViewport>
-                    <SelectGroup>
+                    <SelectGroup :class="group()">
                         <SelectItem
                             v-for="(item, index) in selectItems"
                             :key="index"
                             :value="item.value"
-                            as-child
+                            :class="itemVariants()"
                             @select="onSelectItem($event, item)"
                         >
-                            <UiButton
-                                :intent="props.intent"
-                                :size="props.size"
-                                :href="item.link"
-                                class="flex w-full justify-between"
-                            >
-                                <!-- border-none leading-none data-[highlighted]:outline-none -->
-                                <SelectItemText>
-                                    {{ item.label }}
-                                </SelectItemText>
-                                <SelectItemIndicator as-child>
-                                    <UiIcon
-                                        name="check"
-                                        size="1.3em"
-                                    />
-                                </SelectItemIndicator>
-                            </UiButton>
+                            <SelectItemText>
+                                {{ item.label }}
+                            </SelectItemText>
+                            <SelectItemIndicator as-child>
+                                <UiIcon
+                                    name="check"
+                                    size="1.3em"
+                                />
+                            </SelectItemIndicator>
                         </SelectItem>
                     </SelectGroup>
                 </SelectViewport>
