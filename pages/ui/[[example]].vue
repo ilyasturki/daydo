@@ -1,81 +1,119 @@
 <script lang="ts" setup>
-import ButtonExamples from '@/components/examples/button.vue'
-import SelectExamples from '@/components/examples/select.vue'
-import CheckboxExamples from '@/components/examples/checkbox.vue'
-import EmptyExample from '@/components/examples/empty-example.vue'
-import InputExamples from '@/components/examples/input.vue'
-import TextExamples from '@/components/examples/text.vue'
-import SwitchExamples from '@/components/examples/switch.vue'
-import DialogExamples from '@/components/examples/dialog.vue'
-import ComboboxExamples from '@/components/examples/combobox.vue'
-
-import type { SelectItem } from '@/components/ui/select/select.vue'
 import TableOfContent, {
     type TableOfContentItem,
 } from '@/components/examples/components/table-of-content.vue'
-import { capitalCase } from 'change-case'
 import { UiDialogClose } from '#components'
 import { breakpointsTailwind } from '@vueuse/core'
 
-const route = useRoute()
-
-const emptyExample = { value: 'empty', link: '/ui/empty' }
-
-const selectExamples: SelectItem[] = [
-    { value: 'button', link: '/ui/button' },
-    { value: 'select', link: '/ui/select' },
-    { value: 'input', link: '/ui/input' },
-    { value: 'text', link: '/ui/text' },
-    { value: 'checkbox', link: '/ui/checkbox' },
-    { value: 'switch', link: '/ui/switch' },
-    { value: 'dialog', link: '/ui/dialog' },
-    { value: 'combobox', link: '/ui/combobox' },
-]
-
-const examplesRouteParameters = selectExamples.map((item) => item.value)
-
-const selectedComponent = ref(route.params.example as string)
-if (!examplesRouteParameters.includes(selectedComponent.value)) {
-    logger.warn('No component passed as paramater, defaulting to Button.')
-    await navigateTo('/ui/button')
+type ExampleDef = {
+    value: string
+    label: string
+    link: string
+    component: Component
 }
 
-const selectedExample = computed(() => {
+const examples: ExampleDef[] = [
+    {
+        value: 'button',
+        label: 'Button',
+        link: '/ui/button',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/button.vue'),
+        ),
+    },
+    {
+        value: 'select',
+        label: 'Select',
+        link: '/ui/select',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/select.vue'),
+        ),
+    },
+    {
+        value: 'input',
+        label: 'Input',
+        link: '/ui/input',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/input.vue'),
+        ),
+    },
+    {
+        value: 'text',
+        label: 'Text',
+        link: '/ui/text',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/text.vue'),
+        ),
+    },
+    {
+        value: 'checkbox',
+        label: 'Checkbox',
+        link: '/ui/checkbox',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/checkbox.vue'),
+        ),
+    },
+    {
+        value: 'switch',
+        label: 'Switch',
+        link: '/ui/switch',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/switch.vue'),
+        ),
+    },
+    {
+        value: 'dialog',
+        label: 'Dialog',
+        link: '/ui/dialog',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/dialog.vue'),
+        ),
+    },
+    {
+        value: 'combobox',
+        label: 'Combobox',
+        link: '/ui/combobox',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/combobox.vue'),
+        ),
+    },
+]
+
+const examplesRouteParameters = examples.map((item) => item.value)
+
+const route = useRoute()
+const exampleParam = route.params.example
+const param =
+    Array.isArray(exampleParam) ? exampleParam[0]
+    : typeof exampleParam === 'string' ? exampleParam
+    : undefined
+
+// Default page is button
+if (param === undefined || !examplesRouteParameters.includes(param)) {
+    await navigateTo('/ui/button')
+}
+const selectedComponent = ref(param || 'button')
+
+const emptyExample: ExampleDef = {
+    value: 'empty',
+    label: 'Empty',
+    link: '/ui/empty',
+    component: defineAsyncComponent(
+        () => import('@/components/examples/empty-example.vue'),
+    ),
+}
+
+const currentExample = computed(() => {
     return (
-        selectExamples.find((item) => item.value === selectedComponent.value)
-        || emptyExample
+        examples.find((item) => item.value === selectedComponent.value)
+        ?? emptyExample
     )
 })
-const selectedExampleLink = computed<TableOfContentItem>(() => {
-    return {
-        label: capitalCase(selectedExample.value.value),
-        // TODO: fix this. Should not have ''
-        link: selectedExample.value.link || '',
-    }
-})
 
-const component = computed(() => {
-    switch (selectedComponent.value) {
-        case 'button':
-            return ButtonExamples
-        case 'select':
-            return SelectExamples
-        case 'input':
-            return InputExamples
-        case 'text':
-            return TextExamples
-        case 'checkbox':
-            return CheckboxExamples
-        case 'switch':
-            return SwitchExamples
-        case 'dialog':
-            return DialogExamples
-        case 'combobox':
-            return ComboboxExamples
-        default:
-            return EmptyExample
-    }
-})
+const selectedTableOfContent = computed(() => ({
+    label: currentExample.value.label,
+    link: currentExample.value.link,
+}))
 
 const componentContainer = useTemplateRef('component-container')
 const links = ref<TableOfContentItem[]>([])
@@ -102,7 +140,6 @@ onMounted(() => {
             return
         }
         links.value.push({
-            // level: el.tagName.toLowerCase(),
             link: `#${id}`,
             label,
         })
@@ -133,7 +170,7 @@ const isHomeButtonSquared = computed(() => {
                     v-model="selectedComponent"
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
-                    :items="selectExamples"
+                    :items="examples"
                     class="w-fit min-w-50"
                 />
             </h1>
@@ -141,7 +178,7 @@ const isHomeButtonSquared = computed(() => {
             <UiDialog
                 title="Table of Content"
                 :show-title="false"
-                :description="`Table of Content for the page ${selectedExample}`"
+                :description="`Table of Content for the page ${currentExample}`"
                 :show-description="false"
                 :trigger="{
                     'aria-label': 'Open table of content',
@@ -153,7 +190,7 @@ const isHomeButtonSquared = computed(() => {
                 :close-auto-focus="false"
             >
                 <TableOfContent
-                    :title="selectedExampleLink"
+                    :title="selectedTableOfContent"
                     :items="links"
                     :button-component="UiDialogClose"
                 />
@@ -167,11 +204,11 @@ const isHomeButtonSquared = computed(() => {
                 ref="component-container"
                 class="flex w-full flex-col items-center gap-5 md:col-span-2 md:col-start-2 xl:col-start-3"
             >
-                <component :is="component" />
+                <component :is="currentExample.component" />
             </main>
 
             <TableOfContent
-                :title="selectedExampleLink"
+                :title="selectedTableOfContent"
                 :items="links"
                 class="hidden md:sticky md:top-4 md:flex md:h-fit md:justify-self-start"
             />
