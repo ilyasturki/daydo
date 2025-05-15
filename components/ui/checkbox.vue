@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import {
     buttonVariants,
     type ButtonVariantProps,

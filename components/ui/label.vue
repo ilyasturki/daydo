@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import { useForwardProps, type LabelProps as RekaLabelProps } from 'reka-ui'
 import {
     textVariants,

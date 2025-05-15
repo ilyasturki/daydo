@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { capitalCase } from 'change-case'
-import type { HTMLAttributes } from 'vue'
 
 type ComboboxModel = string | undefined
 export type ComboboxProps = {

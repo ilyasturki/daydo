@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import { useForwardProps, type SwitchRootProps } from 'reka-ui'
 import { switchVariants } from './switch/switch-variants'
 

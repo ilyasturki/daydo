@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { NuxtLink } from '#components'
-import type { HTMLAttributes } from 'vue'
 import { useForwardProps, type PrimitiveProps } from 'reka-ui'
 import { buttonVariants, type ButtonVariantProps } from './button-variants'
 

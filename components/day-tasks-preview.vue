@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { Temporal } from '#imports'
-import type { HTMLAttributes } from 'vue'
 
 const props = defineProps<{
     taskList: TaskSelect[] | readonly TaskSelect[]

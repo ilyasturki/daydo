@@ -24,7 +24,14 @@ export default defineNuxtConfig({
     ],
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
-        presets: [temporalImportPreset],
+        presets: [
+            temporalImportPreset,
+            {
+                from: 'vue',
+                imports: ['HTMLAttributes'],
+                type: true,
+            },
+        ],
     },
     components: {
         dirs: [

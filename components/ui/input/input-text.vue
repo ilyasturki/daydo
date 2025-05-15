@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import { inputVariants, type InputVariantProps } from './input-variants'
 
 const model = defineModel<string>({ required: true })

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import { inputVariants } from '@/components/ui/input/input-variants'
 
 defineOptions({

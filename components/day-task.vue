@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 // Manual import for ide type inference
 import { Temporal } from '#imports'
-import type { HTMLAttributes } from 'vue'
 
 const props = withDefaults(
     defineProps<{

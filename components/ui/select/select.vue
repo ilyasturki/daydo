@@ -5,7 +5,6 @@ import type {
     SelectItemSelectEvent,
     SelectRootProps,
 } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import { selectVariants, type SelectVariantProps } from './select-variants'
 import type { ButtonProps } from '../button/button.vue'
 

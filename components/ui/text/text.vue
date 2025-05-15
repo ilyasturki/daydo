@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { PrimitiveProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import { textVariants, type TextVariantProps } from './text-variants'
 
 export type TextProps = PrimitiveProps & {
