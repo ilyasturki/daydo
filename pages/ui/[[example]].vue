@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+    middleware: 'only-dev',
+})
+
 import TableOfContent, {
     type TableOfContentItem,
 } from '@/components/examples/components/table-of-content.vue'
