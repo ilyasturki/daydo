@@ -5,7 +5,7 @@ export const TaskInsertSchema = v.strictObject({
     userId: UUIDSchema,
     createdAt: v.optional(
         v.pipe(v.number(), v.minValue(0), v.integer()),
-        () => Temporal.Now.instant().epochSeconds,
+        () => Temporal.Now.instant().epochMilliseconds,
     ),
     index: v.optional(v.pipe(v.number(), v.minValue(0), v.integer())),
     title: v.optional(v.string('The title must be a string.')),

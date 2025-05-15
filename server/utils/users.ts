@@ -9,7 +9,7 @@ export async function signIn(event: H3Event, userId: string) {
     const { success } = await useDB().insert(sessions).values({
         id: sessionId,
         userId: userId,
-        expiresAt: sessionExpiration.epochSeconds,
+        expiresAt: sessionExpiration.epochMilliseconds,
     })
     if (!success) {
         throw createError({

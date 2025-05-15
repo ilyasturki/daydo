@@ -57,7 +57,7 @@ async function requireTokenVerification(token: string, userId: string) {
         .where(eq(verificationTokens.id, tokenData.id))
 
     // Check if token is expired
-    if (tokenData.expiresAt < Temporal.Now.instant().epochSeconds) {
+    if (tokenData.expiresAt < Temporal.Now.instant().epochMilliseconds) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Token expired',
