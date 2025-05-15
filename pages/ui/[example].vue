@@ -9,7 +9,7 @@ import SwitchExamples from '@/components/examples/switch.vue'
 import DialogExamples from '@/components/examples/dialog.vue'
 import ComboboxExamples from '@/components/examples/combobox.vue'
 
-import type { SelectItem } from '@/components/ui/select.vue'
+import type { SelectItem } from '~/components/ui/select/select.vue'
 import TableOfContent, {
     type TableOfContentItem,
 } from '@/components/examples/components/table-of-content.vue'
@@ -143,7 +143,7 @@ const isHomeButtonSquared = computed(() => {
                 :show-title="false"
                 :description="`Table of Content for the page ${selectedExample}`"
                 :show-description="false"
-                :trigger-props="{
+                :trigger="{
                     'aria-label': 'Open table of content',
                     icon: 'menu',
                     isSquared: true,

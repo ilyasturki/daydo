@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
-import { buttonVariants } from '../ui/button/button-variants'
 import { capitalCase, constantCase } from 'change-case'
+import { selectVariants } from '../ui/select/select-variants'
 
 const fruit = ref()
 const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
@@ -15,13 +15,12 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
             :items="items"
             placeholder="Choose Fruit ..."
             class="min-w-60"
-            :root="{ defaultOpen: true }"
         />
     </ExampleSection>
 
     <ExampleSection name="intents">
         <UiSelect
-            v-for="intent in typedObjectKeys(buttonVariants.variants.intent)"
+            v-for="intent in typedObjectKeys(selectVariants.variants.intent)"
             :key="intent"
             v-model="fruit"
             :items="items"
@@ -35,7 +34,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
     <ExampleSection name="sizes">
         <UiSelect
-            v-for="size in typedObjectKeys(buttonVariants.variants.size)"
+            v-for="size in typedObjectKeys(selectVariants.variants.size)"
             :key="size"
             v-model="fruit"
             :items="items"

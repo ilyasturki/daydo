@@ -6,7 +6,8 @@ import type {
     SelectRootProps,
 } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
-import { type ButtonVariantProps } from './button/button-variants'
+import { selectVariants, type SelectVariantProps } from './select-variants'
+import type { ButtonProps } from '../button/button.vue'
 
 export type SelectItem = {
     value: string
@@ -16,18 +17,17 @@ export type SelectItem = {
 
 type SelectModel = string | undefined
 export type SelectProps = {
-    label?: string
-    placeholder: string
-
     items: SelectItem[] | string[]
 
+    label?: string
+    placeholder: string
     showArrow?: boolean
 
     root?: SelectRootProps
+    trigger?: ButtonProps & HTMLAttributes
 
-    intent?: ButtonVariantProps['intent']
-    size?: ButtonVariantProps['size']
-
+    intent?: SelectVariantProps['intent']
+    size?: SelectVariantProps['size']
     class?: HTMLAttributes['class']
 }
 
@@ -35,6 +35,8 @@ const model = defineModel<SelectModel>({ required: true })
 const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
 })
+
+const { content, group, item: itemVariants } = selectVariants()
 
 const selectItems = computed<SelectItem[]>(() => {
     return props.items.map((item) => {
@@ -68,54 +70,6 @@ function onSelectItem(
         navigateTo(item.link)
     }
 }
-
-const selectVariants = tv({
-    slots: {
-        content: ['min-w-[calc(var(--reka-select-trigger-width)+32px)]'],
-        group: 'mx-4 mb-4 shadow-lg',
-        item: [
-            'flex w-full items-center justify-between',
-            'whitespace-nowrap select-none',
-            'disabled:pointer-events-none',
-            'focus-visible:outline-none',
-            'relative',
-
-            'transition-colors',
-            'rounded-sm font-semibold',
-        ],
-    },
-    defaultVariants: {
-        intent: 'outline',
-        size: 'md',
-    },
-    variants: {
-        intent: {
-            outline: {
-                item: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 data-[highlighted]:bg-gray-200',
-
-                    // DARK
-                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:data-[highlighted]:border-gray-500 dark:data-[highlighted]:bg-gray-700',
-
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-
-                    'not-first:rounded-t-none not-last:rounded-b-none not-last:border-b-0',
-                ],
-            },
-        },
-        size: {
-            md: {
-                item: 'h-fixed-10 gap-1 px-2 text-base',
-            },
-        },
-    },
-})
-
-const { content, group, item: itemVariants } = selectVariants()
 </script>
 
 <template>
@@ -134,6 +88,7 @@ const { content, group, item: itemVariants } = selectVariants()
                 :intent="props.intent"
                 :size="props.size"
                 :class="cn(props.class, 'justify-between')"
+                v-bind="props.trigger"
             >
                 <SelectValue :placeholder="props.placeholder" />
             </UiButton>

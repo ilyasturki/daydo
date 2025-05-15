@@ -11,7 +11,7 @@ export type DialogProps = {
     showDescription?: boolean
 
     triggerLabel?: string
-    triggerProps?: ButtonProps & HTMLAttributes
+    trigger?: ButtonProps & HTMLAttributes
     closeButton?: boolean
     closeAutoFocus?: boolean
 
@@ -58,7 +58,7 @@ const contentPropsBinded = computed(() =>
 <template>
     <DialogRoot>
         <DialogTrigger as-child>
-            <UiButton v-bind="props.triggerProps">
+            <UiButton v-bind="props.trigger">
                 {{ triggerLabel }}
             </UiButton>
         </DialogTrigger>
