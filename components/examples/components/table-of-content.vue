@@ -19,31 +19,34 @@ const props = withDefaults(
 </script>
 
 <template>
-    <nav class="flex flex-col gap-1 text-sm">
-        <h3>
-            <component
-                :is="props.buttonComponent"
-                :href="props.title.link"
-                size="sm"
-                class="justify-start text-base font-medium"
+    <nav>
+        <ul class="flex flex-col gap-1 text-sm">
+            <li>
+                <h3>
+                    <component
+                        :is="props.buttonComponent"
+                        :href="props.title.link"
+                        size="sm"
+                        class="justify-start text-base font-medium"
+                    >
+                        {{ props.title.label }}
+                    </component>
+                </h3>
+            </li>
+            <li
+                v-for="item of props.items"
+                :key="item.label"
             >
-                {{ props.title.label }}
-            </component>
-        </h3>
-
-        <template
-            v-for="item of props.items"
-            :key="item.label"
-        >
-            <component
-                :is="props.buttonComponent"
-                :href="item.link"
-                intent="lighted"
-                size="sm"
-                class="justify-start"
-            >
-                {{ item.label }}
-            </component>
-        </template>
+                <component
+                    :is="props.buttonComponent"
+                    :href="item.link"
+                    intent="lighted"
+                    size="sm"
+                    class="justify-start"
+                >
+                    {{ item.label }}
+                </component>
+            </li>
+        </ul>
     </nav>
 </template>

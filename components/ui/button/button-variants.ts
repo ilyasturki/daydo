@@ -36,7 +36,7 @@ export const buttonVariants = tv({
             ],
 
             link: [
-                'px-0 font-normal hover:underline focus-visible:px-2 focus-visible:outline-1',
+                'px-0 hover:underline focus-visible:px-2 focus-visible:outline-1',
 
                 'text-gray-900 focus-visible:outline-gray-500',
 
