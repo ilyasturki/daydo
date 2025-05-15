@@ -1,7 +1,6 @@
 import { users } from '@/server/database/schema'
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
-import { AuthSchema } from '~/shared/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { email } = await readValidatedBody(event, (body) => {

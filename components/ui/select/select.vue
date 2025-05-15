@@ -6,7 +6,7 @@ import type {
     SelectRootProps,
 } from 'reka-ui'
 import { selectVariants, type SelectVariantProps } from './select-variants'
-import type { ButtonProps } from '../button/button.vue'
+import type { ButtonProps } from '@/components/ui/button/button.vue'
 
 export type SelectItem = {
     value: string

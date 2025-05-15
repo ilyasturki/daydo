@@ -1,4 +1,4 @@
-import type { SSETasks } from '~/server/types/sse'
+import type { SSETasks } from '@/server/types/sse'
 
 export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
     const clientId = useClientId()

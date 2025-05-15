@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'url'
 
 const temporalImportPreset = {
     from: 'temporal-polyfill',
@@ -22,6 +23,16 @@ export default defineNuxtConfig({
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
     ],
+    // https://nuxt.com/docs/guide/concepts/typescript#type-checking
+    typescript: {
+        typeCheck: true,
+    },
+    runtimeConfig: {
+        smtpUser: 'resend',
+        smtpPassword: '',
+        smtpHost: 'smtp.resend.com',
+        smtpFrom: 'auth@notify.dailine.app',
+    },
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
         presets: [
@@ -52,11 +63,8 @@ export default defineNuxtConfig({
             },
         ],
     },
-    runtimeConfig: {
-        smtpUser: 'resend',
-        smtpPassword: '',
-        smtpHost: 'smtp.resend.com',
-        smtpFrom: 'auth@notify.dailine.app',
+    alias: {
+        '#ui': fileURLToPath(new URL('./components/ui', import.meta.url)),
     },
     // TailwindCSS v4
     css: ['@/assets/css/main.css'],

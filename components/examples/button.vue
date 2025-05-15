@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
-import { buttonVariants } from '../ui/button/button-variants'
+import { buttonVariants } from '@/components/ui/button/button-variants'
 </script>
 
 <template>

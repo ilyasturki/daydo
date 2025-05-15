@@ -2,7 +2,7 @@
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 import { capitalCase, constantCase } from 'change-case'
-import { selectVariants } from '../ui/select/select-variants'
+import { selectVariants } from '@/components/ui/select/select-variants'
 
 const fruit = ref()
 const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
