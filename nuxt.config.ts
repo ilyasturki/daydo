@@ -109,17 +109,21 @@ export default defineNuxtConfig({
         provider: 'server',
         componentName: 'NuxtIcon',
         aliases: {
-            'chevron-left': 'iconamoon:arrow-left-2-light',
-            'chevron-right': 'iconamoon:arrow-right-2-light',
-            'chevron-up': 'iconamoon:arrow-up-2-light',
-            'chevron-down': 'iconamoon:arrow-down-2-light',
-            check: 'iconamoon:check-light',
-            copy: 'iconamoon:copy-light',
-            undo: 'iconamoon:do-undo-duotone',
-            'arrow-left': 'iconamoon:arrow-left-1',
-            info: 'iconamoon:information-circle-light',
-            menu: 'iconamoon:menu-burger-horizontal-light',
-            close: 'iconamoon:close-light',
+            'chevron-left': 'base-icon:chevron-left',
+            'chevron-right': 'base-icon:chevron-right',
+            plus: 'base-icon:plus',
+            'close-circle': 'base-icon:close-circle',
+            cancel: 'base-icon:cancel',
+            account: 'base-icon:account',
+
+            // Required Icons
+            'chevron-up': 'base-icon:chevron-up',
+            'chevron-down': 'base-icon:chevron-down',
+            check: 'base-icon:check',
+            close: 'base-icon:close',
+            // UI Page icons
+            menu: 'base-icon:menu',
+            undo: 'base-icon:undo',
         },
         // Custom SVG icons added
         customCollections: [

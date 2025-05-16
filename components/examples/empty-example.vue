@@ -13,7 +13,7 @@
         <div>
             <UiIcon
                 size="10em"
-                name="base-icon:cancel"
+                name="cancel"
             />
         </div>
     </div>

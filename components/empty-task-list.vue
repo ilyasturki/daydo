@@ -1,5 +1,3 @@
-<script lang="ts" setup></script>
-
 <template>
     <div
         class="mt-2 flex items-center justify-center gap-5 text-gray-500 dark:text-gray-400"

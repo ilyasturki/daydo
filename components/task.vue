@@ -60,7 +60,7 @@ function updateStatus(value: boolean) {
             <UiButton
                 v-if="!props.isLast"
                 :disabled="props.isPreview"
-                icon="base-icon:chevron-down"
+                icon="chevron-down"
                 icon-size="1.8em"
                 size="sm"
                 :class="{ 'min-w-16': props.isFirst }"
@@ -69,7 +69,7 @@ function updateStatus(value: boolean) {
             <UiButton
                 v-if="!props.isFirst"
                 :disabled="props.isPreview"
-                icon="base-icon:chevron-up"
+                icon="chevron-up"
                 icon-size="1.8em"
                 size="sm"
                 :class="{ 'min-w-16': props.isLast }"
@@ -77,7 +77,7 @@ function updateStatus(value: boolean) {
             />
             <UiButton
                 :disabled="props.isPreview"
-                icon="base-icon:close-circle"
+                icon="close-circle"
                 icon-size="1.5em"
                 size="sm"
                 @click="emit('remove', props.task.id)"

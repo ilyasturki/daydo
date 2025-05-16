@@ -59,7 +59,7 @@ function addPendingTask() {
 
         <UiButton
             v-if="!props.isPreview"
-            icon="base-icon:plus"
+            icon="plus"
             size="sm"
             @click="addPendingTask"
         >

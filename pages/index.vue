@@ -29,7 +29,7 @@ const { taskList } = useTasksStore()
         class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
         href="/user"
         size="sm"
-        icon="base-icon:account"
+        icon="account"
     />
 
     <main>

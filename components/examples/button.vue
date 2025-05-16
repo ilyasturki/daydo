@@ -31,14 +31,14 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
 
     <ExampleSection name="icons">
         <UiButton
-            icon="check"
+            icon="tabler:check"
             icon-position="start"
         >
             Icon at Start
         </UiButton>
 
         <UiButton
-            icon="chevron-up"
+            icon="tabler:chevron-up"
             icon-position="end"
         >
             Icon at End
@@ -46,12 +46,12 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
 
         <UiButton
             aria-label="Copy"
-            icon="copy"
+            icon="tabler:copy"
             :is-squared="true"
         />
 
         <UiButton
-            icon="copy"
+            icon="tabler:copy"
             icon-size="2em"
         >
             Custom Icon Size
@@ -68,7 +68,7 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
 
         <UiButton
             href="/ui/button"
-            icon="chevron-left"
+            icon="chevron-tabler:external-link"
             intent="link"
         >
             Link with Icon

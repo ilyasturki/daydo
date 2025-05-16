@@ -19,7 +19,7 @@ const emit = defineEmits<{
             content="Previous day"
         >
             <UiButton
-                icon="base-icon:chevron-left"
+                icon="chevron-left"
                 icon-size="1.8em"
                 @click="emit('toPreviousDay')"
             />
@@ -34,7 +34,7 @@ const emit = defineEmits<{
             content="Next day"
         >
             <UiButton
-                icon="base-icon:chevron-right"
+                icon="chevron-right"
                 icon-size="1.8em"
                 @click="emit('toNextDay')"
             />
