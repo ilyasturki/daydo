@@ -1,5 +1,5 @@
 import { createConsola } from 'consola'
 
 export const logger = createConsola({
-    level: 5,
+    level: 4,
 })

@@ -93,6 +93,11 @@ export default defineNuxtConfig({
             open: false,
         },
     },
+    router: {
+        options: {
+            scrollBehaviorType: 'smooth',
+        },
+    },
     security: {
         headers: {
             contentSecurityPolicy: {
