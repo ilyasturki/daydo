@@ -42,6 +42,7 @@ defineExpose({
 
 // Auto-resize function
 async function adjustHeight() {
+    logger.debug('adjustHeight')
     if (!props.autoResize) return
 
     await nextTick()
@@ -50,10 +51,24 @@ async function adjustHeight() {
         return
     }
 
-    textarea.value.style.height = `auto`
+    // Save the current scroll position
+    const prevY = window.scrollY
+
+    // Shrink the textarea if text has been removed
+    textarea.value.style.minHeight = `auto`
+
+    // Add the border to not have a scrollbar
+    const style = getComputedStyle(textarea.value)
+    const borderTop = parseFloat(style.borderTopWidth)
+    const borderBottom = parseFloat(style.borderBottomWidth)
+
     // Set the height to match the scrollHeight
-    textarea.value.style.height = `${textarea.value.scrollHeight + 3}px`
+    textarea.value.style.minHeight = `${textarea.value.scrollHeight + borderTop + borderBottom}px`
+
+    // Keep the scroll position that minHeight = `auto` may change
+    window.scrollTo(0, prevY)
 }
+
 watch(
     model,
     () => {
@@ -61,13 +76,15 @@ watch(
     },
     { immediate: true },
 )
-
 watch(
     () => props.autoResize,
-    (newValue) => {
-        if (newValue) {
+    () => {
+        if (props.autoResize) {
             adjustHeight()
-        } else if (textarea.value) {
+            return
+        }
+
+        if (textarea.value) {
             // Reset height if autoResize is turned off
             textarea.value.style.height = 'auto'
         }
@@ -89,15 +106,17 @@ watch(
         :spellcheck="true"
         :rows="props.rows"
         :class="
-            cn(
-                inputVariants({
-                    intent: props.intent,
-                    size: props.size,
-                }),
-                'h-auto max-h-92 resize-none py-2',
-                props.class,
-            )
+            inputVariants({
+                intent: props.intent,
+                size: props.size,
+                class: cn('h-auto resize-none py-2', props.class),
+            })
         "
-        @input="adjustHeight"
     />
 </template>
+
+<style>
+.textarea {
+    overflow-anchor: none;
+}
+</style>
