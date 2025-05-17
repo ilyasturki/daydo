@@ -42,7 +42,7 @@ defineExpose({
 
 // Auto-resize function
 async function adjustHeight() {
-    logger.debug('adjustHeight')
+    // logger.debug('adjustHeight')
     if (!props.autoResize) return
 
     await nextTick()

@@ -75,7 +75,10 @@ const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
         @change-status="onTaskChangeStatus"
     />
 
-    <TaskSeparator v-if="completedTasks.length > 0" />
+    <UiSeparator
+        v-if="completedTasks.length > 0"
+        label="COMPLETED"
+    />
 
     <TaskList
         ref="completedTaskList"
