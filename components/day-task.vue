@@ -41,13 +41,9 @@ function addPendingTask() {
 </script>
 
 <template>
-    <li
+    <div
         ref="target"
-        :class="
-            tv({
-                base: 'flex flex-col gap-5 transition-transform duration-300',
-            })({ class: props.class })
-        "
+        :class="cn('flex flex-col gap-5', props.class)"
     >
         <TaskListHeader
             :formated-date="formatedDate"
@@ -72,5 +68,5 @@ function addPendingTask() {
             :date="props.date"
             :is-preview="props.isPreview"
         />
-    </li>
+    </div>
 </template>

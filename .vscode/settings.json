@@ -27,6 +27,20 @@
     // vue files warning @apply
     "css.lint.unknownAtRules": "ignore",
 
+    // Vue transition classes
+    // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1066
+    "tailwindCSS.classAttributes": [
+        "class",
+        "enter-active-class",
+        "enter-from-class",
+        "enter-to-class",
+        "leave-active-class",
+        "leave-from-class",
+        "leave-to-class",
+        "enter-class",
+        "leave-class"
+    ],
+
     // https://beta.cva.style/getting-started/installation#tab-4
     // Class variance authority proper support
     "tailwindCSS.classFunctions": ["cva", "cx", "tv"]
