@@ -63,6 +63,7 @@ function updateStatus(value: boolean) {
                 icon="chevron-down"
                 icon-size="1.8em"
                 size="sm"
+                :is-squared="true"
                 :class="{ 'min-w-16': props.isFirst }"
                 @click="emit('moveDown', props.task.id)"
             />
@@ -72,6 +73,7 @@ function updateStatus(value: boolean) {
                 icon="chevron-up"
                 icon-size="1.8em"
                 size="sm"
+                :is-squared="true"
                 :class="{ 'min-w-16': props.isLast }"
                 @click="emit('moveUp', props.task.id)"
             />
@@ -80,6 +82,7 @@ function updateStatus(value: boolean) {
                 icon="close-circle"
                 icon-size="1.5em"
                 size="sm"
+                :is-squared="true"
                 @click="emit('remove', props.task.id)"
             />
         </div>

@@ -4,18 +4,9 @@ definePageMeta({
 })
 
 import { Temporal } from '#imports'
-// import { breakpointsTailwind } from '@vueuse/core'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
 
-// const breakpoints = useBreakpoints(breakpointsTailwind)
-// const dateList = computed(() => {
-//     const offset = breakpoints.smaller('sm').value ? 2 : 4
-//     return Array.from({ length: offset * 2 + 1 }, (_, index) => {
-//         const dayOffset = index - offset
-//         return currentDate.value.add({ days: dayOffset })
-//     })
-// })
 enum Direction {
     left,
     right,
@@ -56,28 +47,9 @@ function goToDay(date: Temporal.PlainDate) {
 }
 
 const { taskList } = useTasksStore()
-
-// const transitionDirection
-// const transitionName = 'slide-left'
 </script>
 
 <template>
-    <!-- enter-active-class="transition-transform duration-300 ease-in-out"
-    leave-active-class="transition-transform duration-300 ease-in-out"
-    :enter-from-class="
-    transitionName === 'slide-left' ? 'translate-x-full' : (
-        '-translate-x-full'
-        )
-        "
-        enter-to-class="translate-x-0"
-        leave-from-class="translate-x-0"
-        :leave-to-class="
-        transitionName === 'slide-left' ? '-translate-x-full' : (
-            'translate-x-full'
-            )
-            " -->
-    <!-- enter-active-class="-motion-translate-x-in-100" -->
-
     <UiButton
         class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
         href="/user"
