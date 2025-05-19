@@ -2,6 +2,8 @@
 const route = useRoute()
 const token = route.query.token
 
+useHead({ title: 'Email Verification' })
+
 // const { status, error } = useFetch(`/api/auth/verify`, {
 //     method: 'POST',
 //     body: { token: token },

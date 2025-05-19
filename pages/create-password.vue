@@ -3,11 +3,14 @@ definePageMeta({
     middleware: 'only-authenticated',
     layout: 'form',
 })
+
 const user = useRequiredUser()
 if (user.value.hasPassword) {
     logger.warn('User already has a password. Ne need to create one.')
     await navigateTo('/')
 }
+
+useHead({ title: 'Create Password' })
 
 const { errors, handleSubmit, formFetch } =
     useForm<CreatePasswordData>(onSubmit)

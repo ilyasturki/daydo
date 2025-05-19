@@ -3,7 +3,11 @@ definePageMeta({
     middleware: 'only-authenticated',
 })
 
-const { fetch: refresh, clear } = useUserSession()
+const { user, fetch: refresh, clear } = useUserSession()
+
+useHead({
+    title: `${user.value?.email}'s infos`,
+})
 
 async function signOut() {
     await $fetch('/api/auth/sign-out', {

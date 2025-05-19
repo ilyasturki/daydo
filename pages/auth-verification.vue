@@ -3,6 +3,9 @@ definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
 })
+
+useHead({ title: 'Verification' })
+
 import { pick } from 'valibot'
 
 const email = useRequiredFormEmail()

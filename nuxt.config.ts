@@ -13,6 +13,11 @@ export default defineNuxtConfig({
     devtools: {
         enabled: false,
     },
+    // app: {
+    //     head: {
+    //         titleTemplate: 'Daydo',
+    //     },
+    // },
     modules: [
         '@pinia/nuxt',
         'reka-ui/nuxt',

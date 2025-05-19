@@ -3,6 +3,9 @@ definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
 })
+
+useHead({ title: 'Authentication' })
+
 const { errors, handleSubmit, formFetch } = useForm<AuthData>(onSubmit)
 const email = useFormEmail()
 

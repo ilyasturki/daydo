@@ -5,6 +5,9 @@ definePageMeta({
 })
 
 const email = useRequiredFormEmail()
+
+useHead({ title: 'Sign In' })
+
 const { errors, handleSubmit, formFetch } = useForm<SignInData>(onSubmit)
 const { fetch: refresh } = useUserSession()
 

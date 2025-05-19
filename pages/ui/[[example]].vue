@@ -8,6 +8,7 @@ import TableOfContent, {
 } from '@/components/examples/components/table-of-content.vue'
 import { UiDialogClose } from '#components'
 import { breakpointsTailwind } from '@vueuse/core'
+import { capitalCase } from 'change-case'
 
 type ExampleDef = {
     value: string
@@ -97,6 +98,8 @@ if (param === undefined || !examplesRouteParameters.includes(param)) {
     await navigateTo('/ui/button')
 }
 const selectedComponent = ref(param || 'button')
+
+useHead({ title: `${capitalCase(selectedComponent.value)} UI` })
 
 const emptyExample: ExampleDef = {
     value: 'empty',

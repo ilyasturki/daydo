@@ -3,6 +3,8 @@ definePageMeta({
     middleware: 'only-authenticated',
 })
 
+useHead({ title: 'Tasks' })
+
 import { Temporal } from '#imports'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
