@@ -37,18 +37,10 @@ const component = computed(() => {
 
 const type = computed(() => (props.href ? undefined : props.type))
 
-// const slots = useSlots()
-// const isSquared = computed(() => {
-//     if (props.isSquared !== null && props.isSquared !== undefined) {
-//         return props.isSquared
-//     }
-
-//     if (props.icon !== undefined && !hasDefaultSlots) {
-//         return true
-//     }
-
-//     return false
-// })
+const iconRef = useTemplateRef('icon')
+function animateIcon(event: MouseEvent) {
+    iconRef.value?.animate(event)
+}
 </script>
 
 <template>
@@ -62,20 +54,20 @@ const type = computed(() => (props.href ? undefined : props.type))
                 intent: props.intent,
                 size: props.size,
                 isSquared: isSquared,
-                class: props.class,
+                class: cn(
+                    props.iconPosition === 'end' ? 'flex-row-reverse' : '',
+                    props.class,
+                ),
             })
         "
+        @mouseenter="animateIcon"
     >
         <UiIcon
-            v-if="props.icon && props.iconPosition === 'start'"
+            v-if="props.icon"
+            ref="icon"
             :name="props.icon"
             :size="props.iconSize"
         />
         <slot />
-        <UiIcon
-            v-if="props.icon && props.iconPosition === 'end'"
-            :name="props.icon"
-            :size="props.iconSize"
-        />
     </Primitive>
 </template>

@@ -2,16 +2,18 @@
 interface IconProps {
     name: string
     size?: string
+    animateOnHover?: boolean
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
     size: '1.5em',
+    animateOnHover: false,
 })
 
-function restartAnimation(event: MouseEvent) {
+function animate(event: MouseEvent) {
     const target = event.target as HTMLElement | null
     if (!target) {
-        logger.error('restartAnimation: target not found')
+        logger.warn('restartAnimation: target not found')
         return
     }
 
@@ -19,13 +21,16 @@ function restartAnimation(event: MouseEvent) {
     // animate if there is an animation inside the svg
     animateEl?.beginElement()
 }
+
+defineExpose({ animate })
 </script>
 
 <template>
     <NuxtIcon
+        ref="icon"
         :name="props.name"
         :size="props.size"
         mode="svg"
-        @mouseenter="restartAnimation"
+        @mouseenter="props.animateOnHover ? animate($event) : undefined"
     />
 </template>
