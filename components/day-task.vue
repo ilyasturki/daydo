@@ -35,9 +35,6 @@ const taskListElement = useTemplateRef('taskList')
 function addPendingTask() {
     taskListElement.value?.addPendingTask()
 }
-
-// const target = useTemplateRef('target')
-// const isVisible = useElementCompleteVisibility(target)
 </script>
 
 <template>
@@ -53,14 +50,17 @@ function addPendingTask() {
             @to-next-day="goToDay(1)"
         />
 
-        <UiButton
-            v-if="!props.isPreview"
-            icon="plus"
-            size="sm"
-            @click="addPendingTask"
-        >
-            Add Task
-        </UiButton>
+        <div class="flex">
+            <UiButton
+                v-if="!props.isPreview"
+                icon="plus"
+                size="sm"
+                class="flex-grow"
+                @click="addPendingTask"
+            >
+                Add Task
+            </UiButton>
+        </div>
 
         <TaskListContainer
             ref="taskList"

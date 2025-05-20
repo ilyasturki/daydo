@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 const props = defineProps<{
     taskList: TaskSelect[]
-    isPreview?: boolean
 }>()
 const emit = defineEmits<{
     changeStatus: [id: string, status: TaskStatus]
@@ -63,7 +62,6 @@ function changeStatus(id: string, status: TaskStatus) {
         <Task
             v-for="task in taskListSorted"
             :key="task.id"
-            :is-preview="props.isPreview"
             :task="task"
             :is-first="task.index === 0"
             :is-last="task.index === taskList.length - 1"

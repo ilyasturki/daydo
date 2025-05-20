@@ -41,9 +41,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
             :placeholder="`${constantCase(size)} Selection ...`"
             :size="size"
             class="min-w-60"
-        >
-            <span class="capitalize">{{ size }}</span> Button
-        </UiSelect>
+        />
     </ExampleSection>
 
     <ExampleSection name="miscellaneous">

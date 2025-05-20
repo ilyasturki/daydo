@@ -1,13 +1,11 @@
 <script lang="ts" setup>
 type TaskProps = {
     task: TaskSelect
-    isPreview?: boolean
     isFirst?: boolean
     isLast?: boolean
 }
 
 const props = withDefaults(defineProps<TaskProps>(), {
-    isPreview: false,
     isFirst: false,
     isLast: false,
 })
@@ -35,8 +33,7 @@ function updateStatus(value: boolean) {
 </script>
 
 <template>
-    <!-- TODO: remove the class task-component -->
-    <li class="task-component">
+    <li>
         <!-- <p>#{{ props.task.index }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
         <div
@@ -44,14 +41,12 @@ function updateStatus(value: boolean) {
         >
             <UiCheckbox
                 :model-value="isChecked"
-                :disabled="props.isPreview"
                 size="sm"
                 name="task-is-done"
                 @update:model-value="updateStatus"
             />
             <UiInputText
                 :model-value="props.task.title || ''"
-                :disabled="props.isPreview"
                 name="task-title"
                 placeholder="Title"
                 size="sm"
@@ -59,7 +54,6 @@ function updateStatus(value: boolean) {
             />
             <UiButton
                 v-if="!props.isLast"
-                :disabled="props.isPreview"
                 icon="chevron-down"
                 icon-size="1.8em"
                 size="sm"
@@ -69,7 +63,6 @@ function updateStatus(value: boolean) {
             />
             <UiButton
                 v-if="!props.isFirst"
-                :disabled="props.isPreview"
                 icon="chevron-up"
                 icon-size="1.8em"
                 size="sm"
@@ -78,7 +71,6 @@ function updateStatus(value: boolean) {
                 @click="emit('moveUp', props.task.id)"
             />
             <UiButton
-                :disabled="props.isPreview"
                 icon="close-circle"
                 icon-size="1.5em"
                 size="sm"
@@ -88,7 +80,6 @@ function updateStatus(value: boolean) {
         </div>
         <UiInputText
             :model-value="props.task.description || ''"
-            :disabled="props.isPreview"
             name="task-description"
             placeholder="Description"
             size="sm"

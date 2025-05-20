@@ -67,23 +67,24 @@ const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
 
 <template>
     <EmptyTaskList v-if="!isThereAnyTask" />
+    <template v-else>
+        <TaskList
+            ref="pendingTaskList"
+            :task-list="pendingTasks"
+            :is-preview="props.isPreview"
+            @change-status="onTaskChangeStatus"
+        />
 
-    <TaskList
-        ref="pendingTaskList"
-        :task-list="pendingTasks"
-        :is-preview="props.isPreview"
-        @change-status="onTaskChangeStatus"
-    />
+        <UiSeparator
+            v-if="completedTasks.length > 0"
+            label="COMPLETED"
+        />
 
-    <UiSeparator
-        v-if="completedTasks.length > 0"
-        label="COMPLETED"
-    />
-
-    <TaskList
-        ref="completedTaskList"
-        :task-list="completedTasks"
-        :is-preview="props.isPreview"
-        @change-status="onTaskChangeStatus"
-    />
+        <TaskList
+            ref="completedTaskList"
+            :task-list="completedTasks"
+            :is-preview="props.isPreview"
+            @change-status="onTaskChangeStatus"
+        />
+    </template>
 </template>
