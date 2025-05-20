@@ -82,6 +82,14 @@ const examples: ExampleDef[] = [
             () => import('@/components/examples/combobox.vue'),
         ),
     },
+    {
+        value: 'dropdown',
+        label: 'Dropdown Menu',
+        link: '/ui/dropdown',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/dropdown.vue'),
+        ),
+    },
 ]
 
 const examplesRouteParameters = examples.map((item) => item.value)

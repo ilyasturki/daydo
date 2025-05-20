@@ -2,7 +2,7 @@
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 import { capitalCase, constantCase } from 'change-case'
-import { selectVariants } from '@/components/ui/select/select-variants'
+import { menuVariants } from '@/components/ui/select/menu-variants'
 
 const fruit = ref()
 const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
@@ -20,7 +20,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
     <ExampleSection name="intents">
         <UiSelect
-            v-for="intent in typedObjectKeys(selectVariants.variants.intent)"
+            v-for="intent in typedObjectKeys(menuVariants.variants.intent)"
             :key="intent"
             v-model="fruit"
             :items="items"
@@ -34,7 +34,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
     <ExampleSection name="sizes">
         <UiSelect
-            v-for="size in typedObjectKeys(selectVariants.variants.size)"
+            v-for="size in typedObjectKeys(menuVariants.variants.size)"
             :key="size"
             v-model="fruit"
             :items="items"

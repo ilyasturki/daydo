@@ -23,7 +23,12 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 })
 defineSlots<{ default: unknown }>()
 
-const forwardedProps = useForwardProps(reactivePick(props, 'asChild', 'as'))
+const primitiveProps = reactivePick(
+    props,
+    'asChild',
+    'as',
+) satisfies PrimitiveProps
+const forwardedProps = useForwardProps(primitiveProps)
 
 const defaultComponent = computed(() => {
     return props.href ? NuxtLink : 'button'

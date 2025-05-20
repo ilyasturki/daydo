@@ -5,7 +5,7 @@ import type {
     SelectItemSelectEvent,
     SelectRootProps,
 } from 'reka-ui'
-import { selectVariants, type SelectVariantProps } from './select-variants'
+import { menuVariants, type MenuVariantProps } from './menu-variants'
 import type { ButtonProps } from '@/components/ui/button/button.vue'
 
 export type SelectItem = {
@@ -25,8 +25,8 @@ export type SelectProps = {
     root?: SelectRootProps
     trigger?: ButtonProps & HTMLAttributes
 
-    intent?: SelectVariantProps['intent']
-    size?: SelectVariantProps['size']
+    intent?: MenuVariantProps['intent']
+    size?: MenuVariantProps['size']
     class?: HTMLAttributes['class']
 }
 
@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
 })
 
-const { content, group, item: itemVariants } = selectVariants()
+const { content, group, item: itemVariants } = menuVariants()
 
 const selectItems = computed<SelectItem[]>(() => {
     return props.items.map((item) => {
@@ -95,11 +95,11 @@ function onSelectItem(
 
         <SelectPortal>
             <SelectContent
-                :class="content()"
                 position="popper"
                 align="center"
                 side="bottom"
                 :side-offset="4"
+                :class="content()"
             >
                 <SelectArrow
                     v-if="showArrow"

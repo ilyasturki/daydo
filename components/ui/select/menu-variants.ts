@@ -1,6 +1,6 @@
-export type SelectVariantProps = VariantProps<typeof selectVariants>
+export type MenuVariantProps = VariantProps<typeof menuVariants>
 
-export const selectVariants = tv({
+export const menuVariants = tv({
     slots: {
         content: 'min-w-[calc(var(--reka-select-trigger-width)+32px)]',
         group: 'mx-4 mb-4 shadow-lg',
