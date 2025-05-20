@@ -29,12 +29,24 @@ async function updateDescription(description: string) {
     await updateTask(props.task.id, { description })
 }
 
+async function snoozeToTomorrow() {
+    const temporalDate = Temporal.PlainDate.from(props.task.date)
+    const newDate = temporalDate.add({ days: 1 }).toString()
+    await updateTask(props.task.id, { date: newDate, index: 0 })
+}
+
 const isChecked = computed(() => props.task.status === 'completed')
 function updateStatus(value: boolean) {
     emit('changeStatus', props.task.id, value ? 'completed' : 'pending')
 }
 
 const taskMenuItems: DropdownMenuItem[] = [
+    {
+        value: 'snooze',
+        label: '+1 day',
+        icon: 'mdi:clock-time-five-outline',
+        select: snoozeToTomorrow,
+    },
     {
         value: 'delete',
         label: 'Delete',
