@@ -33,7 +33,7 @@ const completedTaskList = useTemplateRef('completedTaskList')
 
 function getMaxIndex(taskList: TaskSelect[]) {
     const indexList = taskList.map((task) => task.index)
-    return Math.max(...indexList, 0)
+    return Math.max(...indexList)
 }
 
 function addPendingTask() {
