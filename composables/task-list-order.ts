@@ -27,7 +27,7 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
         items,
         (item): item is TaskSelectClient => item.index !== undefined,
     )
-    const itemsSorted = useSorted(itemsWithIndex, (a, b) => a.index - b.index)
+    const itemsSorted = useSorted(itemsWithIndex, (a, b) => b.index - a.index)
 
     const { addTask, deleteTask, batchUpdateTasks, isFetched } = useTasksStore()
 

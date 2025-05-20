@@ -33,7 +33,7 @@ const completedTaskList = useTemplateRef('completedTaskList')
 function addPendingTask() {
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
-        index: 0,
+        index: pendingTasks.value.length,
         date: props.date.toString(),
         status: 'pending',
     }

@@ -1,38 +1,54 @@
+import { max } from 'drizzle-orm'
 import { parse } from 'valibot'
+import { nullToUndefined } from '@/server/utils/null-to-undefined'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 
+    // SSE
     const query = await getValidatedQuery(event, (query) =>
         parse(TaskQuerySchema, query),
     )
-    const task = await readValidatedBody(event, (body) => {
-        const bodyObj = body as Record<string, unknown>
-        bodyObj.userId = user.id
-        return parse(TaskInsertSchema, bodyObj)
-    })
+
+    // New task added
+    const rawBody = await readBody(event)
+    const taskPayload = { ...rawBody, userId: user.id }
+    const task = parse(TaskInsertSchema, taskPayload)
 
     if (task.userId !== user.id) {
         throw createError({
-            statusCode: 400,
-            statusMessage:
-                'Not Authorized. You can only create tasks for yourself.',
+            statusCode: 403,
+            statusMessage: 'Forbidden',
         })
     }
 
-    const { success } = await useDB().insert(tasks).values(task)
-    if (!success) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: 'Failed to create task',
-        })
+    const [{ maxIndex }] = await useDB()
+        .select({ maxIndex: max(tasks.index) })
+        .from(tasks)
+        .where(
+            and(
+                eq(tasks.userId, user.id),
+                eq(tasks.date, task.date),
+                eq(tasks.status, task.status),
+            ),
+        )
+
+    const nextIndex = (maxIndex ?? -1) + 1
+    if (task.index !== nextIndex) {
+        logger.warn(
+            { userId: user.id, got: task.index, want: nextIndex },
+            'Out-of-order task index',
+        )
+        task.index = nextIndex
     }
+
+    const [insertedTask] = await useDB().insert(tasks).values(task).returning()
 
     broadcastEvent(user.id, {
         action: 'add',
-        payload: task,
+        payload: nullToUndefined(insertedTask),
         clientId: query.clientUUID,
     })
 
-    return { success: true }
+    return { success: true, task: insertedTask }
 })

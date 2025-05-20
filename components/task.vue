@@ -60,7 +60,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <!-- <p>#{{ props.task.index }}</p> -->
+        <p>#{{ props.task.index }}</p>
         <!-- <p>{{ props.task.date }}</p> -->
         <div
             class="flex *:relative *:rounded-b-none *:border-b-0 *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
