@@ -2,7 +2,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
     /**
      * A helper for optimistic updates.
      * @param updateFn A function that performs an optimistic update and returns a rollback function.
-     * @param asyncOp A function that returns a promise with an object containing a `success` flag.
+     * @param asyncOp A function that returns a promise representing the async operation.
      */
     async function executeOptimisticTransaction(
         updateFn: () => () => void,
@@ -66,10 +66,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         }
     }
 
-    async function optimisticPush(
-        item: T,
-        asyncOp: () => Promise<{ success: boolean }>,
-    ) {
+    async function optimisticPush(item: T, asyncOp: () => Promise<unknown>) {
         return executeOptimisticTransaction(
             () => pushWithRollback(item),
             asyncOp,
@@ -77,7 +74,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
     }
     async function optimisticRemove(
         index: number,
-        asyncOp: () => Promise<{ success: boolean }>,
+        asyncOp: () => Promise<unknown>,
     ) {
         return executeOptimisticTransaction(
             () => removeWithRollback(index),
@@ -87,7 +84,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
     async function optimisticUpdate(
         index: number,
         fields: Partial<T>,
-        asyncOp: () => Promise<{ success: boolean }>,
+        asyncOp: () => Promise<unknown>,
     ) {
         return executeOptimisticTransaction(
             () => updateWithRollback(index, fields),
@@ -96,7 +93,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
     }
     async function optimisticBatchUpdate(
         updates: Array<{ index: number; fields: Partial<T> }>,
-        asyncOp: () => Promise<{ success: boolean }>,
+        asyncOp: () => Promise<unknown>,
     ) {
         return executeOptimisticTransaction(
             () => batchUpdateWithRollback(updates),

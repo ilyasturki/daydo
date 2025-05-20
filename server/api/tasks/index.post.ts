@@ -51,5 +51,5 @@ export default defineEventHandler(async (event) => {
         clientId: query.clientUUID,
     })
 
-    return { success: true, task: insertedTask }
+    return { task: insertedTask }
 })

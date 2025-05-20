@@ -36,6 +36,4 @@ export default defineEventHandler(async (event) => {
         payload: batchUpdateData,
         clientId: query.clientUUID,
     })
-
-    return { success: true }
 })

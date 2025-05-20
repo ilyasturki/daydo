@@ -3,9 +3,11 @@ import { parse } from 'valibot'
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 
+    // SSE
     const query = await getValidatedQuery(event, (query) =>
         parse(TaskQuerySchema, query),
     )
+
     const param = await getValidatedRouterParams(event, (params) =>
         parse(IDParamSchema, params),
     )
@@ -16,7 +18,7 @@ export default defineEventHandler(async (event) => {
     if (!success) {
         throw createError({
             statusCode: 500,
-            statusMessage: 'Failed to delete task',
+            statusMessage: 'Server error',
         })
     }
 
@@ -25,6 +27,4 @@ export default defineEventHandler(async (event) => {
         payload: param.id,
         clientId: query.clientUUID,
     })
-
-    return { success: true }
 })
