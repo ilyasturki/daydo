@@ -122,9 +122,9 @@ export default defineNuxtConfig({
             'chevron-left': 'base-icon:chevron-left',
             'chevron-right': 'base-icon:chevron-right',
             plus: 'base-icon:plus',
-            'close-circle': 'base-icon:close-circle',
             cancel: 'base-icon:cancel',
             account: 'base-icon:account',
+            trash: 'base-icon:trash',
 
             // Required Icons
             'chevron-up': 'base-icon:chevron-up',

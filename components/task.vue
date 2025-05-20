@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import { UiDropdownMenu } from '#components'
+import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
+
 type TaskProps = {
     task: TaskSelect
     isFirst?: boolean
@@ -30,6 +33,17 @@ const isChecked = computed(() => props.task.status === 'completed')
 function updateStatus(value: boolean) {
     emit('changeStatus', props.task.id, value ? 'completed' : 'pending')
 }
+
+const taskMenuItems: DropdownMenuItem[] = [
+    {
+        value: 'delete',
+        label: 'Delete',
+        icon: 'trash',
+        select: () => {
+            emit('remove', props.task.id)
+        },
+    },
+]
 </script>
 
 <template>
@@ -70,12 +84,14 @@ function updateStatus(value: boolean) {
                 :class="{ 'min-w-16': props.isLast }"
                 @click="emit('moveUp', props.task.id)"
             />
-            <UiButton
-                icon="close-circle"
-                icon-size="1.5em"
+            <UiDropdownMenu
                 size="sm"
-                :is-squared="true"
-                @click="emit('remove', props.task.id)"
+                :trigger="{
+                    icon: 'mdi:dots-vertical',
+                    iconSize: '1.7em',
+                    isSquared: true,
+                }"
+                :items="taskMenuItems"
             />
         </div>
         <UiInputText
