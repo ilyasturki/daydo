@@ -31,13 +31,6 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
 
     const { addTask, deleteTask, batchUpdateTasks, isFetched } = useTasksStore()
 
-    // Add a new item to the list
-    async function addItem(task: TaskInsertClient) {
-        const updatedTasks = shiftOrder(itemsSorted.value, task.index || 0, 1)
-        await updateItems(updatedTasks)
-        await addTask(task)
-    }
-
     // Delete an item from the list
     async function deleteItem(id: TaskDelete) {
         const index = itemsSorted.value.findIndex((task) => task.id === id)
@@ -132,16 +125,22 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
 
     // Verify if the order of the items is correct
     // If not, normalize the order
-    // The order should be 0, 1, 2, 3, ...
+    // The order should be length -1, length -2, length -3, ..., 2, 1, 0
     async function normalize() {
         const updatedItems: TaskSelectClient[] = []
 
+        const lastIndex = itemsSorted.value.length - 1
         let index = 0
         for (const item of itemsSorted.value) {
-            const expectedOrder = index
+            const expectedOrder = lastIndex - index
             const isCorrectOrder = item.index === expectedOrder
 
             if (!isCorrectOrder) {
+                logger.warn('Task order is not correct', {
+                    item,
+                    expectedOrder,
+                    order: item.index,
+                })
                 updatedItems.push({
                     ...item,
                     index: expectedOrder,
@@ -178,7 +177,7 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
     return {
         itemsSorted,
 
-        addItem,
+        addItem: addTask,
         deleteItem,
         reorderItems,
     }

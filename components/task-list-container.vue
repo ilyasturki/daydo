@@ -37,7 +37,12 @@ function addPendingTask() {
         date: props.date.toString(),
         status: 'pending',
     }
-    pendingTaskList.value?.addItem(task)
+
+    if (pendingTaskList.value === null) {
+        logger.error('Component not fully mounted')
+        return
+    }
+    pendingTaskList.value.addItem(task)
 }
 
 function onTaskChangeStatus(id: string, status: TaskStatus) {
@@ -53,7 +58,7 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
         :   [pendingTaskList.value, completedTaskList.value]
 
     if (removeList === null || addList === null) {
-        logger.error('Component not full mounted')
+        logger.error('Component not fully mounted')
         return
     }
 
@@ -67,24 +72,22 @@ const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
 
 <template>
     <EmptyTaskList v-if="!isThereAnyTask" />
-    <template v-else>
-        <TaskList
-            ref="pendingTaskList"
-            :task-list="pendingTasks"
-            :is-preview="props.isPreview"
-            @change-status="onTaskChangeStatus"
-        />
+    <TaskList
+        ref="pendingTaskList"
+        :task-list="pendingTasks"
+        :is-preview="props.isPreview"
+        @change-status="onTaskChangeStatus"
+    />
 
-        <UiSeparator
-            v-if="completedTasks.length > 0"
-            label="COMPLETED"
-        />
+    <UiSeparator
+        v-if="completedTasks.length > 0"
+        label="COMPLETED"
+    />
 
-        <TaskList
-            ref="completedTaskList"
-            :task-list="completedTasks"
-            :is-preview="props.isPreview"
-            @change-status="onTaskChangeStatus"
-        />
-    </template>
+    <TaskList
+        ref="completedTaskList"
+        :task-list="completedTasks"
+        :is-preview="props.isPreview"
+        @change-status="onTaskChangeStatus"
+    />
 </template>
