@@ -3,10 +3,12 @@ import { useForwardPropsEmits } from 'reka-ui'
 import type { ButtonProps } from './button/button.vue'
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
 import { menuVariants, type MenuVariantProps } from './select/menu-variants'
+import { capitalCase } from 'change-case'
 
 export type DropdownMenuItem = {
     value: string
     label?: string
+    icon?: string
     select: () => void
 }
 
@@ -42,6 +44,20 @@ const {
     intent: props.intent,
     size: props.size,
 })
+
+const dropdownItems = computed(() => {
+    return props.items.map((item) => {
+        if (item.label === undefined) {
+            item.label = capitalCase(item.value)
+        }
+
+        return item
+    })
+})
+
+const isThereAnyIcon = computed(() => {
+    return props.items.some((item) => item.icon)
+})
 </script>
 
 <template>
@@ -66,12 +82,16 @@ const {
             >
                 <DropdownMenuGroup :class="group()">
                     <DropdownMenuItem
-                        v-for="item in props.items"
+                        v-for="item in dropdownItems"
                         :key="item.value"
                         :value="item.value"
-                        :class="itemVariants()"
+                        :class="itemVariants({ class: 'justify-start' })"
                         @select="item.select"
                     >
+                        <UiIcon
+                            v-if="isThereAnyIcon"
+                            :name="item.icon || ''"
+                        />
                         {{ item.label }}
                     </DropdownMenuItem>
                 </DropdownMenuGroup>

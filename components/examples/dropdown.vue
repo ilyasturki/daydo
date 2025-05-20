@@ -1,13 +1,15 @@
 <script lang="ts" setup>
 import { capitalCase, constantCase } from 'change-case'
 import { menuVariants } from '@/components/ui/select/menu-variants'
+import type { DropdownMenuItem } from '@/components/ui/dropdown-menu.vue'
 import ExampleSection from './components/example-section.vue'
 
-const items = [
+const items: DropdownMenuItem[] = [
     {
         value: 'New Tab',
         label: 'New Tab',
         select: () => alert('New Tab !'),
+        icon: 'plus',
     },
     {
         value: 'New Window',
@@ -18,6 +20,31 @@ const items = [
         value: 'Open Location',
         label: 'Open Location',
         select: () => alert('Open Location !'),
+    },
+    {
+        value: 'close',
+        label: 'Close Dropdown',
+        select: () => {},
+        icon: 'close',
+    },
+]
+
+const baseItems: DropdownMenuItem[] = [
+    {
+        value: 'new-tab',
+        select: () => {},
+    },
+    {
+        value: 'new-window',
+        select: () => {},
+    },
+    {
+        value: 'open-location',
+        select: () => {},
+    },
+    {
+        value: 'close-dropdown',
+        select: () => {},
     },
 ]
 </script>
@@ -50,6 +77,13 @@ const items = [
             :items="items"
             :trigger-label="`${constantCase(size)} Dropdown`"
             :size="size"
+        />
+    </ExampleSection>
+
+    <ExampleSection name="miscellaneous">
+        <UiDropdownMenu
+            :items="baseItems"
+            trigger-label="Without Labels and Icons"
         />
     </ExampleSection>
 </template>

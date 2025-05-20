@@ -13,6 +13,7 @@ export const menuVariants = tv({
 
             'transition-colors',
             'rounded-sm font-semibold',
+            'border-2 shadow-brutal',
         ],
     },
     defaultVariants: {
@@ -23,8 +24,6 @@ export const menuVariants = tv({
         intent: {
             outline: {
                 item: [
-                    'border-2 shadow-brutal',
-
                     // LIGHT
                     'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 data-[highlighted]:bg-gray-200',
 
