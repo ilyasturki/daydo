@@ -40,8 +40,17 @@ export const menuVariants = tv({
             },
         },
         size: {
+            xs: {
+                item: 'h-fixed-6 gap-0.5 px-1.5 text-xs',
+            },
+            sm: {
+                item: 'h-fixed-8 gap-1 px-1.5 text-sm',
+            },
             md: {
                 item: 'h-fixed-10 gap-1 px-2 text-base',
+            },
+            lg: {
+                item: 'h-fixed-12 gap-1 px-2 text-lg',
             },
         },
     },

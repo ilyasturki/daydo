@@ -14,11 +14,12 @@ export type DropdownMenuProps = DropdownMenuRootProps & {
     items: DropdownMenuItem[]
 
     triggerLabel?: string
+    triggerAriaLabel?: string
     trigger?: ButtonProps & HTMLAttributes
 
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']
-    class?: HTMLAttributes['class']
+    menuClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<DropdownMenuProps>(), {})
@@ -47,18 +48,21 @@ const {
     <DropdownMenuRoot v-bind="forwarded">
         <DropdownMenuTrigger
             as-child
-            aria-label="Customise options"
+            :aria-label="triggerAriaLabel"
         >
-            <UiButton v-bind="props.trigger">
+            <UiButton
+                :intent="props.intent"
+                :size="props.size"
+                v-bind="props.trigger"
+            >
                 {{ triggerLabel }}
             </UiButton>
         </DropdownMenuTrigger>
 
         <DropdownMenuPortal>
             <DropdownMenuContent
-                class="min-w-[220px] outline-none"
-                :side-offset="5"
-                :class="content()"
+                :side-offset="4"
+                :class="content({ class: props.menuClass })"
             >
                 <DropdownMenuGroup :class="group()">
                     <DropdownMenuItem

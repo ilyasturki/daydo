@@ -27,9 +27,7 @@ const items = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
             :placeholder="`${capitalCase(intent)} Selection ...`"
             :intent="intent"
             class="min-w-60"
-        >
-            <span class="capitalize">{{ intent }}</span> Button
-        </UiSelect>
+        />
     </ExampleSection>
 
     <ExampleSection name="sizes">
