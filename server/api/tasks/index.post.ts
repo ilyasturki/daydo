@@ -22,8 +22,9 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const [{ maxIndex }] = await useDB()
-        .select({ maxIndex: max(tasks.index) })
+    const [{ 'max("index")': maxIndex }] = await useDB()
+        // There is a bug in drizzle-orm that does not allow to use max() with custom key
+        .select({ 'max("index")': max(tasks.index) })
         .from(tasks)
         .where(
             and(
