@@ -30,10 +30,16 @@ const completedTasks = computed(() =>
 
 const pendingTaskList = useTemplateRef('pendingTaskList')
 const completedTaskList = useTemplateRef('completedTaskList')
+
+function getMaxIndex(taskList: TaskSelect[]) {
+    const indexList = taskList.map((task) => task.index)
+    return Math.max(...indexList, 0)
+}
+
 function addPendingTask() {
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
-        index: pendingTasks.value.length,
+        index: getMaxIndex(pendingTasks.value) + 1,
         date: props.date.toString(),
         status: 'pending',
     }
@@ -52,19 +58,30 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
         return
     }
 
-    const [removeList, addList] =
-        status === 'pending' ?
-            [completedTaskList.value, pendingTaskList.value]
-        :   [pendingTaskList.value, completedTaskList.value]
+    const pending = {
+        component: pendingTaskList.value,
+        list: pendingTasks.value,
+    }
+    const completed = {
+        component: completedTaskList.value,
+        list: completedTasks.value,
+    }
 
-    if (removeList === null || addList === null) {
+    const [remove, add] =
+        status === 'pending' ? [completed, pending] : [pending, completed]
+
+    if (remove.component === null || add.component === null) {
         logger.error('Component not fully mounted')
         return
     }
 
-    removeList.deleteItem(id)
-    const newTask = { ...task, index: 0, status }
-    addList.addItem(newTask)
+    remove.component.deleteItem(id)
+    const newTask = {
+        ...task,
+        index: getMaxIndex(add.list) + 1,
+        status,
+    }
+    add.component.addItem(newTask)
 }
 
 const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
