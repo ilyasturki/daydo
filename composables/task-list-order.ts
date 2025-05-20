@@ -1,26 +1,26 @@
-function shiftOrder(
-    items: TaskSelectClient[],
-    startIndex: number,
-    shiftValue: number,
-) {
-    const updatedItems: TaskSelectClient[] = []
+// function shiftOrder(
+//     items: TaskSelectClient[],
+//     startIndex: number,
+//     shiftValue: number,
+// ) {
+//     const updatedItems: TaskSelectClient[] = []
 
-    items
-        .filter((item) => item.index >= startIndex)
-        .forEach((item) => {
-            const newIndex = item.index + shiftValue
-            if (newIndex < 0) {
-                logger.error('Task order out of range', item)
-            }
+//     items
+//         .filter((item) => item.index >= startIndex)
+//         .forEach((item) => {
+//             const newIndex = item.index + shiftValue
+//             if (newIndex < 0) {
+//                 logger.error('Task order out of range', item)
+//             }
 
-            updatedItems.push({
-                ...item,
-                index: newIndex,
-            })
-        })
+//             updatedItems.push({
+//                 ...item,
+//                 index: newIndex,
+//             })
+//         })
 
-    return updatedItems
-}
+//     return updatedItems
+// }
 
 export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
     const itemsWithIndex = useArrayFilter(
@@ -33,17 +33,17 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
 
     // Delete an item from the list
     async function deleteItem(id: TaskDelete) {
-        const index = itemsSorted.value.findIndex((task) => task.id === id)
-        if (index === -1) {
-            logger.warn('Item not found', id)
-            return
-        }
+        // const index = itemsSorted.value.findIndex((task) => task.id === id)
+        // if (index === -1) {
+        //     logger.warn('Item not found', id)
+        //     return
+        // }
 
-        const removedOrder = itemsSorted.value[index].index
-        const updatedItems = shiftOrder(itemsSorted.value, removedOrder + 1, -1)
+        // const removedOrder = itemsSorted.value[index].index
+        // const updatedItems = shiftOrder(itemsSorted.value, removedOrder + 1, -1)
 
         await deleteTask(id)
-        await updateItems(updatedItems)
+        // await updateItems(updatedItems)
     }
 
     /**

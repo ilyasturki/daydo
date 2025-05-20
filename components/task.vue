@@ -61,6 +61,8 @@ const taskMenuItems: DropdownMenuItem[] = [
 <template>
     <li>
         <p>#{{ props.task.index }}</p>
+        <!-- <p>Is First ? {{ props.isFirst }}</p> -->
+        <!-- <p>Is Last ? {{ props.isLast }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
         <div
             class="flex *:relative *:rounded-b-none *:border-b-0 *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
@@ -78,24 +80,30 @@ const taskMenuItems: DropdownMenuItem[] = [
                 size="sm"
                 @update:model-value="updateTitle"
             />
-            <UiButton
-                v-if="!props.isLast"
-                icon="chevron-down"
-                icon-size="1.8em"
-                size="sm"
-                :is-squared="true"
-                :class="{ 'min-w-16': props.isFirst }"
-                @click="emit('moveDown', props.task.id)"
-            />
-            <UiButton
-                v-if="!props.isFirst"
-                icon="chevron-up"
-                icon-size="1.8em"
-                size="sm"
-                :is-squared="true"
-                :class="{ 'min-w-16': props.isLast }"
-                @click="emit('moveUp', props.task.id)"
-            />
+            <UiTooltip content="Move Up">
+                <UiButton
+                    v-if="!props.isLast"
+                    icon="chevron-up"
+                    icon-size="1.8em"
+                    aria-label="Move up"
+                    size="sm"
+                    :is-squared="true"
+                    :class="{ 'min-w-16': props.isFirst }"
+                    @click="emit('moveUp', props.task.id)"
+                />
+            </UiTooltip>
+            <UiTooltip content="Move Down">
+                <UiButton
+                    v-if="!props.isFirst"
+                    icon="chevron-down"
+                    icon-size="1.8em"
+                    aria-label="Move down"
+                    size="sm"
+                    :is-squared="true"
+                    :class="{ 'min-w-16': props.isLast }"
+                    @click="emit('moveDown', props.task.id)"
+                />
+            </UiTooltip>
             <UiDropdownMenu
                 size="sm"
                 :trigger="{

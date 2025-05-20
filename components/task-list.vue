@@ -19,7 +19,7 @@ defineExpose({
     deleteItem,
 })
 
-function moveDown(id: string) {
+function moveUp(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         logger.error('Task not found', id)
@@ -34,7 +34,7 @@ function moveDown(id: string) {
     reorderItems(id, newIndex)
 }
 
-function moveUp(id: string) {
+function moveDown(id: string) {
     const task = taskListSorted.value.find((task) => task.id === id)
     if (!task) {
         logger.error('Task not found', id)
@@ -52,6 +52,15 @@ function moveUp(id: string) {
 function changeStatus(id: string, status: TaskStatus) {
     emit('changeStatus', id, status)
 }
+
+const firstIndex = computed(() => {
+    const indexList = taskListSorted.value.map((task) => task.index)
+    return Math.min(...indexList, 0)
+})
+const lastIndex = computed(() => {
+    const indexList = taskListSorted.value.map((task) => task.index)
+    return Math.max(...indexList, 0)
+})
 </script>
 
 <template>
@@ -59,12 +68,13 @@ function changeStatus(id: string, status: TaskStatus) {
         v-auto-animate="{ duration: 100, easing: 'ease-out' }"
         class="flex flex-col gap-5"
     >
+        <!-- TODO Task should be a primitive so I can put as="li" -->
         <Task
             v-for="task in taskListSorted"
             :key="task.id"
             :task="task"
-            :is-first="task.index === 0"
-            :is-last="task.index === taskList.length - 1"
+            :is-first="task.index === firstIndex"
+            :is-last="task.index === lastIndex"
             @remove="deleteItem"
             @move-down="moveDown"
             @move-up="moveUp"
