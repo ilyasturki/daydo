@@ -2,34 +2,37 @@
 import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
 
 type TaskProps = {
+    task: TaskSelect
     isFirst?: boolean
     isLast?: boolean
 }
 
-const task = defineModel<TaskSelect>({ required: true })
+// const task = defineModel<TaskSelect>({ required: true, type: Object })
 const props = withDefaults(defineProps<TaskProps>(), {
     isFirst: false,
     isLast: false,
 })
 const emit = defineEmits<{
-    remove: [id: string]
-    moveDown: [id: string]
-    moveUp: [id: string]
-    changeStatus: [id: string, status: TaskStatus]
+    update: [task: TaskUpdate]
+    changeStatus: [status: TaskStatus]
+    moveDown: []
+    moveUp: []
+    remove: []
 }>()
 
 function snoozeToTomorrow() {
-    const temporalDate = Temporal.PlainDate.from(task.value.date)
-    const newDate = temporalDate.add({ days: 1 }).toString()
-    task.value.date = newDate
+    // const temporalDate = Temporal.PlainDate.from(task.value.date)
+    // const newDate = temporalDate.add({ days: 1 }).toString()
+    // task.value.date = newDate
+    // task.value.index = 0
     // task.value.sortKey
 }
 
 const isChecked = computed({
-    get: () => task.value.status === 'completed',
+    get: () => props.task.status === 'completed',
     set: (value) => {
         const status = value ? 'completed' : 'pending'
-        emit('changeStatus', task.value.id, status)
+        emit('update', { status })
     },
 })
 
@@ -45,7 +48,7 @@ const taskMenuItems: DropdownMenuItem[] = [
         label: 'Delete',
         icon: 'trash',
         select: () => {
-            emit('remove', task.value.id)
+            emit('remove')
         },
     },
 ]
@@ -54,6 +57,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 <template>
     <li>
         <p>#{{ task.sortKey }}</p>
+        <!-- <UiDebug :data="task" /> -->
         <!-- <p>created: {{ createdAtFormatted }}</p> -->
         <!-- <p>updated: {{ updatedAtFormatted }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
@@ -68,10 +72,15 @@ const taskMenuItems: DropdownMenuItem[] = [
                 name="task-is-done"
             />
             <UiInputText
-                v-model="task.title"
+                :model-value="props.task.title"
                 name="task-title"
                 placeholder="Title"
                 size="sm"
+                @update:model-value="
+                    emit('update', {
+                        title: $event,
+                    })
+                "
             />
             <UiTooltip content="Move Up">
                 <UiButton
@@ -82,7 +91,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :class="{ 'min-w-16': props.isLast }"
-                    @click="emit('moveUp', task.id)"
+                    @click="emit('moveUp')"
                 />
             </UiTooltip>
             <UiTooltip content="Move Down">
@@ -94,7 +103,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :class="{ 'min-w-16': props.isFirst }"
-                    @click="emit('moveDown', task.id)"
+                    @click="emit('moveDown')"
                 />
             </UiTooltip>
             <UiDropdownMenu
@@ -108,11 +117,16 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
         </div>
         <UiInputText
-            v-model="task.description"
+            :model-value="props.task.description"
             name="task-description"
             placeholder="Description"
             size="sm"
             class="relative rounded-t-none"
+            @update:model-value="
+                emit('update', {
+                    description: $event,
+                })
+            "
         />
     </li>
 </template>

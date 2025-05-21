@@ -6,8 +6,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     updateTask: [id: string, task: TaskUpdate]
-    remove: [id: string]
     changeStatus: [id: string, status: TaskStatus]
+    remove: [id: string]
 }>()
 
 function moveUp(id: string) {
@@ -65,16 +65,16 @@ const lastTask = computed(() => {
         <Task
             v-for="task in props.taskList"
             :key="task.id"
-            :model-value="task"
+            :task="task"
             :is-first="
                 firstTask === undefined ? true : task.id === firstTask.id
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
-            @update:model-value="emit('updateTask', task.id, $event)"
+            @update="emit('updateTask', task.id, $event)"
+            @change-status="changeStatus(task.id, $event)"
+            @move-down="moveDown(task.id)"
+            @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"
-            @move-down="moveDown"
-            @move-up="moveUp"
-            @change-status="changeStatus"
         />
     </ul>
 </template>

@@ -4,6 +4,7 @@ import { inputVariants } from '@/components/ui/input/input-variants'
 import { constantCase } from 'change-case'
 
 const value = ref('')
+const undefinedDefaultValue = ref(undefined)
 const email = ref('test@example.com')
 // const password = ref('PASSWORD')
 
@@ -14,11 +15,23 @@ const isTextareaAutoResized = ref(false)
 </script>
 
 <template>
+    <ExampleSection name="values">
+        <UiText>"{{ value }}"</UiText>
+        <UiText>"{{ undefinedDefaultValue ?? 'undefined' }}"</UiText>
+        <UiText>"{{ email }}"</UiText>
+    </ExampleSection>
+
     <ExampleSection name="default">
         <UiInputText
             v-model="value"
             :name="undefined"
             placeholder="Enter text here"
+        />
+
+        <UiInputText
+            v-model="undefinedDefaultValue"
+            :name="undefined"
+            placeholder="Undefined default value"
         />
 
         <UiInputText

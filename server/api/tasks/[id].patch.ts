@@ -21,6 +21,8 @@ export default defineEventHandler(async (event) => {
         })
     }
 
+    logger.debug('Updating task', fields)
+
     const { success } = await useDB()
         .update(tasks)
         .set(fields)
@@ -37,6 +39,4 @@ export default defineEventHandler(async (event) => {
         payload: fields,
         clientId: query.clientUUID,
     })
-
-    return { success: true }
 })

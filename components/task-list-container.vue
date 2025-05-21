@@ -2,6 +2,7 @@
 import { generateKeyBetween } from 'fractional-indexing'
 // Manual import for ide type inference
 import { Temporal } from '#imports'
+import { isEmpty } from 'lodash'
 
 const props = defineProps<{
     taskList: TaskSelect[] | readonly TaskSelect[]
@@ -69,16 +70,28 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
 }
 
 const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
+
+function update(id: string, task: TaskUpdate) {
+    const { status, ...restTask } = task
+    if (status !== undefined) {
+        onTaskChangeStatus(id, status)
+    }
+
+    if (isEmpty(restTask)) {
+        return
+    }
+    updateTask(id, restTask)
+}
 </script>
 
 <template>
     <EmptyTaskList v-if="!isThereAnyTask" />
+    <!-- TODO: have a template v-else here -->
     <TaskList
         :task-list="pendingTasksSorted"
         :is-preview="props.isPreview"
-        @update-task="updateTask"
+        @update-task="update"
         @remove="deleteTask"
-        @change-status="onTaskChangeStatus"
     />
 
     <UiSeparator
@@ -89,8 +102,7 @@ const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
     <TaskList
         :task-list="completedTasksSorted"
         :is-preview="props.isPreview"
-        @update-task="updateTask"
+        @update-task="update"
         @remove="deleteTask"
-        @change-status="onTaskChangeStatus"
     />
 </template>
