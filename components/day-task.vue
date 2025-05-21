@@ -2,23 +2,22 @@
 // Manual import for ide type inference
 import { Temporal } from '#imports'
 
-const props = withDefaults(
-    defineProps<{
-        taskList: TaskSelect[] | readonly TaskSelect[]
-        date: Temporal.PlainDate
-        isCurrentDay: boolean
-        isPreview?: boolean
-        class?: HTMLAttributes['class']
-    }>(),
-    { isPreview: false },
-)
+type DayTaskProps = {
+    taskList: TaskSelect[] | readonly TaskSelect[]
+    date: Temporal.PlainDate
+    isCurrentDay: boolean
+    isPreview?: boolean
+    class?: HTMLAttributes['class']
+}
+
+const props = withDefaults(defineProps<DayTaskProps>(), { isPreview: false })
 const emit = defineEmits<{
     toDay: [date: Temporal.PlainDate]
 }>()
 
 function goToDay(dayOffset: number) {
-    const newDte = props.date.add({ days: dayOffset })
-    emit('toDay', newDte)
+    const newDate = props.date.add({ days: dayOffset })
+    emit('toDay', newDate)
 }
 
 const { language } = useNavigatorLanguage()

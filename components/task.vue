@@ -1,13 +1,12 @@
 <script lang="ts" setup>
-import { UiDropdownMenu } from '#components'
 import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
 
 type TaskProps = {
-    task: TaskSelect
     isFirst?: boolean
     isLast?: boolean
 }
 
+const task = defineModel<TaskSelect>({ required: true })
 const props = withDefaults(defineProps<TaskProps>(), {
     isFirst: false,
     isLast: false,
@@ -19,26 +18,20 @@ const emit = defineEmits<{
     changeStatus: [id: string, status: TaskStatus]
 }>()
 
-const { updateTask } = useTasksStore()
-
-async function updateTitle(title: string) {
-    await updateTask(props.task.id, { title })
-}
-
-async function updateDescription(description: string) {
-    await updateTask(props.task.id, { description })
-}
-
-async function snoozeToTomorrow() {
-    const temporalDate = Temporal.PlainDate.from(props.task.date)
+function snoozeToTomorrow() {
+    const temporalDate = Temporal.PlainDate.from(task.value.date)
     const newDate = temporalDate.add({ days: 1 }).toString()
-    await updateTask(props.task.id, { date: newDate, index: 0 })
+    task.value.date = newDate
+    // task.value.sortKey
 }
 
-const isChecked = computed(() => props.task.status === 'completed')
-function updateStatus(value: boolean) {
-    emit('changeStatus', props.task.id, value ? 'completed' : 'pending')
-}
+const isChecked = computed({
+    get: () => task.value.status === 'completed',
+    set: (value) => {
+        const status = value ? 'completed' : 'pending'
+        emit('changeStatus', task.value.id, status)
+    },
+})
 
 const taskMenuItems: DropdownMenuItem[] = [
     {
@@ -52,7 +45,7 @@ const taskMenuItems: DropdownMenuItem[] = [
         label: 'Delete',
         icon: 'trash',
         select: () => {
-            emit('remove', props.task.id)
+            emit('remove', task.value.id)
         },
     },
 ]
@@ -60,7 +53,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <p>#{{ props.task.sortKey }}</p>
+        <p>#{{ task.sortKey }}</p>
         <!-- <p>created: {{ createdAtFormatted }}</p> -->
         <!-- <p>updated: {{ updatedAtFormatted }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
@@ -70,17 +63,15 @@ const taskMenuItems: DropdownMenuItem[] = [
             class="flex *:relative *:rounded-b-none *:border-b-0 *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
         >
             <UiCheckbox
-                :model-value="isChecked"
+                v-model="isChecked"
                 size="sm"
                 name="task-is-done"
-                @update:model-value="updateStatus"
             />
             <UiInputText
-                :model-value="props.task.title || ''"
+                v-model="task.title"
                 name="task-title"
                 placeholder="Title"
                 size="sm"
-                @update:model-value="updateTitle"
             />
             <UiTooltip content="Move Up">
                 <UiButton
@@ -91,7 +82,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :class="{ 'min-w-16': props.isLast }"
-                    @click="emit('moveUp', props.task.id)"
+                    @click="emit('moveUp', task.id)"
                 />
             </UiTooltip>
             <UiTooltip content="Move Down">
@@ -103,7 +94,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :class="{ 'min-w-16': props.isFirst }"
-                    @click="emit('moveDown', props.task.id)"
+                    @click="emit('moveDown', task.id)"
                 />
             </UiTooltip>
             <UiDropdownMenu
@@ -117,12 +108,11 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
         </div>
         <UiInputText
-            :model-value="props.task.description || ''"
+            v-model="task.description"
             name="task-description"
             placeholder="Description"
             size="sm"
             class="relative rounded-t-none"
-            @update:model-value="updateDescription"
         />
     </li>
 </template>

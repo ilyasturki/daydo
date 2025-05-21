@@ -5,51 +5,41 @@ const props = defineProps<{
     taskList: TaskSelect[]
 }>()
 const emit = defineEmits<{
+    updateTask: [id: string, task: TaskUpdate]
+    remove: [id: string]
     changeStatus: [id: string, status: TaskStatus]
 }>()
 
-const { taskList } = toRefs(props)
-const {
-    itemsSorted: taskListSorted,
-    addItem,
-    deleteItem,
-    updateTask,
-} = useTaskListOrder(taskList)
-
-defineExpose({
-    addItem,
-    deleteItem,
-})
-
 function moveUp(id: string) {
-    const sorted = taskListSorted.value
-    const pos = sorted.findIndex((t) => t.id === id)
+    const list = props.taskList
+
+    const pos = list.findIndex((t) => t.id === id)
     if (pos === -1) {
         logger.error('Task not found', id)
         return
     }
 
-    const above = sorted[pos - 1]?.sortKey ?? undefined
-    const aboveEven = sorted[pos - 2]?.sortKey ?? undefined
+    const above = list[pos - 1]?.sortKey ?? undefined
+    const aboveEven = list[pos - 2]?.sortKey ?? undefined
 
-    updateTask(id, {
+    emit('updateTask', id, {
         sortKey: generateKeyBetween(aboveEven, above),
     })
 }
 
 function moveDown(id: string) {
-    const sorted = taskListSorted.value
+    const list = props.taskList
 
-    const pos = sorted.findIndex((t) => t.id === id)
+    const pos = list.findIndex((t) => t.id === id)
     if (pos === -1) {
         logger.error('Task not found', id)
         return
     }
 
-    const below = sorted[pos + 1]?.sortKey ?? undefined
-    const belowEven = sorted[pos + 2]?.sortKey ?? undefined
+    const below = list[pos + 1]?.sortKey ?? undefined
+    const belowEven = list[pos + 2]?.sortKey ?? undefined
 
-    updateTask(id, {
+    emit('updateTask', id, {
         sortKey: generateKeyBetween(below, belowEven),
     })
 }
@@ -59,10 +49,10 @@ function changeStatus(id: string, status: TaskStatus) {
 }
 
 const firstTask = computed(() => {
-    return taskListSorted.value.at(0)
+    return props.taskList.at(0)
 })
 const lastTask = computed(() => {
-    return taskListSorted.value.at(-1)
+    return props.taskList.at(-1)
 })
 </script>
 
@@ -73,14 +63,15 @@ const lastTask = computed(() => {
     >
         <!-- TODO Task should be a primitive so I can put as="li" -->
         <Task
-            v-for="task in taskListSorted"
+            v-for="task in props.taskList"
             :key="task.id"
-            :task="task"
+            :model-value="task"
             :is-first="
                 firstTask === undefined ? true : task.id === firstTask.id
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
-            @remove="deleteItem"
+            @update:model-value="emit('updateTask', task.id, $event)"
+            @remove="emit('remove', task.id)"
             @move-down="moveDown"
             @move-up="moveUp"
             @change-status="changeStatus"

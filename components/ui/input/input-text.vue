@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { inputVariants, type InputVariantProps } from './input-variants'
 
-const model = defineModel<string>({ required: true })
+const model = defineModel<string | undefined>({ required: true })
 
 export type InputProps = {
     name: string | undefined
