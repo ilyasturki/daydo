@@ -43,6 +43,8 @@ export default defineEventHandler(async (event) => {
         task.index = nextIndex
     }
 
+    logger.debug('task before insert', task)
+
     const [insertedTask] = await useDB().insert(tasks).values(task).returning()
 
     broadcastEvent(user.id, {

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { generateKeyBetween } from 'fractional-indexing'
 // Manual import for ide type inference
 import { Temporal } from '#imports'
 
@@ -39,10 +40,16 @@ function getMaxIndex(taskList: TaskSelect[]) {
 function addPendingTask() {
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
-        index: getMaxIndex(pendingTasks.value) + 1,
+        index: 0,
+        sortKey: generateKeyBetween(
+            undefined,
+            pendingTasks.value.at(0)?.sortKey ?? undefined,
+        ),
         date: props.date.toString(),
         status: 'pending',
     }
+
+    logger.debug('Adding task', task.index)
 
     if (pendingTaskList.value === null) {
         logger.error('Component not fully mounted')

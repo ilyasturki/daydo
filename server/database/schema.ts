@@ -1,15 +1,23 @@
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
+// For drizzle-kit studio command
+// import { sql } from 'drizzle-orm'
+
+function epochMilliseconds() {
+    return Temporal.Now.instant().epochMilliseconds
+}
 
 export const users = sqliteTable('users', {
     id: text()
         .primaryKey()
-        .$defaultFn(() => crypto.randomUUID()),
+        .$default(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     hashedPassword: text(),
     isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
-    createdAt: integer()
+    createdAt: integer().notNull().$default(epochMilliseconds),
+    updatedAt: integer()
         .notNull()
-        .default(sql`(unixepoch())`),
+        .$default(epochMilliseconds)
+        .$onUpdate(epochMilliseconds),
 })
 
 export const sessions = sqliteTable('sessions', {
@@ -17,7 +25,7 @@ export const sessions = sqliteTable('sessions', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().default(sql`(unixepoch())`),
+    createdAt: integer().notNull().$default(epochMilliseconds),
     expiresAt: integer().notNull(),
 })
 
@@ -35,8 +43,13 @@ export const tasks = sqliteTable('tasks', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().notNull(),
+    createdAt: integer().notNull().$default(epochMilliseconds),
+    updatedAt: integer()
+        .notNull()
+        .$default(epochMilliseconds)
+        .$onUpdate(epochMilliseconds),
     index: integer().notNull(),
+    sortKey: text().notNull(),
     title: text(),
     description: text(),
     date: text().notNull(),
