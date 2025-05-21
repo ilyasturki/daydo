@@ -22,47 +22,39 @@ const taskListFiltered = computed(() => {
     })
 })
 
-const pendingTasks = computed(() =>
+const pendingTasksSorted = computed(() =>
     taskListFiltered.value
         .filter((task) => task.status === 'pending')
         .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
 )
-const completedTasks = computed(() =>
+const completedTasksSorted = computed(() =>
     taskListFiltered.value
         .filter((task) => task.status === 'completed')
         .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
 )
 
-const pendingTaskList = useTemplateRef('pendingTaskList')
-const completedTaskList = useTemplateRef('completedTaskList')
-
-function getMaxIndex(taskList: TaskSelect[]) {
-    const indexList = taskList.map((task) => task.index)
-    return Math.max(...indexList)
-}
+const pendingTasksRef = useTemplateRef('pendingTaskList')
+const completedTaskRef = useTemplateRef('completedTaskList')
 
 function addPendingTask() {
-    const firstPendingTask = pendingTasks.value.at(0)
-    logger.debug('firstPendingTask', firstPendingTask)
+    const firstPendingTask = pendingTasksSorted.value.at(0)
+    // The new task will be added before the first pending task
+    const sortKeyBelow = firstPendingTask?.sortKey ?? undefined
+    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
 
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
         index: 0,
-        sortKey: generateKeyBetween(
-            undefined,
-            pendingTasks.value.at(0)?.sortKey ?? undefined,
-        ),
+        sortKey,
         date: props.date.toString(),
         status: 'pending',
     }
 
-    logger.debug('Adding task', task.index)
-
-    if (pendingTaskList.value === null) {
+    if (pendingTasksRef.value === null) {
         logger.error('Component not fully mounted')
         return
     }
-    pendingTaskList.value.addItem(task)
+    pendingTasksRef.value.addItem(task)
 }
 
 function onTaskChangeStatus(id: string, status: TaskStatus) {
@@ -73,12 +65,12 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     }
 
     const pending = {
-        component: pendingTaskList.value,
-        list: pendingTasks.value,
+        component: pendingTasksRef.value,
+        list: pendingTasksSorted.value,
     }
     const completed = {
-        component: completedTaskList.value,
-        list: completedTasks.value,
+        component: completedTaskRef.value,
+        list: completedTasksSorted.value,
     }
 
     const [remove, add] =
@@ -90,9 +82,15 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     }
 
     remove.component.deleteItem(id)
+
+    const firstTask = add.list.at(0)
+    // The new task will be added before the first pending task
+    const sortKeyBelow = firstTask?.sortKey ?? undefined
+    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
     const newTask = {
         ...task,
-        index: getMaxIndex(add.list) + 1,
+        index: 0,
+        sortKey,
         status,
     }
     add.component.addItem(newTask)
@@ -105,19 +103,19 @@ const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
     <EmptyTaskList v-if="!isThereAnyTask" />
     <TaskList
         ref="pendingTaskList"
-        :task-list="pendingTasks"
+        :task-list="pendingTasksSorted"
         :is-preview="props.isPreview"
         @change-status="onTaskChangeStatus"
     />
 
     <UiSeparator
-        v-if="completedTasks.length > 0"
+        v-if="completedTasksSorted.length > 0"
         label="COMPLETED"
     />
 
     <TaskList
         ref="completedTaskList"
-        :task-list="completedTasks"
+        :task-list="completedTasksSorted"
         :is-preview="props.isPreview"
         @change-status="onTaskChangeStatus"
     />
