@@ -6,7 +6,6 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     updateTask: [id: string, task: TaskUpdate]
-    changeStatus: [id: string, status: TaskStatus]
     remove: [id: string]
 }>()
 
@@ -44,10 +43,6 @@ function moveDown(id: string) {
     })
 }
 
-function changeStatus(id: string, status: TaskStatus) {
-    emit('changeStatus', id, status)
-}
-
 const firstTask = computed(() => {
     return props.taskList.at(0)
 })
@@ -71,7 +66,6 @@ const lastTask = computed(() => {
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             @update="emit('updateTask', task.id, $event)"
-            @change-status="changeStatus(task.id, $event)"
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"

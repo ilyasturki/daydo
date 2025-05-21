@@ -14,7 +14,6 @@ const props = withDefaults(defineProps<TaskProps>(), {
 })
 const emit = defineEmits<{
     update: [task: TaskUpdate]
-    changeStatus: [status: TaskStatus]
     moveDown: []
     moveUp: []
     remove: []

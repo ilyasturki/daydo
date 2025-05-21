@@ -1,3 +1,4 @@
+import { isEmpty } from 'lodash-es'
 import { parse } from 'valibot'
 
 export default defineEventHandler(async (event) => {
@@ -21,7 +22,12 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    logger.debug('Updating task', fields)
+    if (isEmpty(fields)) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'No fields to update',
+        })
+    }
 
     const { success } = await useDB()
         .update(tasks)

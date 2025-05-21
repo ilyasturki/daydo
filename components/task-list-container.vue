@@ -12,7 +12,6 @@ const props = defineProps<{
 
 defineExpose({
     addPendingTask: addNewPendingTask,
-    onTaskChangeStatus,
 })
 
 const { addTask, deleteTask, updateTask } = useTasksStore()
