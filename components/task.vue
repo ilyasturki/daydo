@@ -84,25 +84,25 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
             <UiTooltip content="Move Up">
                 <UiButton
-                    v-if="!props.isLast"
+                    v-if="!props.isFirst"
                     icon="chevron-up"
                     icon-size="1.8em"
                     aria-label="Move up"
                     size="sm"
                     :is-squared="true"
-                    :class="{ 'min-w-16': props.isFirst }"
+                    :class="{ 'min-w-16': props.isLast }"
                     @click="emit('moveUp', props.task.id)"
                 />
             </UiTooltip>
             <UiTooltip content="Move Down">
                 <UiButton
-                    v-if="!props.isFirst"
+                    v-if="!props.isLast"
                     icon="chevron-down"
                     icon-size="1.8em"
                     aria-label="Move down"
                     size="sm"
                     :is-squared="true"
-                    :class="{ 'min-w-16': props.isLast }"
+                    :class="{ 'min-w-16': props.isFirst }"
                     @click="emit('moveDown', props.task.id)"
                 />
             </UiTooltip>

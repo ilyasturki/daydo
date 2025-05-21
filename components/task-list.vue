@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { generateKeyBetween } from 'fractional-indexing'
+
 const props = defineProps<{
     taskList: TaskSelect[]
 }>()
@@ -11,7 +13,7 @@ const {
     itemsSorted: taskListSorted,
     addItem,
     deleteItem,
-    reorderItems,
+    updateTask,
 } = useTaskListOrder(taskList)
 
 defineExpose({
@@ -21,29 +23,18 @@ defineExpose({
 
 function moveUp(id: string) {
     const sorted = taskListSorted.value
-
     const pos = sorted.findIndex((t) => t.id === id)
     if (pos === -1) {
         logger.error('Task not found', id)
         return
     }
 
-    if (sorted[pos].index === lastIndex.value) {
-        logger.debug('Already at the bottom')
-        return
-    }
+    const above = sorted[pos - 1]?.sortKey ?? undefined
+    const aboveEven = sorted[pos - 2]?.sortKey ?? undefined
 
-    const above = sorted[pos - 1]
-    const aboveEven = sorted[pos - 2]
-
-    let newIndex = above.index + 1
-    if (aboveEven) {
-        newIndex = (aboveEven.index + above.index) / 2
-    }
-
-    logger.debug('Move up newIndex', newIndex)
-
-    reorderItems(id, newIndex)
+    updateTask(id, {
+        sortKey: generateKeyBetween(aboveEven, above),
+    })
 }
 
 function moveDown(id: string) {
@@ -55,39 +46,23 @@ function moveDown(id: string) {
         return
     }
 
-    // logger.debug('Move down pos', pos)
+    const below = sorted[pos + 1]?.sortKey ?? undefined
+    const belowEven = sorted[pos + 2]?.sortKey ?? undefined
 
-    if (sorted[pos].index === firstIndex.value) {
-        logger.debug('Already at the top')
-        return
-    }
-
-    const below = sorted[pos + 1]
-    const belowEven = sorted[pos + 2]
-
-    // logger.debug('Move down below', below.index, belowEven?.index)
-
-    let newIndex = below.index - 1
-    if (belowEven) {
-        newIndex = (belowEven.index + below.index) / 2
-    }
-
-    logger.debug('Move down newIndex', newIndex)
-
-    reorderItems(id, newIndex)
+    updateTask(id, {
+        sortKey: generateKeyBetween(below, belowEven),
+    })
 }
 
 function changeStatus(id: string, status: TaskStatus) {
     emit('changeStatus', id, status)
 }
 
-const firstIndex = computed(() => {
-    const indexList = taskListSorted.value.map((task) => task.index)
-    return Math.min(...indexList)
+const firstTask = computed(() => {
+    return taskListSorted.value.at(0)
 })
-const lastIndex = computed(() => {
-    const indexList = taskListSorted.value.map((task) => task.index)
-    return Math.max(...indexList)
+const lastTask = computed(() => {
+    return taskListSorted.value.at(-1)
 })
 </script>
 
@@ -96,15 +71,15 @@ const lastIndex = computed(() => {
         v-auto-animate="{ duration: 100, easing: 'ease-out' }"
         class="flex flex-col gap-5"
     >
-        <!-- <p>first index ? {{ firstIndex }}</p> -->
-        <!-- <p>last index ? {{ lastIndex }}</p> -->
         <!-- TODO Task should be a primitive so I can put as="li" -->
         <Task
             v-for="task in taskListSorted"
             :key="task.id"
             :task="task"
-            :is-first="task.index === firstIndex"
-            :is-last="task.index === lastIndex"
+            :is-first="
+                firstTask === undefined ? true : task.id === firstTask.id
+            "
+            :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             @remove="deleteItem"
             @move-down="moveDown"
             @move-up="moveUp"

@@ -18,6 +18,7 @@ export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
 
         addItem: addTask,
         deleteItem: deleteTask,
+        updateTask,
         reorderItems,
     }
 }
