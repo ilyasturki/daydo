@@ -23,10 +23,14 @@ const taskListFiltered = computed(() => {
 })
 
 const pendingTasks = computed(() =>
-    taskListFiltered.value.filter((task) => task.status === 'pending'),
+    taskListFiltered.value
+        .filter((task) => task.status === 'pending')
+        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
 )
 const completedTasks = computed(() =>
-    taskListFiltered.value.filter((task) => task.status === 'completed'),
+    taskListFiltered.value
+        .filter((task) => task.status === 'completed')
+        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
 )
 
 const pendingTaskList = useTemplateRef('pendingTaskList')
@@ -38,6 +42,9 @@ function getMaxIndex(taskList: TaskSelect[]) {
 }
 
 function addPendingTask() {
+    const firstPendingTask = pendingTasks.value.at(0)
+    logger.debug('firstPendingTask', firstPendingTask)
+
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
         index: 0,

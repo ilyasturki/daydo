@@ -60,7 +60,9 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <p>#{{ props.task.index }}</p>
+        <p>#{{ props.task.sortKey }}</p>
+        <!-- <p>created: {{ createdAtFormatted }}</p> -->
+        <!-- <p>updated: {{ updatedAtFormatted }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
         <!-- <p>Is Last ? {{ props.isLast }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->

@@ -1,6 +1,8 @@
 export function useTaskListOrder(items: RefOrComputed<TaskSelect[]>) {
     // Sort the items by index. The first item should be at the top of the list.
-    const itemsSorted = useSorted(items, (a, b) => b.index - a.index)
+    const itemsSorted = useSorted(items, (a, b) =>
+        fractionalIndexSort(a.sortKey, b.sortKey),
+    )
 
     const { addTask, deleteTask, updateTask } = useTasksStore()
 
