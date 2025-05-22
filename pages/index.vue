@@ -49,7 +49,7 @@ function goToDay(date: Temporal.PlainDate) {
     currentDate.value = date
 }
 
-const { taskList, updateTask } = useTasksStore()
+const { taskList, addTask, removeTask, updateTask } = useTasksStore()
 
 // Can't use useArrayFilter because taskList is readonly
 const currentTasks = computed(() => {
@@ -109,6 +109,9 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
                 :tasks="currentTasks"
                 class="absolute w-full p-5 sm:w-lg"
                 @to-day="goToDay"
+                @add-task="addTask"
+                @remove-task="removeTask"
+                @update-task="updateTask"
                 @snooze-task="changeTaskDate"
             />
         </Transition>

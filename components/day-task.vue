@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 // Manual import for ide type inference
-import { Temporal } from '#imports'
+import { Temporal, type TaskUpdateClient } from '#imports'
 import { generateKeyBetween } from 'fractional-indexing'
 
 type DayTaskProps = {
@@ -12,10 +12,11 @@ type DayTaskProps = {
 const props = defineProps<DayTaskProps>()
 const emit = defineEmits<{
     toDay: [date: Temporal.PlainDate]
+    addTask: [task: TaskInsertClient]
+    removeTask: [id: string]
+    updateTask: [id: string, task: TaskUpdateClient]
     snoozeTask: [id: string, date: Temporal.PlainDate]
 }>()
-
-const { addTask, removeTask, updateTask } = useTasksStore()
 
 const sortedTasks = computed(() =>
     props.tasks.toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
@@ -47,9 +48,15 @@ function addNewPendingTask() {
         status: 'pending',
     }
 
-    addTask(task)
+    emit('addTask', task)
 }
 
+function onRemove(id: string) {
+    emit('removeTask', id)
+}
+function onUpdate(id: string, task: TaskUpdateClient) {
+    emit('updateTask', id, task)
+}
 function onSnooze(id: string, date: Temporal.PlainDate) {
     emit('snoozeTask', id, date)
 }
@@ -80,9 +87,9 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
             :pending-tasks="pendingTasksSorted"
             :completed-tasks="completedTasksSorted"
             :date="props.date"
-            @update="updateTask"
+            @update="onUpdate"
             @snooze="onSnooze"
-            @remove="removeTask"
+            @remove="onRemove"
         />
     </div>
 </template>

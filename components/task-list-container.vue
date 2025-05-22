@@ -10,9 +10,9 @@ const props = defineProps<{
     date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{
-    update: [id: string, task: TaskUpdate]
-    snooze: [id: string, date: Temporal.PlainDate]
     remove: [id: string]
+    update: [id: string, task: TaskUpdateClient]
+    snooze: [id: string, date: Temporal.PlainDate]
 }>()
 
 const sections = computed(() => {
@@ -40,6 +40,9 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     })
 }
 
+function onRemove(id: string) {
+    emit('remove', id)
+}
 function onUpdate(id: string, task: TaskUpdate) {
     const { status, ...restTask } = task
     if (status !== undefined) {
@@ -53,9 +56,6 @@ function onUpdate(id: string, task: TaskUpdate) {
 }
 function onSnooze(id: string, date: Temporal.PlainDate) {
     emit('snooze', id, date)
-}
-function onRemove(id: string) {
-    emit('remove', id)
 }
 </script>
 

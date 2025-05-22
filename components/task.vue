@@ -13,11 +13,11 @@ const props = withDefaults(defineProps<TaskProps>(), {
     isLast: false,
 })
 const emit = defineEmits<{
-    update: [task: TaskUpdate]
+    remove: []
+    update: [task: TaskUpdateClient]
     snooze: [date: Temporal.PlainDate]
     moveDown: []
     moveUp: []
-    remove: []
 }>()
 
 function snoozeToTomorrow() {

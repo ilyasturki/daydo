@@ -6,9 +6,9 @@ const props = defineProps<{
     tasks: TaskSelect[]
 }>()
 const emit = defineEmits<{
-    update: [id: string, task: TaskUpdate]
-    snooze: [id: string, date: Temporal.PlainDate]
     remove: [id: string]
+    update: [id: string, task: TaskUpdateClient]
+    snooze: [id: string, date: Temporal.PlainDate]
 }>()
 
 function moveUp(id: string) {
