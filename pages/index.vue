@@ -49,23 +49,23 @@ function goToDay(date: Temporal.PlainDate) {
     currentDate.value = date
 }
 
-const { taskList, addTask, removeTask, updateTask } = useTasksStore()
+const { tasks, addTask, removeTask, updateTask } = useTasksStore()
 
-// Can't use useArrayFilter because taskList is readonly
+// Can't use useArrayFilter because tasks is readonly
 const currentTasks = computed(() => {
-    return taskList.value.filter((task) => {
+    return tasks.value.filter((task) => {
         const taskDate = Temporal.PlainDate.from(task.date)
         return taskDate.equals(currentDate.value)
     })
 })
 
 function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
-    const task = taskList.value.find((t) => t.id === id)
+    const task = tasks.value.find((t) => t.id === id)
     if (!task) {
         return
     }
 
-    const tasksNewDate = taskList.value
+    const tasksNewDate = tasks.value
         // Filter tasks with the same date
         .filter((t) => {
             const taskDate = Temporal.PlainDate.from(t.date)

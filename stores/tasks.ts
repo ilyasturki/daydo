@@ -2,12 +2,12 @@ import { parse } from 'valibot'
 import omit from 'lodash-es/omit'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
-    const taskList = ref<TaskSelect[]>([])
+    const tasks = ref<TaskSelect[]>([])
     const isFetched = ref(false)
 
     useFetch(`/api/tasks`)
         .then((data) => {
-            taskList.value = data.data.value ?? []
+            tasks.value = data.data.value ?? []
             isFetched.value = true
 
             logger.trace('Initialisation tasks fetched')
@@ -24,40 +24,38 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         logger.trace('SSE Event received', event)
         switch (event.action) {
             case 'add':
-                taskList.value.push(event.payload)
+                tasks.value.push(event.payload)
                 break
             case 'remove':
-                const index = taskList.value.findIndex(
+                const index = tasks.value.findIndex(
                     (t) => t.id === event.payload,
                 )
                 if (index !== -1) {
-                    taskList.value.splice(index, 1)
+                    tasks.value.splice(index, 1)
                 }
                 break
             case 'update':
                 const { id, fields } = event.payload
 
-                const taskIndex = taskList.value.findIndex((t) => t.id === id)
+                const taskIndex = tasks.value.findIndex((t) => t.id === id)
                 if (taskIndex === -1) {
                     logger.error('Cannot update task. Task not found', event)
                 } else {
-                    taskList.value[taskIndex] = {
-                        ...taskList.value[taskIndex],
+                    tasks.value[taskIndex] = {
+                        ...tasks.value[taskIndex],
                         ...fields,
                     }
                 }
                 break
             case 'batch-update':
                 for (const { id, fields } of event.payload) {
-                    const taskIndex = taskList.value.findIndex(
-                        (t) => t.id === id,
-                    )
+                    const taskIndex = tasks.value.findIndex((t) => t.id === id)
                     if (taskIndex === -1) {
                         logger.error('Cannot update task. Task not found', id)
                         continue
                     }
-                    taskList.value[taskIndex] = {
-                        ...taskList.value[taskIndex],
+                    tasks.value[taskIndex] = {
+                        ...tasks.value[taskIndex],
                         ...fields,
                     }
                 }
@@ -72,7 +70,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         optimisticRemove,
         optimisticUpdate,
         optimisticBatchUpdate,
-    } = useOptimisticPattern<TaskSelect>(taskList)
+    } = useOptimisticPattern<TaskSelect>(tasks)
 
     async function addTask(task: TaskInsertClient) {
         const fullTask: TaskInsert = {
@@ -93,7 +91,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     }
 
     async function removeTask(id: TaskDelete) {
-        const index = taskList.value.findIndex((t) => t.id === id)
+        const index = tasks.value.findIndex((t) => t.id === id)
         if (index === -1) {
             logger.error('Cannot remove task. Task not found', id)
             return
@@ -110,7 +108,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     }
 
     async function updateTask(id: string, fields: TaskUpdateClient) {
-        const taskIndex = taskList.value.findIndex((t) => t.id === id)
+        const taskIndex = tasks.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
             logger.error('Cannot update task. Task not found', id)
             return
@@ -142,7 +140,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         }
 
         for (const { id, fields } of batchTaskPayload) {
-            const taskIndex = taskList.value.findIndex((t) => t.id === id)
+            const taskIndex = tasks.value.findIndex((t) => t.id === id)
             if (taskIndex === -1) {
                 // Skip updates for non-existing tasks
                 logger.error(`Task not found for update: ${id}`)
@@ -165,7 +163,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     }
 
     return {
-        taskList: readonly(taskList),
+        tasks: readonly(tasks),
         isFetched: readonly(isFetched),
 
         addTask,
