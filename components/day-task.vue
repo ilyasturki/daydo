@@ -12,6 +12,7 @@ type DayTaskProps = {
 const props = defineProps<DayTaskProps>()
 const emit = defineEmits<{
     toDay: [date: Temporal.PlainDate]
+    snoozeTask: [id: string, date: Temporal.PlainDate]
 }>()
 
 const { addTask, removeTask, updateTask } = useTasksStore()
@@ -48,6 +49,10 @@ function addNewPendingTask() {
 
     addTask(task)
 }
+
+function onSnooze(id: string, date: Temporal.PlainDate) {
+    emit('snoozeTask', id, date)
+}
 </script>
 
 <template>
@@ -76,6 +81,7 @@ function addNewPendingTask() {
             :completed-tasks="completedTasksSorted"
             :date="props.date"
             @update="updateTask"
+            @snooze="onSnooze"
             @remove="removeTask"
         />
     </div>

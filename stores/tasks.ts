@@ -40,24 +40,25 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 const taskIndex = taskList.value.findIndex((t) => t.id === id)
                 if (taskIndex === -1) {
                     logger.error('Cannot update task. Task not found', event)
-                    return
-                }
-
-                taskList.value[taskIndex] = {
-                    ...taskList.value[taskIndex],
-                    ...fields,
+                } else {
+                    taskList.value[taskIndex] = {
+                        ...taskList.value[taskIndex],
+                        ...fields,
+                    }
                 }
                 break
             case 'batch-update':
-                for (const task of event.payload) {
+                for (const { id, fields } of event.payload) {
                     const taskIndex = taskList.value.findIndex(
-                        (t) => t.id === task.id,
+                        (t) => t.id === id,
                     )
-                    if (taskIndex !== -1) {
-                        taskList.value[taskIndex] = {
-                            ...taskList.value[taskIndex],
-                            ...task,
-                        }
+                    if (taskIndex === -1) {
+                        logger.error('Cannot update task. Task not found', id)
+                        continue
+                    }
+                    taskList.value[taskIndex] = {
+                        ...taskList.value[taskIndex],
+                        ...fields,
                     }
                 }
                 break

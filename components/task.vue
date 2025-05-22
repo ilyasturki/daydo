@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { Temporal } from 'temporal-polyfill'
 import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
 
 type TaskProps = {
@@ -7,24 +8,22 @@ type TaskProps = {
     isLast?: boolean
 }
 
-// const task = defineModel<TaskSelect>({ required: true, type: Object })
 const props = withDefaults(defineProps<TaskProps>(), {
     isFirst: false,
     isLast: false,
 })
 const emit = defineEmits<{
     update: [task: TaskUpdate]
+    snooze: [date: Temporal.PlainDate]
     moveDown: []
     moveUp: []
     remove: []
 }>()
 
 function snoozeToTomorrow() {
-    // const temporalDate = Temporal.PlainDate.from(task.value.date)
-    // const newDate = temporalDate.add({ days: 1 }).toString()
-    // task.value.date = newDate
-    // task.value.index = 0
-    // task.value.sortKey
+    const temporalDate = Temporal.PlainDate.from(props.task.date)
+    const newDate = temporalDate.add({ days: 1 })
+    emit('snooze', newDate)
 }
 
 const isChecked = computed({
@@ -55,7 +54,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <!-- <p>#{{ task.sortKey }}</p> -->
+        <p>#{{ task.sortKey }}</p>
         <!-- <UiDebug :data="task" /> -->
         <!-- <p>created: {{ createdAtFormatted }}</p> -->
         <!-- <p>updated: {{ updatedAtFormatted }}</p> -->

@@ -6,6 +6,7 @@ definePageMeta({
 useHead({ title: 'Tasks' })
 
 import { Temporal } from '#imports'
+import { generateKeyBetween } from 'fractional-indexing'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
 
@@ -48,7 +49,7 @@ function goToDay(date: Temporal.PlainDate) {
     currentDate.value = date
 }
 
-const { taskList } = useTasksStore()
+const { taskList, updateTask } = useTasksStore()
 
 // Can't use useArrayFilter because taskList is readonly
 const currentTasks = computed(() => {
@@ -57,6 +58,34 @@ const currentTasks = computed(() => {
         return taskDate.equals(currentDate.value)
     })
 })
+
+function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
+    const task = taskList.value.find((t) => t.id === id)
+    if (!task) {
+        return
+    }
+
+    const tasksNewDate = taskList.value
+        // Filter tasks with the same date
+        .filter((t) => {
+            const taskDate = Temporal.PlainDate.from(t.date)
+            return taskDate.equals(newDate)
+        })
+        // Filter tasks with the same status
+        .filter((t) => t.status === task.status)
+        // Sort by sortKey
+        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey))
+
+    const firstTask = tasksNewDate.at(0)
+    // The new task will be added before the first pending task
+    const sortKeyBelow = firstTask?.sortKey ?? undefined
+    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
+    const taskUpdate: TaskUpdate = {
+        date: newDate.toString(),
+        sortKey,
+    }
+    updateTask(id, taskUpdate)
+}
 </script>
 
 <template>
@@ -80,6 +109,7 @@ const currentTasks = computed(() => {
                 :tasks="currentTasks"
                 class="absolute w-full p-5 sm:w-lg"
                 @to-day="goToDay"
+                @snooze-task="changeTaskDate"
             />
         </Transition>
     </main>

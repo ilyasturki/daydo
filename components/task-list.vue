@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
 
 const props = defineProps<{
@@ -6,6 +7,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     update: [id: string, task: TaskUpdate]
+    snooze: [id: string, date: Temporal.PlainDate]
     remove: [id: string]
 }>()
 
@@ -49,6 +51,10 @@ const firstTask = computed(() => {
 const lastTask = computed(() => {
     return props.tasks.at(-1)
 })
+
+function onSnooze(id: string, date: Temporal.PlainDate) {
+    emit('snooze', id, date)
+}
 </script>
 
 <template>
@@ -66,6 +72,7 @@ const lastTask = computed(() => {
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             @update="emit('update', task.id, $event)"
+            @snooze="onSnooze(task.id, $event)"
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"

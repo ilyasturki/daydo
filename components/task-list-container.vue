@@ -11,6 +11,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     update: [id: string, task: TaskUpdate]
+    snooze: [id: string, date: Temporal.PlainDate]
     remove: [id: string]
 }>()
 
@@ -50,6 +51,9 @@ function onUpdate(id: string, task: TaskUpdate) {
     }
     emit('update', id, restTask)
 }
+function onSnooze(id: string, date: Temporal.PlainDate) {
+    emit('snooze', id, date)
+}
 function onRemove(id: string) {
     emit('remove', id)
 }
@@ -69,6 +73,7 @@ function onRemove(id: string) {
         <TaskList
             :tasks="section.tasks"
             @update="onUpdate"
+            @snooze="onSnooze"
             @remove="onRemove"
         />
     </template>
