@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
 
     broadcastEvent(user.id, {
         action: 'update',
-        payload: fields,
+        payload: { id: param.id, fields },
         clientId: query.clientUUID,
     })
 })

@@ -10,14 +10,58 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             taskList.value = data.data.value ?? []
             isFetched.value = true
 
-            logger.start('Initialisation tasks fetched')
+            logger.trace('Initialisation tasks fetched')
         })
         .catch((error: unknown) => {
             logger.error('Failed to fetch tasks', error)
         })
 
     useSSETasks((event) => {
-        logger.info('SSE Event received', event)
+        if (event.clientId === useClientId().value) {
+            return
+        }
+
+        logger.trace('SSE Event received', event)
+        switch (event.action) {
+            case 'add':
+                taskList.value.push(event.payload)
+                break
+            case 'remove':
+                const index = taskList.value.findIndex(
+                    (t) => t.id === event.payload,
+                )
+                if (index !== -1) {
+                    taskList.value.splice(index, 1)
+                }
+                break
+            case 'update':
+                const { id, fields } = event.payload
+
+                const taskIndex = taskList.value.findIndex((t) => t.id === id)
+                if (taskIndex === -1) {
+                    logger.error('Cannot update task. Task not found', event)
+                    return
+                }
+
+                taskList.value[taskIndex] = {
+                    ...taskList.value[taskIndex],
+                    ...fields,
+                }
+                break
+            case 'batch-update':
+                for (const task of event.payload) {
+                    const taskIndex = taskList.value.findIndex(
+                        (t) => t.id === task.id,
+                    )
+                    if (taskIndex !== -1) {
+                        taskList.value[taskIndex] = {
+                            ...taskList.value[taskIndex],
+                            ...task,
+                        }
+                    }
+                }
+                break
+        }
     })
 
     const user = useRequiredUser()
@@ -40,6 +84,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             $fetch('/api/tasks', {
                 method: 'POST',
                 body: parsedTask,
+                query: {
+                    clientUUID: useClientId().value,
+                },
             }),
         )
     }
@@ -54,6 +101,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         await optimisticRemove(index, () =>
             $fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
+                query: {
+                    clientUUID: useClientId().value,
+                },
             }),
         )
     }
@@ -69,6 +119,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             $fetch(`/api/tasks/${id}`, {
                 method: 'PATCH',
                 body: fields,
+                query: {
+                    clientUUID: useClientId().value,
+                },
             }),
         )
     }
@@ -103,6 +156,9 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 method: 'POST',
                 // Don't need to send the index to the server
                 body: validUpdates.map((item) => omit(item, 'index')),
+                query: {
+                    clientUUID: useClientId().value,
+                },
             }),
         )
     }
