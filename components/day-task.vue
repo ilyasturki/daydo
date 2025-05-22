@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-// Manual import for ide type inference
-import { Temporal, type TaskUpdateClient } from '#imports'
 import { generateKeyBetween } from 'fractional-indexing'
+import type { Temporal } from 'temporal-polyfill'
 
 type DayTaskProps = {
     tasks: TaskSelect[] | readonly TaskSelect[]

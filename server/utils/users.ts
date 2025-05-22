@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { Temporal } from 'temporal-polyfill'
 
 export async function signIn(event: H3Event, userId: string) {
     const sessionDuration = Temporal.Duration.from({ days: 60 })

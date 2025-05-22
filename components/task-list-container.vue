@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
-// Manual import for ide type inference
-import { Temporal, type TaskSelect } from '#imports'
 import { isEmpty } from 'lodash'
+import type { Temporal } from 'temporal-polyfill';
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]

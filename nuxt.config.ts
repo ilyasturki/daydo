@@ -1,11 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'url'
 
-const temporalImportPreset = {
-    from: 'temporal-polyfill',
-    imports: ['Temporal'],
-}
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2024-11-01',
@@ -13,11 +8,6 @@ export default defineNuxtConfig({
     devtools: {
         enabled: false,
     },
-    // app: {
-    //     head: {
-    //         titleTemplate: 'Daydo',
-    //     },
-    // },
     modules: [
         '@pinia/nuxt',
         'reka-ui/nuxt',
@@ -41,7 +31,6 @@ export default defineNuxtConfig({
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
         presets: [
-            temporalImportPreset,
             {
                 from: 'vue',
                 imports: ['HTMLAttributes'],
@@ -84,7 +73,6 @@ export default defineNuxtConfig({
                 'shared/utils',
                 'shared/valibot',
             ],
-            presets: [temporalImportPreset],
         },
         experimental: {
             // sqlite database embedded in the nitro server
