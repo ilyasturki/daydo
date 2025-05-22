@@ -11,7 +11,6 @@ export const TaskInsertSchema = v.strictObject({
         v.pipe(v.number(), v.minValue(0), v.integer(), v.finite()),
         () => Temporal.Now.instant().epochMilliseconds,
     ),
-    index: v.pipe(v.number(), v.finite()),
     sortKey: v.pipe(
         v.string(),
         v.minLength(1, 'sortKey cannot be empty'),

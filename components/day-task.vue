@@ -42,7 +42,6 @@ function addNewPendingTask() {
 
     const task: TaskInsertClient = {
         id: crypto.randomUUID(),
-        index: 0,
         sortKey,
         date: props.date.toString(),
         status: 'pending',

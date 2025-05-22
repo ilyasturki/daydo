@@ -48,7 +48,6 @@ export const tasks = sqliteTable('tasks', {
         .notNull()
         .$default(epochMilliseconds)
         .$onUpdate(epochMilliseconds),
-    index: integer().notNull(),
     sortKey: text().notNull(),
     title: text(),
     description: text(),

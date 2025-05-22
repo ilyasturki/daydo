@@ -54,7 +54,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <p>#{{ task.sortKey }}</p>
+        <!-- <p>#{{ task.sortKey }}</p> -->
         <!-- <UiDebug :data="task" /> -->
         <!-- <p>created: {{ createdAtFormatted }}</p> -->
         <!-- <p>updated: {{ updatedAtFormatted }}</p> -->
