@@ -49,6 +49,14 @@ function goToDay(date: Temporal.PlainDate) {
 }
 
 const { taskList } = useTasksStore()
+
+// Can't use useArrayFilter because taskList is readonly
+const currentTasks = computed(() => {
+    return taskList.value.filter((task) => {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        return taskDate.equals(currentDate.value)
+    })
+})
 </script>
 
 <template>
@@ -69,8 +77,7 @@ const { taskList } = useTasksStore()
             <DayTask
                 :key="currentDate.toString()"
                 :date="currentDate"
-                :task-list="taskList"
-                :is-current-day="true"
+                :tasks="currentTasks"
                 class="absolute w-full p-5 sm:w-lg"
                 @to-day="goToDay"
             />

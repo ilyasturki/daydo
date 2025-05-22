@@ -2,15 +2,15 @@
 import { generateKeyBetween } from 'fractional-indexing'
 
 const props = defineProps<{
-    taskList: TaskSelect[]
+    tasks: TaskSelect[]
 }>()
 const emit = defineEmits<{
-    updateTask: [id: string, task: TaskUpdate]
+    update: [id: string, task: TaskUpdate]
     remove: [id: string]
 }>()
 
 function moveUp(id: string) {
-    const list = props.taskList
+    const list = props.tasks
 
     const pos = list.findIndex((t) => t.id === id)
     if (pos === -1) {
@@ -21,13 +21,13 @@ function moveUp(id: string) {
     const above = list[pos - 1]?.sortKey ?? undefined
     const aboveEven = list[pos - 2]?.sortKey ?? undefined
 
-    emit('updateTask', id, {
+    emit('update', id, {
         sortKey: generateKeyBetween(aboveEven, above),
     })
 }
 
 function moveDown(id: string) {
-    const list = props.taskList
+    const list = props.tasks
 
     const pos = list.findIndex((t) => t.id === id)
     if (pos === -1) {
@@ -38,16 +38,16 @@ function moveDown(id: string) {
     const below = list[pos + 1]?.sortKey ?? undefined
     const belowEven = list[pos + 2]?.sortKey ?? undefined
 
-    emit('updateTask', id, {
+    emit('update', id, {
         sortKey: generateKeyBetween(below, belowEven),
     })
 }
 
 const firstTask = computed(() => {
-    return props.taskList.at(0)
+    return props.tasks.at(0)
 })
 const lastTask = computed(() => {
-    return props.taskList.at(-1)
+    return props.tasks.at(-1)
 })
 </script>
 
@@ -58,14 +58,14 @@ const lastTask = computed(() => {
     >
         <!-- TODO Task should be a primitive so I can put as="li" -->
         <Task
-            v-for="task in props.taskList"
+            v-for="task in props.tasks"
             :key="task.id"
             :task="task"
             :is-first="
                 firstTask === undefined ? true : task.id === firstTask.id
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
-            @update="emit('updateTask', task.id, $event)"
+            @update="emit('update', task.id, $event)"
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"

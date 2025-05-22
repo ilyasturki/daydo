@@ -1,13 +1,28 @@
 <script lang="ts" setup>
-const props = defineProps<{
-    formatedDate: string
-    showNavigation: boolean
-}>()
+import type { Temporal } from 'temporal-polyfill'
+
+const props = withDefaults(
+    defineProps<{
+        date: Temporal.PlainDate
+        showNavigation?: boolean
+    }>(),
+    { showNavigation: true },
+)
 const emit = defineEmits<{
     toCurrentDay: []
     toPreviousDay: []
     toNextDay: []
 }>()
+
+const { language } = useNavigatorLanguage()
+const formatedDate = computed(() => {
+    return props.date.toLocaleString(language.value || 'en-US', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+    })
+})
 </script>
 
 <template>
@@ -27,7 +42,8 @@ const emit = defineEmits<{
         <UiButton
             class="flex-auto text-lg"
             @click="emit('toCurrentDay')"
-            >{{ props.formatedDate }}
+        >
+            {{ formatedDate }}
         </UiButton>
         <UiTooltip
             v-if="showNavigation"

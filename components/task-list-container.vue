@@ -1,76 +1,49 @@
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
 // Manual import for ide type inference
-import { Temporal } from '#imports'
+import { Temporal, type TaskSelect } from '#imports'
 import { isEmpty } from 'lodash'
 
 const props = defineProps<{
-    taskList: TaskSelect[] | readonly TaskSelect[]
+    pendingTasks: TaskSelect[]
+    completedTasks: TaskSelect[]
     date: Temporal.PlainDate
-    isPreview: boolean
+}>()
+const emit = defineEmits<{
+    update: [id: string, task: TaskUpdate]
+    remove: [id: string]
 }>()
 
-defineExpose({
-    addPendingTask: addNewPendingTask,
-})
-
-const { addTask, deleteTask, updateTask } = useTasksStore()
-
-// Can't use useArrayFilter because taskList is readonly
-const taskListFiltered = computed(() => {
-    return props.taskList.filter((task) => {
-        const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(props.date)
-    })
-})
-
-const pendingTasksSorted = computed(() =>
-    taskListFiltered.value
-        .filter((task) => task.status === 'pending')
-        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
-)
-const completedTasksSorted = computed(() =>
-    taskListFiltered.value
-        .filter((task) => task.status === 'completed')
-        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
+const hasTasks = computed(
+    () => props.pendingTasks.length > 0 || props.completedTasks.length > 0,
 )
 
-function addNewPendingTask() {
-    const firstPendingTask = pendingTasksSorted.value.at(0)
-    // The new task will be added before the first pending task
-    const sortKeyBelow = firstPendingTask?.sortKey ?? undefined
-    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
-
-    const task: TaskInsertClient = {
-        id: crypto.randomUUID(),
-        index: 0,
-        sortKey,
-        date: props.date.toString(),
-        status: 'pending',
+const sections = computed(() => {
+    const out: { label?: string; tasks: TaskSelect[] }[] = []
+    if (props.pendingTasks.length) {
+        out.push({ tasks: props.pendingTasks })
     }
-
-    addTask(task)
-}
+    if (props.completedTasks.length) {
+        out.push({ label: 'COMPLETED', tasks: props.completedTasks })
+    }
+    return out
+})
 
 function onTaskChangeStatus(id: string, status: TaskStatus) {
     const list =
-        status === 'pending' ?
-            pendingTasksSorted.value
-        :   completedTasksSorted.value
+        status === 'pending' ? props.pendingTasks : props.completedTasks
 
     const firstTask = list.at(0)
     // The new task will be added before the first pending task
     const sortKeyBelow = firstTask?.sortKey ?? undefined
     const sortKey = generateKeyBetween(undefined, sortKeyBelow)
-    updateTask(id, {
+    emit('update', id, {
         sortKey,
         status,
     })
 }
 
-const isThereAnyTask = computed(() => taskListFiltered.value.length > 0)
-
-function update(id: string, task: TaskUpdate) {
+function onUpdate(id: string, task: TaskUpdate) {
     const { status, ...restTask } = task
     if (status !== undefined) {
         onTaskChangeStatus(id, status)
@@ -79,29 +52,33 @@ function update(id: string, task: TaskUpdate) {
     if (isEmpty(restTask)) {
         return
     }
-    updateTask(id, restTask)
+    emit('update', id, restTask)
+}
+function onRemove(id: string) {
+    emit('remove', id)
 }
 </script>
 
 <template>
-    <EmptyTaskList v-if="!isThereAnyTask" />
-    <!-- TODO: have a template v-else here -->
-    <TaskList
-        :task-list="pendingTasksSorted"
-        :is-preview="props.isPreview"
-        @update-task="update"
-        @remove="deleteTask"
-    />
+    <div v-if="hasTasks">
+        <template
+            v-for="(section, idx) in sections"
+            :key="idx"
+        >
+            <!-- only show the separator for completed section -->
+            <UiSeparator
+                v-if="section.label"
+                :label="section.label"
+                class="my-4"
+            />
 
-    <UiSeparator
-        v-if="completedTasksSorted.length > 0"
-        label="COMPLETED"
-    />
+            <TaskList
+                :tasks="section.tasks"
+                @update="onUpdate"
+                @remove="onRemove"
+            />
+        </template>
+    </div>
 
-    <TaskList
-        :task-list="completedTasksSorted"
-        :is-preview="props.isPreview"
-        @update-task="update"
-        @remove="deleteTask"
-    />
+    <EmptyTaskList v-else />
 </template>
