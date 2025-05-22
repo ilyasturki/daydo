@@ -14,16 +14,12 @@ const emit = defineEmits<{
     remove: [id: string]
 }>()
 
-const hasTasks = computed(
-    () => props.pendingTasks.length > 0 || props.completedTasks.length > 0,
-)
-
 const sections = computed(() => {
     const out: { label?: string; tasks: TaskSelect[] }[] = []
-    if (props.pendingTasks.length) {
+    if (props.pendingTasks.length > 0) {
         out.push({ tasks: props.pendingTasks })
     }
-    if (props.completedTasks.length) {
+    if (props.completedTasks.length > 0) {
         out.push({ label: 'COMPLETED', tasks: props.completedTasks })
     }
     return out
@@ -60,25 +56,22 @@ function onRemove(id: string) {
 </script>
 
 <template>
-    <div v-if="hasTasks">
-        <template
-            v-for="(section, idx) in sections"
-            :key="idx"
-        >
-            <!-- only show the separator for completed section -->
-            <UiSeparator
-                v-if="section.label"
-                :label="section.label"
-                class="my-4"
-            />
+    <template
+        v-for="(section, idx) in sections"
+        :key="idx"
+    >
+        <UiSeparator
+            v-if="section.label"
+            :label="section.label"
+            class="my-4"
+        />
 
-            <TaskList
-                :tasks="section.tasks"
-                @update="onUpdate"
-                @remove="onRemove"
-            />
-        </template>
-    </div>
+        <TaskList
+            :tasks="section.tasks"
+            @update="onUpdate"
+            @remove="onRemove"
+        />
+    </template>
 
-    <EmptyTaskList v-else />
+    <EmptyTaskList v-if="sections.length === 0" />
 </template>
