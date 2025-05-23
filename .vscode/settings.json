@@ -1,20 +1,21 @@
 {
     // Prettier formatter
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-
     "tailwindCSS.experimental.classRegex": [
         // tw helper support
         "tw`(.*?)`",
         "tw\\('(.*?)'\\)",
-        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)",
         // tailwind-variants support
         // https://www.tailwind-variants.org/docs/getting-started#headlessui-tabs-tab-:r6:
-        // ["([\"'`][^\"'`]*.*?[\"'`])", "[\"'`]([^\"'`]*).*?[\"'`]"]
+        [
+            "([\"'`][^\"'`]*.*?[\"'`])",
+            "[\"'`]([^\"'`]*).*?[\"'`]"
+        ]
         // cva support : https://cva.style/docs/getting-started/installation
         // ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
         // ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
     ],
-
     // tailwindcss intellisense on css files
     "files.associations": {
         "*.css": "tailwindcss"
@@ -26,7 +27,6 @@
     },
     // vue files warning @apply
     "css.lint.unknownAtRules": "ignore",
-
     // Vue transition classes
     // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1066
     "tailwindCSS.classAttributes": [
@@ -40,8 +40,11 @@
         "enter-class",
         "leave-class"
     ],
-
     // https://beta.cva.style/getting-started/installation#tab-4
     // Class variance authority proper support
-    "tailwindCSS.classFunctions": ["cva", "cx", "tv"]
+    // "tailwindCSS.classFunctions": [
+    //     "cva",
+    //     "cx",
+    //     "tv"
+    // ]
 }

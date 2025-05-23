@@ -20,14 +20,14 @@ const props = withDefaults(
 
 <template>
     <nav>
-        <ul class="flex flex-col gap-1 text-sm">
+        <ul class="flex flex-col justify-start gap-1 text-sm">
             <li>
                 <h3>
                     <component
                         :is="props.buttonComponent"
                         :href="props.title.link"
                         size="sm"
-                        class="justify-start text-base font-medium"
+                        inner-class="w-auto"
                     >
                         {{ props.title.label }}
                     </component>
@@ -42,7 +42,7 @@ const props = withDefaults(
                     :href="item.link"
                     intent="lighted"
                     size="sm"
-                    class="justify-start"
+                    inner-class="w-auto"
                 >
                     {{ item.label }}
                 </component>

@@ -86,7 +86,7 @@ function onSelectItem(
                 icon-position="end"
                 :intent="props.intent"
                 :size="props.size"
-                :class="cn(props.class, 'justify-between')"
+                :inner-class="cn(props.class, 'justify-between')"
                 v-bind="props.trigger"
             >
                 <SelectValue :placeholder="props.placeholder" />
@@ -119,7 +119,12 @@ function onSelectItem(
                             v-for="(item, index) in selectItems"
                             :key="index"
                             :value="item.value"
-                            :class="itemVariants()"
+                            :class="
+                                itemVariants({
+                                    intent: props.intent,
+                                    size: props.size,
+                                })
+                            "
                             @select="onSelectItem($event, item)"
                         >
                             <SelectItemText>

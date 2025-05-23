@@ -90,6 +90,14 @@ const examples: ExampleDef[] = [
             () => import('@/components/examples/dropdown.vue'),
         ),
     },
+    {
+        value: 'calendar',
+        label: 'Calendar',
+        link: '/ui/calendar',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/calendar.vue'),
+        ),
+    },
 ]
 
 const examplesRouteParameters = examples.map((item) => item.value)

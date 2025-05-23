@@ -8,6 +8,7 @@ export const buttonVariants = tv({
 
         'transition-colors',
         'rounded-sm font-semibold',
+        'w-full',
     ],
     defaultVariants: {
         intent: 'outline',
@@ -28,28 +29,28 @@ export const buttonVariants = tv({
                 'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700',
 
                 // FOCUS VISIBLE
-                'focus-visible:-translate-[3px] focus-visible:border-2 focus-visible:shadow-brutal-lg focus-visible:outline-none',
-                'focus-visible:border-accent-700 focus-visible:text-accent-800',
-                'dark:focus-visible:border-gray-300 dark:focus-visible:text-gray-50 dark:focus-visible:shadow-gray-400',
+                'group-focus-visible:-translate-[3px] group-focus-visible:border-2 group-focus-visible:shadow-brutal-lg group-focus-visible:outline-none',
+                'group-focus-visible:border-accent-700 group-focus-visible:text-accent-800',
+                'dark:group-focus-visible:border-gray-300 dark:group-focus-visible:text-gray-50 dark:group-focus-visible:shadow-gray-400',
                 // ACTIVE
                 'active:translate-[3px] active:shadow-none',
             ],
 
             link: [
-                'px-0 hover:underline focus-visible:px-2 focus-visible:outline-1',
+                'px-0 group-focus-visible:px-2 group-focus-visible:outline-1 hover:underline',
 
-                'text-gray-900 focus-visible:outline-gray-500',
+                'text-gray-900 group-focus-visible:outline-gray-500',
 
-                'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
+                'dark:text-gray-200 dark:group-focus-visible:text-gray-50 dark:hover:text-white',
             ],
 
             lighted: [
                 'text-gray-400 hover:text-gray-950',
                 'dark:text-gray-500 dark:hover:text-gray-50',
 
-                'focus-visible:underline focus-visible:outline-none',
-                'focus-visible:text-gray-950',
-                'dark:focus-visible:text-gray-50',
+                'group-focus-visible:underline group-focus-visible:outline-none',
+                'group-focus-visible:text-gray-950',
+                'dark:group-focus-visible:text-gray-50',
             ],
         },
         size: {

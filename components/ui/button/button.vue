@@ -15,6 +15,7 @@ export type ButtonProps = PrimitiveProps & {
     isSquared?: ButtonVariantProps['isSquared']
 
     class?: HTMLAttributes['class']
+    innerClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -54,25 +55,30 @@ function animateIcon(event: MouseEvent) {
         :as="component"
         :type="type"
         :to="props.href"
-        :class="
-            buttonVariants({
-                intent: props.intent,
-                size: props.size,
-                isSquared: isSquared,
-                class: cn(
-                    props.iconPosition === 'end' ? 'flex-row-reverse' : '',
-                    props.class,
-                ),
-            })
-        "
+        :class="cn('group outline-none', props.class)"
         @mouseenter="animateIcon"
     >
-        <UiIcon
-            v-if="props.icon"
-            ref="icon"
-            :name="props.icon"
-            :size="props.iconSize"
-        />
-        <slot />
+        <span
+            :class="
+                buttonVariants({
+                    intent: props.intent,
+                    size: props.size,
+                    isSquared: isSquared,
+                    class: cn(
+                        props.iconPosition === 'end' ? 'flex-row-reverse' : '',
+                        props.innerClass,
+                    ),
+                })
+            "
+        >
+            <UiIcon
+                v-if="props.icon"
+                ref="icon"
+                :name="props.icon"
+                :size="props.iconSize"
+            />
+            <!-- {{ extraClasses }} -->
+            <slot />
+        </span>
     </Primitive>
 </template>

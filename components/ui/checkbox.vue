@@ -41,6 +41,7 @@ watch(model, (value) => {
                     size: props.size,
                     isSquared: true,
                 }),
+                'w-auto',
                 props.class,
             )
         "

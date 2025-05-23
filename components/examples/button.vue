@@ -79,6 +79,9 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
         <WithIndicator label="Empty Button">
             <UiButton />
         </WithIndicator>
+        <WithIndicator label="Empty Squared Button">
+            <UiButton :is-squared="true" />
+        </WithIndicator>
 
         <UiButton class="w-full">Full Width Button</UiButton>
     </ExampleSection>
