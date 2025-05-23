@@ -13,6 +13,7 @@ export type ButtonProps = PrimitiveProps & {
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
     isSquared?: ButtonVariantProps['isSquared']
+    isGrouped?: ButtonVariantProps['isGrouped']
 
     class?: HTMLAttributes['class']
 }
@@ -59,7 +60,8 @@ function animateIcon(event: MouseEvent) {
             buttonVariants({
                 intent: props.intent,
                 size: props.size,
-                isSquared: isSquared,
+                isSquared: props.isSquared,
+                isGrouped: props.isGrouped,
                 class: cn(
                     props.iconPosition === 'end' ? 'flex-row-reverse' : '',
                     props.class,

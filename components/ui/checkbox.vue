@@ -10,6 +10,7 @@ export type CheckboxProps = {
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
+    isGrouped?: ButtonVariantProps['isGrouped']
     class?: HTMLAttributes['class']
 }
 
@@ -40,6 +41,7 @@ watch(model, (value) => {
                     intent: props.intent,
                     size: props.size,
                     isSquared: true,
+                    isGrouped: props.isGrouped,
                 }),
                 'w-auto',
                 props.class,

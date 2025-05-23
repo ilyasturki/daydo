@@ -47,7 +47,17 @@ export const inputVariants = tv({
             lg: 'h-12 px-2.5',
         },
         isGrouped: {
-            true: 'relative not-first:rounded-l-none not-first:border-l-1 not-nth-last-2:rounded-r-none not-nth-last-2:border-r-1',
+            true: [
+                'relative',
+                'not-first:rounded-s-none not-first:border-s-1 not-last:rounded-e-none not-last:border-e-1',
+                'group-not-first:rounded-t-none group-not-first:border-t-1 group-not-last:rounded-b-none group-not-last:border-b-1',
+            ],
+            pinInput: [
+                'relative',
+                'not-first:rounded-s-none not-first:border-s-1 not-nth-last-2:rounded-e-none not-nth-last-2:border-e-1',
+                'group-not-first:rounded-t-none group-not-first:border-t-1 group-not-last:rounded-b-none group-not-last:border-b-1',
+            ],
+            false: undefined,
         },
     },
 })

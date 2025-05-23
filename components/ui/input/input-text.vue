@@ -14,6 +14,7 @@ export type InputProps = {
 
     intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
+    isGrouped?: InputVariantProps['isGrouped']
     class?: HTMLAttributes['class']
 }
 const props = withDefaults(defineProps<InputProps>(), {
@@ -50,6 +51,7 @@ defineExpose({
             inputVariants({
                 intent: props.intent,
                 size: props.size,
+                isGrouped: props.isGrouped,
                 class: props.class,
             })
         "

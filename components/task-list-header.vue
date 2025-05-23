@@ -26,9 +26,7 @@ const formatedDate = computed(() => {
 </script>
 
 <template>
-    <header
-        class="flex *:relative *:not-first:*:rounded-s-none *:not-first:*:border-l-1 *:not-last:*:rounded-e-none *:not-last:*:border-r-1"
-    >
+    <header class="flex">
         <UiTooltip
             v-if="showNavigation"
             content="Previous day"
@@ -36,10 +34,12 @@ const formatedDate = computed(() => {
             <UiButton
                 icon="chevron-left"
                 icon-size="1.8em"
+                :is-grouped="true"
                 @click="emit('toPreviousDay')"
             />
         </UiTooltip>
         <UiButton
+            :is-grouped="true"
             class="flex-auto text-lg"
             @click="emit('toCurrentDay')"
         >
@@ -50,6 +50,7 @@ const formatedDate = computed(() => {
             content="Next day"
         >
             <UiButton
+                :is-grouped="true"
                 icon="chevron-right"
                 icon-size="1.8em"
                 @click="emit('toNextDay')"

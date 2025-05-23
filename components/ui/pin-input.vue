@@ -42,7 +42,7 @@ function handleUpdate(values: string[]) {
             :class="
                 cn(
                     inputVariants({
-                        isGrouped: true,
+                        isGrouped: 'pinInput',
                     }),
                     'text-center',
                     props.class,

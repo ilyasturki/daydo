@@ -14,6 +14,7 @@ export const buttonVariants = tv({
         intent: 'outline',
         size: 'md',
         isSquared: false,
+        isGrouped: false,
     },
     variants: {
         intent: {
@@ -59,6 +60,14 @@ export const buttonVariants = tv({
             sm: 'h-fixed-8 gap-1 px-1.5 text-sm',
             md: 'h-fixed-10 gap-1 px-2 text-base',
             lg: 'h-fixed-12 gap-1 px-3 text-lg',
+        },
+        isGrouped: {
+            true: [
+                'relative',
+                'not-first:rounded-s-none not-first:border-s-1 not-last:rounded-e-none not-last:border-e-1',
+                'group-not-first:rounded-t-none group-not-first:border-t-1 group-not-last:rounded-b-none group-not-last:border-b-1',
+            ],
+            false: undefined,
         },
         isSquared: {
             true: 'aspect-square p-0',

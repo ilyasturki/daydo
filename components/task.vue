@@ -61,19 +61,19 @@ const taskMenuItems: DropdownMenuItem[] = [
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
         <!-- <p>Is Last ? {{ props.isLast }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
-        <div
-            class="flex *:relative *:rounded-b-none *:border-b-0 *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
-        >
+        <div class="group flex">
             <UiCheckbox
                 v-model="isChecked"
-                size="sm"
                 name="task-is-done"
+                size="sm"
+                :is-grouped="true"
             />
             <UiInputText
                 :model-value="props.task.title"
                 name="task-title"
                 placeholder="Title"
                 size="sm"
+                :is-grouped="true"
                 @update:model-value="
                     emit('update', {
                         title: $event,
@@ -88,6 +88,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     aria-label="Move up"
                     size="sm"
                     :is-squared="true"
+                    :is-grouped="true"
                     :class="{ 'min-w-16': props.isLast }"
                     @click="emit('moveUp')"
                 />
@@ -100,6 +101,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     aria-label="Move down"
                     size="sm"
                     :is-squared="true"
+                    :is-grouped="true"
                     :class="{ 'min-w-16': props.isFirst }"
                     @click="emit('moveDown')"
                 />
@@ -110,21 +112,24 @@ const taskMenuItems: DropdownMenuItem[] = [
                     icon: 'mdi:dots-vertical',
                     iconSize: '1.7em',
                     isSquared: true,
+                    isGrouped: true,
                 }"
                 :items="taskMenuItems"
             />
         </div>
-        <UiInputText
-            :model-value="props.task.description"
-            name="task-description"
-            placeholder="Description"
-            size="sm"
-            class="relative rounded-t-none"
-            @update:model-value="
-                emit('update', {
-                    description: $event,
-                })
-            "
-        />
+        <div class="group">
+            <UiInputText
+                :model-value="props.task.description"
+                name="task-description"
+                placeholder="Description"
+                size="sm"
+                :is-grouped="true"
+                @update:model-value="
+                    emit('update', {
+                        description: $event,
+                    })
+                "
+            />
+        </div>
     </li>
 </template>
