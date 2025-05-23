@@ -86,7 +86,7 @@ function onSelectItem(
                 icon-position="end"
                 :intent="props.intent"
                 :size="props.size"
-                :inner-class="cn(props.class, 'justify-between')"
+                :class="cn(props.class, 'justify-between')"
                 v-bind="props.trigger"
             >
                 <SelectValue :placeholder="props.placeholder" />

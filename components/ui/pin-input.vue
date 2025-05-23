@@ -28,7 +28,7 @@ function handleUpdate(values: string[]) {
     <PinInputRoot
         type="number"
         placeholder="○"
-        class="flex *:not-first:rounded-l-none *:not-nth-last-2:rounded-r-none"
+        class="flex"
         @complete="handleComplete"
         @update:model-value="handleUpdate"
     >
@@ -42,7 +42,6 @@ function handleUpdate(values: string[]) {
             :class="
                 cn(
                     inputVariants({
-                        intent: 'primary',
                         isGrouped: true,
                     }),
                     'text-center',

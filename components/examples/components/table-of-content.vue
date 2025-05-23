@@ -27,7 +27,6 @@ const props = withDefaults(
                         :is="props.buttonComponent"
                         :href="props.title.link"
                         size="sm"
-                        inner-class="w-auto"
                     >
                         {{ props.title.label }}
                     </component>
@@ -42,7 +41,6 @@ const props = withDefaults(
                     :href="item.link"
                     intent="lighted"
                     size="sm"
-                    inner-class="w-auto"
                 >
                     {{ item.label }}
                 </component>

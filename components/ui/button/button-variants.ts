@@ -7,6 +7,7 @@ export const buttonVariants = tv({
         'disabled:pointer-events-none',
 
         'transition duration-50',
+
         'rounded-sm font-semibold',
     ],
     defaultVariants: {
