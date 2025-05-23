@@ -6,9 +6,8 @@ export const buttonVariants = tv({
         'whitespace-nowrap select-none',
         'disabled:pointer-events-none',
 
-        'transition-colors',
+        'transition duration-50',
         'rounded-sm font-semibold',
-        'w-full',
     ],
     defaultVariants: {
         intent: 'outline',
@@ -23,34 +22,35 @@ export const buttonVariants = tv({
                 'border-2 shadow-brutal',
 
                 // LIGHT
-                'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800 hover:bg-gray-200',
+                'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800',
 
                 // DARK
-                'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700',
+                'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
 
-                // FOCUS VISIBLE
-                'group-focus-visible:-translate-[3px] group-focus-visible:border-2 group-focus-visible:shadow-brutal-lg group-focus-visible:outline-none',
-                'group-focus-visible:border-accent-700 group-focus-visible:text-accent-800',
-                'dark:group-focus-visible:border-gray-300 dark:group-focus-visible:text-gray-50 dark:group-focus-visible:shadow-gray-400',
+                // HOVER
+                'hover:translate-[3px] hover:shadow-none',
                 // ACTIVE
-                'active:translate-[3px] active:shadow-none',
+                'active:bg-gray-100 active:shadow-sm active:dark:bg-gray-700',
+                // FOCUS VISIBLE
+                'focus-visible:translate-[3px] focus-visible:shadow-none focus-visible:outline-none',
+                'focus-visible:ring-2 focus-visible:ring-offset-3',
             ],
 
             link: [
-                'px-0 group-focus-visible:px-2 group-focus-visible:outline-1 hover:underline',
+                'px-0 hover:underline focus-visible:px-2 focus-visible:outline-1',
 
-                'text-gray-900 group-focus-visible:outline-gray-500',
+                'text-gray-900 focus-visible:outline-gray-500',
 
-                'dark:text-gray-200 dark:group-focus-visible:text-gray-50 dark:hover:text-white',
+                'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
             ],
 
             lighted: [
                 'text-gray-400 hover:text-gray-950',
                 'dark:text-gray-500 dark:hover:text-gray-50',
 
-                'group-focus-visible:underline group-focus-visible:outline-none',
-                'group-focus-visible:text-gray-950',
-                'dark:group-focus-visible:text-gray-50',
+                'focus-visible:underline focus-visible:outline-none',
+                'focus-visible:text-gray-950',
+                'dark:focus-visible:text-gray-50',
             ],
         },
         size: {
@@ -63,13 +63,5 @@ export const buttonVariants = tv({
             true: 'aspect-square p-0',
             false: undefined,
         },
-        // disabledContrast: {
-        //     true: [
-        //         'disabled:border-gray-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-gray-400',
-
-        //         'dark:disabled:border-gray-600 dark:disabled:bg-gray-900 dark:disabled:text-gray-500 dark:disabled:shadow-gray-600',
-        //     ],
-        //     false: null,
-        // },
     },
 })

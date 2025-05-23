@@ -27,7 +27,7 @@ const formatedDate = computed(() => {
 
 <template>
     <header
-        class="flex justify-stretch *:relative *:not-first:rounded-s-none *:not-last:rounded-e-none *:not-last:border-e-0"
+        class="flex *:relative *:not-first:*:rounded-s-none *:not-first:*:border-l-1 *:not-last:*:rounded-e-none *:not-last:*:border-r-1"
     >
         <UiTooltip
             v-if="showNavigation"
