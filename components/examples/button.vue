@@ -68,7 +68,7 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
 
         <UiButton
             href="/ui/button"
-            icon="chevron-tabler:external-link"
+            icon="plus"
             intent="link"
         >
             Link with Icon

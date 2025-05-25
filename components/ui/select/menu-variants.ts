@@ -1,3 +1,5 @@
+import { buttonVariants } from '@/components/ui/button/button-variants'
+
 export type MenuVariantProps = VariantProps<typeof menuVariants>
 
 export const menuVariants = tv({
@@ -5,12 +7,13 @@ export const menuVariants = tv({
         content: 'min-w-[calc(var(--reka-select-trigger-width)+32px)]',
         group: 'mx-4 mb-4 shadow-lg',
         item: [
-            'flex w-full items-center justify-between',
+            'flex items-center justify-between',
             'whitespace-nowrap select-none',
             'disabled:pointer-events-none',
 
             'relative',
             'transition duration-50',
+            'w-full',
 
             'rounded-sm font-semibold',
             'border-2 shadow-brutal',
@@ -31,8 +34,13 @@ export const menuVariants = tv({
                     // DARK
                     'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
 
+                    // HOVER
+                    'hover:bg-gray-200 hover:dark:bg-gray-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+
                     // HIGHLIGHTED
-                    'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
+                    // 'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
 
                     // GROUP
                     'not-first:rounded-t-none not-first:border-t-1 not-last:rounded-b-none not-last:border-b-1',
@@ -41,16 +49,28 @@ export const menuVariants = tv({
         },
         size: {
             xs: {
-                item: 'h-fixed-6 gap-0.5 px-1.5 text-xs',
+                item: [
+                    buttonVariants.variants.size.xs.outer,
+                    buttonVariants.variants.size.xs.inner,
+                ],
             },
             sm: {
-                item: 'h-fixed-8 gap-1 px-1.5 text-sm',
+                item: [
+                    buttonVariants.variants.size.sm.outer,
+                    buttonVariants.variants.size.sm.inner,
+                ],
             },
             md: {
-                item: 'h-fixed-10 gap-1 px-2 text-base',
+                item: [
+                    buttonVariants.variants.size.md.outer,
+                    buttonVariants.variants.size.md.inner,
+                ],
             },
             lg: {
-                item: 'h-fixed-12 gap-1 px-3 text-lg',
+                item: [
+                    buttonVariants.variants.size.lg.outer,
+                    buttonVariants.variants.size.lg.inner,
+                ],
             },
         },
     },

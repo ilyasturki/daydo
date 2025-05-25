@@ -1,5 +1,4 @@
 import tailwindcss from '@tailwindcss/vite'
-import { fileURLToPath } from 'url'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -56,9 +55,6 @@ export default defineNuxtConfig({
                 global: false,
             },
         ],
-    },
-    alias: {
-        '#ui': fileURLToPath(new URL('./components/ui', import.meta.url)),
     },
     // TailwindCSS v4
     css: ['@/assets/css/main.css'],

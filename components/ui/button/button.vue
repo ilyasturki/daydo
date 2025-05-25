@@ -65,9 +65,9 @@ const { outer, inner } = buttonVariants({
         :type="type"
         :to="props.href"
         :class="outer({ class: props.outerClass })"
-        @click="logger.debug('click')"
         @mouseenter="animateIcon"
     >
+        <!-- @click="logger.debug('click')" -->
         <span
             :class="
                 inner({

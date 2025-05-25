@@ -4,18 +4,18 @@ export const buttonVariants = tv({
     slots: {
         outer: [
             //
-            'rounded-sm',
+            'rounded-sm focus-visible:outline-none',
             // 'ring-1 ring-red-600',
         ],
         inner: [
-            'inline-flex items-center justify-center',
+            'flex items-center justify-center',
             'whitespace-nowrap select-none',
             'disabled:pointer-events-none',
 
             'transition duration-50',
+            'h-full w-full',
 
             'rounded-sm font-semibold',
-            'h-full w-full align-top',
         ],
     },
     defaultVariants: {
@@ -39,13 +39,15 @@ export const buttonVariants = tv({
                     'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
 
                     // HOVER
-                    // 'hover:translate-[3px] hover:shadow-none',
+                    'hover:bg-gray-200 hover:dark:bg-gray-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    // 'active:bg-gray-100 active:shadow-sm active:dark:bg-gray-700',
+                    ,
+                ],
+                outer: [
                     // FOCUS VISIBLE
-                    'focus-visible:translate-[3px] focus-visible:shadow-none focus-visible:outline-none',
-                    'focus-visible:ring-2 focus-visible:ring-offset-3',
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                    ,
                 ],
             },
 
@@ -57,6 +59,7 @@ export const buttonVariants = tv({
 
                     'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
                 ],
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 
             lighted: {
@@ -68,6 +71,7 @@ export const buttonVariants = tv({
                     'focus-visible:text-gray-950',
                     'dark:focus-visible:text-gray-50',
                 ],
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
         },
         size: {
@@ -87,11 +91,6 @@ export const buttonVariants = tv({
                     'not-first:*:rounded-s-none not-first:*:border-s-1 not-last:*:rounded-e-none not-last:*:border-e-1',
                     'group-not-first:*:rounded-t-none group-not-first:*:border-t-1 group-not-last:*:rounded-b-none group-not-last:*:border-b-1',
                 ],
-                // inner: [
-                //     'relative',
-                //     'not-first:rounded-s-none not-first:border-s-1 not-last:rounded-e-none not-last:border-e-1',
-                //     'group-not-first:rounded-t-none group-not-first:border-t-1 group-not-last:rounded-b-none group-not-last:border-b-1',
-                // ],
             },
             false: undefined,
         },
