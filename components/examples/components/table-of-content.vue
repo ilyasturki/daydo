@@ -27,6 +27,7 @@ const props = withDefaults(
                         :is="props.buttonComponent"
                         :href="props.title.link"
                         size="sm"
+                        outer-class="inline-flex justify-start"
                     >
                         {{ props.title.label }}
                     </component>
@@ -41,6 +42,7 @@ const props = withDefaults(
                     :href="item.link"
                     intent="lighted"
                     size="sm"
+                    outer-class="inline-flex justify-start"
                 >
                     {{ item.label }}
                 </component>
