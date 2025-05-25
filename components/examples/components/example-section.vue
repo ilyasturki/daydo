@@ -23,7 +23,7 @@ defineSlots<{ default: void }>()
             <UiButton
                 :href="`#${sectionId}`"
                 intent="lighted"
-                innerClass="w-full"
+                outer-class="w-full"
             >
                 <UiSeparator
                     :label="sectionLabel"

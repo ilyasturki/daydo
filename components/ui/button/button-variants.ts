@@ -3,8 +3,7 @@ export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 export const buttonVariants = tv({
     slots: {
         outer: [
-            //
-            'rounded-sm focus-visible:outline-none',
+            'inline-flex rounded-sm focus-visible:outline-none',
             // 'ring-1 ring-red-600',
         ],
         inner: [
