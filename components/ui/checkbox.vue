@@ -29,30 +29,28 @@ watch(model, (value) => {
         emit('uncheck')
     }
 })
+
+const { outer, inner } = buttonVariants({
+    intent: props.intent,
+    size: props.size,
+    isSquared: true,
+    isGrouped: props.isGrouped,
+})
 </script>
 
 <template>
     <CheckboxRoot
         v-model="model"
         :name="props.name"
-        :class="
-            cn(
-                buttonVariants({
-                    intent: props.intent,
-                    size: props.size,
-                    isSquared: true,
-                    isGrouped: props.isGrouped,
-                }),
-                'w-auto',
-                props.class,
-            )
-        "
+        :class="outer({ class: cn('w-auto', props.class) })"
     >
-        <CheckboxIndicator>
-            <UiIcon
-                name="check"
-                class="scale-110"
-            />
-        </CheckboxIndicator>
+        <span :class="inner()">
+            <CheckboxIndicator as-child>
+                <UiIcon
+                    name="check"
+                    class="scale-110"
+                />
+            </CheckboxIndicator>
+        </span>
     </CheckboxRoot>
 </template>
