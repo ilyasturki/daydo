@@ -183,7 +183,7 @@ const isHomeButtonSquared = computed(() => {
                 icon="undo"
                 href="/"
                 :is-squared="isHomeButtonSquared"
-                class="w-fit gap-2 justify-self-start"
+                innerClass="w-fit gap-2 justify-self-start"
             >
                 <span class="hidden sm:inline">Return to Home</span>
             </UiButton>
@@ -207,7 +207,7 @@ const isHomeButtonSquared = computed(() => {
                     'aria-label': 'Open table of content',
                     icon: 'menu',
                     isSquared: true,
-                    class: 'justify-self-end md:hidden',
+                    innerClass: 'justify-self-end md:hidden',
                 }"
                 position="bottom"
                 :close-auto-focus="false"

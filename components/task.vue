@@ -89,7 +89,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :is-grouped="true"
-                    :class="{ 'min-w-16': props.isLast }"
+                    :innerClass="{ 'min-w-16': props.isLast }"
                     @click="emit('moveUp')"
                 />
             </UiTooltip>
@@ -102,7 +102,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :is-grouped="true"
-                    :class="{ 'min-w-16': props.isFirst }"
+                    :innerClass="{ 'min-w-16': props.isFirst }"
                     @click="emit('moveDown')"
                 />
             </UiTooltip>

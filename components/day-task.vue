@@ -75,7 +75,7 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
         <UiButton
             icon="plus"
             size="sm"
-            class="flex-grow"
+            innerClass="flex-grow"
             @click="addNewPendingTask"
         >
             Add Task

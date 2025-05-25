@@ -116,7 +116,7 @@ const contentPropsBinded = computed(() =>
                     icon="close"
                     size="md"
                     :is-squared="true"
-                    class="absolute top-2 right-2"
+                    innerClass="absolute top-2 right-2"
                 />
             </DialogContent>
         </DialogPortal>

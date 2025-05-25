@@ -15,7 +15,8 @@ export type ButtonProps = PrimitiveProps & {
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
 
-    class?: HTMLAttributes['class']
+    outerClass?: HTMLAttributes['class']
+    innerClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -47,6 +48,13 @@ const iconRef = useTemplateRef('icon')
 function animateIcon(event: MouseEvent) {
     iconRef.value?.animate(event)
 }
+
+const { outer, inner } = buttonVariants({
+    intent: props.intent,
+    size: props.size,
+    isSquared: props.isSquared,
+    isGrouped: props.isGrouped,
+})
 </script>
 
 <!-- :class="cn('group h-fit outline-none', props.class)" -->
@@ -56,27 +64,27 @@ function animateIcon(event: MouseEvent) {
         :as="component"
         :type="type"
         :to="props.href"
-        :class="
-            buttonVariants({
-                intent: props.intent,
-                size: props.size,
-                isSquared: props.isSquared,
-                isGrouped: props.isGrouped,
-                class: cn(
-                    props.iconPosition === 'end' ? 'flex-row-reverse' : '',
-                    props.class,
-                ),
-            })
-        "
+        :class="outer({ class: props.outerClass })"
+        @click="logger.debug('click')"
         @mouseenter="animateIcon"
     >
-        <!-- @click="logger.debug('click')" -->
-        <UiIcon
-            v-if="props.icon"
-            ref="icon"
-            :name="props.icon"
-            :size="props.iconSize"
-        />
-        <slot />
+        <span
+            :class="
+                inner({
+                    class: cn(
+                        props.iconPosition === 'end' ? 'flex-row-reverse' : '',
+                        props.innerClass,
+                    ),
+                })
+            "
+        >
+            <UiIcon
+                v-if="props.icon"
+                ref="icon"
+                :name="props.icon"
+                :size="props.iconSize"
+            />
+            <slot />
+        </span>
     </Primitive>
 </template>

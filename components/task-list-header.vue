@@ -40,7 +40,7 @@ const formatedDate = computed(() => {
         </UiTooltip>
         <UiButton
             :is-grouped="true"
-            class="flex-auto text-lg"
+            innerClass="flex-auto text-lg"
             @click="emit('toCurrentDay')"
         >
             {{ formatedDate }}

@@ -75,6 +75,43 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
         </UiButton>
     </ExampleSection>
 
+    <ExampleSection name="groups">
+        <div class="flex">
+            <UiButton :is-grouped="true">Horizontal</UiButton>
+            <UiButton :is-grouped="true">Group</UiButton>
+        </div>
+
+        <div class="flex flex-col">
+            <div class="group">
+                <UiButton :is-grouped="true">Vertical</UiButton>
+            </div>
+            <div class="group">
+                <UiButton
+                    :is-grouped="true"
+                    outer-class="w-full"
+                >
+                    Group
+                </UiButton>
+            </div>
+        </div>
+
+        <div class="flex flex-col">
+            <div class="group flex">
+                <UiButton :is-grouped="true">Rectangle</UiButton>
+                <UiButton :is-grouped="true">Group</UiButton>
+            </div>
+            <div class="group flex">
+                <UiButton
+                    outer-class="grow"
+                    :is-grouped="true"
+                >
+                    All
+                </UiButton>
+                <UiButton :is-grouped="true">Around</UiButton>
+            </div>
+        </div>
+    </ExampleSection>
+
     <ExampleSection name="edge_case">
         <WithIndicator label="Empty Button">
             <UiButton />
@@ -83,6 +120,6 @@ import { buttonVariants } from '@/components/ui/button/button-variants'
             <UiButton :is-squared="true" />
         </WithIndicator>
 
-        <UiButton class="w-full">Full Width Button</UiButton>
+        <UiButton outer-class="w-full">Full Width Button</UiButton>
     </ExampleSection>
 </template>
