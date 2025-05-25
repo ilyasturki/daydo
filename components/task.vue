@@ -74,6 +74,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 placeholder="Title"
                 size="sm"
                 :is-grouped="true"
+                class="grow"
                 @update:model-value="
                     emit('update', {
                         title: $event,
@@ -89,7 +90,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :is-grouped="true"
-                    :innerClass="{ 'min-w-16': props.isLast }"
+                    :inner-class="{ 'min-w-16': props.isLast }"
                     @click="emit('moveUp')"
                 />
             </UiTooltip>
@@ -102,7 +103,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     size="sm"
                     :is-squared="true"
                     :is-grouped="true"
-                    :innerClass="{ 'min-w-16': props.isFirst }"
+                    :inner-class="{ 'min-w-16': props.isFirst }"
                     @click="emit('moveDown')"
                 />
             </UiTooltip>
@@ -117,13 +118,14 @@ const taskMenuItems: DropdownMenuItem[] = [
                 :items="taskMenuItems"
             />
         </div>
-        <div class="group">
+        <div class="group flex">
             <UiInputText
                 :model-value="props.task.description"
                 name="task-description"
                 placeholder="Description"
                 size="sm"
                 :is-grouped="true"
+                class="grow"
                 @update:model-value="
                     emit('update', {
                         description: $event,

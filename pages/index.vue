@@ -91,7 +91,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
 
 <template>
     <UiButton
-        innerClass="fixed right-2 bottom-2 z-10 drop-shadow-lg"
+        outer-class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
         href="/user"
         size="sm"
         icon="account"
