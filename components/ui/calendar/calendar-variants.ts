@@ -1,3 +1,5 @@
+import { buttonVariants } from '@/components/ui/button/button-variants'
+
 export const calendarVariants = tv({
     slots: {
         root: [
@@ -6,56 +8,49 @@ export const calendarVariants = tv({
         ],
         header: 'flex items-center justify-between gap-3',
         headGridRow: 'grid grid-cols-7',
-        bodyGridRow: ['flex'],
-        cell: ['w-full'],
-        item: [
-            'inline-flex items-center justify-center',
-            'whitespace-nowrap select-none',
-            'disabled:pointer-events-none',
-
-            // grouped
-            'relative',
-            'not-first:rounded-s-none not-first:border-s-1 not-last:rounded-e-none not-last:border-e-1',
-            'group-not-first:rounded-t-none group-not-first:border-t-1 group-not-last:rounded-b-none group-not-last:border-b-1',
-            'transition duration-50',
-
-            'rounded-sm font-semibold',
-            'border-2 shadow-brutal',
-            'focus-visible:outline-none',
-
-            'w-full',
-            // sm
-            'h-fixed-9 min-w-7 gap-1 text-sm',
+        bodyGridRow: 'flex',
+        cell: 'w-full',
+        itemOuter: [
+            buttonVariants.slots.outer,
+            buttonVariants.variants.isGrouped.true.outer,
         ],
+        itemInner: [buttonVariants.slots.inner],
     },
     defaultVariants: {
         intent: 'outline',
+        size: 'sm',
     },
     variants: {
         intent: {
             outline: {
-                item: [
-                    // LIGHT
-                    'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800',
-
-                    // DARK
-                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
-
-                    // HOVER
-                    'hover:translate-[3px] hover:shadow-none',
-                    // ACTIVE
-                    'active:bg-gray-100 active:shadow-sm active:dark:bg-gray-700',
-                    // FOCUS VISIBLE
-                    'focus-visible:translate-[3px] focus-visible:shadow-none focus-visible:outline-none',
-                    'focus-visible:ring-2 focus-visible:ring-offset-3',
-
+                itemOuter: [
+                    buttonVariants.variants.intent.outline.outer,
                     // SELECTED
-                    'data-selected:bg-gray-800 data-selected:text-gray-50',
-                    'dark:data-selected:bg-gray-50 dark:data-selected:text-gray-900',
+                    'data-selected:[&>span]:bg-gray-800 data-selected:[&>span]:text-gray-50',
+                    'dark:data-selected:[&>span]:bg-gray-50 dark:data-selected:[&>span]:text-gray-900',
                     // OUTSIDE VIEW
-                    'data-outside-view:border-gray-500 data-outside-view:bg-gray-200 data-outside-view:text-gray-500',
-                    'dark:data-outside-view:border-gray-400 dark:data-outside-view:bg-gray-700 dark:data-outside-view:text-gray-400',
+                    'data-outside-view:[&>span]:border-gray-500 data-outside-view:[&>span]:bg-gray-200 data-outside-view:[&>span]:text-gray-500',
+                    'dark:data-outside-view:[&>span]:border-gray-400 dark:data-outside-view:[&>span]:bg-gray-700 dark:data-outside-view:[&>span]:text-gray-400',
                 ],
+                itemInner: [buttonVariants.variants.intent.outline.inner],
+            },
+        },
+        size: {
+            xs: {
+                itemOuter: buttonVariants.variants.size.xs.outer,
+                itemInner: buttonVariants.variants.size.xs.inner,
+            },
+            sm: {
+                itemOuter: buttonVariants.variants.size.sm.outer,
+                itemInner: buttonVariants.variants.size.sm.inner,
+            },
+            md: {
+                itemOuter: buttonVariants.variants.size.md.outer,
+                itemInner: buttonVariants.variants.size.md.inner,
+            },
+            lg: {
+                itemOuter: buttonVariants.variants.size.lg.outer,
+                itemInner: buttonVariants.variants.size.lg.inner,
             },
         },
     },

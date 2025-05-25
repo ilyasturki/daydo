@@ -20,12 +20,12 @@ export const menuVariants = tv({
         intent: {
             outline: {
                 itemOuter:
+                    // HIGHLIGHTED
+                    // 'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
                     'focus-visible:[&>span]:bg-gray-200 focus-visible:[&>span]:dark:bg-gray-700',
                 itemInner: [
                     buttonVariants.variants.intent.outline.inner,
                     'hover:bg-gray-50 hover:dark:bg-gray-600',
-                    // HIGHLIGHTED
-                    // 'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
                 ],
             },
         },

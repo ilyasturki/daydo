@@ -15,7 +15,7 @@ const rootProps = reactiveOmit(props) satisfies CalendarRootProps
 
 const forwarded = useForwardPropsEmits(rootProps, emit)
 
-const { root, header, headGridRow, bodyGridRow, cell, item } =
+const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
     calendarVariants()
 </script>
 
@@ -34,7 +34,9 @@ const { root, header, headGridRow, bodyGridRow, cell, item } =
                 />
             </CalendarPrev>
 
-            <CalendarHeading />
+            <UiText :as-child="true">
+                <CalendarHeading />
+            </UiText>
 
             <CalendarNext as-child>
                 <UiButton
@@ -74,11 +76,14 @@ const { root, header, headGridRow, bodyGridRow, cell, item } =
                         as-child
                     >
                         <CalendarCellTrigger
+                            v-slot="{ dayValue }"
                             as="td"
                             :day="weekDate"
                             :month="month.value"
-                            :class="item()"
-                        />
+                            :class="itemOuter()"
+                        >
+                            <span :class="itemInner()">{{ dayValue }}</span>
+                        </CalendarCellTrigger>
                     </CalendarCell>
                 </CalendarGridRow>
             </CalendarGridBody>
