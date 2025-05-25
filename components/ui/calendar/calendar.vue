@@ -66,7 +66,7 @@ const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
                 <CalendarGridRow
                     v-for="(weekDates, index) in month.rows"
                     :key="`weekDate-${index}`"
-                    :class="bodyGridRow({ class: 'group' })"
+                    :class="bodyGridRow()"
                 >
                     <CalendarCell
                         v-for="weekDate in weekDates"

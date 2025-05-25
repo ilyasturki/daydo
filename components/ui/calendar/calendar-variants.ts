@@ -8,8 +8,8 @@ export const calendarVariants = tv({
         ],
         header: 'flex items-center justify-between gap-3',
         headGridRow: 'grid grid-cols-7',
-        bodyGridRow: 'flex',
-        cell: 'w-full',
+        bodyGridRow: 'group grid grid-cols-7',
+        cell: undefined,
         itemOuter: [
             buttonVariants.slots.outer,
             buttonVariants.variants.isGrouped.true.outer,
