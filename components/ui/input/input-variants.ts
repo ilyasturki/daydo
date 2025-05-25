@@ -2,14 +2,14 @@ export type InputVariantProps = VariantProps<typeof inputVariants>
 
 export const inputVariants = tv({
     base: [
-        'flex w-full',
-        'select-none disabled:cursor-not-allowed',
+        'flex',
+        'select-none',
+        'disabled:cursor-not-allowed',
+        'focus-visible:outline-none',
 
         'transition duration-50',
 
         'rounded-sm font-semibold',
-        'border-2 shadow-brutal',
-        'focus-visible:outline-none',
     ],
     defaultVariants: {
         intent: 'solid',
@@ -19,16 +19,18 @@ export const inputVariants = tv({
     variants: {
         intent: {
             solid: [
+                'border-2 shadow-brutal',
+
                 // LIGHT
                 'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800',
 
-                // DARK MODE
+                // DARK
                 'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
 
                 // HOVER
                 'hover:bg-gray-100 dark:hover:bg-gray-700',
                 // FOCUS
-                'focus:translate-[3px] focus:shadow-none',
+                'focus:shadow-brutal-md',
 
                 // INVALID
                 'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
@@ -42,9 +44,10 @@ export const inputVariants = tv({
             ],
         },
         size: {
+            xs: 'h-6 px-1.5 text-sm',
             sm: 'h-8 px-2',
             md: 'h-10 px-2',
-            lg: 'h-12 px-2.5',
+            lg: 'h-12 px-2.5 text-lg',
         },
         isGrouped: {
             true: [

@@ -40,13 +40,10 @@ function handleUpdate(values: string[]) {
             :otp="true"
             autocomplete="off"
             :class="
-                cn(
-                    inputVariants({
-                        isGrouped: 'pinInput',
-                    }),
-                    'text-center',
-                    props.class,
-                )
+                inputVariants({
+                    isGrouped: 'pinInput',
+                    class: cn('w-full text-center', props.class),
+                })
             "
         />
     </PinInputRoot>

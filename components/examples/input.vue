@@ -116,4 +116,13 @@ const isTextareaAutoResized = ref(false)
             :size="size"
         />
     </ExampleSection>
+
+    <ExampleSection name="width">
+        <UiInputText
+            v-model="value"
+            :name="undefined"
+            placeholder="Full width input"
+            class="w-full"
+        />
+    </ExampleSection>
 </template>
