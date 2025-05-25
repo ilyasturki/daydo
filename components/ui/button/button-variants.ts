@@ -47,7 +47,6 @@ export const buttonVariants = tv({
                 outer: [
                     // FOCUS VISIBLE
                     'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                    ,
                 ],
             },
 
@@ -90,6 +89,17 @@ export const buttonVariants = tv({
                     // INNER
                     'not-first:*:rounded-s-none not-first:*:border-s-1 not-last:*:rounded-e-none not-last:*:border-e-1',
                     'group-not-first:*:rounded-t-none group-not-first:*:border-t-1 group-not-last:*:rounded-b-none group-not-last:*:border-b-1',
+                ],
+            },
+            vertical: {
+                outer: [
+                    'relative',
+                    // OUTER rounded for clickable area
+                    'not-first:rounded-t-none not-last:rounded-b-none',
+                    'not-first:rounded-t-none not-last:rounded-b-none',
+                    // INNER
+                    'not-first:*:rounded-t-none not-first:*:border-t-1 not-last:*:rounded-b-none not-last:*:border-b-1',
+                    'group-not-first:*:rounded-s-none group-not-first:*:border-s-1 group-not-last:*:rounded-e-none group-not-last:*:border-e-1',
                 ],
             },
             false: undefined,

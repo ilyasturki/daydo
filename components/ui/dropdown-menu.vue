@@ -36,11 +36,7 @@ const rootProps = reactivePick(
 
 const forwarded = useForwardPropsEmits(rootProps, emit)
 
-const {
-    content,
-    group,
-    item: itemVariants,
-} = menuVariants({
+const { content, group, itemOuter, itemInner } = menuVariants({
     intent: props.intent,
     size: props.size,
 })
@@ -85,14 +81,16 @@ const isThereAnyIcon = computed(() => {
                         v-for="item in dropdownItems"
                         :key="item.value"
                         :value="item.value"
-                        :class="itemVariants({ class: 'justify-start' })"
+                        :class="itemOuter()"
                         @select="item.select"
                     >
-                        <UiIcon
-                            v-if="isThereAnyIcon"
-                            :name="item.icon || ''"
-                        />
-                        {{ item.label }}
+                        <span :class="itemInner({ class: 'justify-start' })">
+                            <UiIcon
+                                v-if="isThereAnyIcon"
+                                :name="item.icon || ''"
+                            />
+                            {{ item.label }}
+                        </span>
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
             </DropdownMenuContent>

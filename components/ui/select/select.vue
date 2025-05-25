@@ -35,7 +35,10 @@ const props = withDefaults(defineProps<SelectProps>(), {
     showArrow: false,
 })
 
-const { content, group, item: itemVariants } = menuVariants()
+const { content, group, itemOuter, itemInner } = menuVariants({
+    intent: props.intent,
+    size: props.size,
+})
 
 const selectItems = computed<SelectItem[]>(() => {
     return props.items.map((item) => {
@@ -119,23 +122,20 @@ function onSelectItem(
                             v-for="(item, index) in selectItems"
                             :key="index"
                             :value="item.value"
-                            :class="
-                                itemVariants({
-                                    intent: props.intent,
-                                    size: props.size,
-                                })
-                            "
+                            :class="itemOuter()"
                             @select="onSelectItem($event, item)"
                         >
-                            <SelectItemText>
-                                {{ item.label }}
-                            </SelectItemText>
-                            <SelectItemIndicator as-child>
-                                <UiIcon
-                                    name="check"
-                                    size="1.3em"
-                                />
-                            </SelectItemIndicator>
+                            <span :class="itemInner()">
+                                <SelectItemText>
+                                    {{ item.label }}
+                                </SelectItemText>
+                                <SelectItemIndicator as-child>
+                                    <UiIcon
+                                        name="check"
+                                        size="1.3em"
+                                    />
+                                </SelectItemIndicator>
+                            </span>
                         </SelectItem>
                     </SelectGroup>
                 </SelectViewport>
