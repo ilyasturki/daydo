@@ -98,6 +98,14 @@ const examples: ExampleDef[] = [
             () => import('@/components/examples/calendar.vue'),
         ),
     },
+    {
+        value: 'popover',
+        label: 'Popover',
+        link: '/ui/popover',
+        component: defineAsyncComponent(
+            () => import('@/components/examples/popover.vue'),
+        ),
+    },
 ]
 
 const examplesRouteParameters = examples.map((item) => item.value)

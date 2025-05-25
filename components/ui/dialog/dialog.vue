@@ -111,7 +111,7 @@ const contentPropsBinded = computed(() =>
                 <slot />
 
                 <UiDialogClose
-                    v-if="closeButton"
+                    v-if="props.closeButton"
                     aria-label="Close"
                     icon="close"
                     size="sm"
