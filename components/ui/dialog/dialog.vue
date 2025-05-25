@@ -114,9 +114,9 @@ const contentPropsBinded = computed(() =>
                     v-if="closeButton"
                     aria-label="Close"
                     icon="close"
-                    size="md"
+                    size="sm"
                     :is-squared="true"
-                    innerClass="absolute top-2 right-2"
+                    outer-class="absolute top-2 right-2"
                 />
             </DialogContent>
         </DialogPortal>
