@@ -9,6 +9,7 @@ export const menuVariants = tv({
         itemOuter: [
             buttonVariants.slots.outer,
             buttonVariants.variants.isGrouped.vertical.outer,
+            'flex',
         ],
         itemInner: [buttonVariants.slots.inner, 'justify-between'],
     },
@@ -22,7 +23,7 @@ export const menuVariants = tv({
                 itemOuter:
                     // HIGHLIGHTED
                     // 'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
-                    'focus-visible:[&>span]:bg-gray-200 focus-visible:[&>span]:dark:bg-gray-700',
+                    'data-highlighted:[&>span]:bg-gray-200 data-highlighted:[&>span]:dark:bg-gray-700',
                 itemInner: [
                     buttonVariants.variants.intent.outline.inner,
                     'hover:bg-gray-50 hover:dark:bg-gray-600',
