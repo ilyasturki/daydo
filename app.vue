@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { language } = useNavigatorLanguage()
+const defaultLocale = computed(() => language.value || 'en-US')
+
 useHead({
     titleTemplate: (titleChunk) => {
         return titleChunk ? `${titleChunk} - Daydo` : 'Daydo'
@@ -10,7 +13,7 @@ useHead({
 </script>
 
 <template>
-    <ConfigProvider>
+    <ConfigProvider :locale="defaultLocale">
         <NuxtRouteAnnouncer />
         <NuxtLayout>
             <TooltipProvider>
