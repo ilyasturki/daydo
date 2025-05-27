@@ -4,7 +4,7 @@ import {
     type InputVariantProps,
 } from '@/components/ui/input/input-variants'
 
-const model = defineModel<string>({ required: true })
+const model = defineModel<string | undefined>({ required: true })
 
 export type TextareaProps = {
     name: string | undefined
@@ -16,9 +16,12 @@ export type TextareaProps = {
 
     rows?: number
     autoResize?: boolean
+    // limit rows when autoResize is enabled
+    maxRows?: number
 
     intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
+    isGrouped?: InputVariantProps['isGrouped']
     class?: HTMLAttributes['class']
 }
 const props = withDefaults(defineProps<TextareaProps>(), {
@@ -62,8 +65,18 @@ async function adjustHeight() {
     const borderTop = parseFloat(style.borderTopWidth)
     const borderBottom = parseFloat(style.borderBottomWidth)
 
-    // Set the height to match the scrollHeight
-    textarea.value.style.minHeight = `${textarea.value.scrollHeight + borderTop + borderBottom}px`
+    // Calculate desired height based on content
+    const contentHeight = textarea.value.scrollHeight + borderTop + borderBottom
+    let newHeight = contentHeight
+    if (props.maxRows) {
+        const lineHeight = parseFloat(style.lineHeight)
+        const maxHeight = lineHeight * props.maxRows + borderTop + borderBottom
+        newHeight = Math.min(contentHeight, maxHeight)
+        textarea.value.style.maxHeight = `${maxHeight}px`
+    } else {
+        textarea.value.style.maxHeight = ''
+    }
+    textarea.value.style.minHeight = `${newHeight}px`
 
     // Keep the scroll position that minHeight = `auto` may change
     window.scrollTo(0, prevY)
@@ -87,6 +100,7 @@ watch(
         if (textarea.value) {
             // Reset height if autoResize is turned off
             textarea.value.style.height = 'auto'
+            textarea.value.style.maxHeight = ''
         }
     },
 )
@@ -109,7 +123,8 @@ watch(
             inputVariants({
                 intent: props.intent,
                 size: props.size,
-                class: cn('h-auto resize-none py-2', props.class),
+                isGrouped: props.isGrouped,
+                class: cn('h-auto resize-none leading-7.5', props.class),
             })
         "
     />

@@ -119,12 +119,15 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
         </div>
         <div class="group flex">
-            <UiInputText
+            <UiTextarea
                 :model-value="props.task.description"
                 name="task-description"
                 placeholder="Description"
+                :rows="1"
+                :max-rows="8"
                 size="sm"
                 :is-grouped="true"
+                :auto-resize="true"
                 class="grow"
                 @update:model-value="
                     emit('update', {
