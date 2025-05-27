@@ -31,6 +31,9 @@ export const calendarVariants = tv({
                     // OUTSIDE VIEW
                     'data-outside-view:[&>span]:border-gray-500 data-outside-view:[&>span]:bg-gray-200 data-outside-view:[&>span]:text-gray-500',
                     'dark:data-outside-view:[&>span]:border-gray-400 dark:data-outside-view:[&>span]:bg-gray-700 dark:data-outside-view:[&>span]:text-gray-400',
+                    // TODAY
+                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-gray-800 data-selected:data-today:[&>span]:before:bg-gray-50',
+                    'dark:data-today:[&>span]:before:bg-gray-50 dark:data-selected:data-today:[&>span]:before:bg-gray-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.outline.inner],
             },
