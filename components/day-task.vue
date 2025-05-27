@@ -28,11 +28,6 @@ const completedTasksSorted = computed(() =>
     sortedTasks.value.filter((task) => task.status === 'completed'),
 )
 
-function jumpToDayOffset(dayOffset: number) {
-    const newDate = props.date.add({ days: dayOffset })
-    emit('toDay', newDate)
-}
-
 function addNewPendingTask() {
     const firstPendingTask = pendingTasksSorted.value.at(0)
     // The new task will be added before the first pending task
@@ -67,15 +62,12 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
     >
         <TaskListHeader
             :date="props.date"
-            @to-current-day="jumpToDayOffset(0)"
-            @to-previous-day="jumpToDayOffset(-1)"
-            @to-next-day="jumpToDayOffset(1)"
+            @update:date="emit('toDay', $event)"
         />
 
         <UiButton
             icon="plus"
             size="sm"
-            innerClass="flex-grow"
             @click="addNewPendingTask"
         >
             Add Task
