@@ -35,13 +35,6 @@ function toNextDate() {
                 @click="toPreviousDate"
             />
         </UiTooltip>
-        <!-- <UiButton
-            :is-grouped="true"
-            outer-class="grow"
-            inner-class="text-lg"
-        >
-            {{ formatedDate }}
-        </UiButton> -->
         <UiPopover
             :trigger="{
                 isGrouped: true,
@@ -49,8 +42,13 @@ function toNextDate() {
                 innerClass: 'text-lg',
             }"
             :trigger-label="formatedDate"
+            content-class="w-[var(--reka-popover-trigger-width)]"
         >
-            <UiCalendar v-model="date" />
+            <UiCalendar
+                v-model="date"
+                calendar-label="Select date"
+                :prevent-deselect="true"
+            />
         </UiPopover>
         <UiTooltip content="Next day">
             <UiButton
