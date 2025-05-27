@@ -13,6 +13,11 @@ export type CalendarProps = {
 const date = defineModel<Temporal.PlainDate>()
 const props = withDefaults(defineProps<CalendarProps>(), { fixedWeeks: true })
 
+defineSlots<{
+    'header-right': void
+    'header-left': void
+}>()
+
 const rootProps = reactivePick(
     props,
     'calendarLabel',
@@ -61,9 +66,13 @@ function parseCalendarDate(calDate: CalendarDate | undefined) {
                 />
             </CalendarPrev>
 
+            <slot name="header-left" />
+
             <UiText :as-child="true">
                 <CalendarHeading />
             </UiText>
+
+            <slot name="header-right" />
 
             <CalendarNext as-child>
                 <UiButton

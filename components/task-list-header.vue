@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Temporal } from 'temporal-polyfill'
+import { Temporal } from 'temporal-polyfill'
 
 const date = defineModel<Temporal.PlainDate>('date', {
     required: true,
@@ -22,6 +22,9 @@ function toPreviousDate() {
 function toNextDate() {
     const nextDate = date.value.add({ days: 1 })
     date.value = nextDate
+}
+function toToday() {
+    date.value = Temporal.Now.plainDateISO()
 }
 </script>
 
@@ -48,7 +51,17 @@ function toNextDate() {
                 v-model="date"
                 calendar-label="Select date"
                 :prevent-deselect="true"
-            />
+            >
+                <template #header-right>
+                    <UiTooltip content="Today">
+                        <UiButton
+                            icon="fluent:calendar-today-24-regular"
+                            size="sm"
+                            @click="toToday"
+                        />
+                    </UiTooltip>
+                </template>
+            </UiCalendar>
         </UiPopover>
         <UiTooltip content="Next day">
             <UiButton
