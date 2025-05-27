@@ -40,9 +40,11 @@ function toToday() {
         </UiTooltip>
         <UiPopover
             :trigger="{
+                icon: 'calendar',
                 isGrouped: true,
                 outerClass: 'grow',
-                innerClass: 'text-lg',
+                innerClass: 'text-lg gap-3',
+                iconClass: 'mt-[1px]',
             }"
             :trigger-label="formatedDate"
             content-class="w-[var(--reka-popover-trigger-width)]"

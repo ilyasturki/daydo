@@ -9,6 +9,7 @@ export type ButtonProps = PrimitiveProps & {
     icon?: string
     iconSize?: string
     iconPosition?: 'start' | 'end'
+    iconClass?: HTMLAttributes['class']
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
@@ -83,6 +84,7 @@ const { outer, inner } = buttonVariants({
                 ref="icon"
                 :name="props.icon"
                 :size="props.iconSize"
+                :class="props.iconClass"
             />
             <slot />
         </span>

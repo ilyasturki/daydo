@@ -109,6 +109,7 @@ export default defineNuxtConfig({
             cancel: 'base-icon:cancel',
             account: 'base-icon:account',
             trash: 'base-icon:trash',
+            calendar: 'base-icon:calendar',
 
             // Required Icons
             'chevron-up': 'base-icon:chevron-up',
