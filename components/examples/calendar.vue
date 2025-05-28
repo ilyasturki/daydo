@@ -14,7 +14,7 @@ const date = ref(Temporal.Now.plainDateISO())
         <UiCalendar v-model="date" />
     </ExampleSection>
 
-    <ExampleSection name="prevent_selection">
+    <ExampleSection name="prevent-selection">
         <UiCalendar
             v-model="date"
             :prevent-deselect="true"

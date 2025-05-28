@@ -28,20 +28,41 @@ const completedTasksSorted = computed(() =>
     sortedTasks.value.filter((task) => task.status === 'completed'),
 )
 
+const isFirstTaskEmpty = computed(() => {
+    const task = pendingTasksSorted.value[0]
+    if (task === undefined) {
+        return false
+    }
+
+    return (
+        (task.title === '' || task.title === undefined)
+        && (task.description === '' || task.description === undefined)
+    )
+})
+
 function addNewPendingTask() {
     const firstPendingTask = pendingTasksSorted.value.at(0)
     // The new task will be added before the first pending task
     const sortKeyBelow = firstPendingTask?.sortKey ?? undefined
     const sortKey = generateKeyBetween(undefined, sortKeyBelow)
 
-    const task: TaskInsertClient = {
+    const newTask: TaskInsertClient = {
         id: crypto.randomUUID(),
         sortKey,
         date: props.date.toString(),
         status: 'pending',
     }
 
-    emit('addTask', task)
+    let removedTaskId = undefined
+    if (isFirstTaskEmpty.value) {
+        removedTaskId = firstPendingTask?.id ?? undefined
+    }
+
+    emit('addTask', newTask)
+    // To not have duplicate empty tasks
+    if (removedTaskId !== undefined) {
+        emit('removeTask', removedTaskId)
+    }
 }
 
 function onRemove(id: string) {
