@@ -1,7 +1,5 @@
 import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
 import { Temporal } from 'temporal-polyfill'
-// For drizzle-kit studio command
-// import { sql } from 'drizzle-orm'
 
 function epochMilliseconds() {
     return Temporal.Now.instant().epochMilliseconds
@@ -54,4 +52,9 @@ export const tasks = sqliteTable('tasks', {
     description: text(),
     date: text().notNull(),
     status: text({ enum: ['pending', 'completed'] }).notNull(),
+    priority: text({
+        enum: ['lowest', 'low', 'medium', 'high', 'highest'],
+    })
+        .notNull()
+        .default('medium'),
 })

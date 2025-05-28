@@ -15,6 +15,13 @@
       "when": 1747917470340,
       "tag": "0001_bright_pestilence",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1748461851252,
+      "tag": "0002_square_vin_gonzales",
+      "breakpoints": true
     }
   ]
 }

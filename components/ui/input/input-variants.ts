@@ -9,7 +9,7 @@ export const inputVariants = tv({
 
         'transition duration-50',
 
-        'rounded-sm font-semibold',
+        'rounded-sm font-medium',
     ],
     defaultVariants: {
         intent: 'solid',
