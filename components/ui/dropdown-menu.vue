@@ -5,7 +5,9 @@ import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
 import { menuVariants, type MenuVariantProps } from './select/menu-variants'
 import { capitalCase } from 'change-case'
 
+export type DropdownMenuItemType = 'select' | 'submenu'
 export type DropdownMenuItem = {
+    type?: DropdownMenuItemType
     value: string
     label?: string
     icon?: string
@@ -43,11 +45,11 @@ const { content, group, itemOuter, itemInner } = menuVariants({
 
 const dropdownItems = computed(() => {
     return props.items.map((item) => {
-        if (item.label === undefined) {
-            item.label = capitalCase(item.value)
+        return {
+            type: item.type ?? 'select',
+            label: item.label ?? capitalCase(item.value),
+            ...item,
         }
-
-        return item
     })
 })
 

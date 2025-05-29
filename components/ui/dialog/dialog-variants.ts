@@ -19,12 +19,12 @@ export const dialogVariants = tv({
             ],
             top: [
                 'border-b-1',
-                'inset-x-0 top-0 left-0 h-1/3 w-full',
+                'inset-x-0 top-0 left-0 h-fit max-h-2/3 min-h-1/3 w-full',
                 'data-[state=closed]:-motion-translate-y-out-100 data-[state=open]:-motion-translate-y-in-100',
             ],
             bottom: [
                 'border-t-1',
-                'inset-x-0 bottom-0 left-0 h-1/3 w-full',
+                'inset-x-0 bottom-0 left-0 h-fit max-h-2/3 min-h-1/3 w-full',
                 'data-[state=closed]:motion-translate-y-out-100 data-[state=open]:motion-translate-y-in-100',
             ],
             right: [

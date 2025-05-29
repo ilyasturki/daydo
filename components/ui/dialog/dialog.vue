@@ -12,6 +12,7 @@ export type DialogProps = {
 
     triggerLabel?: string
     trigger?: ButtonProps & HTMLAttributes
+    disableTrigger?: boolean
     closeButton?: boolean
     closeAutoFocus?: boolean
 
@@ -19,9 +20,11 @@ export type DialogProps = {
     class?: HTMLAttributes['class']
 }
 
+const isOpen = defineModel<boolean>('open')
 const props = withDefaults(defineProps<DialogProps>(), {
     showTitle: true,
     showDescription: true,
+    disableTrigger: false,
     closeButton: true,
     closeAutoFocus: undefined,
 })
@@ -56,8 +59,11 @@ const contentPropsBinded = computed(() =>
 </script>
 
 <template>
-    <DialogRoot>
-        <DialogTrigger as-child>
+    <DialogRoot v-model:open="isOpen">
+        <DialogTrigger
+            v-if="disableTrigger !== true"
+            as-child
+        >
             <UiButton v-bind="props.trigger">
                 {{ triggerLabel }}
             </UiButton>

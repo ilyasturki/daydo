@@ -86,6 +86,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
         sortKey,
     }
     updateTask(id, taskUpdate)
+    goToDay(newDate)
 }
 </script>
 

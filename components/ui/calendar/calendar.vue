@@ -3,8 +3,10 @@ import { useForwardProps, type CalendarRootProps } from 'reka-ui'
 import { calendarVariants } from './calendar-variants'
 import { CalendarDate } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
+import { toCalendarDate, toTemporal } from './calendar-utils'
 
 export type CalendarProps = {
+    defaultValue?: Temporal.PlainDate
     calendarLabel?: string
     fixedWeeks?: boolean
     preventDeselect?: boolean
@@ -26,14 +28,11 @@ const rootProps = reactivePick(
 ) satisfies CalendarRootProps
 const forwarded = useForwardProps(rootProps)
 
-const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
-    calendarVariants()
-
 const calendarDate = computed(() => {
     if (date.value === undefined) {
         return undefined
     }
-    return new CalendarDate(date.value.year, date.value.month, date.value.day)
+    return toCalendarDate(date.value)
 })
 function parseCalendarDate(calDate: CalendarDate | undefined) {
     if (calDate === undefined) {
@@ -41,12 +40,18 @@ function parseCalendarDate(calDate: CalendarDate | undefined) {
         return
     }
 
-    date.value = Temporal.PlainDate.from({
-        year: calDate.year,
-        month: calDate.month,
-        day: calDate.day,
-    })
+    date.value = toTemporal(calDate)
 }
+
+const defaultValueCalDate = computed(() => {
+    if (props.defaultValue === undefined) {
+        return undefined
+    }
+    return toCalendarDate(props.defaultValue)
+})
+
+const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
+    calendarVariants()
 </script>
 
 <template>
@@ -54,6 +59,7 @@ function parseCalendarDate(calDate: CalendarDate | undefined) {
         v-slot="{ weekDays, grid }"
         :class="root()"
         :model-value="calendarDate"
+        :default-value="defaultValueCalDate"
         v-bind="forwarded"
         @update:model-value="parseCalendarDate"
     >
