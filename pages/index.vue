@@ -108,7 +108,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
                 :key="currentDate.toString()"
                 :date="currentDate"
                 :tasks="currentTasks"
-                class="absolute w-full p-5 sm:w-lg"
+                class="absolute w-full p-3 sm:w-lg sm:p-5"
                 @to-day="goToDay"
                 @add-task="addTask"
                 @remove-task="removeTask"

@@ -42,9 +42,9 @@ function toToday() {
             :trigger="{
                 icon: 'calendar',
                 isGrouped: true,
-                outerClass: 'grow',
-                innerClass: 'text-lg gap-3',
-                iconClass: 'mt-[1px]',
+                outerClass: 'w-full',
+                innerClass: 'gap-3 text-lg',
+                iconClass: 'hidden mt-[1px] sm:block',
             }"
             :trigger-label="formatedDate"
             content-class="w-[var(--reka-popover-trigger-width)]"

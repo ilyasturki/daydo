@@ -74,7 +74,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 placeholder="Title"
                 size="sm"
                 :is-grouped="true"
-                class="grow"
+                class="w-full"
                 @update:model-value="
                     emit('update', {
                         title: $event,
