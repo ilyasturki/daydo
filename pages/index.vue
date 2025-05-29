@@ -88,6 +88,29 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     updateTask(id, taskUpdate)
     goToDay(newDate)
 }
+
+type ChangeDate =
+    | {
+          id: string
+          date: string
+      }
+    | undefined
+const changeDateDialog = ref<ChangeDate>(undefined)
+function onOpenChangeDateDialog(id: string, currentDate: string) {
+    changeDateDialog.value = {
+        id,
+        date: currentDate,
+    }
+}
+function updateDialogDate(date: Temporal.PlainDate) {
+    if (changeDateDialog.value === undefined) {
+        logger.error('Change date dialog is not open')
+        return
+    }
+
+    changeDateDialog.value.date = date.toString()
+    changeTaskDate(changeDateDialog.value.id, date)
+}
 </script>
 
 <template>
@@ -115,7 +138,17 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
                 @remove-task="removeTask"
                 @update-task="updateTask"
                 @change-task-date="changeTaskDate"
+                @open-change-date-dialog="onOpenChangeDateDialog"
             />
         </Transition>
     </main>
+
+    <ChangeDateDialog
+        v-if="changeDateDialog !== undefined"
+        :open="changeDateDialog !== undefined"
+        :date="changeDateDialog.date"
+        @update-date="updateDialogDate"
+        @close="changeDateDialog = undefined"
+    >
+    </ChangeDateDialog>
 </template>

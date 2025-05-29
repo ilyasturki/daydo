@@ -12,6 +12,7 @@ const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdateClient]
     changeDate: [id: string, date: Temporal.PlainDate]
+    openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
 const sections = computed(() => {
@@ -56,6 +57,9 @@ function onUpdate(id: string, task: TaskUpdate) {
 function onChangeDate(id: string, date: Temporal.PlainDate) {
     emit('changeDate', id, date)
 }
+function onOpenChangeDateDialog(id: string, currentDate: string) {
+    emit('openChangeDateDialog', id, currentDate)
+}
 </script>
 
 <template>
@@ -74,6 +78,7 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
             @update="onUpdate"
             @change-date="onChangeDate"
             @remove="onRemove"
+            @open-change-date-dialog="onOpenChangeDateDialog"
         />
     </template>
 

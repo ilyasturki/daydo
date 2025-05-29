@@ -1,15 +1,27 @@
 <script setup lang="ts">
-import type { Temporal } from 'temporal-polyfill'
+import { Temporal } from 'temporal-polyfill'
 
 const isOpen = defineModel<boolean>('open')
-const date = defineModel<Temporal.PlainDate>('date', { required: true })
+const props = defineProps<{
+    date: string
+}>()
+const temporalDate = computed(() => Temporal.PlainDate.from(props.date))
+const initialDate = Temporal.PlainDate.from(props.date)
 
-function onChangeDate(newDate: Temporal.PlainDate | undefined) {
+const emit = defineEmits<{
+    'update-date': [date: Temporal.PlainDate]
+    close: []
+}>()
+function onUpdateDate(newDate: Temporal.PlainDate | undefined) {
     if (newDate === undefined) {
-        logger.warn('New date is undefined, cannot update date model.')
+        logger.warn('New date is undefined')
         return
     }
-    date.value = newDate
+    emit('update-date', newDate)
+}
+function cancel() {
+    logger.info('Cancel date change')
+    emit('update-date', initialDate)
 }
 </script>
 
@@ -22,11 +34,12 @@ function onChangeDate(newDate: Temporal.PlainDate | undefined) {
         :disable-trigger="true"
         :close-button="false"
         position="bottom"
+        @close="emit('close')"
     >
         <UiCalendar
-            :model-value="date"
+            :model-value="temporalDate"
             :prevent-deselect="true"
-            @update:model-value="onChangeDate"
+            @update:model-value="onUpdateDate"
         />
 
         <div class="flex justify-end gap-2">
@@ -34,6 +47,7 @@ function onChangeDate(newDate: Temporal.PlainDate | undefined) {
                 icon="cancel"
                 icon-position="end"
                 size="sm"
+                @click="cancel"
             >
                 Cancel
             </UiDialogClose>

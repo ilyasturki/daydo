@@ -15,6 +15,7 @@ const emit = defineEmits<{
     removeTask: [id: string]
     updateTask: [id: string, task: TaskUpdateClient]
     changeTaskDate: [id: string, date: Temporal.PlainDate]
+    openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
 const sortedTasks = computed(() =>
@@ -74,6 +75,9 @@ function onUpdate(id: string, task: TaskUpdateClient) {
 function onChangeDate(id: string, date: Temporal.PlainDate) {
     emit('changeTaskDate', id, date)
 }
+function onOpenChangeDateDialog(id: string, currentDate: string) {
+    emit('openChangeDateDialog', id, currentDate)
+}
 </script>
 
 <template>
@@ -101,6 +105,7 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
             @update="onUpdate"
             @change-date="onChangeDate"
             @remove="onRemove"
+            @open-change-date-dialog="onOpenChangeDateDialog"
         />
     </div>
 </template>

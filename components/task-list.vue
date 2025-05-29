@@ -9,6 +9,7 @@ const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdateClient]
     changeDate: [id: string, date: Temporal.PlainDate]
+    openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
 function moveUp(id: string) {
@@ -76,6 +77,9 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"
+            @open-change-date-dialog="
+                emit('openChangeDateDialog', task.id, task.date)
+            "
         />
     </ul>
 </template>

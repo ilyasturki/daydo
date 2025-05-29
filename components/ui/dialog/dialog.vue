@@ -28,6 +28,13 @@ const props = withDefaults(defineProps<DialogProps>(), {
     closeButton: true,
     closeAutoFocus: undefined,
 })
+const emit = defineEmits<{
+    close: []
+}>()
+whenever(
+    () => isOpen.value === false,
+    () => emit('close'),
+)
 defineSlots<{
     default: void
     label: void

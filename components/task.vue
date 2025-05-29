@@ -18,6 +18,7 @@ const emit = defineEmits<{
     changeDate: [date: Temporal.PlainDate]
     moveDown: []
     moveUp: []
+    openChangeDateDialog: []
 }>()
 
 function changeDate(newDate: Temporal.PlainDate) {
@@ -37,8 +38,6 @@ const isChecked = computed({
     },
 })
 
-const isDialogOpen = ref(false)
-
 const taskMenuItems: DropdownMenuItem[] = [
     {
         value: 'moveToTomorrow',
@@ -51,7 +50,7 @@ const taskMenuItems: DropdownMenuItem[] = [
         label: 'Change day',
         icon: 'calendar',
         select: () => {
-            isDialogOpen.value = true
+            emit('openChangeDateDialog')
         },
     },
     {
@@ -150,11 +149,11 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
         </div>
 
-        <ChangeDateDialog
+        <!-- <ChangeDateDialog
             v-model:open="isDialogOpen"
             :date="Temporal.PlainDate.from(props.task.date)"
             @update:date="changeDate"
         >
-        </ChangeDateDialog>
+        </ChangeDateDialog> -->
     </li>
 </template>
