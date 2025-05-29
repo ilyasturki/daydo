@@ -27,4 +27,6 @@ export default defineEventHandler(async (event) => {
         payload: param.id,
         clientId: query.clientUUID,
     })
+
+    return { id: param.id }
 })
