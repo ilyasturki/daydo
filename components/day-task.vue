@@ -14,7 +14,7 @@ const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
     updateTask: [id: string, task: TaskUpdateClient]
-    snoozeTask: [id: string, date: Temporal.PlainDate]
+    changeTaskDate: [id: string, date: Temporal.PlainDate]
 }>()
 
 const sortedTasks = computed(() =>
@@ -71,8 +71,8 @@ function onRemove(id: string) {
 function onUpdate(id: string, task: TaskUpdateClient) {
     emit('updateTask', id, task)
 }
-function onSnooze(id: string, date: Temporal.PlainDate) {
-    emit('snoozeTask', id, date)
+function onChangeDate(id: string, date: Temporal.PlainDate) {
+    emit('changeTaskDate', id, date)
 }
 </script>
 
@@ -99,7 +99,7 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
             :completed-tasks="completedTasksSorted"
             :date="props.date"
             @update="onUpdate"
-            @snooze="onSnooze"
+            @change-date="onChangeDate"
             @remove="onRemove"
         />
     </div>

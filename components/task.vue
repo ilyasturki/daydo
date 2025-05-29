@@ -15,15 +15,15 @@ const props = withDefaults(defineProps<TaskProps>(), {
 const emit = defineEmits<{
     remove: []
     update: [task: TaskUpdateClient]
-    snooze: [date: Temporal.PlainDate]
+    changeDate: [date: Temporal.PlainDate]
     moveDown: []
     moveUp: []
 }>()
 
-function snoozeToTomorrow() {
+function changeDateToTomorrow() {
     const temporalDate = Temporal.PlainDate.from(props.task.date)
     const newDate = temporalDate.add({ days: 1 })
-    emit('snooze', newDate)
+    emit('changeDate', newDate)
 }
 
 const isChecked = computed({
@@ -36,10 +36,10 @@ const isChecked = computed({
 
 const taskMenuItems: DropdownMenuItem[] = [
     {
-        value: 'snooze',
+        value: 'changeDate',
         label: '+1 day',
         icon: 'mdi:clock-time-five-outline',
-        select: snoozeToTomorrow,
+        select: changeDateToTomorrow,
     },
     {
         value: 'delete',

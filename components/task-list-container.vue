@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
 import { isEmpty } from 'lodash'
-import type { Temporal } from 'temporal-polyfill';
+import type { Temporal } from 'temporal-polyfill'
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]
@@ -11,7 +11,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdateClient]
-    snooze: [id: string, date: Temporal.PlainDate]
+    changeDate: [id: string, date: Temporal.PlainDate]
 }>()
 
 const sections = computed(() => {
@@ -53,8 +53,8 @@ function onUpdate(id: string, task: TaskUpdate) {
     }
     emit('update', id, restTask)
 }
-function onSnooze(id: string, date: Temporal.PlainDate) {
-    emit('snooze', id, date)
+function onChangeDate(id: string, date: Temporal.PlainDate) {
+    emit('changeDate', id, date)
 }
 </script>
 
@@ -72,7 +72,7 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
         <TaskList
             :tasks="section.tasks"
             @update="onUpdate"
-            @snooze="onSnooze"
+            @change-date="onChangeDate"
             @remove="onRemove"
         />
     </template>

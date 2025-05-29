@@ -113,7 +113,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
                 @add-task="addTask"
                 @remove-task="removeTask"
                 @update-task="updateTask"
-                @snooze-task="changeTaskDate"
+                @change-task-date="changeTaskDate"
             />
         </Transition>
     </main>

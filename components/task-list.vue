@@ -8,7 +8,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdateClient]
-    snooze: [id: string, date: Temporal.PlainDate]
+    changeDate: [id: string, date: Temporal.PlainDate]
 }>()
 
 function moveUp(id: string) {
@@ -52,8 +52,8 @@ const lastTask = computed(() => {
     return props.tasks.at(-1)
 })
 
-function onSnooze(id: string, date: Temporal.PlainDate) {
-    emit('snooze', id, date)
+function onChangeDate(id: string, date: Temporal.PlainDate) {
+    emit('changeDate', id, date)
 }
 </script>
 
@@ -72,7 +72,7 @@ function onSnooze(id: string, date: Temporal.PlainDate) {
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             @update="emit('update', task.id, $event)"
-            @snooze="onSnooze(task.id, $event)"
+            @change-date="onChangeDate(task.id, $event)"
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"
