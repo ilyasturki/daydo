@@ -21,6 +21,7 @@
         "@formatjs/intl-durationformat": "^0.7.4",
         "@formkit/auto-animate": "^0.8.2",
         "@nuxt/fonts": "^0.11.3",
+        "@nuxthub/core": "^0.8.27",
         "@pinia/nuxt": "^0.11.0",
         "@tailwindcss/vite": "^4.1.6",
         "@vueuse/integrations": "^13.2.0",
@@ -70,6 +71,7 @@
         "tailwindcss-motion": "^1.1.0",
         "typescript": "^5.8.3",
         "typescript-eslint": "^8.32.1",
-        "vue-tsc": "^2.2.10"
+        "vue-tsc": "^2.2.10",
+        "wrangler": "^4.18.0"
     }
 }

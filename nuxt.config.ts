@@ -20,6 +20,7 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
+        '@nuxthub/core',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
     typescript: {
@@ -90,6 +91,9 @@ export default defineNuxtConfig({
         options: {
             scrollBehaviorType: 'smooth',
         },
+    },
+    hub: {
+        database: true,
     },
     security: {
         headers: {
