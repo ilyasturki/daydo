@@ -20,7 +20,6 @@ function onUpdateDate(newDate: Temporal.PlainDate | undefined) {
     emit('update-date', newDate)
 }
 function cancel() {
-    logger.info('Cancel date change')
     emit('update-date', initialDate)
 }
 </script>

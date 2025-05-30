@@ -45,7 +45,7 @@ export async function sendVerificationTokenByMail(
 
     // Send email
     await transporter.sendMail({
-        from: `Dailine <${from}>`,
+        from: `todoo.day <${from}>`,
         to: email,
         subject: 'Verification Email',
         html: `<p>Copy the following token to verify your email:</p>
