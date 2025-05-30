@@ -9,6 +9,26 @@ useHead({
     htmlAttrs: {
         lang: 'en',
     },
+    link: [
+        {
+            rel: 'icon',
+            type: 'image/svg+xml',
+            href: '/favicon.svg',
+        },
+    ],
+})
+
+useSeoMeta({
+    description: 'A simple and fast todo app to manage day by day tasks.',
+    ogTitle: 'ToDoo',
+    ogDescription: 'A simple and fast todo app to manage day by day tasks.',
+    ogImage: '/desktop.png',
+    ogUrl: 'https://todoo.day',
+    twitterTitle: 'ToDoo',
+    twitterDescription:
+        'A simple and fast todo app to manage day by day tasks.',
+    twitterImage: '/desktop.png',
+    twitterCard: 'summary',
 })
 </script>
 
