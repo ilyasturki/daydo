@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 import { Temporal } from 'temporal-polyfill'
 
 export async function sendVerificationTokenByMail(
@@ -12,41 +12,23 @@ export async function sendVerificationTokenByMail(
     }
 
     const config = useRuntimeConfig()
-    const host = config.smtpHost
-    if (!host) {
-        throw new Error('SMTP_HOST is not set')
-    }
     const from = config.smtpFrom
     if (!from) {
         throw new Error('SMTP_FROM is not set')
-    }
-    const user = config.smtpUser
-    if (!user) {
-        throw new Error('SMTP_USER is not set')
     }
     const password = config.smtpPassword
     if (!password) {
         throw new Error('SMTP_PASSWORD is not set')
     }
 
-    // Create a transporter with your SMTP server credentials
-    const transporter = nodemailer.createTransport({
-        host: host,
-        port: 465,
-        secure: true,
-        auth: {
-            user: config.smtpUser,
-            pass: config.smtpPassword,
-        },
-    })
+    const resend = new Resend(config.smtpPassword)
 
-    // Email verification link
     const durationFormat = await formatExpiration(expiration)
 
     // Send email
-    await transporter.sendMail({
-        from: `todoo.day <${from}>`,
-        to: email,
+    await resend.emails.send({
+        from: `Acme <${from}>`,
+        to: [email],
         subject: 'Verification Email',
         html: `<p>Copy the following token to verify your email:</p>
         <p>${verificationToken}</p>

@@ -5,7 +5,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2024-11-01',
     ssr: false,
     devtools: {
-        enabled: true,
+        enabled: false,
         telemetry: false,
         timeline: {
             enabled: true,
@@ -20,17 +20,15 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
-        '@nuxthub/core',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
     typescript: {
         typeCheck: true,
     },
+    // Email configuration
     runtimeConfig: {
-        smtpUser: 'resend',
+        smtpFrom: 'auth@notify.todoo.day',
         smtpPassword: '',
-        smtpHost: 'smtp.resend.com',
-        smtpFrom: 'auth@notify.dailine.app',
     },
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
@@ -79,6 +77,17 @@ export default defineNuxtConfig({
             // sqlite database embedded in the nitro server
             database: true,
         },
+
+        // https://nitro.build/deploy/providers/cloudflare#cloudflare-workers
+        preset: 'cloudflare_module',
+        cloudflare: {
+            deployConfig: true,
+            nodeCompat: true,
+        },
+        // https://nuxt.com/deploy/cloudflare#route-matching
+        prerender: {
+            autoSubfolderIndex: false,
+        },
     },
     vite: {
         plugins: [tailwindcss()],
@@ -91,9 +100,6 @@ export default defineNuxtConfig({
         options: {
             scrollBehaviorType: 'smooth',
         },
-    },
-    hub: {
-        database: true,
     },
     security: {
         headers: {
@@ -111,28 +117,28 @@ export default defineNuxtConfig({
         provider: 'server',
         componentName: 'NuxtIcon',
         aliases: {
-            'chevron-left': 'base-icon:chevron-left',
-            'chevron-right': 'base-icon:chevron-right',
-            plus: 'base-icon:plus',
-            cancel: 'base-icon:cancel',
-            account: 'base-icon:account',
-            trash: 'base-icon:trash',
-            calendar: 'base-icon:calendar',
+            'chevron-left': 'base-icons:chevron-left',
+            'chevron-right': 'base-icons:chevron-right',
+            plus: 'base-icons:plus',
+            cancel: 'base-icons:cancel',
+            account: 'base-icons:account',
+            trash: 'base-icons:trash',
+            calendar: 'base-icons:calendar',
 
             // Required Icons
-            'chevron-up': 'base-icon:chevron-up',
-            'chevron-down': 'base-icon:chevron-down',
-            check: 'base-icon:check',
-            close: 'base-icon:close',
+            'chevron-up': 'base-icons:chevron-up',
+            'chevron-down': 'base-icons:chevron-down',
+            check: 'base-icons:check',
+            close: 'base-icons:close',
             // UI Page icons
-            menu: 'base-icon:menu',
-            undo: 'base-icon:undo',
+            menu: 'base-icons:menu',
+            undo: 'base-icons:undo',
         },
         // Custom SVG icons added
         customCollections: [
             {
-                prefix: 'base-icon',
-                dir: './assets/icons',
+                prefix: 'base-icons',
+                dir: './base-icons/icons',
             },
         ],
     },
