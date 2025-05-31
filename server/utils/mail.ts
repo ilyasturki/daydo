@@ -6,10 +6,10 @@ export async function sendVerificationTokenByMail(
     verificationToken: string,
     expiration: Temporal.ZonedDateTime,
 ) {
-    if (import.meta.dev) {
-        logger.info(`Verification token: ${verificationToken}`)
-        return
-    }
+    // if (import.meta.dev) {
+    //     logger.info(`Verification token: ${verificationToken}`)
+    //     return
+    // }
 
     const config = useRuntimeConfig()
     const from = config.smtpFrom
@@ -26,28 +26,23 @@ export async function sendVerificationTokenByMail(
     const durationFormat = await formatExpiration(expiration)
 
     // Send email
-    await resend.emails.send({
-        from: `Acme <${from}>`,
+    const { error } = await resend.emails.send({
+        from: `ToDooDay <${from}>`,
         to: [email],
         subject: 'Verification Email',
         html: `<p>Copy the following token to verify your email:</p>
         <p>${verificationToken}</p>
         <p>This token will expire in ${durationFormat}.</p>`,
+        text: `Copy the following token to verify your email: ${verificationToken}. This token will expire in ${durationFormat}.`,
     })
 
-    logger.info(`Verification token sent to ${email}`)
-}
-
-import { shouldPolyfill } from '@formatjs/intl-durationformat/should-polyfill'
-// Dynamically load the polyfill only if needed:
-export async function polyfillDurationFormat() {
-    // Check if the environment supports the requested locale
-    const unsupportedLocale = shouldPolyfill()
-    if (!unsupportedLocale) {
+    // TODO handle error properly
+    if (error) {
+        logger.error(`Failed to send verification token to ${email}:`, error)
         return
     }
-    logger.warn(`Polyfilling Intl.DurationFormat for ${unsupportedLocale}`)
-    await import('@formatjs/intl-durationformat/polyfill-force')
+
+    logger.info(`Verification token sent to ${email}`)
 }
 
 async function formatExpiration(expiration: Temporal.ZonedDateTime) {
@@ -58,10 +53,5 @@ async function formatExpiration(expiration: Temporal.ZonedDateTime) {
         smallestUnit: 'minute',
         roundingIncrement: 1,
     })
-    // await polyfillDurationFormat()
-    // @ts-expect-error Intl.DurationFormat has been imported
-    const format = new Intl.DurationFormat('en-US', { style: 'long' }).format(
-        roundedDuration,
-    )
-    return format
+    return roundedDuration.toLocaleString('en-US')
 }

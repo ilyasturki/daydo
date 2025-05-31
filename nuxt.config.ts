@@ -80,16 +80,16 @@ export default defineNuxtConfig({
             database: true,
         },
 
-        // https://nitro.build/deploy/providers/cloudflare#cloudflare-workers
-        preset: 'cloudflare_module',
-        cloudflare: {
-            deployConfig: true,
-            nodeCompat: true,
-        },
-        // https://nuxt.com/deploy/cloudflare#route-matching
-        prerender: {
-            autoSubfolderIndex: false,
-        },
+        // // https://nitro.build/deploy/providers/cloudflare#cloudflare-workers
+        // preset: 'cloudflare_module',
+        // cloudflare: {
+        //     deployConfig: true,
+        //     nodeCompat: true,
+        // },
+        // // https://nuxt.com/deploy/cloudflare#route-matching
+        // prerender: {
+        //     autoSubfolderIndex: false,
+        // },
     },
     hub: {
         database: true,
