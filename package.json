@@ -5,10 +5,10 @@
     "type": "module",
     "license": "UNLICENSED",
     "scripts": {
+        "prepare": "nuxt prepare",
         "dev": "nuxt dev",
         "build": "nuxt build",
         "start": "env-cmd -f .env node .output/server/index.mjs",
-        "prepare": "nuxt prepare",
         "db:generate": "drizzle-kit generate",
         "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",

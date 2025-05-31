@@ -7,6 +7,11 @@ export default defineEventHandler(async (event) => {
     const user = await fetchOrCreateUser(email)
 
     const { token, expiration } = await generateVerificationToken(user.id)
+
+    // if (import.meta.dev) {
+    //     logger.info(`Verification token: ${token}`)
+    //     return
+    // }
     await sendVerificationTokenByMail(email, token, expiration)
 })
 

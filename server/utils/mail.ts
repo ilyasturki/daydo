@@ -6,11 +6,6 @@ export async function sendVerificationTokenByMail(
     verificationToken: string,
     expiration: Temporal.ZonedDateTime,
 ) {
-    // if (import.meta.dev) {
-    //     logger.info(`Verification token: ${verificationToken}`)
-    //     return
-    // }
-
     const config = useRuntimeConfig()
     const from = config.smtpFrom
     if (!from) {
