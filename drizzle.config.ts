@@ -5,10 +5,7 @@ export default defineConfig({
     schema: './server/database/schema.ts',
     out: './server/database/migrations',
     // dbCredentials: {
-    //     url:,
-    // },
-    // dbCredentials: {
     //     url: './.data/db.sqlite3',
     // },
-    // strict: true,
+    strict: true,
 })
