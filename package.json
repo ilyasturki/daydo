@@ -6,9 +6,10 @@
     "license": "UNLICENSED",
     "scripts": {
         "dev": "nuxt dev",
-        "build": "drizzle-kit migrate && nuxt build",
+        "build": "nuxt build",
         "start": "env-cmd -f .env node .output/server/index.mjs",
         "prepare": "nuxt prepare",
+        "db:generate": "drizzle-kit generate",
         "db:migrate": "drizzle-kit migrate",
         "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "clear": "rm -rf .nuxt/ .output/ node_modules/",

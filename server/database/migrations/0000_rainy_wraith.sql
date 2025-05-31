@@ -11,12 +11,12 @@ CREATE TABLE `tasks` (
 	`userId` text NOT NULL,
 	`createdAt` integer NOT NULL,
 	`updatedAt` integer NOT NULL,
-	`index` integer NOT NULL,
 	`sortKey` text NOT NULL,
 	`title` text,
 	`description` text,
 	`date` text NOT NULL,
 	`status` text NOT NULL,
+	`priority` text DEFAULT 'medium' NOT NULL,
 	FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
