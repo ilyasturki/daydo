@@ -14,11 +14,13 @@ export async function sendVerificationTokenByMail(
     const config = useRuntimeConfig()
     const from = config.smtpFrom
     if (!from) {
-        throw new Error('SMTP_FROM is not set')
+        logger.error('SMTP_FROM is not set')
+        throw createMailError()
     }
     const password = config.smtpPassword
     if (!password) {
-        throw new Error('SMTP_PASSWORD is not set')
+        logger.error('SMTP_PASSWORD is not set')
+        throw createMailError()
     }
 
     const resend = new Resend(config.smtpPassword)
@@ -36,10 +38,9 @@ export async function sendVerificationTokenByMail(
         text: `Copy the following token to verify your email: ${verificationToken}. This token will expire in ${durationFormat}.`,
     })
 
-    // TODO handle error properly
     if (error) {
         logger.error(`Failed to send verification token to ${email}:`, error)
-        return
+        throw createMailError()
     }
 
     logger.info(`Verification token sent to ${email}`)
@@ -54,4 +55,11 @@ async function formatExpiration(expiration: Temporal.ZonedDateTime) {
         roundingIncrement: 1,
     })
     return roundedDuration.toLocaleString('en-US')
+}
+
+function createMailError() {
+    return createError({
+        statusCode: 500,
+        statusMessage: 'Failed to send verification token',
+    })
 }
