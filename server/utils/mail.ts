@@ -1,6 +1,8 @@
 import { Resend } from 'resend'
 import { Temporal } from 'temporal-polyfill'
 
+const resend = new Resend(process.env.RESEND_API_KEY)
+
 export async function sendVerificationTokenByMail(
     email: string,
     verificationToken: string,
@@ -12,13 +14,11 @@ export async function sendVerificationTokenByMail(
         logger.error('SMTP_FROM is not set')
         throw createMailError()
     }
-    const password = config.smtpPassword
-    if (!password) {
-        logger.error('SMTP_PASSWORD is not set')
-        throw createMailError()
-    }
-
-    const resend = new Resend(config.smtpPassword)
+    // const password = config.smtpPassword
+    // if (!password) {
+    //     logger.error('SMTP_PASSWORD is not set')
+    //     throw createMailError()
+    // }
 
     const durationFormat = await formatExpiration(expiration)
 

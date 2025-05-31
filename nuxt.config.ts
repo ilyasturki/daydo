@@ -92,7 +92,7 @@ export default defineNuxtConfig({
         // },
     },
     hub: {
-        workers: true,
+        // workers: true,
         database: true,
     },
     vite: {
