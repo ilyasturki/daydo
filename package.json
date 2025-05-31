@@ -21,6 +21,7 @@
         "@formatjs/intl-durationformat": "^0.7.4",
         "@formkit/auto-animate": "^0.8.2",
         "@nuxt/fonts": "^0.11.4",
+        "@nuxthub/core": "^0.8.27",
         "@pinia/nuxt": "^0.11.0",
         "@tailwindcss/vite": "^4.1.8",
         "@vueuse/integrations": "^13.3.0",

@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-    compatibilityDate: '2024-11-01',
+    compatibilityDate: '2024-09-19',
     ssr: false,
     devtools: {
         enabled: false,
@@ -20,6 +20,7 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
+        '@nuxthub/core',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
     typescript: {
@@ -74,6 +75,7 @@ export default defineNuxtConfig({
             ],
         },
         experimental: {
+            openAPI: true,
             // sqlite database embedded in the nitro server
             database: true,
         },
@@ -88,6 +90,9 @@ export default defineNuxtConfig({
         prerender: {
             autoSubfolderIndex: false,
         },
+    },
+    hub: {
+        database: true,
     },
     vite: {
         plugins: [tailwindcss()],
