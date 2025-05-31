@@ -12,7 +12,7 @@ import eslintConfigPrettier from 'eslint-config-prettier'
 export default [
     {
         name: 'ignores',
-        ignores: ['.nuxt/*'],
+        ignores: ['.nuxt/*', 'dist/*'],
     },
     {
         name: 'general-rules',

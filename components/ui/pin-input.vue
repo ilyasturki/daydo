@@ -14,11 +14,11 @@ const emit = defineEmits<{
     update: [value: string]
 }>()
 
-function handleComplete(values: string[]) {
+function handleComplete(values: number[]) {
     const value = values.join('')
     emit('complete', value)
 }
-function handleUpdate(values: string[]) {
+function handleUpdate(values: number[]) {
     const value = values.join('')
     emit('update', value)
 }

@@ -1,7 +1,7 @@
-import { CalendarDate } from '@internationalized/date'
+import { CalendarDate, type DateValue } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
 
-export function toCalendarDate(temporalDate: Temporal.PlainDate): CalendarDate {
+export function toCalendarDate(temporalDate: Temporal.PlainDate): DateValue {
     return new CalendarDate(
         temporalDate.year,
         temporalDate.month,
@@ -9,7 +9,7 @@ export function toCalendarDate(temporalDate: Temporal.PlainDate): CalendarDate {
     )
 }
 
-export function toTemporal(calDate: CalendarDate): Temporal.PlainDate {
+export function toTemporal(calDate: DateValue): Temporal.PlainDate {
     return Temporal.PlainDate.from({
         year: calDate.year,
         month: calDate.month,

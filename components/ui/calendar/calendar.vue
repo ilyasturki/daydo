@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForwardProps, type CalendarRootProps } from 'reka-ui'
 import { calendarVariants } from './calendar-variants'
-import { CalendarDate } from '@internationalized/date'
+import type { DateValue } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
 import { toCalendarDate, toTemporal } from './calendar-utils'
 
@@ -34,7 +34,7 @@ const calendarDate = computed(() => {
     }
     return toCalendarDate(date.value)
 })
-function parseCalendarDate(calDate: CalendarDate | undefined) {
+function parseCalendarDate(calDate: DateValue | undefined) {
     if (calDate === undefined) {
         date.value = undefined
         return
