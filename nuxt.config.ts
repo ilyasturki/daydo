@@ -81,6 +81,7 @@ export default defineNuxtConfig({
         },
 
         // // https://nitro.build/deploy/providers/cloudflare#cloudflare-workers
+        // preset: 'cloudflare_pages',
         // preset: 'cloudflare_module',
         // cloudflare: {
         //     deployConfig: true,
@@ -92,7 +93,7 @@ export default defineNuxtConfig({
         // },
     },
     hub: {
-        // workers: true,
+        workers: true,
         database: true,
     },
     vite: {
