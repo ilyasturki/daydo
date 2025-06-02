@@ -9,15 +9,15 @@ export async function sendVerificationTokenByMail(
     const config = useRuntimeConfig()
     const from = config.smtpFrom
     // console.log('config', JSON.stringify(config))
-    console.log('RESEND_API_KEY', process.env.RESEND_API_KEY)
-    console.log('NUXT_RESEND_API_KEY', process.env.NUXT_RESEND_API_KEY)
+    // console.log('RESEND_API_KEY', process.env.RESEND_API_KEY)
+    // console.log('NUXT_RESEND_API_KEY', process.env.NUXT_RESEND_API_KEY)
     if (from === undefined || from === '') {
-        console.error('SMTP_FROM is not set', JSON.stringify(from))
+        logger.error('SMTP_FROM is not set', JSON.stringify(from))
         throw createMailError()
     }
     const password = config.resendApiKey
     if (password === undefined || password === '') {
-        console.error('RESEND_API_KEY is not set', JSON.stringify(password))
+        logger.error('RESEND_API_KEY is not set', JSON.stringify(password))
         throw createMailError()
     }
 
