@@ -79,7 +79,7 @@ const isTokenInvalid = computed(() => {
                     v-if="errorMessage"
                     intent="error"
                 >
-                    <UiIcon name="line-md:alert-circle-loop" />
+                    <UiIcon name="alert" />
                     {{ errorMessage }}
                 </UiText>
             </div>

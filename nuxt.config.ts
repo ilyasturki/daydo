@@ -131,6 +131,9 @@ export default defineNuxtConfig({
             account: 'base-icons:account',
             trash: 'base-icons:trash',
             calendar: 'base-icons:calendar',
+            alert: 'line-md:alert-circle-loop',
+            skip: 'line-md:chevron-small-triple-right',
+            'dots-vertical': 'mdi:dots-vertical',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',
@@ -145,7 +148,7 @@ export default defineNuxtConfig({
         customCollections: [
             {
                 prefix: 'base-icons',
-                dir: './base-icons/icons',
+                dir: './assets/icons',
             },
         ],
     },
