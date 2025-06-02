@@ -29,7 +29,7 @@ export default defineNuxtConfig({
     // Email configuration
     runtimeConfig: {
         smtpFrom: 'auth@notify.todoo.day',
-        smtpPassword: '',
+        resendApiKey: '',
     },
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],

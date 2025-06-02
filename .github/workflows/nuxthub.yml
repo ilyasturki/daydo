@@ -7,7 +7,7 @@ on:
 jobs:
     deploy:
         name: 'Deploy to NuxtHub'
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         environment:
             name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
             url: ${{ steps.deploy.outputs.deployment-url }}
@@ -24,7 +24,7 @@ jobs:
             - name: Install Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: 'npm'
 
             - name: Install dependencies
