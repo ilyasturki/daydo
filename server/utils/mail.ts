@@ -1,23 +1,22 @@
+import type { H3Event } from 'h3'
 import { Resend } from 'resend'
 import { Temporal } from 'temporal-polyfill'
 
 export async function sendVerificationTokenByMail(
+    event: H3Event,
     email: string,
     verificationToken: string,
     expiration: Temporal.ZonedDateTime,
 ) {
-    const config = useRuntimeConfig()
+    const config = useRuntimeConfig(event)
     const from = config.smtpFrom
-    // console.log('config', JSON.stringify(config))
-    // console.log('RESEND_API_KEY', process.env.RESEND_API_KEY)
-    // console.log('NUXT_RESEND_API_KEY', process.env.NUXT_RESEND_API_KEY)
     if (from === undefined || from === '') {
-        logger.error('SMTP_FROM is not set', JSON.stringify(from))
+        logger.error('SMTP_FROM is not set', from)
         throw createMailError()
     }
     const password = config.resendApiKey
     if (password === undefined || password === '') {
-        logger.error('RESEND_API_KEY is not set', JSON.stringify(password))
+        logger.error('RESEND_API_KEY is not set', password)
         throw createMailError()
     }
 

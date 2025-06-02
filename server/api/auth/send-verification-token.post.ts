@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     //     logger.info(`Verification token: ${token}`)
     //     return
     // }
-    await sendVerificationTokenByMail(email, token, expiration)
+    await sendVerificationTokenByMail(event, email, token, expiration)
 })
 
 async function fetchOrCreateUser(email: string) {
