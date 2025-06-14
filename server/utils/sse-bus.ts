@@ -13,7 +13,7 @@ export function addSSEClient(streamId: string, sseClient: SSEClient) {
 
     sseClients.set(streamId, sseClient)
     logger.info(
-        `Added SSE client. Total clients: ${sseClients.size.toString()}`,
+        `Added SSE client '${streamId}'.\nTotal clients: ${sseClients.size.toString()}`,
     )
 }
 
@@ -23,7 +23,7 @@ export function addSSEClient(streamId: string, sseClient: SSEClient) {
 export function removeSSEClient(streamId: string) {
     sseClients.delete(streamId)
     logger.info(
-        `Removed SSE client. Remaining clients: ${sseClients.size.toString()}`,
+        `Removed SSE client '${streamId}'.\nRemaining clients: ${sseClients.size.toString()}`,
     )
 }
 
