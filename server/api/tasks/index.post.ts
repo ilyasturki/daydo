@@ -1,5 +1,4 @@
 import { parse } from 'valibot'
-import { nullToUndefined } from '@/server/utils/null-to-undefined'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
@@ -11,6 +10,7 @@ export default defineEventHandler(async (event) => {
 
     // New task added
     const rawBody = await readBody(event)
+    // Force userId to be the same as the authenticated user
     const taskPayload = { ...rawBody, userId: user.id }
     const task = parse(TaskInsertSchema, taskPayload)
 
@@ -29,5 +29,5 @@ export default defineEventHandler(async (event) => {
         clientId: query.clientUUID,
     })
 
-    return { task: insertedTask }
+    return { task: nullToUndefined(insertedTask) }
 })

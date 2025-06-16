@@ -95,7 +95,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
             :id="errorId"
             intent="error"
         >
-            <UiIcon name="line-md:alert-circle-loop" />
+            <UiIcon name="alert" />
             {{ props.errorMessage }}
         </UiText>
     </div>

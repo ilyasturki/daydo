@@ -144,7 +144,7 @@ function resetErrorField(field: string) {
                 v-if="errors?.global"
                 intent="error"
             >
-                <UiIcon name="line-md:alert-circle-loop" />
+                <UiIcon name="alert" />
                 <span>{{ errors.global }}</span>
             </UiText>
 

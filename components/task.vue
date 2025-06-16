@@ -122,7 +122,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             <UiDropdownMenu
                 size="sm"
                 :trigger="{
-                    icon: 'mdi:dots-vertical',
+                    icon: 'dots-vertical',
                     iconSize: '1.7em',
                     isSquared: true,
                     isGrouped: true,
