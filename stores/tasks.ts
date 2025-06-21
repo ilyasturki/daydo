@@ -18,10 +18,11 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     useSSETasks((event) => {
         if (event.clientId === useClientId().value) {
+            logger.info('SSE Event ignored. Same client ID', event)
             return
         }
 
-        logger.trace('SSE Event received', event)
+        logger.info('SSE Event received', event)
         switch (event.action) {
             case 'add':
                 tasks.value.push(event.payload)
