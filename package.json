@@ -38,6 +38,8 @@
         "pinia": "^3.0.3",
         "reka-ui": "^2.3.1",
         "resend": "^4.6.0",
+        "socket.io": "^4.8.1",
+        "socket.io-client": "^4.8.1",
         "tailwind-merge": "^3.3.1",
         "tailwind-variants": "^1.0.0",
         "tailwindcss": "^4.1.10",
@@ -73,10 +75,11 @@
         "vue-tsc": "^2.2.10",
         "wrangler": "^4.20.5"
     },
-    "overrides": {
-        "h3": "npm:h3-nightly@latest"
-    },
     "engines": {
         "node": ">=22 <25"
+    },
+    "optionalDependencies": {
+        "bufferutil": "^4.0.9",
+        "utf-8-validate": "^6.0.5"
     }
 }

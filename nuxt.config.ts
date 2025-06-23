@@ -75,6 +75,8 @@ export default defineNuxtConfig({
             ],
         },
         experimental: {
+            websocket: true,
+            // Used in nuxthub
             openAPI: true,
             // sqlite database embedded in the nitro server
             database: true,
@@ -118,6 +120,11 @@ export default defineNuxtConfig({
                     // "'unsafe-eval'",
                 ],
             },
+        },
+        // Can't enable xssValidator for POST request because of socket.io
+        // See following github issue : https://github.com/Baroshem/nuxt-security/issues/472
+        xssValidator: {
+            methods: ['GET'],
         },
     },
     icon: {
