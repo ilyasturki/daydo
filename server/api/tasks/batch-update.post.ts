@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
         }
     }
 
-    broadcastEvent(user.id, {
+    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'batch-update',
         payload: batchUpdateData,
         clientId: query.clientUUID,

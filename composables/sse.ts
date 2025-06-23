@@ -1,10 +1,11 @@
 import type { SSETasks } from '@/server/types/sse'
 
 export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
-    const clientId = useClientId()
+    // const clientId = useClientId()
     const url = computed(() => {
-        const params = new URLSearchParams({ clientUUID: clientId.value })
-        return `/api/tasks/stream?${params.toString()}`
+        return `/api/tasks/stream`
+        // const params = new URLSearchParams({ clientUUID: clientId.value })
+        // return `/api/tasks/stream?${params.toString()}`
     })
     const { data, close, error } = useEventSource(url)
     // const source = new EventSource(url.value)
@@ -18,10 +19,6 @@ export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
         logger.log('Closing SSE connection')
         close()
     })
-    // useEventListener('unload', () => {
-    //     logger.log('Closing SSE connection')
-    //     close()
-    // })
     // TODO it's better to use onBeforeUnmount I think
     // onBeforeUnmount(() => {
     //     logger.log('Closing SSE connection')

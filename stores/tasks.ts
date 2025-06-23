@@ -16,52 +16,53 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             logger.error('Failed to fetch tasks', error)
         })
 
-    useSSETasks((event) => {
-        if (event.clientId === useClientId().value) {
-            return
-        }
+    // useSSETasks((event) => {
+    //     if (event.clientId === useClientId().value) {
+    //         logger.info('SSE Event ignored. Same client ID', event)
+    //         return
+    //     }
 
-        logger.trace('SSE Event received', event)
-        switch (event.action) {
-            case 'add':
-                tasks.value.push(event.payload)
-                break
-            case 'remove':
-                const index = tasks.value.findIndex(
-                    (t) => t.id === event.payload,
-                )
-                if (index !== -1) {
-                    tasks.value.splice(index, 1)
-                }
-                break
-            case 'update':
-                const { id, fields } = event.payload
+    //     logger.info('SSE Event received', event)
+    //     switch (event.action) {
+    //         case 'add':
+    //             tasks.value.push(event.payload)
+    //             break
+    //         case 'remove':
+    //             const index = tasks.value.findIndex(
+    //                 (t) => t.id === event.payload,
+    //             )
+    //             if (index !== -1) {
+    //                 tasks.value.splice(index, 1)
+    //             }
+    //             break
+    //         case 'update':
+    //             const { id, fields } = event.payload
 
-                const taskIndex = tasks.value.findIndex((t) => t.id === id)
-                if (taskIndex === -1) {
-                    logger.error('Cannot update task. Task not found', event)
-                } else {
-                    tasks.value[taskIndex] = {
-                        ...tasks.value[taskIndex],
-                        ...fields,
-                    }
-                }
-                break
-            case 'batch-update':
-                for (const { id, fields } of event.payload) {
-                    const taskIndex = tasks.value.findIndex((t) => t.id === id)
-                    if (taskIndex === -1) {
-                        logger.error('Cannot update task. Task not found', id)
-                        continue
-                    }
-                    tasks.value[taskIndex] = {
-                        ...tasks.value[taskIndex],
-                        ...fields,
-                    }
-                }
-                break
-        }
-    })
+    //             const taskIndex = tasks.value.findIndex((t) => t.id === id)
+    //             if (taskIndex === -1) {
+    //                 logger.error('Cannot update task. Task not found', event)
+    //             } else {
+    //                 tasks.value[taskIndex] = {
+    //                     ...tasks.value[taskIndex],
+    //                     ...fields,
+    //                 }
+    //             }
+    //             break
+    //         case 'batch-update':
+    //             for (const { id, fields } of event.payload) {
+    //                 const taskIndex = tasks.value.findIndex((t) => t.id === id)
+    //                 if (taskIndex === -1) {
+    //                     logger.error('Cannot update task. Task not found', id)
+    //                     continue
+    //                 }
+    //                 tasks.value[taskIndex] = {
+    //                     ...tasks.value[taskIndex],
+    //                     ...fields,
+    //                 }
+    //             }
+    //             break
+    //     }
+    // })
 
     const user = useRequiredUser()
 

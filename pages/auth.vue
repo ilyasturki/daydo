@@ -58,4 +58,6 @@ useEventListener('beforeunload', () => {
             @submit="handleSubmit"
         />
     </UiFormCard>
+
+    <Connection />
 </template>

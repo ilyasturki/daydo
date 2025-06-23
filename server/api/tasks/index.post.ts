@@ -22,12 +22,12 @@ export default defineEventHandler(async (event) => {
     }
 
     const [insertedTask] = await useDB().insert(tasks).values(task).returning()
+    const finalInsertedTask = nullToUndefined(insertedTask)
 
-    broadcastEvent(user.id, {
+    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'add',
-        payload: nullToUndefined(insertedTask),
+        payload: finalInsertedTask,
         clientId: query.clientUUID,
     })
-
-    return { task: nullToUndefined(insertedTask) }
+    return { task: finalInsertedTask }
 })
