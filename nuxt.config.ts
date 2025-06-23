@@ -20,7 +20,6 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
-        '@nuxthub/core',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
     typescript: {
@@ -81,22 +80,6 @@ export default defineNuxtConfig({
             // sqlite database embedded in the nitro server
             database: true,
         },
-
-        // // https://nitro.build/deploy/providers/cloudflare#cloudflare-workers
-        // preset: 'cloudflare_pages',
-        // preset: 'cloudflare_module',
-        // cloudflare: {
-        //     deployConfig: true,
-        //     nodeCompat: true,
-        // },
-        // // https://nuxt.com/deploy/cloudflare#route-matching
-        // prerender: {
-        //     autoSubfolderIndex: false,
-        // },
-    },
-    hub: {
-        workers: true,
-        database: true,
     },
     vite: {
         plugins: [tailwindcss()],
