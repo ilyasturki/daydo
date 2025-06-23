@@ -27,22 +27,6 @@ async function onSubmit(values: AuthData) {
     email.value = values.email
     await navigateTo('/auth-verification')
 }
-
-const { data, error, close } = useEventSource('/api/sse')
-watch(data, (event) => {
-    if (event) {
-        logger.info(event)
-    }
-})
-watch(error, () => {
-    if (error.value) {
-        logger.error('SSE Error', error.value)
-    }
-})
-useEventListener('beforeunload', () => {
-    logger.debug('Closing SSE connection')
-    close()
-})
 </script>
 
 <template>

@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const payload = { id: param.id, fields }
-    broadcastEvent(user.id, {
+    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'update',
         payload,
         clientId: query.clientUUID,
