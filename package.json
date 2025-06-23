@@ -8,6 +8,7 @@
         "prepare": "nuxt prepare",
         "dev": "nuxt dev",
         "build": "nuxt build",
+        "start": "node .output/server/index.mjs",
         "db:generate": "drizzle-kit generate",
         "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "clear": "rm -rf .nuxt/ .output/ node_modules/ .wrangler/ dist/",
