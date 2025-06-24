@@ -7,9 +7,9 @@ export default defineEventHandler(async (event) => {
         return parse(CreatePasswordSchema, body)
     })
 
-    const userDb = getSingle(
-        await useDB().select().from(users).where(eq(users.id, user.id)),
-    )
+    const userDb = await useDB().query.users.findFirst({
+        where: eq(users.id, user.id),
+    })
     if (!userDb) {
         throw createError({
             statusCode: 500,

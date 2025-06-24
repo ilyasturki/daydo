@@ -5,9 +5,9 @@ export default defineEventHandler(async (event) => {
         return parse(SignInSchema, body)
     })
 
-    const user = getSingle(
-        await useDB().select().from(users).where(eq(users.email, email)),
-    )
+    const user = await useDB().query.users.findFirst({
+        where: eq(users.email, email),
+    })
     if (!user) {
         throw createError({
             statusCode: 400,

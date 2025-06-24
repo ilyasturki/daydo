@@ -5,9 +5,9 @@ export default defineEventHandler(async (event) => {
         parse(AuthSchema, params),
     )
 
-    const user = getSingle(
-        await useDB().select().from(users).where(eq(users.email, email)),
-    )
+    const user = await useDB().query.users.findFirst({
+        where: eq(users.email, email),
+    })
 
     return {
         canSignIn:
