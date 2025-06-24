@@ -1,17 +1,17 @@
-import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core'
+import { pgTable, integer, text, boolean, serial } from 'drizzle-orm/pg-core'
 import { Temporal } from 'temporal-polyfill'
 
 function epochMilliseconds() {
     return Temporal.Now.instant().epochMilliseconds
 }
 
-export const users = sqliteTable('users', {
+export const users = pgTable('users', {
     id: text()
         .primaryKey()
         .$default(() => crypto.randomUUID()),
     email: text().notNull().unique(),
     hashedPassword: text(),
-    isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
+    isEmailVerified: boolean().notNull().default(false),
     createdAt: integer().notNull().$default(epochMilliseconds),
     updatedAt: integer()
         .notNull()
@@ -19,7 +19,7 @@ export const users = sqliteTable('users', {
         .$onUpdate(epochMilliseconds),
 })
 
-export const sessions = sqliteTable('sessions', {
+export const sessions = pgTable('sessions', {
     id: text().primaryKey(),
     userId: text()
         .notNull()
@@ -28,8 +28,8 @@ export const sessions = sqliteTable('sessions', {
     expiresAt: integer().notNull(),
 })
 
-export const verificationTokens = sqliteTable('verification_tokens', {
-    id: integer().primaryKey({ autoIncrement: true }),
+export const verificationTokens = pgTable('verification_tokens', {
+    id: serial().primaryKey(),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
@@ -37,7 +37,7 @@ export const verificationTokens = sqliteTable('verification_tokens', {
     expiresAt: integer().notNull(),
 })
 
-export const tasks = sqliteTable('tasks', {
+export const tasks = pgTable('tasks', {
     id: text().primaryKey().notNull(),
     userId: text()
         .notNull()

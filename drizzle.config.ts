@@ -1,11 +1,13 @@
 import { defineConfig } from 'drizzle-kit'
 
+const config = useRuntimeConfig()
+
 export default defineConfig({
-    dialect: 'sqlite',
+    dialect: 'postgresql',
     schema: './server/database/schema.ts',
     out: './server/database/migrations',
-    // dbCredentials: {
-    //     url: './.data/db.sqlite3',
-    // },
+    dbCredentials: {
+        url: config.databaseUrl,
+    },
     strict: true,
 })

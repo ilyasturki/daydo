@@ -29,6 +29,7 @@ export default defineNuxtConfig({
     runtimeConfig: {
         smtpFrom: process.env.NUXT_SMTP_FROM || 'auth@notify.todoo.day',
         resendApiKey: process.env.NUXT_RESEND_API_KEY,
+        databaseUrl: process.env.DATABASE_URL,
     },
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
@@ -76,9 +77,9 @@ export default defineNuxtConfig({
         experimental: {
             websocket: true,
             // Used in nuxthub
-            openAPI: true,
+            // openAPI: true,
             // sqlite database embedded in the nitro server
-            database: true,
+            // database: true,
         },
     },
     vite: {
