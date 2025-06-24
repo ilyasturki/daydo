@@ -1,7 +1,5 @@
 import { parse } from 'valibot'
 
-// export const tasksSSEClients: Map<string, string[]> = new Map()
-
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
@@ -13,7 +11,6 @@ export default defineEventHandler(async (event) => {
     const streamId = query.clientUUID || crypto.randomUUID()
 
     const sendEvent = async (payload: SSETasks) => {
-        logger.info('send event from ', streamId)
         await eventStream.push(JSON.stringify(payload)).catch((error) => {
             logger.error('Failed to push data to SSE client', error)
         })
@@ -25,8 +22,11 @@ export default defineEventHandler(async (event) => {
         sendEvent,
     )
 
+    // Send an initial empty message to establish the connection
+    // Fixes the issue with some clients not closing the connection properly
+    eventStream.push('')
+
     eventStream.onClosed(async () => {
-        logger.debug('SSE client closed')
         unregisterHook()
         useNitroApp().hooks.callHook('tasks:sse:remove', user.id, streamId)
         await eventStream.close()

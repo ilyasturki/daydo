@@ -1,6 +1,8 @@
 import { parse } from 'valibot'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
+    const user = useRequiredUser()
+
     const tasks = ref<TaskSelect[]>([])
     const isFetched = ref(false)
 
@@ -15,42 +17,40 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             logger.error('Failed to fetch tasks', error)
         })
 
-    // useSSETasks((event) => {
-    //     if (event.clientId === useClientId().value) {
-    //         logger.info('SSE Event ignored. Same client ID', event)
-    //         return
-    //     }
+    useSSETasks((event) => {
+        if (event.clientId === useClientId().value) {
+            // logger.info('SSE Event ignored. Same client ID', event)
+            return
+        }
 
-    //     logger.info('SSE Event received', event)
-    //     switch (event.action) {
-    //         case 'add':
-    //             tasks.value.push(event.payload)
-    //             break
-    //         case 'remove':
-    //             const index = tasks.value.findIndex(
-    //                 (t) => t.id === event.payload,
-    //             )
-    //             if (index !== -1) {
-    //                 tasks.value.splice(index, 1)
-    //             }
-    //             break
-    //         case 'update':
-    //             const { id, fields } = event.payload
+        logger.info('SSE Event received', event)
+        switch (event.action) {
+            case 'add':
+                tasks.value.push(event.payload)
+                break
+            case 'remove':
+                const index = tasks.value.findIndex(
+                    (t) => t.id === event.payload,
+                )
+                if (index !== -1) {
+                    tasks.value.splice(index, 1)
+                }
+                break
+            case 'update':
+                const { id, fields } = event.payload
 
-    //             const taskIndex = tasks.value.findIndex((t) => t.id === id)
-    //             if (taskIndex === -1) {
-    //                 logger.error('Cannot update task. Task not found', event)
-    //             } else {
-    //                 tasks.value[taskIndex] = {
-    //                     ...tasks.value[taskIndex],
-    //                     ...fields,
-    //                 }
-    //             }
-    //             break
-    //     }
-    // })
-
-    const user = useRequiredUser()
+                const taskIndex = tasks.value.findIndex((t) => t.id === id)
+                if (taskIndex === -1) {
+                    logger.error('Cannot update task. Task not found', event)
+                } else {
+                    tasks.value[taskIndex] = {
+                        ...tasks.value[taskIndex],
+                        ...fields,
+                    }
+                }
+                break
+        }
+    })
 
     const { optimisticPush, optimisticRemove, optimisticUpdate } =
         useOptimisticPattern<TaskSelect>(tasks)
@@ -62,7 +62,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         }
 
         const parsedTask = parse(TaskInsertSchema, fullTask)
-        logger.debug('Adding task', parsedTask)
         await optimisticPush(parsedTask, () =>
             $fetch('/api/tasks', {
                 method: 'POST',
