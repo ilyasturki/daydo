@@ -16,13 +16,11 @@ export async function generateVerificationToken(userId: string) {
         .toZonedDateTimeISO('UTC')
 
     // Store token in the database
-    await useDB()
-        .insert(verificationTokens)
-        .values({
-            userId,
-            token,
-            expiresAt: new Date(expiration.epochMilliseconds),
-        })
+    await useDB().insert(verificationTokens).values({
+        userId,
+        token,
+        expiresAt: expiration.toString(),
+    })
 
     return { token, expiration }
 }

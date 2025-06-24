@@ -9,8 +9,7 @@ import {
 import { Temporal } from 'temporal-polyfill'
 
 function currentDate() {
-    const instant = Temporal.Now.instant()
-    return new Date(instant.epochMilliseconds)
+    return Temporal.Now.instant().toString()
 }
 
 export const users = pgTable('users', {
@@ -20,8 +19,10 @@ export const users = pgTable('users', {
     email: text().notNull().unique(),
     hashedPassword: text(),
     isEmailVerified: boolean().notNull().default(false),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true })
+    createdAt: timestamp({ mode: 'string', withTimezone: true })
+        .notNull()
+        .defaultNow(),
+    updatedAt: timestamp({ mode: 'string', withTimezone: true })
         .notNull()
         .defaultNow()
         .$onUpdate(currentDate),
@@ -32,8 +33,10 @@ export const sessions = pgTable('sessions', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    createdAt: timestamp({ mode: 'string', withTimezone: true })
+        .notNull()
+        .defaultNow(),
+    expiresAt: timestamp({ mode: 'string', withTimezone: true }).notNull(),
 })
 
 export const verificationTokens = pgTable('verification_tokens', {
@@ -42,7 +45,7 @@ export const verificationTokens = pgTable('verification_tokens', {
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
-    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    expiresAt: timestamp({ mode: 'string', withTimezone: true }).notNull(),
 })
 
 export const statusEnum = pgEnum('status', ['pending', 'completed'])
@@ -59,8 +62,10 @@ export const tasks = pgTable('tasks', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true })
+    createdAt: timestamp({ mode: 'string', withTimezone: true })
+        .notNull()
+        .defaultNow(),
+    updatedAt: timestamp({ mode: 'string', withTimezone: true })
         .notNull()
         .defaultNow()
         .$onUpdate(currentDate),

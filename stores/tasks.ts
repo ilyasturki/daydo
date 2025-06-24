@@ -7,13 +7,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     useFetch(`/api/tasks`)
         .then((data) => {
-            tasks.value = (data.data.value ?? []).map((task) => {
-                return {
-                    ...task,
-                    createdAt: new Date(task.createdAt),
-                    updatedAt: new Date(task.updatedAt),
-                }
-            })
+            tasks.value = data.data.value ?? []
             isFetched.value = true
 
             logger.trace('Initialisation tasks fetched')
@@ -86,6 +80,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         }
 
         const parsedTask = parse(TaskInsertSchema, fullTask)
+        logger.debug('Adding task', parsedTask)
         await optimisticPush(parsedTask, () =>
             $fetch('/api/tasks', {
                 method: 'POST',

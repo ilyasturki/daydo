@@ -7,13 +7,11 @@ export async function signIn(event: H3Event, userId: string) {
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
     const sessionId = crypto.randomUUID()
 
-    await useDB()
-        .insert(sessions)
-        .values({
-            id: sessionId,
-            userId: userId,
-            expiresAt: new Date(sessionExpiration.epochMilliseconds),
-        })
+    await useDB().insert(sessions).values({
+        id: sessionId,
+        userId: userId,
+        expiresAt: sessionExpiration.toString(),
+    })
 
     const user = await useDB().query.users.findFirst({
         where: eq(users.id, userId),

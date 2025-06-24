@@ -24,14 +24,12 @@ async function fetchOrCreateUser(email: string) {
     if (user !== undefined) return user
 
     // Create a new user if it does not exist
-    const newUser = getSingle(
-        await useDB()
-            .insert(users)
-            .values({
-                email,
-            })
-            .returning(),
-    )
+    const [newUser] = await useDB()
+        .insert(users)
+        .values({
+            email,
+        })
+        .returning()
     if (newUser === undefined) {
         throw createError({
             statusCode: 500,
