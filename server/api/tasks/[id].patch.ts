@@ -29,16 +29,10 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const { success } = await useDB()
+    await useDB()
         .update(tasks)
         .set(fields)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
-    if (!success) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: 'Failed to update task',
-        })
-    }
 
     const payload = { id: param.id, fields }
     useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {

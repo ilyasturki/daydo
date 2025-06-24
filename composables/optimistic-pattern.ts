@@ -37,34 +37,6 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
             list.value[index] = itemBeforeUpdate
         }
     }
-    function batchUpdateWithRollback(
-        updates: Array<{ index: number; fields: Partial<T> }>,
-    ) {
-        const rollbackFunctions: Array<() => void> = []
-
-        // Loop through each update request
-        for (const { index, fields } of updates) {
-            // Make a shallow copy of the task for potential rollback
-            const itemBeforeUpdate = { ...list.value[index] }
-
-            // Update the task locally
-            list.value[index] = {
-                ...itemBeforeUpdate,
-                ...fields,
-            }
-
-            rollbackFunctions.push(() => {
-                list.value[index] = itemBeforeUpdate
-            })
-        }
-
-        // Create a combined rollback function for all updates
-        return () => {
-            rollbackFunctions.forEach((fn) => {
-                fn()
-            })
-        }
-    }
 
     async function optimisticPush(item: T, asyncOp: () => Promise<unknown>) {
         return executeOptimisticTransaction(
@@ -91,20 +63,10 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
             asyncOp,
         )
     }
-    async function optimisticBatchUpdate(
-        updates: Array<{ index: number; fields: Partial<T> }>,
-        asyncOp: () => Promise<unknown>,
-    ) {
-        return executeOptimisticTransaction(
-            () => batchUpdateWithRollback(updates),
-            asyncOp,
-        )
-    }
 
     return {
         optimisticPush,
         optimisticRemove,
         optimisticUpdate,
-        optimisticBatchUpdate,
     }
 }

@@ -12,15 +12,9 @@ export default defineEventHandler(async (event) => {
         parse(IDParamSchema, params),
     )
 
-    const { success } = await useDB()
+    await useDB()
         .delete(tasks)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
-    if (!success) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: 'Server error',
-        })
-    }
 
     useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'remove',

@@ -1,5 +1,4 @@
 import { parse } from 'valibot'
-import omit from 'lodash-es/omit'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const tasks = ref<TaskSelect[]>([])
@@ -48,30 +47,13 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
     //                 }
     //             }
     //             break
-    //         case 'batch-update':
-    //             for (const { id, fields } of event.payload) {
-    //                 const taskIndex = tasks.value.findIndex((t) => t.id === id)
-    //                 if (taskIndex === -1) {
-    //                     logger.error('Cannot update task. Task not found', id)
-    //                     continue
-    //                 }
-    //                 tasks.value[taskIndex] = {
-    //                     ...tasks.value[taskIndex],
-    //                     ...fields,
-    //                 }
-    //             }
-    //             break
     //     }
     // })
 
     const user = useRequiredUser()
 
-    const {
-        optimisticPush,
-        optimisticRemove,
-        optimisticUpdate,
-        optimisticBatchUpdate,
-    } = useOptimisticPattern<TaskSelect>(tasks)
+    const { optimisticPush, optimisticRemove, optimisticUpdate } =
+        useOptimisticPattern<TaskSelect>(tasks)
 
     async function addTask(task: TaskInsertClient) {
         const fullTask: TaskInsert = {
@@ -127,43 +109,6 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         )
     }
 
-    async function batchUpdateTasks(batchTaskPayload: TaskBatchUpdateClient) {
-        const validUpdates: Array<{
-            index: number
-            id: string
-            fields: TaskUpdate
-        }> = []
-        if (batchTaskPayload.length === 0) {
-            return
-        }
-        if (batchTaskPayload.length === 1) {
-            await updateTask(batchTaskPayload[0].id, batchTaskPayload[0].fields)
-            return
-        }
-
-        for (const { id, fields } of batchTaskPayload) {
-            const taskIndex = tasks.value.findIndex((t) => t.id === id)
-            if (taskIndex === -1) {
-                // Skip updates for non-existing tasks
-                logger.error(`Task not found for update: ${id}`)
-                continue
-            }
-            // Record the valid update
-            validUpdates.push({ id, index: taskIndex, fields })
-        }
-
-        await optimisticBatchUpdate(validUpdates, () =>
-            $fetch(`/api/tasks/batch-update`, {
-                method: 'POST',
-                // Don't need to send the index to the server
-                body: validUpdates.map((item) => omit(item, 'index')),
-                query: {
-                    clientUUID: useClientId().value,
-                },
-            }),
-        )
-    }
-
     return {
         tasks: readonly(tasks),
         isFetched: readonly(isFetched),
@@ -171,6 +116,5 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         addTask,
         removeTask,
         updateTask,
-        batchUpdateTasks,
     }
 })

@@ -31,10 +31,3 @@ export const TaskInsertSchema = v.strictObject({
 
 export const TaskDeleteSchema = UUIDSchema
 export const TaskUpdateSchema = v.partial(TaskInsertSchema)
-export const TaskBatchUpdateSchema = v.array(
-    v.strictObject({
-        id: v.string(),
-        fields: TaskUpdateSchema,
-    }),
-    'The batch update must be an array of task updates.',
-)
