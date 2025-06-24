@@ -1,14 +1,10 @@
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 
-    const values = await useDB()
-        .select()
-        .from(tasks)
-        .where(eq(tasks.userId, user.id))
-
-    const taskSelect: TaskSelect[] = values.map((task) => {
-        return nullToUndefined(task)
+    const values = await useDB().query.tasks.findMany({
+        where: eq(tasks.userId, user.id),
     })
+    const normalizedValues = nullToUndefined(values)
 
-    return taskSelect
+    return normalizedValues
 })

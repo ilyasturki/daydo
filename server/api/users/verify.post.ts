@@ -6,9 +6,9 @@ export default defineEventHandler(async (event) => {
         return parse(VerificationSchema, body)
     })
 
-    const user = getSingle(
-        await useDB().select().from(users).where(eq(users.email, email)),
-    )
+    const user = await useDB().query.users.findFirst({
+        where: eq(users.email, email),
+    })
     if (user === undefined) {
         throw createError({
             statusCode: 400,
@@ -34,17 +34,12 @@ export default defineEventHandler(async (event) => {
 
 async function requireTokenVerification(token: string, userId: string) {
     // Find token in the database
-    const tokenData = getSingle(
-        await useDB()
-            .select()
-            .from(verificationTokens)
-            .where(
-                and(
-                    eq(verificationTokens.userId, userId),
-                    eq(verificationTokens.token, token),
-                ),
-            ),
-    )
+    const tokenData = await useDB().query.verificationTokens.findFirst({
+        where: and(
+            eq(verificationTokens.userId, userId),
+            eq(verificationTokens.token, token),
+        ),
+    })
     if (tokenData === undefined) {
         throw createError({
             statusCode: 400,
@@ -58,7 +53,9 @@ async function requireTokenVerification(token: string, userId: string) {
         .where(eq(verificationTokens.id, tokenData.id))
 
     // Check if token is expired
-    if (tokenData.expiresAt < Temporal.Now.instant().epochMilliseconds) {
+    if (
+        tokenData.expiresAt.getTime() < Temporal.Now.instant().epochMilliseconds
+    ) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Token expired',

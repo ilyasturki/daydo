@@ -5,6 +5,7 @@
         "bradlc.vscode-tailwindcss",
         "esbenp.prettier-vscode",
         "dbaeumer.vscode-eslint",
-        "antfu.goto-alias"
+        "antfu.goto-alias",
+        "mkhl.direnv"
     ]
 }

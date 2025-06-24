@@ -7,7 +7,13 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     useFetch(`/api/tasks`)
         .then((data) => {
-            tasks.value = data.data.value ?? []
+            tasks.value = (data.data.value ?? []).map((task) => {
+                return {
+                    ...task,
+                    createdAt: new Date(task.createdAt),
+                    updatedAt: new Date(task.updatedAt),
+                }
+            })
             isFetched.value = true
 
             logger.trace('Initialisation tasks fetched')

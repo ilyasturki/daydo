@@ -8,17 +8,17 @@ export default defineEventHandler(async (event) => {
 
     const { token, expiration } = await generateVerificationToken(user.id)
 
-    // if (import.meta.dev) {
-    //     logger.info(`Verification token: ${token}`)
-    //     return
-    // }
+    if (import.meta.dev) {
+        logger.info(`Verification token: ${token}`)
+        return
+    }
     await sendVerificationTokenByMail(event, email, token, expiration)
 })
 
 async function fetchOrCreateUser(email: string) {
-    const user = getSingle(
-        await useDB().select().from(users).where(eq(users.email, email)),
-    )
+    const user = await useDB().query.users.findFirst({
+        where: eq(users.email, email),
+    })
 
     // Return the user if it exists
     if (user !== undefined) return user

@@ -1,17 +1,16 @@
 import { Temporal } from 'temporal-polyfill'
 import * as v from 'valibot'
 
+function currentDate() {
+    const instant = Temporal.Now.instant()
+    return new Date(instant.epochMilliseconds)
+}
+
 export const TaskInsertSchema = v.strictObject({
     id: v.optional(UUIDSchema, () => crypto.randomUUID()),
     userId: UUIDSchema,
-    createdAt: v.optional(
-        v.pipe(v.number(), v.minValue(0), v.integer(), v.finite()),
-        () => Temporal.Now.instant().epochMilliseconds,
-    ),
-    updatedAt: v.optional(
-        v.pipe(v.number(), v.minValue(0), v.integer(), v.finite()),
-        () => Temporal.Now.instant().epochMilliseconds,
-    ),
+    createdAt: v.optional(v.date(), currentDate),
+    updatedAt: v.optional(v.date(), currentDate),
     sortKey: v.pipe(
         v.string(),
         v.minLength(1, 'sortKey cannot be empty'),

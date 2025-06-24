@@ -1,8 +1,16 @@
-import { pgTable, integer, text, boolean, serial } from 'drizzle-orm/pg-core'
+import {
+    pgTable,
+    text,
+    integer,
+    boolean,
+    timestamp,
+    pgEnum,
+} from 'drizzle-orm/pg-core'
 import { Temporal } from 'temporal-polyfill'
 
-function epochMilliseconds() {
-    return Temporal.Now.instant().epochMilliseconds
+function currentDate() {
+    const instant = Temporal.Now.instant()
+    return new Date(instant.epochMilliseconds)
 }
 
 export const users = pgTable('users', {
@@ -12,11 +20,11 @@ export const users = pgTable('users', {
     email: text().notNull().unique(),
     hashedPassword: text(),
     isEmailVerified: boolean().notNull().default(false),
-    createdAt: integer().notNull().$default(epochMilliseconds),
-    updatedAt: integer()
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true })
         .notNull()
-        .$default(epochMilliseconds)
-        .$onUpdate(epochMilliseconds),
+        .defaultNow()
+        .$onUpdate(currentDate),
 })
 
 export const sessions = pgTable('sessions', {
@@ -24,37 +32,42 @@ export const sessions = pgTable('sessions', {
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().notNull().$default(epochMilliseconds),
-    expiresAt: integer().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
 })
 
 export const verificationTokens = pgTable('verification_tokens', {
-    id: serial().primaryKey(),
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
-    expiresAt: integer().notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
 })
+
+export const statusEnum = pgEnum('status', ['pending', 'completed'])
+export const priorityEnum = pgEnum('priority', [
+    'lowest',
+    'low',
+    'medium',
+    'high',
+    'highest',
+])
 
 export const tasks = pgTable('tasks', {
     id: text().primaryKey().notNull(),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: integer().notNull().$default(epochMilliseconds),
-    updatedAt: integer()
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true })
         .notNull()
-        .$default(epochMilliseconds)
-        .$onUpdate(epochMilliseconds),
+        .defaultNow()
+        .$onUpdate(currentDate),
     sortKey: text().notNull(),
     title: text(),
     description: text(),
     date: text().notNull(),
-    status: text({ enum: ['pending', 'completed'] }).notNull(),
-    priority: text({
-        enum: ['lowest', 'low', 'medium', 'high', 'highest'],
-    })
-        .notNull()
-        .default('medium'),
+    status: statusEnum().notNull(),
+    priority: priorityEnum().notNull().default('medium'),
 })

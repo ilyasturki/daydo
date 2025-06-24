@@ -7,21 +7,17 @@ export async function signIn(event: H3Event, userId: string) {
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
     const sessionId = crypto.randomUUID()
 
-    const { success } = await useDB().insert(sessions).values({
-        id: sessionId,
-        userId: userId,
-        expiresAt: sessionExpiration.epochMilliseconds,
-    })
-    if (!success) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: 'Failed to create session',
+    await useDB()
+        .insert(sessions)
+        .values({
+            id: sessionId,
+            userId: userId,
+            expiresAt: new Date(sessionExpiration.epochMilliseconds),
         })
-    }
 
-    const user = getSingle(
-        await useDB().select().from(users).where(eq(users.id, userId)),
-    )
+    const user = await useDB().query.users.findFirst({
+        where: eq(users.id, userId),
+    })
     if (!user) {
         throw createError({
             statusCode: 500,
