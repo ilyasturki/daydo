@@ -6,7 +6,7 @@ export async function sendVerificationTokenByMail(
     event: H3Event,
     email: string,
     verificationToken: string,
-    expiration: Temporal.ZonedDateTime,
+    expiration: Temporal.Instant,
 ) {
     const config = useRuntimeConfig(event)
     const from = config.smtpFrom
@@ -46,15 +46,16 @@ export async function sendVerificationTokenByMail(
     logger.info(`Verification token sent to ${email}`)
 }
 
-async function formatExpiration(expiration: Temporal.ZonedDateTime) {
+async function formatExpiration(expiration: Temporal.Instant) {
     const instant = Temporal.Now.instant()
-    const duration = instant.until(expiration.toInstant())
+    const duration = instant.until(expiration)
     const roundedDuration = duration.round({
         largestUnit: 'hour',
         smallestUnit: 'minute',
         roundingIncrement: 1,
     })
-    return roundedDuration.toLocaleString('en-US')
+    // return roundedDuration.toLocaleString('en-US')
+    return roundedDuration.toLocaleString()
 }
 
 function createMailError() {

@@ -10,7 +10,7 @@ export async function signIn(event: H3Event, userId: string) {
     await useDB().insert(sessions).values({
         id: sessionId,
         userId: userId,
-        expiresAt: sessionExpiration.toString(),
+        expiresAt: sessionExpiration.toInstant().toString(),
     })
 
     const user = await useDB().query.users.findFirst({

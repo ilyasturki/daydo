@@ -68,8 +68,8 @@ const taskMenuItems: DropdownMenuItem[] = [
     <li>
         <!-- <p>#{{ task.sortKey }}</p> -->
         <!-- <UiDebug :data="task" /> -->
-        <!-- <p>created: {{ createdAtFormatted }}</p> -->
-        <!-- <p>updated: {{ updatedAtFormatted }}</p> -->
+        <!-- <p>created: {{ props.task.createdAt }}</p> -->
+        <!-- <p>updated: {{ props.task.updatedAt }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
         <!-- <p>Is Last ? {{ props.isLast }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->

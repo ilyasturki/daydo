@@ -54,7 +54,7 @@ async function requireTokenVerification(token: string, userId: string) {
 
     // Check if token is expired
     if (
-        Temporal.ZonedDateTime.from(tokenData.expiresAt).epochMilliseconds
+        Temporal.Instant.from(tokenData.expiresAt).epochMilliseconds
         < Temporal.Now.instant().epochMilliseconds
     ) {
         throw createError({
