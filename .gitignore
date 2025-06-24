@@ -27,4 +27,10 @@ logs
 # Can't use it in gitignore because of tailwindcss : https://github.com/tailwindlabs/tailwindcss/issues/16920
 # pages/dev.vue
 
-.wrangler
+# Devenv
+.devenv*
+devenv.local.nix
+# direnv
+.direnv
+# pre-commit
+.pre-commit-config.yaml
