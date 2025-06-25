@@ -42,6 +42,4 @@ async function onSubmit(values: AuthData) {
             @submit="handleSubmit"
         />
     </UiFormCard>
-
-    <Connection />
 </template>

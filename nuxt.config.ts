@@ -107,9 +107,9 @@ export default defineNuxtConfig({
         },
         // Can't enable xssValidator for POST request because of socket.io
         // See following github issue : https://github.com/Baroshem/nuxt-security/issues/472
-        xssValidator: {
-            methods: ['GET'],
-        },
+        // xssValidator: {
+        //     methods: ['GET'],
+        // },
     },
     icon: {
         provider: 'server',

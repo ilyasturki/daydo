@@ -37,8 +37,6 @@
         "pinia": "^3.0.3",
         "reka-ui": "^2.3.1",
         "resend": "^4.6.0",
-        "socket.io": "^4.8.1",
-        "socket.io-client": "^4.8.1",
         "tailwind-merge": "^3.3.1",
         "tailwind-variants": "^1.0.0",
         "tailwindcss": "^4.1.10",
@@ -70,8 +68,7 @@
         "tailwindcss-motion": "^1.1.1",
         "typescript": "^5.8.3",
         "typescript-eslint": "^8.34.1",
-        "vue-tsc": "^2.2.10",
-        "wrangler": "^4.20.5"
+        "vue-tsc": "^2.2.10"
     },
     "engines": {
         "node": ">=22 <25"
