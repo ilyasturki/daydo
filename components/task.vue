@@ -21,6 +21,8 @@ const emit = defineEmits<{
     openChangeDateDialog: []
 }>()
 
+const showDeleteDialog = ref(false)
+
 function changeDate(newDate: Temporal.PlainDate) {
     emit('changeDate', newDate)
 }
@@ -28,6 +30,15 @@ function changeDateToTomorrow() {
     const temporalDate = Temporal.PlainDate.from(props.task.date)
     const newDate = temporalDate.add({ days: 1 })
     changeDate(newDate)
+}
+
+function handleDeleteConfirm() {
+    emit('remove')
+    showDeleteDialog.value = false
+}
+
+function handleDeleteCancel() {
+    showDeleteDialog.value = false
 }
 
 const isChecked = computed({
@@ -58,7 +69,7 @@ const taskMenuItems: DropdownMenuItem[] = [
         label: 'Delete',
         icon: 'trash',
         select: () => {
-            emit('remove')
+            showDeleteDialog.value = true
         },
     },
 ]
@@ -155,5 +166,16 @@ const taskMenuItems: DropdownMenuItem[] = [
             @update:date="changeDate"
         >
         </ChangeDateDialog> -->
+
+        <UiAlertDialog
+            v-model:open="showDeleteDialog"
+            title="Delete Task"
+            description="Are you sure you want to delete this task? This action cannot be undone."
+            confirm-text="Delete"
+            cancel-text="Cancel"
+            variant="destructive"
+            @confirm="handleDeleteConfirm"
+            @cancel="handleDeleteCancel"
+        />
     </li>
 </template>
