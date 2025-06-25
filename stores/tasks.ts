@@ -1,4 +1,5 @@
 import { parse } from 'valibot'
+import type { SSETasks } from '@/server/types/sse'
 
 export const useTasksStore = defineStoreComposable('tasks', () => {
     const user = useRequiredUser()
@@ -19,7 +20,12 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     const clientId = useClientId()
 
-    useSSETasks((event) => {
+    // const url = computed(() => {
+    //     return `/api/tasks/stream`
+    //     // const params = new URLSearchParams({ clientUUID: clientId.value })
+    //     // return `/api/tasks/stream?${params.toString()}`
+    // })
+    useSSE(`/api/tasks/stream`, (event: SSETasks) => {
         if (event.clientId === clientId.value) {
             // logger.info('SSE Event ignored. Same client ID', event)
             return

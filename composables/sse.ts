@@ -1,29 +1,27 @@
-import type { SSETasks } from '@/server/types/sse'
+export const useSSE = <T>(
+    url: MaybeRefOrGetter<string | URL | undefined>,
+    onMessage: (event: T) => void,
+) => {
+    logger.info('SSE:Created')
 
-export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
-    // const clientId = useClientId()
-    const url = computed(() => {
-        return `/api/tasks/stream`
-        // const params = new URLSearchParams({ clientUUID: clientId.value })
-        // return `/api/tasks/stream?${params.toString()}`
-    })
     const { data, close, error } = useEventSource(url)
-    // const source = new EventSource(url.value)
-    // const close = () => {
-    //     source.close()
-    // }
-    // const data = ref<string | null>(null)
 
-    // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
-    useEventListener('beforeunload', () => {
-        logger.log('Closing SSE connection')
-        close()
-    })
-    // TODO it's better to use onBeforeUnmount I think
-    // onBeforeUnmount(() => {
-    //     logger.log('Closing SSE connection')
+    // onMounted(() => {
+    //     logger.info('SSE:Mounted')
+    //     if (status.value === 'CLOSED') {
+    //         logger.log('mount : Re-opening SSE connection', url)
+    //         open()
+    //     }
+    // })
+    // onUnmounted(() => {
+    //     logger.log('unmount : Closing SSE connection')
     //     close()
     // })
+    // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
+    useEventListener('beforeunload', () => {
+        logger.log('unload : Closing SSE connection')
+        close()
+    })
 
     watch(error, () => {
         if (error.value) {
@@ -32,7 +30,7 @@ export const useSSETasks = (onMessage: (event: SSETasks) => void) => {
     })
 
     const parsedData = computed(() => {
-        return data.value ? (JSON.parse(data.value) as SSETasks) : undefined
+        return data.value ? (JSON.parse(data.value) as T) : undefined
     })
     watch(parsedData, () => {
         if (!parsedData.value) {
