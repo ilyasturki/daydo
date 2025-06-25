@@ -57,7 +57,7 @@ function toToday() {
                 <template #header-right>
                     <UiTooltip content="Today">
                         <UiButton
-                            icon="fluent:calendar-today-24-regular"
+                            icon="calendar-today"
                             size="sm"
                             @click="toToday"
                         />

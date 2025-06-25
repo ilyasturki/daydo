@@ -125,6 +125,7 @@ export default defineNuxtConfig({
             alert: 'line-md:alert-circle-loop',
             skip: 'line-md:chevron-small-triple-right',
             'dots-vertical': 'mdi:dots-vertical',
+            'calendar-today': 'base-icons:calendar-today',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',
