@@ -50,7 +50,7 @@ function goToDay(date: Temporal.PlainDate) {
     currentDate.value = date
 }
 
-const { tasks, addTask, removeTask, updateTask } = useTasksStore()
+const { tasks, addTask, removeTask, updateTask } = useTasks()
 
 // Can't use useArrayFilter because tasks is readonly
 const currentTasks = computed(() => {

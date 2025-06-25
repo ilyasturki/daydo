@@ -1,7 +1,7 @@
 import { parse } from 'valibot'
 import type { SSETasks } from '@/server/types/sse'
 
-export const useTasksStore = defineStoreComposable('tasks', () => {
+export const useTasks = () => {
     const user = useRequiredUser()
 
     const tasks = ref<TaskSelect[]>([])
@@ -128,4 +128,4 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
         removeTask,
         updateTask,
     }
-})
+}
