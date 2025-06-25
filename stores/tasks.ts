@@ -17,8 +17,10 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             logger.error('Failed to fetch tasks', error)
         })
 
+    const clientId = useClientId()
+
     useSSETasks((event) => {
-        if (event.clientId === useClientId().value) {
+        if (event.clientId === clientId.value) {
             // logger.info('SSE Event ignored. Same client ID', event)
             return
         }
@@ -67,7 +69,7 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
                 method: 'POST',
                 body: parsedTask,
                 query: {
-                    clientUUID: useClientId().value,
+                    clientUUID: clientId.value,
                 },
             }),
         )
@@ -84,10 +86,44 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             $fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
                 query: {
-                    clientUUID: useClientId().value,
+                    clientUUID: clientId.value,
                 },
             }),
         )
+    }
+
+    const updateQueue = ref<Map<string, TaskUpdateClient>>(new Map())
+
+    async function flushQueue() {
+        if (updateQueue.value.size === 0) {
+            logger.warn('No tasks to patch')
+            return
+        }
+
+        for (const [id, fields] of updateQueue.value) {
+            await $fetch(`/api/tasks/${id}`, {
+                method: 'PATCH',
+                body: fields,
+                query: {
+                    clientUUID: clientId.value,
+                },
+            })
+        }
+
+        updateQueue.value.clear()
+    }
+
+    const flushUpdatesDebounced = useDebounceFn(flushQueue, 500, {
+        maxWait: 2000,
+    })
+
+    function queueUpdate(id: string, fields: TaskUpdateClient) {
+        if (updateQueue.value.has(id)) {
+            const existingFields = updateQueue.value.get(id)
+            updateQueue.value.set(id, { ...existingFields, ...fields })
+        } else {
+            updateQueue.value.set(id, fields)
+        }
     }
 
     async function updateTask(id: string, fields: TaskUpdateClient) {
@@ -97,15 +133,10 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
             return
         }
 
-        await optimisticUpdate(taskIndex, fields, () =>
-            $fetch(`/api/tasks/${id}`, {
-                method: 'PATCH',
-                body: fields,
-                query: {
-                    clientUUID: useClientId().value,
-                },
-            }),
-        )
+        await optimisticUpdate(taskIndex, fields, async () => {
+            queueUpdate(id, fields)
+            await flushUpdatesDebounced()
+        })
     }
 
     return {
