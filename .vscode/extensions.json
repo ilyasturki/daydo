@@ -6,6 +6,7 @@
         "esbenp.prettier-vscode",
         "dbaeumer.vscode-eslint",
         "antfu.goto-alias",
-        "mkhl.direnv"
+        "mkhl.direnv",
+        "jnoortheen.nix-ide"
     ]
 }
