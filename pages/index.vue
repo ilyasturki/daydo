@@ -81,11 +81,11 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     // The new task will be added before the first pending task
     const sortKeyBelow = firstTask?.sortKey ?? undefined
     const sortKey = generateKeyBetween(undefined, sortKeyBelow)
-    const taskUpdate: TaskUpdate = {
+    const fields: TaskUpdateClient = {
         date: newDate.toString(),
         sortKey,
     }
-    updateTask(id, taskUpdate)
+    updateTask({ id, fields })
     goToDay(newDate)
 }
 
@@ -136,7 +136,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 @to-day="goToDay"
                 @add-task="addTask"
                 @remove-task="removeTask"
-                @update-task="updateTask"
+                @update-task="(id, fields) => updateTask({ id, fields })"
                 @change-task-date="changeTaskDate"
                 @open-change-date-dialog="onOpenChangeDateDialog"
             />

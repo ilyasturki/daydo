@@ -2,7 +2,7 @@ export const useQueue = () => {
     const updateQueue = ref<Map<string, TaskUpdateClient>>(new Map())
 
     async function flushUpdate(
-        fetch: (payload: TaskUpdatePayload) => Promise<void>,
+        patch: (payload: TaskUpdatePayloadClient) => Promise<void>,
     ) {
         if (updateQueue.value.size === 0) {
             logger.warn('No tasks to patch')
@@ -10,7 +10,7 @@ export const useQueue = () => {
         }
 
         for (const [id, fields] of updateQueue.value) {
-            await fetch({ id, fields })
+            await patch({ id, fields })
         }
 
         updateQueue.value.clear()
@@ -30,8 +30,8 @@ export const useQueue = () => {
     }
 
     async function queueUpdate(
-        { id, fields }: TaskUpdatePayload,
-        fetch: (payload: TaskUpdatePayload) => Promise<void>,
+        { id, fields }: TaskUpdatePayloadClient,
+        fetch: (payload: TaskUpdatePayloadClient) => Promise<void>,
     ) {
         updateQueueAdd(id, fields)
         await flushUpdatesDebounced(fetch)

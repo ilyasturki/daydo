@@ -94,24 +94,24 @@ export const useTasksStore = defineStoreComposable('tasks', () => {
 
     const { queueUpdate } = useQueue()
 
-    async function updateTask(id: string, fields: TaskUpdateClient) {
+    async function updateTask({ id, fields }: TaskUpdatePayloadClient) {
         const taskIndex = tasks.value.findIndex((t) => t.id === id)
         if (taskIndex === -1) {
             logger.error('Cannot update task. Task not found', id)
             return
         }
 
-        await optimisticUpdate({ index: taskIndex, fields }, async () => {
-            await queueUpdate({ id, fields }, async ({ id, fields }) => {
-                await $fetch(`/api/tasks/${id}`, {
+        await optimisticUpdate({ index: taskIndex, fields }, () =>
+            queueUpdate({ id, fields }, async ({ id, fields }) =>
+                $fetch(`/api/tasks/${id}`, {
                     method: 'PATCH',
                     body: fields,
                     query: {
                         clientUUID: clientId.value,
                     },
-                })
-            })
-        })
+                }),
+            ),
+        )
     }
 
     return {
