@@ -1,4 +1,9 @@
 export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
+    type UpdatePayload = {
+        index: number
+        fields: Partial<T>
+    }
+
     /**
      * A helper for optimistic updates.
      * @param updateFn A function that performs an optimistic update and returns a rollback function.
@@ -27,7 +32,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
             list.value.splice(index, 0, removedItem)
         }
     }
-    function updateWithRollback(index: number, fields: Partial<T>) {
+    function updateWithRollback({ index, fields }: UpdatePayload) {
         const itemBeforeUpdate = { ...list.value[index] }
         list.value[index] = {
             ...itemBeforeUpdate,
@@ -54,12 +59,11 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         )
     }
     async function optimisticUpdate(
-        index: number,
-        fields: Partial<T>,
+        payload: UpdatePayload,
         asyncOp: () => Promise<unknown>,
     ) {
         return executeOptimisticTransaction(
-            () => updateWithRollback(index, fields),
+            () => updateWithRollback(payload),
             asyncOp,
         )
     }
