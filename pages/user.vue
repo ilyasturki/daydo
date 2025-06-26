@@ -27,14 +27,22 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
 </script>
 
 <template>
-    <div class="flex min-h-screen items-center justify-center p-6">
-        <div class="w-full max-w-md space-y-6">
-            <div class="space-y-2 text-center">
+    <div class="grid h-screen grid-rows-3 place-items-center">
+        <div class="mb-10 self-end">
+            <img
+                src="/favicon.svg"
+                alt="ToDoo Logo"
+                class="size-16"
+            />
+        </div>
+
+        <main class="w-full space-y-6 self-start p-6 sm:w-sm">
+            <header class="space-y-2 text-center">
                 <h1 class="text-3xl font-semibold">Preferences</h1>
                 <p class="text-gray-600">{{ user?.email }}</p>
-            </div>
+            </header>
 
-            <div class="space-y-4">
+            <div class="space-y-3">
                 <UiButton
                     class="w-full"
                     :href="tasksUrl"
@@ -51,6 +59,6 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
                     Sign Out
                 </UiButton>
             </div>
-        </div>
+        </main>
     </div>
 </template>
