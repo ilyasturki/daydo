@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Framework**: Nuxt 3 (SSR disabled, SPA mode)
 - **Database**: PostgreSQL with Drizzle ORM
 - **Authentication**: nuxt-auth-utils with email verification
-- **UI**: Reka UI components with TailwindCSS v4
+- **UI**: Reka UI components with TailwindCSS v4 `assets/css/main.css`
 - **Real-time**: Server-Sent Events (SSE) for live task updates
 - **State Management**: Pinia stores + Vue composables
 - **Validation**: Valibot schemas

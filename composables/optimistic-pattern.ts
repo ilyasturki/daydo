@@ -4,6 +4,8 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         fields: Partial<T>
     }
 
+    const { toast } = useToast()
+
     /**
      * A helper for optimistic updates.
      * @param updateFn A function that performs an optimistic update and returns a rollback function.
@@ -14,9 +16,13 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         asyncOp: () => Promise<unknown>,
     ) {
         const rollback = updateFn()
-        await asyncOp().catch(() => {
-            logger.error('Failed to execute async operation. Rollback')
+        await asyncOp().catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
             rollback()
+            toast.error(
+                'Operation failed',
+                'The operation could not be completed. Please try again.',
+            )
         })
     }
 

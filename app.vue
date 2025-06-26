@@ -40,6 +40,7 @@ useSeoMeta({
                 <TooltipProvider>
                     <NuxtPage />
                 </TooltipProvider>
+                <UiToast />
             </NuxtLayout>
         </div>
     </ConfigProvider>
