@@ -115,6 +115,11 @@ export const buttonVariants = tv({
                 ],
                 outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
+
+            ghost: {
+                inner: ['hover:bg-gray-200', 'dark:hover:bg-gray-700'],
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
+            },
         },
         size: {
             xs: { outer: 'h-fixed-6', inner: 'gap-0.5 px-1.5 text-xs' },
