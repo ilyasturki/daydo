@@ -14,13 +14,9 @@ export type ToastOptions = Omit<Toast, 'id'>
 
 const toasts = ref<Toast[]>([])
 
-function generateId() {
-    return Math.random().toString(36).substring(2, 9)
-}
-
 export const useToast = () => {
     function addToast(toast: ToastOptions) {
-        const id = generateId()
+        const id = crypto.randomUUID()
         const newToast: Toast = {
             ...toast,
             id,
