@@ -11,9 +11,9 @@ export const alertDialogVariants = tv({
         ],
         content: [
             'fixed z-50',
-            'flex flex-col gap-5',
-            'p-5',
-            'bg-gray-100 shadow-sm focus:outline-none dark:bg-gray-900',
+            'flex flex-col gap-5 p-5',
+
+            'bg-gray-100 shadow-sm focus:outline-none dark:bg-gray-800',
             'border-gray-400 dark:border-gray-700',
             'motion-duration-200',
 

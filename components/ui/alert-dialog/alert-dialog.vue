@@ -2,12 +2,10 @@
 import { alertDialogVariants } from './alert-dialog-variants'
 
 export type AlertDialogProps = {
-    open?: boolean
     title?: string
     description?: string
     confirmText?: string
     cancelText?: string
-    variant?: 'default' | 'destructive'
 }
 
 export type AlertDialogEmits = {
@@ -31,8 +29,8 @@ const { overlay, content, header, footer } = alertDialogVariants()
 
 <template>
     <AlertDialogRoot
-        v-model:open="isOpen"
         v-slot="{ close }"
+        v-model:open="isOpen"
     >
         <AlertDialogTrigger as-child>
             <slot name="trigger" />
