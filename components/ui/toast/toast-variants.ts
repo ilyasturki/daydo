@@ -8,6 +8,22 @@ export const toastVariants = tv({
         'fixed',
         // bottom right corner
         'right-5 bottom-5',
+
+        // Tailwind motion transitions based on data-state
+        'motion-duration-200',
+        // OPEN STATE
+        'data-[state=open]:motion-opacity-in-0 not-data-[swipe=cancel]:not-data-[swipe=move]:data-[state=open]:motion-translate-x-in-100',
+        'data-[state=open]:motion-blur-in-sm',
+        'data-[state=open]:motion-ease-spring-bouncier',
+        // CLOSED STATE
+        'data-[state=closed]:motion-opacity-out-0 not-data-[swipe=end]:data-[state=closed]:motion-translate-x-out-100',
+        'not-data-[swipe=end]:data-[state=closed]:motion-blur-out-sm',
+        'data-[state=closed]:motion-ease-out',
+
+        // SWIPE STATE
+        'data-[swipe=move]:translate-x-[var(--reka-toast-swipe-move-x)]',
+        'data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform',
+        'data-[swipe=end]:animate-toast-swipe-right',
     ],
     variants: {
         intent: {

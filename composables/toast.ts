@@ -5,7 +5,6 @@ export type Toast = {
     title?: string
     description?: string
     icon?: string
-    duration?: number
 
     intent?: ToastVariants['intent']
     class?: HTMLAttributes['class']

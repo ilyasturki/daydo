@@ -37,6 +37,16 @@
     --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);
     --shadow-brutal-md: 6px 6px 0px 0px var(--tw-shadow-color);
     --shadow-brutal-lg: 8px 8px 0px 0px var(--tw-shadow-color);
+
+    --animate-toast-swipe-right: toastSwipeRight 200ms ease-out;
+    @keyframes toastSwipeRight {
+        from {
+            transform: translateX(var(--reka-toast-swipe-end-x));
+        }
+        to {
+            transform: translateX(150%);
+        }
+    }
 }
 
 /* @theme inline {
