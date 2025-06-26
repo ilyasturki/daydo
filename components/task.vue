@@ -85,16 +85,20 @@ const taskMenuItems: DropdownMenuItem[] = [
         <!-- <p>Is Last ? {{ props.isLast }}</p> -->
         <!-- <p>{{ props.task.date }}</p> -->
         <div class="group flex">
-            <UiCheckbox
-                v-model="isChecked"
-                name="task-is-done"
-                size="sm"
-                :is-grouped="true"
-            />
+            <UiTooltip
+                :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
+            >
+                <UiCheckbox
+                    v-model="isChecked"
+                    name="task-is-done"
+                    size="sm"
+                    :is-grouped="true"
+                />
+            </UiTooltip>
             <UiInputText
                 :model-value="props.task.title"
                 name="task-title"
-                placeholder="Title"
+                placeholder="What needs to be done?"
                 size="sm"
                 :is-grouped="true"
                 class="w-full"
@@ -145,7 +149,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             <UiTextarea
                 :model-value="props.task.description"
                 name="task-description"
-                placeholder="Description"
+                placeholder="Add details, notes, or context..."
                 :rows="1"
                 :max-rows="8"
                 size="sm"

@@ -132,13 +132,15 @@ function updateDialogDate(date: Temporal.PlainDate) {
 </script>
 
 <template>
-    <UiButton
-        outer-class="fixed left-2 bottom-2 z-10 drop-shadow-lg"
-        href="/user"
-        size="sm"
-        icon="account"
-        :is-squared="true"
-    />
+    <UiTooltip content="Preferences">
+        <UiButton
+            outer-class="fixed left-2 bottom-2 z-10 drop-shadow-lg"
+            href="/user"
+            size="sm"
+            icon="account"
+            :is-squared="true"
+        />
+    </UiTooltip>
 
     <main class="relative flex min-h-screen w-full justify-center">
         <Transition
