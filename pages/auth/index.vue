@@ -44,6 +44,13 @@ function onUpdateForm(values: AuthData) {
             :initial-values="{ email: email }"
             @update="onUpdateForm"
             @submit="handleSubmit"
-        />
+        >
+            <template #hidden>
+                <input
+                    type="password"
+                    autocomplete="current-password"
+                />
+            </template>
+        </UiForm>
     </UiFormCard>
 </template>

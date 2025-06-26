@@ -57,18 +57,3 @@ defineExpose({
         "
     />
 </template>
-
-<style scoped>
-/* input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px white inset !important;
-    box-shadow: 0 0 0 1000px white inset !important;
-    -webkit-text-fill-color: #000 !important;
-}
-
-input:-moz-autofill {
-    box-shadow: 0 0 0 1000px white inset !important;
-    -moz-text-fill-color: #000 !important;
-} */
-</style>

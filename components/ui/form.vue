@@ -144,6 +144,9 @@ function onUpdateInput(fieldName: string) {
                     @update:model-value="() => onUpdateInput(fieldName)"
                 />
             </template>
+            <div class="hidden">
+                <slot name="hidden" />
+            </div>
         </div>
 
         <div class="flex flex-col items-center gap-3">
