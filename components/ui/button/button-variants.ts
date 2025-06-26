@@ -4,7 +4,7 @@ export const buttonVariants = tv({
     slots: {
         outer: [
             'inline-flex rounded-sm focus-visible:outline-none',
-            // 'ring-1 ring-red-600',
+            // 'ring-1 ring-red-600', // Uncomment for debugging
         ],
         inner: [
             'flex items-center justify-center',
@@ -39,6 +39,28 @@ export const buttonVariants = tv({
 
                     // HOVER
                     'hover:bg-gray-200 hover:dark:bg-gray-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            destructive: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-red-800 bg-red-50 text-red-950 shadow-red-800',
+
+                    // DARK
+                    'dark:border-red-400 dark:bg-red-600 dark:text-red-200 dark:shadow-red-300',
+
+                    // HOVER
+                    'hover:bg-red-200 hover:dark:bg-red-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,

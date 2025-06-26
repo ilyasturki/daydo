@@ -61,7 +61,7 @@ const {
                         as-child
                         @click="$emit('cancel')"
                     >
-                        <UiButton variant="outline">
+                        <UiButton intent="outline">
                             {{ cancelText }}
                         </UiButton>
                     </AlertDialogCancel>
@@ -70,11 +70,7 @@ const {
                         @click="$emit('confirm')"
                     >
                         <UiButton
-                            :variant="
-                                variant === 'destructive' ? 'destructive' : (
-                                    'default'
-                                )
-                            "
+                            :intent="variant === 'destructive' ? 'destructive' : 'outline'"
                         >
                             {{ confirmText }}
                         </UiButton>
