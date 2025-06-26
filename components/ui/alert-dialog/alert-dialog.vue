@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { alertDialogVariants } from './alert-dialog-variants'
 
-interface AlertDialogProps {
+export type AlertDialogProps = {
     open?: boolean
     title?: string
     description?: string
@@ -10,69 +10,75 @@ interface AlertDialogProps {
     variant?: 'default' | 'destructive'
 }
 
-interface AlertDialogEmits {
+export type AlertDialogEmits = {
     confirm: []
     cancel: []
-    'update:open': [value: boolean]
 }
 
-withDefaults(defineProps<AlertDialogProps>(), {
-    open: false,
+const isOpen = defineModel<boolean>('open')
+
+const props = withDefaults(defineProps<AlertDialogProps>(), {
     title: 'Are you sure?',
     description: 'This action cannot be undone.',
     confirmText: 'Continue',
     cancelText: 'Cancel',
-    variant: 'default',
 })
 
 defineEmits<AlertDialogEmits>()
 
-const {
-    overlay,
-    content,
-    header,
-    footer,
-    title: titleVariant,
-    description: descriptionVariant,
-} = alertDialogVariants()
+const { overlay, content, header, footer } = alertDialogVariants()
 </script>
 
 <template>
     <AlertDialogRoot
-        :open="open"
-        @update:open="$emit('update:open', $event)"
+        v-model:open="isOpen"
+        v-slot="{ close }"
     >
         <AlertDialogTrigger as-child>
             <slot name="trigger" />
         </AlertDialogTrigger>
         <AlertDialogPortal>
             <AlertDialogOverlay :class="overlay()" />
-            <AlertDialogContent :class="content()">
+            <AlertDialogContent
+                :class="content()"
+                @interact-outside="close"
+            >
                 <div :class="header()">
-                    <AlertDialogTitle :class="titleVariant()">
-                        {{ title }}
-                    </AlertDialogTitle>
-                    <AlertDialogDescription :class="descriptionVariant()">
-                        {{ description }}
-                    </AlertDialogDescription>
+                    <UiText
+                        as-child
+                        intent="title"
+                        size="lg"
+                    >
+                        <AlertDialogTitle>
+                            {{ props.title }}
+                        </AlertDialogTitle>
+                    </UiText>
+                    <UiText
+                        as-child
+                        intent="muted"
+                        size="sm"
+                    >
+                        <AlertDialogDescription>
+                            {{ props.description }}
+                        </AlertDialogDescription>
+                    </UiText>
                 </div>
+
                 <div :class="footer()">
                     <AlertDialogCancel
                         as-child
                         @click="$emit('cancel')"
                     >
                         <UiButton intent="outline">
-                            {{ cancelText }}
+                            {{ props.cancelText }}
                         </UiButton>
                     </AlertDialogCancel>
                     <AlertDialogAction
                         as-child
                         @click="$emit('confirm')"
                     >
-                        <UiButton
-                            :intent="variant === 'destructive' ? 'destructive' : 'outline'"
-                        >
-                            {{ confirmText }}
+                        <UiButton intent="destructive">
+                            {{ props.confirmText }}
                         </UiButton>
                     </AlertDialogAction>
                 </div>
