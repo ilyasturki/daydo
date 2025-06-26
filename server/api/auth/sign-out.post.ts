@@ -14,6 +14,4 @@ export default defineEventHandler(async (event) => {
         })
     }
     await useDB().delete(sessions).where(eq(sessions.id, session.id))
-
-    return { message: 'Logged out successfully' }
 })

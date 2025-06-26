@@ -129,6 +129,7 @@ export default defineNuxtConfig({
             home: 'base-icons:home',
             'check-list': 'base-icons:check-list',
             'sign-out': 'base-icons:sign-out',
+            'account-delete': 'base-icons:account-delete',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',

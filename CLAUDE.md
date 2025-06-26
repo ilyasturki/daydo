@@ -2,28 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Development Commands
-
-### Essential Commands
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run check` - Run TypeScript type checking
-
-### Database Commands
-
-- `npm run db:generate` - Generate Drizzle migrations from schema changes
-
 ## Architecture Overview
 
 ### Tech Stack
 
-- **Framework**: Nuxt 3 (SSR disabled, SPA mode)
+- **Framework**: Nuxt 3 (SSR disabled, SPA mode, Nitro for backend) and Vue 3
 - **Database**: PostgreSQL with Drizzle ORM
-- **Authentication**: nuxt-auth-utils with email verification
+- **Authentication**: nuxt-auth-utils
 - **UI**: Reka UI components with TailwindCSS v4 `assets/css/main.css`
 - **Real-time**: Server-Sent Events (SSE) for live task updates
-- **State Management**: Pinia stores + Vue composables
+- **State Management**: Vue composables
 - **Validation**: Valibot schemas
 
 ### Project Structure

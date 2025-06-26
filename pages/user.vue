@@ -22,6 +22,17 @@ async function signOut() {
     await navigateTo('/auth')
 }
 
+async function removeAccount() {
+    await $fetch('/api/auth/remove-user', {
+        method: 'DELETE',
+    })
+    await clear()
+    await refresh()
+
+    logger.info('User account successfully removed')
+    await navigateTo('/auth')
+}
+
 const currentDate = Temporal.Now.plainDateISO()
 const tasksUrl = `/tasks/${currentDate.toString()}`
 </script>
@@ -50,6 +61,15 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
                     @click="signOut"
                 >
                     Sign Out
+                </UiButton>
+
+                <UiButton
+                    class="w-full"
+                    intent="destructive"
+                    icon="account-delete"
+                    @click="removeAccount"
+                >
+                    Remove Account
                 </UiButton>
 
                 <UiButton
