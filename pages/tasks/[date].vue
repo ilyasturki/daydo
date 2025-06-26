@@ -133,14 +133,14 @@ function updateDialogDate(date: Temporal.PlainDate) {
 
 <template>
     <UiButton
-        outer-class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
+        outer-class="fixed left-2 bottom-2 z-10 drop-shadow-lg"
         href="/user"
         size="sm"
         icon="account"
         :is-squared="true"
     />
 
-    <main class="relative flex h-screen w-full justify-center overflow-hidden">
+    <main class="relative flex min-h-screen w-full justify-center">
         <Transition
             name="slide"
             :enter-active-class="enterClass"
