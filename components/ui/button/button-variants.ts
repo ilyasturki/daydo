@@ -57,10 +57,10 @@ export const buttonVariants = tv({
                     'border-red-800 bg-red-50 text-red-950 shadow-red-800',
 
                     // DARK
-                    'dark:border-red-300 dark:bg-red-700 dark:text-red-200 dark:shadow-red-200',
+                    'dark:border-red-300 dark:bg-red-600 dark:text-red-100 dark:shadow-red-100',
 
                     // HOVER
-                    'hover:bg-red-200 hover:dark:bg-red-800',
+                    'hover:bg-red-200 hover:dark:bg-red-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
