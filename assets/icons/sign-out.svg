@@ -1,0 +1,53 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+>
+    <g
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+    >
+        <path
+            stroke-dasharray="32"
+            stroke-dashoffset="32"
+            d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-5"
+        >
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                dur="0.4s"
+                values="32;0"
+            />
+        </path>
+        <path
+            stroke-dasharray="12"
+            stroke-dashoffset="12"
+            d="M3 12h11"
+        >
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                begin="0.4s"
+                dur="0.3s"
+                values="12;0"
+            />
+        </path>
+        <path
+            stroke-dasharray="6"
+            stroke-dashoffset="6"
+            d="M11 9l3 3l-3 3"
+        >
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                begin="0.7s"
+                dur="0.2s"
+                values="6;0"
+            />
+        </path>
+    </g>
+</svg>

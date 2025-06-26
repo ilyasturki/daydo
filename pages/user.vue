@@ -45,18 +45,19 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
             <div class="space-y-3">
                 <UiButton
                     class="w-full"
-                    :href="tasksUrl"
-                    icon="check-list"
+                    intent="destructive"
+                    icon="sign-out"
+                    @click="signOut"
                 >
-                    Go to Tasks
+                    Sign Out
                 </UiButton>
 
                 <UiButton
                     class="w-full"
-                    intent="destructive"
-                    @click="signOut"
+                    :href="tasksUrl"
+                    icon="check-list"
                 >
-                    Sign Out
+                    Go to Tasks
                 </UiButton>
             </div>
         </main>

@@ -128,6 +128,7 @@ export default defineNuxtConfig({
             'calendar-today': 'base-icons:calendar-today',
             home: 'base-icons:home',
             'check-list': 'base-icons:check-list',
+            'sign-out': 'base-icons:sign-out',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',
