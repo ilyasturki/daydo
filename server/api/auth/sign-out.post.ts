@@ -1,10 +1,5 @@
 export default defineEventHandler(async (event) => {
-    const session = await getUserSession(event)
-
-    if (!session.id) {
-        setResponseStatus(event, 201)
-        return { message: 'No session to sign out of' }
-    }
+    const session = await requireUserSession(event)
 
     const cleared = await clearUserSession(event)
     if (!cleared) {
@@ -13,5 +8,6 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Failed to clear session',
         })
     }
+
     await useDB().delete(sessions).where(eq(sessions.id, session.id))
 })

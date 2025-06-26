@@ -5,10 +5,12 @@ export async function signIn(event: H3Event, userId: string) {
     const sessionDuration = Temporal.Duration.from({ days: 60 })
     const sessionExpiration =
         Temporal.Now.zonedDateTimeISO().add(sessionDuration)
-    const sessionId = crypto.randomUUID()
+
+    // Create a new session from the current user session
+    const session = await getUserSession(event)
 
     await useDB().insert(sessions).values({
-        id: sessionId,
+        id: session.id,
         userId: userId,
         expiresAt: sessionExpiration.toInstant().toString(),
     })
@@ -19,7 +21,7 @@ export async function signIn(event: H3Event, userId: string) {
     if (!user) {
         throw createError({
             statusCode: 500,
-            statusMessage: 'Failed to get all user data',
+            statusMessage: 'Unable to sign in user',
         })
     }
 
@@ -34,7 +36,6 @@ export async function signIn(event: H3Event, userId: string) {
             },
         },
         {
-            generateId: () => sessionId,
             maxAge: sessionDuration.total('seconds'),
         },
     )

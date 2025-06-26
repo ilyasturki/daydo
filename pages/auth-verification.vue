@@ -20,7 +20,7 @@ async function onSubmit(token: string) {
         return
     }
 
-    const { hasPassword } = await formFetch(`/api/users/verify`, {
+    const { hasPassword } = await formFetch(`/api/auth/verify`, {
         method: 'POST',
         body: { token, email: email.value },
     })

@@ -23,7 +23,7 @@ async function signOut() {
 }
 
 async function removeAccount() {
-    await $fetch('/api/auth/remove-user', {
+    await $fetch('/api/users', {
         method: 'DELETE',
     })
     await clear()
