@@ -73,7 +73,7 @@ export const useTasks = () => {
         await optimisticPush(parsedTask, () =>
             $fetch('/api/tasks', {
                 method: 'POST',
-                // body: parsedTask,
+                body: parsedTask,
                 query: {
                     clientUUID: clientId.value,
                 },
