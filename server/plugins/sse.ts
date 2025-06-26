@@ -17,7 +17,7 @@ export default defineNitroPlugin((nitroApp) => {
         } else {
             tasksSSEClients.set(userId, [clientId])
         }
-        logger.info(`Added SSE client for user '${userId}': ${clientId}`)
+        // logger.info(`Added SSE client for user '${userId}': ${clientId}`)
     }
     function removeSSEClient(userId: string, clientId: string) {
         if (tasksSSEClients.has(userId)) {
@@ -28,7 +28,7 @@ export default defineNitroPlugin((nitroApp) => {
             } else {
                 tasksSSEClients.delete(userId)
             }
-            logger.info(`Removed SSE client for user '${userId}': ${clientId}`)
+            // logger.info(`Removed SSE client for user '${userId}': ${clientId}`)
         }
     }
     function broadcastEvent(userId: string, eventPayload: SSETasks) {
@@ -36,9 +36,6 @@ export default defineNitroPlugin((nitroApp) => {
         for (const clientId of clients) {
             nitroApp.hooks.callHook(`tasks:sse:event:${clientId}`, eventPayload)
         }
-        logger.info(
-            `Broadcasted event to ${clients.length} clients for user '${userId}'`,
-        )
     }
 
     nitroApp.hooks.hook('tasks:sse:add', addSSEClient)

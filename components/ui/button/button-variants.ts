@@ -49,6 +49,28 @@ export const buttonVariants = tv({
                 ],
             },
 
+            'outline-accent': {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-accent-800 bg-accent-50 text-accent-950 shadow-accent-800',
+
+                    // DARK
+                    'dark:border-accent-300 dark:bg-accent-600 dark:text-accent-100 dark:shadow-accent-100',
+
+                    // HOVER
+                    'hover:bg-accent-200 hover:dark:bg-accent-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
             destructive: {
                 inner: [
                     'border-2 shadow-brutal',
