@@ -33,6 +33,8 @@ async function removeAccount() {
 
 const currentDate = Temporal.Now.plainDateISO()
 const tasksUrl = `/tasks/${currentDate.toString()}`
+
+import { version } from '@/package.json'
 </script>
 
 <template>
@@ -80,4 +82,8 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
             </div>
         </main>
     </div>
+
+    <p class="fixed bottom-1.5 left-1.5 text-xs text-gray-500">
+        v{{ version }}
+    </p>
 </template>
