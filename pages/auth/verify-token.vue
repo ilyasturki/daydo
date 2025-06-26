@@ -30,7 +30,7 @@ async function onSubmit(token: string) {
     if (hasPassword) {
         await navigateTo('/')
     } else {
-        await navigateTo('/create-password')
+        await navigateTo('/auth/sign-up-password')
     }
 }
 

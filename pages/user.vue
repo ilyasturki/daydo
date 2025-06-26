@@ -18,7 +18,6 @@ async function signOut() {
     await clear()
     await refresh()
 
-    logger.info('User successfully signed out')
     await navigateTo('/auth')
 }
 
@@ -29,7 +28,6 @@ async function removeAccount() {
     await clear()
     await refresh()
 
-    logger.info('User account successfully removed')
     await navigateTo('/auth')
 }
 

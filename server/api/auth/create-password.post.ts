@@ -7,22 +7,22 @@ export default defineEventHandler(async (event) => {
         return parse(CreatePasswordSchema, body)
     })
 
-    const userDb = await useDB().query.users.findFirst({
+    const userRecord = await useDB().query.users.findFirst({
         where: eq(users.id, user.id),
     })
-    if (!userDb) {
+    if (!userRecord) {
         throw createError({
             statusCode: 500,
             statusMessage: 'Cannot find user in database',
         })
     }
-    if (!userDb.isEmailVerified) {
+    if (!userRecord.isEmailVerified) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Email is not verified',
         })
     }
-    if (userDb.hashedPassword) {
+    if (userRecord.hashedPassword) {
         throw createError({
             statusCode: 400,
             statusMessage: 'User already has a password',
@@ -30,14 +30,8 @@ export default defineEventHandler(async (event) => {
     }
 
     const hashedPassword = await hashPassword(password)
-    const { success } = await useDB()
+    await useDB()
         .update(users)
         .set({ hashedPassword })
-        .where(eq(users.id, userDb.id))
-    if (!success) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: 'Failed to set password',
-        })
-    }
+        .where(eq(users.id, userRecord.id))
 })

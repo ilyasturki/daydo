@@ -15,7 +15,7 @@ async function onSubmit(values: AuthData) {
 
     if (canSignIn) {
         email.value = values.email
-        await navigateTo('/sign-in')
+        await navigateTo('/auth/sign-in-password')
         return
     }
 
@@ -25,7 +25,7 @@ async function onSubmit(values: AuthData) {
     })
 
     email.value = values.email
-    await navigateTo('/auth-verification')
+    await navigateTo('/auth/verify-token')
 }
 </script>
 
