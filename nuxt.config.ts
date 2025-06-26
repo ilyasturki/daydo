@@ -126,6 +126,8 @@ export default defineNuxtConfig({
             skip: 'line-md:chevron-small-triple-right',
             'dots-vertical': 'mdi:dots-vertical',
             'calendar-today': 'base-icons:calendar-today',
+            home: 'base-icons:home',
+            'check-list': 'base-icons:check-list',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',
