@@ -27,6 +27,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     submit: [values: FormSchemaData]
+    update: [values: FormSchemaData]
 }>()
 
 // For parsing the schema.entries object
@@ -110,6 +111,11 @@ function resetErrorField(field: string) {
     const { [field]: _removedServer, ...serverFields } = errors.value.fields
     errors.value.fields = serverFields
 }
+
+function onUpdateInput(fieldName: string) {
+    resetErrorField(fieldName)
+    emit('update', formData.value)
+}
 </script>
 
 <template>
@@ -130,11 +136,12 @@ function resetErrorField(field: string) {
                     :schema-entry="fieldSchema"
                     :error-message="errorField(fieldName)"
                     class="w-full"
-                    @update:model-value="resetErrorField(fieldName)"
+                    @update:model-value="() => onUpdateInput(fieldName)"
                 />
                 <input
                     v-else
                     v-model="formData[fieldName]"
+                    @update:model-value="() => onUpdateInput(fieldName)"
                 />
             </template>
         </div>

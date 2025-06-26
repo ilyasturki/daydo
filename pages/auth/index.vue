@@ -27,6 +27,9 @@ async function onSubmit(values: AuthData) {
     email.value = values.email
     await navigateTo('/auth/verify-token')
 }
+function onUpdateForm(values: AuthData) {
+    email.value = values.email
+}
 </script>
 
 <template>
@@ -39,6 +42,7 @@ async function onSubmit(values: AuthData) {
             :schema="AuthSchema"
             submit-label="Continue"
             :initial-values="{ email: email }"
+            @update="onUpdateForm"
             @submit="handleSubmit"
         />
     </UiFormCard>
