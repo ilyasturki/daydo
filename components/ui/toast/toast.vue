@@ -10,10 +10,11 @@ const { toasts, removeToast } = useToast()
             class="fixed right-0 bottom-0 z-50 flex w-full max-w-sm flex-col gap-4 p-6 sm:right-6 sm:bottom-6 sm:w-auto"
         />
 
+        <p>{{ toasts }}</p>
+
         <ToastRoot
             v-for="toast in toasts"
             :key="toast.id"
-            :open="toast.open"
             :duration="toast.duration"
             :class="toastVariants({ intent: toast.intent, class: toast.class })"
             @update:open="

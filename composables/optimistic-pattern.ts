@@ -4,7 +4,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         fields: Partial<T>
     }
 
-    const { toast } = useToast()
+    const { toastError } = useToast()
 
     /**
      * A helper for optimistic updates.
@@ -19,10 +19,11 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
         await asyncOp().catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
-            toast.error(
-                'Operation failed',
-                'The operation could not be completed. Please try again.',
-            )
+            toastError({
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
         })
     }
 

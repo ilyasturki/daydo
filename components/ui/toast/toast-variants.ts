@@ -3,10 +3,11 @@ export const toastVariants = tv({
     base: [
         'flex items-center justify-between gap-x-4',
         'rounded-sm border-2 p-6 shadow-brutal',
+        'min-w-sm',
 
         'fixed',
         // bottom right corner
-        'right-4 bottom-4',
+        'right-5 bottom-5',
     ],
     variants: {
         intent: {
