@@ -2,7 +2,7 @@ export type ToastVariants = VariantProps<typeof toastVariants>
 export const toastVariants = tv({
     base: [
         'flex items-center justify-between gap-x-4',
-        'rounded-sm border-2 p-6 shadow-brutal',
+        'rounded-sm border-2 p-3 shadow-brutal',
         'min-w-sm',
 
         'fixed',

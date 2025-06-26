@@ -10,8 +10,6 @@ const { toasts, removeToast } = useToast()
             class="fixed right-0 bottom-0 z-50 flex w-full max-w-sm flex-col gap-4 p-6 sm:right-6 sm:bottom-6 sm:w-auto"
         />
 
-        <p>{{ toasts }}</p>
-
         <ToastRoot
             v-for="toast in toasts"
             :key="toast.id"
@@ -25,11 +23,21 @@ const { toasts, removeToast } = useToast()
                 }
             "
         >
-            <div class="grid gap-1">
-                <ToastTitle v-if="toast.title">
+            <div class="flex flex-col gap-1">
+                <ToastTitle
+                    class="text-md flex items-center gap-2 font-semibold"
+                >
+                    <UiIcon
+                        v-if="toast.icon"
+                        :name="toast.icon"
+                        class="inline-block size-5"
+                    />
                     {{ toast.title }}
                 </ToastTitle>
-                <ToastDescription v-if="toast.description">
+                <ToastDescription
+                    v-if="toast.description"
+                    class="text-sm font-semibold opacity-60"
+                >
                     {{ toast.description }}
                 </ToastDescription>
             </div>

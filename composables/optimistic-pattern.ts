@@ -20,6 +20,7 @@ export const useOptimisticPattern = <T>(list: Ref<T[]>) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
             toastError({
+                icon: 'alert',
                 title: 'Operation failed',
                 description:
                     'The operation could not be completed. Please try again.',
