@@ -3,8 +3,8 @@ export default defineNuxtRouteMiddleware(() => {
 
     if (loggedIn.value) {
         logger.info(
-            'User is logged in, no need to authenticate. Redirecting to home',
+            'User is logged in, no need to authenticate. Redirecting to tasks',
         )
-        return navigateTo('/')
+        return navigateTo('/tasks')
     }
 })
