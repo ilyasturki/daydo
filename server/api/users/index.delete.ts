@@ -1,10 +1,15 @@
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 
-    $fetch('/api/auth/sign-out', {
-        method: 'POST',
-    })
+    const cleared = await clearUserSession(event)
 
     const db = useDB()
     await db.delete(users).where(eq(users.id, user.id))
+
+    if (!cleared) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Failed to clear session',
+        })
+    }
 })

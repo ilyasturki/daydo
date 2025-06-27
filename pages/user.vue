@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
-
 definePageMeta({
     middleware: 'only-authenticated',
 })
@@ -12,25 +10,31 @@ useHead({
 })
 
 async function signOut() {
-    await $fetch('/api/auth/sign-out', {
-        method: 'POST',
-    })
     await clear()
     await refresh()
-
     await navigateTo('/auth')
+}
+
+const showRemoveAccountDialog = ref(false)
+
+function handleRemoveAccountConfirm() {
+    removeAccount()
+    showRemoveAccountDialog.value = false
+}
+
+function handleRemoveAccountCancel() {
+    showRemoveAccountDialog.value = false
 }
 
 async function removeAccount() {
     await $fetch('/api/users', {
         method: 'DELETE',
     })
-    await clear()
     await refresh()
-
     await navigateTo('/auth')
 }
 
+import { Temporal } from 'temporal-polyfill'
 const currentDate = Temporal.Now.plainDateISO()
 const tasksUrl = `/tasks/${currentDate.toString()}`
 
@@ -67,7 +71,7 @@ import { version } from '@/package.json'
                     class="w-full"
                     intent="destructive"
                     icon="account-delete"
-                    @click="removeAccount"
+                    @click="showRemoveAccountDialog = true"
                 >
                     Remove Account
                 </UiButton>
@@ -82,6 +86,16 @@ import { version } from '@/package.json'
             </div>
         </main>
     </div>
+
+    <UiAlertDialog
+        v-model:open="showRemoveAccountDialog"
+        title="Remove Account ?"
+        description="Are you sure you want to permanently remove your account? This action cannot be undone and all your data will be lost."
+        confirm-text="Remove Account"
+        cancel-text="Cancel"
+        @confirm="handleRemoveAccountConfirm"
+        @cancel="handleRemoveAccountCancel"
+    />
 
     <p class="fixed bottom-1.5 left-1.5 text-xs text-gray-500">
         v{{ version }}
