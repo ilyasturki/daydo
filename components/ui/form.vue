@@ -161,6 +161,8 @@ function onUpdateInput(fieldName: string) {
             <UiButton type="submit">
                 {{ submitLabel }}
             </UiButton>
+
+            <slot name="extra-submit" />
         </div>
     </form>
 </template>

@@ -7,7 +7,7 @@ definePageMeta({
 useHead({ title: 'Authentication' })
 
 const { errors, handleSubmit, formFetch } = useForm<AuthData>(onSubmit)
-const email = useFormEmail()
+const { email } = useFormSession()
 
 async function onSubmit(values: AuthData) {
     // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
@@ -25,7 +25,7 @@ async function onSubmit(values: AuthData) {
     })
 
     email.value = values.email
-    await navigateTo('/auth/verify-token')
+    await navigateTo('/auth/sign-in-token')
 }
 function onUpdateForm(values: AuthData) {
     email.value = values.email

@@ -8,7 +8,7 @@ useHead({ title: 'Verification' })
 
 import { pick } from 'valibot'
 
-const email = useRequiredFormEmail()
+const { email, shouldResetPassword } = useRequiredFormSession()
 const { errors, handleSubmit, formFetch, resetErrors } =
     useForm<string>(onSubmit)
 const { fetch: refresh } = useUserSession()
@@ -27,7 +27,12 @@ async function onSubmit(token: string) {
 
     await refresh()
 
-    if (hasPassword) {
+    logger.info('Email successfully verified', shouldResetPassword.value)
+
+    if (shouldResetPassword.value === true) {
+        shouldResetPassword.value = false
+        await navigateTo('/auth/reset-password')
+    } else if (hasPassword) {
         await navigateTo('/')
     } else {
         await navigateTo('/auth/sign-up-password')

@@ -22,12 +22,12 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Email is not verified',
         })
     }
-    if (userRecord.hashedPassword) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'User already has a password',
-        })
-    }
+    // if (userRecord.hashedPassword) {
+    //     throw createError({
+    //         statusCode: 400,
+    //         statusMessage: 'User already has a password',
+    //     })
+    // }
 
     const hashedPassword = await hashPassword(password)
     await useDB()

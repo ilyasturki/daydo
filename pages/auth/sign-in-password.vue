@@ -4,7 +4,7 @@ definePageMeta({
     middleware: 'exclude-authenticated',
 })
 
-const email = useRequiredFormEmail()
+const { email } = useRequiredFormSession()
 
 useHead({ title: 'Sign In' })
 
@@ -20,7 +20,7 @@ async function onSubmit(values: SignInData) {
     await refresh()
 
     logger.info('User successfully signed in')
-    await navigateTo('/')
+    await navigateTo('/tasks')
 }
 </script>
 
@@ -35,7 +35,16 @@ async function onSubmit(values: SignInData) {
             submit-label="Here we go !"
             :initial-values="{ email: email }"
             @submit="handleSubmit"
-        />
+        >
+            <template #extra-submit>
+                <UiButton
+                    href="/auth/forgot-password"
+                    intent="link"
+                >
+                    Forgot Password?
+                </UiButton>
+            </template>
+        </UiForm>
     </UiFormCard>
 
     <UiButton

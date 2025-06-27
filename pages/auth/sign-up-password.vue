@@ -21,7 +21,7 @@ async function onSubmit(values: CreatePasswordData) {
         body: values,
     })
 
-    await navigateTo('/')
+    await navigateTo('/tasks')
 }
 </script>
 
