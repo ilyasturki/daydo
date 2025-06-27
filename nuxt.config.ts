@@ -27,7 +27,6 @@ export default defineNuxtConfig({
     },
     // Email configuration
     runtimeConfig: {
-        smtpFrom: process.env.NUXT_SMTP_FROM || 'auth@notify.todoo.day',
         resendApiKey: process.env.NUXT_RESEND_API_KEY,
         databaseUrl: process.env.DATABASE_URL,
     },

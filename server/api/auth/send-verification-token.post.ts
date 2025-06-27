@@ -8,10 +8,10 @@ export default defineEventHandler(async (event) => {
 
     const { token, expiration } = await generateVerificationToken(user.id)
 
-    if (import.meta.dev) {
-        logger.info(`Verification token: ${token}`)
-        return
-    }
+    // if (import.meta.dev) {
+    //     logger.info(`Verification token: ${token}`)
+    //     return
+    // }
     await sendVerificationTokenByMail(event, email, token, expiration)
 })
 
