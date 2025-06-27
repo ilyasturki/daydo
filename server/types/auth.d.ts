@@ -7,9 +7,7 @@ declare module '#auth-utils' {
         hasPassword: boolean
     }
 
-    // interface UserSession {
-    //     userId: string
-    // }
+    // interface UserSession {}
     // interface SecureSessionData {}
 }
 

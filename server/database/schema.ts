@@ -28,17 +28,6 @@ export const users = pgTable('users', {
         .$onUpdate(currentDate),
 })
 
-export const sessions = pgTable('sessions', {
-    id: text().primaryKey(),
-    userId: text()
-        .notNull()
-        .references(() => users.id, { onDelete: 'cascade' }),
-    createdAt: timestamp({ mode: 'string', withTimezone: true })
-        .notNull()
-        .defaultNow(),
-    expiresAt: timestamp({ mode: 'string', withTimezone: true }).notNull(),
-})
-
 export const verificationTokens = pgTable('verification_tokens', {
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
     userId: text()
