@@ -4,9 +4,11 @@ import { parse } from 'valibot'
 export const useTasksLocal = () => {
     const tasks = ref<TaskSelect[]>([])
 
+    const userId = useLocalStorage<string>('localUserId', crypto.randomUUID())
+
     // Load tasks from localStorage on init
     onMounted(() => {
-        const stored = localStorage.getItem('daydo-tasks')
+        const stored = localStorage.getItem('tasks')
         if (stored) {
             try {
                 tasks.value = JSON.parse(stored)
@@ -20,7 +22,7 @@ export const useTasksLocal = () => {
     watch(
         tasks,
         (newTasks) => {
-            localStorage.setItem('daydo-tasks', JSON.stringify(newTasks))
+            localStorage.setItem('tasks', JSON.stringify(newTasks))
         },
         { deep: true },
     )
@@ -28,7 +30,7 @@ export const useTasksLocal = () => {
     async function addTask(task: TaskInsertClient) {
         const fullTask: TaskInsert = {
             ...task,
-            userId: 'local',
+            userId: userId.value,
         }
 
         const parsedTask = parse(TaskInsertSchema, fullTask)
