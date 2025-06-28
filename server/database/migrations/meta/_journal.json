@@ -15,6 +15,13 @@
       "when": 1751010972099,
       "tag": "0001_bored_rage",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1751060752305,
+      "tag": "0002_unusual_amazoness",
+      "breakpoints": true
     }
   ]
 }

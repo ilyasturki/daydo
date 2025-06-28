@@ -17,6 +17,8 @@ export const users = pgTable('users', {
         .primaryKey()
         .$default(() => crypto.randomUUID()),
     email: text().notNull().unique(),
+    githubId: integer().unique(),
+    googleId: text().unique(),
     hashedPassword: text(),
     isEmailVerified: boolean().notNull().default(false),
     createdAt: timestamp({ mode: 'string', withTimezone: true })

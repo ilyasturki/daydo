@@ -30,6 +30,15 @@ async function onSubmit(values: AuthData) {
 function onUpdateForm(values: AuthData) {
     email.value = values.email
 }
+
+const { openInPopup } = useUserSession()
+
+async function signInWithGitHub() {
+    openInPopup('/api/auth/github')
+}
+async function signInWithGoogle() {
+    openInPopup('/api/auth/google')
+}
 </script>
 
 <template>
@@ -52,5 +61,24 @@ function onUpdateForm(values: AuthData) {
                 />
             </template>
         </UiForm>
+
+        <UiSeparator label="or" />
+
+        <div class="space-y-3">
+            <UiButton
+                icon="line-md:github"
+                class="w-full"
+                @click="signInWithGitHub"
+            >
+                Continue with GitHub
+            </UiButton>
+            <UiButton
+                icon="lucide:chrome"
+                class="w-full"
+                @click="signInWithGoogle"
+            >
+                Continue with Google
+            </UiButton>
+        </div>
     </UiFormCard>
 </template>
