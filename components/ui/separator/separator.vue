@@ -16,6 +16,7 @@ export type SeparatorProps = RekaSeparatorProps & {
     size?: SeparatorVariantProps['size']
     color?: SeparatorVariantProps['color']
     class?: HTMLAttributes['class']
+    labelClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<SeparatorProps>(), {
@@ -46,6 +47,7 @@ const forwardedProps = useForwardProps(
             :class="
                 labelSeparatorVariants({
                     orientation: props.orientation,
+                    class: props.labelClass,
                 })
             "
         >

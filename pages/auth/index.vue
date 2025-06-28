@@ -62,10 +62,14 @@ async function signInWithGoogle() {
             </template>
         </UiForm>
 
-        <UiSeparator label="or" />
+        <UiSeparator
+            label="or"
+            label-class="bg-gray-200"
+        />
 
         <div class="space-y-3">
             <UiButton
+                intent="github"
                 icon="line-md:github"
                 class="w-full"
                 @click="signInWithGitHub"
@@ -73,6 +77,7 @@ async function signInWithGoogle() {
                 Continue with GitHub
             </UiButton>
             <UiButton
+                intent="google"
                 icon="lucide:chrome"
                 class="w-full"
                 @click="signInWithGoogle"

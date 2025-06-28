@@ -120,6 +120,46 @@ export const buttonVariants = tv({
                 inner: ['hover:bg-gray-200', 'dark:hover:bg-gray-700'],
                 outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
+
+            github: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-gray-900 bg-gray-300 text-gray-900 shadow-gray-900',
+                    // DARK
+                    'dark:border-gray-200 dark:bg-gray-800 dark:text-gray-50 dark:shadow-gray-50',
+                    // HOVER
+                    'hover:bg-gray-300 dark:hover:bg-gray-700',
+
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            google: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-red-800 bg-red-100 text-red-950 shadow-red-900',
+                    // DARK
+                    'dark:border-red-200 dark:bg-red-700 dark:text-red-50 dark:shadow-red-50',
+                    // HOVER
+                    'hover:bg-red-100 dark:hover:bg-red-600',
+
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
         },
         size: {
             xs: { outer: 'h-fixed-6', inner: 'gap-0.5 px-1.5 text-xs' },
