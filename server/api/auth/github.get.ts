@@ -1,5 +1,5 @@
 import { updateOrInsertUser } from '@/server/utils/oauth'
-import { Temporal } from 'temporal-polyfill'
+import { getUserSessionData, sessionDuration } from '@/server/utils/session'
 
 export default defineOAuthGitHubEventHandler({
     config: {
@@ -18,16 +18,10 @@ export default defineOAuthGitHubEventHandler({
             isEmailVerified: user.email_verified ?? false,
         })
 
-        const { hashedPassword, updatedAt, ...userSession } = newUser
-        const sessionDuration = Temporal.Duration.from({ days: 60 })
-
         await replaceUserSession(
             event,
             {
-                user: {
-                    ...userSession,
-                    hasPassword: !!hashedPassword,
-                },
+                user: getUserSessionData(newUser),
             },
             {
                 maxAge: sessionDuration.total('seconds'),

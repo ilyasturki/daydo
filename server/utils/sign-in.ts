@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { Temporal } from 'temporal-polyfill'
+import { getUserSessionData, sessionDuration } from './session'
 
 export async function signIn(event: H3Event, userId: string) {
     const user = await useDB().query.users.findFirst({
@@ -12,17 +12,10 @@ export async function signIn(event: H3Event, userId: string) {
         })
     }
 
-    const sessionDuration = Temporal.Duration.from({ days: 60 })
-
     await replaceUserSession(
         event,
         {
-            user: {
-                id: user.id,
-                email: user.email,
-                isEmailVerified: user.isEmailVerified,
-                hasPassword: !!user.hashedPassword,
-            },
+            user: getUserSessionData(user),
         },
         {
             maxAge: sessionDuration.total('seconds'),

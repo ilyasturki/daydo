@@ -1,5 +1,5 @@
-import { Temporal } from 'temporal-polyfill'
 import { updateOrInsertUser } from '@/server/utils/oauth'
+import { getUserSessionData, sessionDuration } from '@/server/utils/session'
 
 export default defineOAuthGoogleEventHandler({
     async onSuccess(event, { user }) {
@@ -12,16 +12,10 @@ export default defineOAuthGoogleEventHandler({
             isEmailVerified: user.email_verified ?? false,
         })
 
-        const { hashedPassword, updatedAt, ...userSession } = newUser
-        const sessionDuration = Temporal.Duration.from({ days: 60 })
-
         await replaceUserSession(
             event,
             {
-                user: {
-                    ...userSession,
-                    hasPassword: !!hashedPassword,
-                },
+                user: getUserSessionData(newUser),
             },
             {
                 maxAge: sessionDuration.total('seconds'),
