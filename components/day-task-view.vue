@@ -4,65 +4,44 @@ import { Temporal } from 'temporal-polyfill'
 
 interface Props {
     date: Temporal.PlainDate
+    tasks: TaskSelect[] | Readonly<TaskSelect[]>
 }
 
 const props = defineProps<Props>()
 
-enum Direction {
-    left,
-    right,
-}
-const transitionDirection = ref<Direction | undefined>(undefined)
+const emit = defineEmits<{
+    toDay: [date: Temporal.PlainDate]
+    addTask: [task: TaskInsertClient]
+    removeTask: [id: TaskDelete]
+    updateTask: [update: TaskUpdatePayloadClient]
+}>()
 
-const enterClass = computed((): string => {
-    const classes = tw`motion-opacity-in-0 motion-ease-spring-smooth motion-duration-300`
-
-    if (transitionDirection.value === Direction.left) {
-        return classes + ' -motion-translate-x-in-100'
-    } else if (transitionDirection.value === Direction.right) {
-        return classes + ' motion-translate-x-in-100'
-    }
-
-    return classes.toString()
-})
-const leaveClass = computed((): string => {
-    const classes = tw`motion-opacity-out-0 motion-ease-spring-smooth motion-duration-300`
-
-    if (transitionDirection.value === Direction.left) {
-        return classes + ' motion-translate-x-out-100'
-    } else if (transitionDirection.value === Direction.right) {
-        return classes + ' -motion-translate-x-out-100'
-    }
-
-    return classes.toString()
-})
+const transitionDirection = ref<SlideDirection | undefined>(undefined)
 
 function goToDay(date: Temporal.PlainDate) {
     if (Temporal.PlainDate.compare(date, props.date) < 0) {
-        transitionDirection.value = Direction.left
+        transitionDirection.value = SlideDirection.left
     } else if (Temporal.PlainDate.compare(date, props.date) > 0) {
-        transitionDirection.value = Direction.right
+        transitionDirection.value = SlideDirection.right
     }
 
     emit('toDay', date)
 }
 
-const { tasks, addTask, removeTask, updateTask } = useTasks()
-
 const currentTasks = computed(() => {
-    return tasks.value.filter((task) => {
+    return props.tasks.filter((task) => {
         const taskDate = Temporal.PlainDate.from(task.date)
         return taskDate.equals(props.date)
     })
 })
 
 function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
-    const task = tasks.value.find((t) => t.id === id)
+    const task = props.tasks.find((t) => t.id === id)
     if (!task) {
         return
     }
 
-    const tasksNewDate = tasks.value
+    const tasksNewDate = props.tasks
         .filter((t) => {
             const taskDate = Temporal.PlainDate.from(t.date)
             return taskDate.equals(newDate)
@@ -77,17 +56,16 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
         date: newDate.toString(),
         sortKey,
     }
-    updateTask({ id, fields })
+    emit('updateTask', { id, fields })
     goToDay(newDate)
 }
 
-type ChangeDate =
-    | {
-          id: string
-          date: string
-      }
-    | undefined
-const changeDateDialog = ref<ChangeDate>(undefined)
+type ChangeDate = {
+    id: string
+    date: string
+}
+
+const changeDateDialog = ref<ChangeDate | undefined>(undefined)
 function onOpenChangeDateDialog(id: string, currentDate: string) {
     changeDateDialog.value = {
         id,
@@ -103,32 +81,26 @@ function updateDialogDate(date: Temporal.PlainDate) {
     changeDateDialog.value.date = date.toString()
     changeTaskDate(changeDateDialog.value.id, date)
 }
-
-const emit = defineEmits<{
-    toDay: [date: Temporal.PlainDate]
-}>()
 </script>
 
 <template>
     <main class="relative flex min-h-screen w-full justify-center">
-        <Transition
-            name="slide"
-            :enter-active-class="enterClass"
-            :leave-active-class="leaveClass"
-        >
+        <DayTaskTransition v-model:direction="transitionDirection">
             <DayTask
                 :key="date.toString()"
                 :date="date"
                 :tasks="currentTasks"
                 class="absolute w-full p-3 sm:w-lg sm:p-5"
                 @to-day="goToDay"
-                @add-task="addTask"
-                @remove-task="removeTask"
-                @update-task="(id, fields) => updateTask({ id, fields })"
+                @add-task="emit('addTask', $event)"
+                @remove-task="emit('removeTask', $event)"
+                @update-task="
+                    (id, fields) => emit('updateTask', { id, fields })
+                "
                 @change-task-date="changeTaskDate"
                 @open-change-date-dialog="onOpenChangeDateDialog"
             />
-        </Transition>
+        </DayTaskTransition>
     </main>
 
     <ChangeDateDialog

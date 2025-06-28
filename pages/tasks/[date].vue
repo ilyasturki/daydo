@@ -32,6 +32,8 @@ useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 function goToDay(date: Temporal.PlainDate) {
     currentDate.value = date
 }
+
+const { tasks, addTask, removeTask, updateTask } = useTasks()
 </script>
 
 <template>
@@ -46,7 +48,11 @@ function goToDay(date: Temporal.PlainDate) {
     </UiTooltip>
 
     <DayTaskView
+        :tasks="tasks"
         :date="currentDate"
         @to-day="goToDay"
+        @add-task="addTask"
+        @remove-task="removeTask"
+        @update-task="updateTask"
     />
 </template>
