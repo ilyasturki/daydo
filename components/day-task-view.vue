@@ -3,14 +3,14 @@ import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
 
 interface Props {
-    date: Temporal.PlainDate
     tasks: TaskSelect[] | Readonly<TaskSelect[]>
 }
+
+const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
 
 const props = defineProps<Props>()
 
 const emit = defineEmits<{
-    toDay: [date: Temporal.PlainDate]
     addTask: [task: TaskInsertClient]
     removeTask: [id: TaskDelete]
     updateTask: [update: TaskUpdatePayloadClient]
@@ -19,19 +19,19 @@ const emit = defineEmits<{
 const transitionDirection = ref<SlideDirection | undefined>(undefined)
 
 function goToDay(date: Temporal.PlainDate) {
-    if (Temporal.PlainDate.compare(date, props.date) < 0) {
+    if (Temporal.PlainDate.compare(date, currentDate.value) < 0) {
         transitionDirection.value = SlideDirection.left
-    } else if (Temporal.PlainDate.compare(date, props.date) > 0) {
+    } else if (Temporal.PlainDate.compare(date, currentDate.value) > 0) {
         transitionDirection.value = SlideDirection.right
     }
 
-    emit('toDay', date)
+    currentDate.value = date
 }
 
 const currentTasks = computed(() => {
     return props.tasks.filter((task) => {
         const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(props.date)
+        return taskDate.equals(currentDate.value)
     })
 })
 
@@ -87,8 +87,8 @@ function updateDialogDate(date: Temporal.PlainDate) {
     <main class="relative flex min-h-screen w-full justify-center">
         <DayTaskTransition v-model:direction="transitionDirection">
             <DayTask
-                :key="date.toString()"
-                :date="date"
+                :key="currentDate.toString()"
+                :date="currentDate"
                 :tasks="currentTasks"
                 class="absolute w-full p-3 sm:w-lg sm:p-5"
                 @to-day="goToDay"

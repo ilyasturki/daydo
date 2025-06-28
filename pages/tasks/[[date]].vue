@@ -18,20 +18,22 @@ const parsedDate = safeParseDate(route.params.date as string)
 const currentDate = ref(parsedDate ?? Temporal.Now.plainDateISO())
 
 // Update the current date in the URL when it changes
-watch(currentDate, () => {
-    window.history.replaceState(
-        null,
-        '',
-        `/tasks/${currentDate.value.toString()}`,
-    )
-})
+watch(
+    currentDate,
+    () => {
+        window.history.replaceState(
+            null,
+            '',
+            `/tasks/${currentDate.value.toString()}`,
+        )
+    },
+    {
+        immediate: true,
+    },
+)
 
 // Reactive title
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
-
-function goToDay(date: Temporal.PlainDate) {
-    currentDate.value = date
-}
 
 const { tasks, addTask, removeTask, updateTask } = useTasks()
 </script>
@@ -48,9 +50,8 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
     </UiTooltip>
 
     <DayTaskView
+        v-model:date="currentDate"
         :tasks="tasks"
-        :date="currentDate"
-        @to-day="goToDay"
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"
