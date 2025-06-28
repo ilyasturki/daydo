@@ -31,7 +31,7 @@ function onUpdateForm(values: AuthData) {
     email.value = values.email
 }
 
-const { openInPopup } = useUserSession()
+const { loggedIn, openInPopup } = useUserSession()
 
 async function signInWithGitHub() {
     openInPopup('/api/auth/github')
@@ -39,6 +39,12 @@ async function signInWithGitHub() {
 async function signInWithGoogle() {
     openInPopup('/api/auth/google')
 }
+
+watch(loggedIn, () => {
+    if (loggedIn.value === true) {
+        navigateTo('/tasks')
+    }
+})
 </script>
 
 <template>
