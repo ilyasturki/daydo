@@ -6,8 +6,10 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>
 
 <template>
-    <div class="flex flex-col gap-8 px-5 py-7">
-        <div class="flex h-[calc(100vh-3.5rem)] flex-col gap-8">
+    <div
+        class="mx-auto flex max-w-lg flex-col gap-20 px-5 py-7 md:max-w-2xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
+    >
+        <div class="flex min-h-[calc(100vh-3.5rem)] flex-col gap-16">
             <header class="flex items-center justify-between">
                 <AppLogo />
                 <UiButton
@@ -21,40 +23,47 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 </UiButton>
             </header>
 
-            <main class="flex grow flex-col gap-8">
-                <div>
-                    <h1 class="text-4xl font-bold">
-                        Manage Your Day,
+            <main class="flex grow flex-col gap-14 lg:flex-row">
+                <div
+                    class="flex flex-col justify-center gap-8 lg:basis-1/2 lg:gap-12"
+                >
+                    <h1 class="text-4xl leading-snug font-bold">
+                        Manage Your Day,<br />
                         <span class="text-primary-700">Plan Your Life</span>
                     </h1>
-                    <p class="mt-4 text-lg">
+
+                    <p class="text-lg text-primary-950">
                         Your one-stop solution for managing your daily tasks
                         efficiently. DayDo is a google tasks like app that helps
                         you manage your tasks day by day.
                     </p>
-                </div>
 
-                <div class="flex justify-center">
                     <UiButton
                         href="/auth"
                         intent="primary"
                         size="lg"
                         icon="line-md:chevron-right-circle"
                         icon-position="end"
+                        outer-class="self-center"
                     >
                         Get Started
                     </UiButton>
                 </div>
 
-                <!-- class="scale-75" -->
-                <div class="relative flex grow">
+                <div
+                    class="relative flex min-h-130 w-full grow flex-col items-center self-center sm:w-md lg:basis-1/2"
+                >
                     <div
-                        class="absolute inset-0 rounded-lg border-2 border-background-900/40 bg-background-100 shadow-brutal shadow-background-900/60"
+                        class="absolute inset-0 -z-1 rounded-lg border-2 border-background-900/40 bg-background-100 shadow-brutal shadow-background-900/60"
                     />
+                    <h2 class="mt-3 text-background-950/50">
+                        See DayDo in Action
+                    </h2>
                     <DayTaskView
                         v-model:date="currentDate"
                         :tasks="tasks"
-                        class="relative grow scale-80 overflow-x-hidden overflow-y-scroll"
+                        class="grow scale-80 overflow-x-hidden overflow-y-scroll"
+                        daytask-class="w-full pe-1"
                         @add-task="addTask"
                         @remove-task="removeTask"
                         @update-task="updateTask"
@@ -65,7 +74,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 
         <footer class="flex shrink-0 flex-col gap-4">
             <div
-                class="flex flex-col items-center justify-between gap-8 md:flex-row"
+                class="flex flex-col items-center justify-center gap-8 md:flex-row"
             >
                 <AppLogo />
 

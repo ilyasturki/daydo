@@ -6,6 +6,7 @@ import type { HTMLAttributes } from 'vue'
 interface Props {
     tasks: TaskSelect[] | Readonly<TaskSelect[]>
     class?: HTMLAttributes['class']
+    daytaskClass?: HTMLAttributes['class']
 }
 
 const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
@@ -93,7 +94,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 :key="currentDate.toString()"
                 :date="currentDate"
                 :tasks="currentTasks"
-                class="absolute w-full p-3 sm:w-lg sm:p-5"
+                :class="cn('absolute', props.daytaskClass)"
                 @to-day="goToDay"
                 @add-task="emit('addTask', $event)"
                 @remove-task="emit('removeTask', $event)"

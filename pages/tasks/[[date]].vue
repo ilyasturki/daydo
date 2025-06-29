@@ -53,6 +53,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
         v-model:date="currentDate"
         :tasks="tasks"
         class="min-h-screen"
+        daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"
