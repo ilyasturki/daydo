@@ -1,32 +1,40 @@
 <script setup lang="ts">
-import type { BackgroundPatternProps as Props } from './pattern-variants'
 import {
-    PATTERN_BACKGROUND_DIRECTION,
-    PATTERN_BACKGROUND_SPEED,
-    PATTERN_BACKGROUND_VARIANT,
+    type PatternBackgroundVariants,
+    type PatternBackgroundMaskVariants,
     patternBackgroundMaskVariants,
     patternBackgroundVariants,
 } from './pattern-variants'
 
-const props = withDefaults(defineProps<Props>(), {
-    direction: () => PATTERN_BACKGROUND_DIRECTION.Top,
-    variant: () => PATTERN_BACKGROUND_VARIANT.Grid,
-    speed: () => PATTERN_BACKGROUND_SPEED.Default,
-    size: undefined,
-    mask: undefined,
+const BACKGROUND_PATTERN_SPEED = {
+    slow: 25000,
+    medium: 10000,
+    fast: 5000,
+} as const
+
+export type BackgroundPatternProps = {
+    class?: HTMLAttributes['class']
+    animationDirection?:
+        | 'top'
+        | 'bottom'
+        | 'left'
+        | 'right'
+        | 'top-left'
+        | 'top-right'
+        | 'bottom-left'
+        | 'bottom-right'
+    variant?: PatternBackgroundVariants['variant']
+    size?: PatternBackgroundVariants['size']
+    mask?: PatternBackgroundMaskVariants['mask']
+    speed?: keyof typeof BACKGROUND_PATTERN_SPEED
+}
+
+const props = withDefaults(defineProps<BackgroundPatternProps>(), {
+    speed: 'medium',
 })
 
-const durationFormSpeed = computed(() => `${props.speed}ms`)
-
-logger.debug(
-    patternBackgroundVariants({
-        variant: props.variant,
-        size: props.size,
-        class: cn(
-            ` ${props.animate ? 'move move-' + props.direction : ''} `,
-            props.class,
-        ),
-    }),
+const durationFormSpeed = computed(
+    () => `${BACKGROUND_PATTERN_SPEED[props.speed]}ms`,
 )
 </script>
 
@@ -37,7 +45,7 @@ logger.debug(
                 variant: props.variant,
                 size: props.size,
                 class: cn(
-                    ` ${props.animate ? 'move move-' + props.direction : ''} `,
+                    ` ${props.animationDirection ? 'move move-' + props.animationDirection : ''} `,
                     props.class,
                 ),
             })

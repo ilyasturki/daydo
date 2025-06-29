@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import { Temporal } from 'temporal-polyfill'
-import {
-    PATTERN_BACKGROUND_DIRECTION,
-    PATTERN_BACKGROUND_SPEED,
-    PATTERN_BACKGROUND_VARIANT,
-} from '@/components/visual-ui/background/pattern-variants'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
 const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
@@ -12,10 +7,8 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 
 <template>
     <VisualUiBackgroundPattern
-        :animate="true"
-        :speed="PATTERN_BACKGROUND_SPEED.Slow"
-        :direction="PATTERN_BACKGROUND_DIRECTION.TopRight"
-        :variant="PATTERN_BACKGROUND_VARIANT.Grid"
+        speed="slow"
+        animation-direction="top-right"
         class="absolute inset-0 -z-10"
     />
     <div
