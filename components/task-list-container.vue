@@ -75,7 +75,7 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
 
         <TaskList
             :tasks="section.tasks"
-            :intent="section.label ? 'tertiary' : 'secondary'"
+            :intent="section.label ? 'completed' : 'pending'"
             @update="onUpdate"
             @change-date="onChangeDate"
             @remove="onRemove"

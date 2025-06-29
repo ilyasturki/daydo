@@ -52,7 +52,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
-        class="min-h-screen bg-accent-50"
+        class="min-h-screen"
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"

@@ -49,28 +49,6 @@ export const buttonVariants = tv({
                 ],
             },
 
-            accent: {
-                inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-accent-800 bg-accent-50 text-accent-900 shadow-accent-800',
-
-                    // DARK
-                    'dark:border-accent-300 dark:bg-accent-600 dark:text-accent-100 dark:shadow-accent-100',
-
-                    // HOVER
-                    'hover:bg-accent-200 hover:dark:bg-accent-700',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                    ,
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
-            },
-
             secondary: {
                 inner: [
                     'border-2 shadow-brutal',
@@ -82,7 +60,7 @@ export const buttonVariants = tv({
                     'dark:border-secondary-300 dark:bg-secondary-600 dark:text-secondary-100 dark:shadow-secondary-100',
 
                     // HOVER
-                    'hover:bg-secondary-100 hover:dark:bg-secondary-700',
+                    'hover:bg-secondary-200 hover:dark:bg-secondary-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
@@ -93,18 +71,62 @@ export const buttonVariants = tv({
                 ],
             },
 
-            tertiary: {
+            primary: {
                 inner: [
                     'border-2 shadow-brutal',
 
                     // LIGHT
-                    'border-tertiary-800 bg-tertiary-50 text-tertiary-900 shadow-tertiary-800',
+                    'border-primary-800 bg-primary-50 text-primary-900 shadow-primary-800',
 
                     // DARK
-                    'dark:border-tertiary-300 dark:bg-tertiary-600 dark:text-tertiary-100 dark:shadow-tertiary-100',
+                    'dark:border-primary-300 dark:bg-primary-600 dark:text-primary-100 dark:shadow-primary-100',
 
                     // HOVER
-                    'hover:bg-tertiary-200 hover:dark:bg-tertiary-700',
+                    'hover:bg-primary-100 hover:dark:bg-primary-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            completed: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-orange-800 bg-orange-50 text-orange-900 shadow-orange-800',
+
+                    // DARK
+                    'dark:border-orange-300 dark:bg-orange-600 dark:text-orange-100 dark:shadow-orange-100',
+
+                    // HOVER
+                    'hover:bg-orange-200 hover:dark:bg-orange-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            pending: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-pending-800 bg-pending-50 text-pending-900 shadow-pending-800',
+
+                    // DARK
+                    'dark:border-pending-300 dark:bg-pending-600 dark:text-pending-100 dark:shadow-pending-100',
+
+                    // HOVER
+                    'hover:bg-pending-200 hover:dark:bg-pending-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,

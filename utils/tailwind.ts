@@ -5,7 +5,7 @@ import { createTV } from 'tailwind-variants'
 
 const twMergeConfig = {
     theme: {
-        color: ['gray', 'accent'],
+        color: ['gray', 'primary', 'secondary', 'pending', 'completed'],
         shadow: ['brutal', 'brutal-md', 'brutal-lg'],
     },
 }

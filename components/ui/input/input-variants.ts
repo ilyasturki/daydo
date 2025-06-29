@@ -66,25 +66,73 @@ export const inputVariants = tv({
                 // AUTOFILL
                 'autofill:!shadow-brutal autofill:focus:!shadow-none',
             ],
-            tertiary: [
+            primary: [
                 'border-2 shadow-brutal',
 
                 // LIGHT
-                'border-tertiary-800 bg-tertiary-50 text-tertiary-900 shadow-tertiary-800',
+                'border-primary-800 bg-primary-50 text-primary-900 shadow-primary-800',
 
                 // DARK
-                'dark:border-tertiary-300 dark:bg-tertiary-600 dark:text-tertiary-100 dark:shadow-tertiary-100',
+                'dark:border-primary-300 dark:bg-primary-600 dark:text-primary-100 dark:shadow-primary-100',
 
                 // HOVER
-                'hover:bg-tertiary-100 dark:hover:bg-tertiary-700',
+                'hover:bg-primary-100 dark:hover:bg-primary-700',
                 // FOCUS
                 'focus:shadow-brutal-md',
 
                 // INVALID
                 'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
                 // READ-ONLY
-                'read-only:text-tertiary-500',
-                'dark:read-only:text-tertiary-500',
+                'read-only:text-primary-500',
+                'dark:read-only:text-primary-500',
+                // DISABLED
+                'disabled:opacity-70',
+                // AUTOFILL
+                'autofill:!shadow-brutal autofill:focus:!shadow-none',
+            ],
+            completed: [
+                'border-2 shadow-brutal',
+
+                // LIGHT
+                'border-completed-800 bg-completed-50 text-completed-900 shadow-completed-800',
+
+                // DARK
+                'dark:border-completed-300 dark:bg-completed-600 dark:text-completed-100 dark:shadow-completed-100',
+
+                // HOVER
+                'hover:bg-completed-100 dark:hover:bg-completed-700',
+                // FOCUS
+                'focus:shadow-brutal-md',
+
+                // INVALID
+                'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
+                // READ-ONLY
+                'read-only:text-completed-500',
+                'dark:read-only:text-completed-500',
+                // DISABLED
+                'disabled:opacity-70',
+                // AUTOFILL
+                'autofill:!shadow-brutal autofill:focus:!shadow-none',
+            ],
+            pending: [
+                'border-2 shadow-brutal',
+
+                // LIGHT
+                'border-pending-800 bg-pending-50 text-pending-900 shadow-pending-800',
+
+                // DARK
+                'dark:border-pending-300 dark:bg-pending-600 dark:text-pending-100 dark:shadow-pending-100',
+
+                // HOVER
+                'hover:bg-pending-100 dark:hover:bg-pending-700',
+                // FOCUS
+                'focus:shadow-brutal-md',
+
+                // INVALID
+                'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
+                // READ-ONLY
+                'read-only:text-pending-500',
+                'dark:read-only:text-pending-500',
                 // DISABLED
                 'disabled:opacity-70',
                 // AUTOFILL

@@ -3,12 +3,12 @@
         <UiCheckbox
             :model-value="true"
             name="title"
-            intent="accent"
+            intent="primary"
             size="xs"
             class="-translate-y-[1px]"
         />
-        <div class="text-xl font-bold text-accent-950 dark:text-accent-50">
-            Day<span class="text-accent-500">Do</span>
+        <div class="text-primary-950 dark:text-primary-50 text-xl font-bold">
+            Day<span class="text-primary-700">Do</span>
         </div>
     </div>
 </template>

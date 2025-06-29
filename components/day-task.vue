@@ -87,11 +87,13 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
     >
         <TaskListHeader
             :date="props.date"
+            intent="primary"
             @update:date="emit('toDay', $event)"
         />
 
         <UiButton
             icon="plus"
+            intent="secondary"
             size="sm"
             @click="addNewPendingTask"
         >

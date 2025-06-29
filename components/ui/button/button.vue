@@ -50,12 +50,14 @@ function animateIcon(event: MouseEvent) {
     iconRef.value?.animate(event)
 }
 
-const { outer, inner } = buttonVariants({
-    intent: props.intent,
-    size: props.size,
-    isSquared: props.isSquared,
-    isGrouped: props.isGrouped,
-})
+const variants = computed(() =>
+    buttonVariants({
+        intent: props.intent,
+        size: props.size,
+        isSquared: props.isSquared,
+        isGrouped: props.isGrouped,
+    }),
+)
 </script>
 
 <!-- :class="cn('group h-fit outline-none', props.class)" -->
@@ -65,13 +67,13 @@ const { outer, inner } = buttonVariants({
         :as="component"
         :type="type"
         :to="props.href"
-        :class="outer({ class: props.outerClass })"
+        :class="variants.outer({ class: props.outerClass })"
         @mouseenter="animateIcon"
     >
         <!-- @click="logger.debug('click')" -->
         <span
             :class="
-                inner({
+                variants.inner({
                     class: cn(
                         props.iconPosition === 'end' ? 'flex-row-reverse' : '',
                         props.innerClass,

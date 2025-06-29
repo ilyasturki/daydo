@@ -1,9 +1,19 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
+import type { TaskIntent } from './task.vue'
 
 const date = defineModel<Temporal.PlainDate>('date', {
     required: true,
 })
+
+const props = withDefaults(
+    defineProps<{
+        intent?: TaskIntent
+    }>(),
+    {
+        intent: 'solid',
+    },
+)
 
 const { language } = useNavigatorLanguage()
 const formatedDate = computed(() => {
@@ -32,7 +42,7 @@ function toToday() {
     <header class="flex">
         <UiTooltip content="Previous day">
             <UiButton
-                intent="accent"
+                :intent="props.intent"
                 icon="chevron-left"
                 icon-size="1.8em"
                 :is-grouped="true"
@@ -41,7 +51,7 @@ function toToday() {
         </UiTooltip>
         <UiPopover
             :trigger="{
-                intent: 'accent',
+                intent: props.intent,
                 icon: 'calendar',
                 isGrouped: true,
                 outerClass: 'w-full',
@@ -69,7 +79,7 @@ function toToday() {
         </UiPopover>
         <UiTooltip content="Next day">
             <UiButton
-                intent="accent"
+                :intent="props.intent"
                 :is-grouped="true"
                 icon="chevron-right"
                 icon-size="1.8em"

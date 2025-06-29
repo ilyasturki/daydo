@@ -19,7 +19,7 @@
 
     <UiText
         as="p"
-        intent="accent"
+        intent="secondary"
     >
         Accent text with a different color.
     </UiText>

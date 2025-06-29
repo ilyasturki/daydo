@@ -6,13 +6,13 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>
 
 <template>
-    <div class="flex flex-col gap-8 bg-accent-50 px-5 py-7">
+    <div class="flex flex-col gap-8 px-5 py-7">
         <div class="flex h-[calc(100vh-3.5rem)] flex-col gap-8">
             <header class="flex items-center justify-between">
                 <AppLogo />
                 <UiButton
                     href="/auth"
-                    intent="accent"
+                    intent="secondary"
                     size="sm"
                     icon="account"
                     icon-position="end"
@@ -25,7 +25,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <div>
                     <h1 class="text-4xl font-bold">
                         Manage Your Day,
-                        <span class="text-secondary-500">Plan Your Life</span>
+                        <span class="text-primary-700">Plan Your Life</span>
                     </h1>
                     <p class="mt-4 text-lg">
                         Your one-stop solution for managing your daily tasks
@@ -37,7 +37,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <div class="flex justify-center">
                     <UiButton
                         href="/auth"
-                        intent="secondary"
+                        intent="primary"
                         size="lg"
                         icon="line-md:chevron-right-circle"
                         icon-position="end"
@@ -49,7 +49,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <!-- class="scale-75" -->
                 <div class="relative flex grow">
                     <div
-                        class="absolute inset-0 rounded-lg border-2 border-accent-900/40 bg-accent-100 shadow-brutal shadow-accent-900/60"
+                        class="absolute inset-0 rounded-lg border-2 border-background-900/40 bg-background-100 shadow-brutal shadow-background-900/60"
                     />
                     <DayTaskView
                         v-model:date="currentDate"
