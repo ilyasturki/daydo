@@ -7,7 +7,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 
 <template>
     <div class="mx-5 my-7 flex flex-col gap-8">
-        <div class="flex h-screen flex-col gap-8">
+        <div class="flex h-[calc(100vh-3.5rem)] flex-col gap-8">
             <header class="flex items-center justify-between">
                 <AppLogo />
                 <UiButton
@@ -45,11 +45,14 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 </div>
 
                 <!-- class="scale-75" -->
-                <div class="flex grow">
+                <div class="relative flex grow">
+                    <div
+                        class="absolute inset-0 rounded-lg border-2 border-accent-900/40 bg-accent-100 shadow-brutal shadow-accent-900/60"
+                    />
                     <DayTaskView
                         v-model:date="currentDate"
                         :tasks="tasks"
-                        class="grow -translate-y-10 scale-75 overflow-x-hidden overflow-y-scroll"
+                        class="relative grow scale-80 overflow-x-hidden overflow-y-scroll"
                         @add-task="addTask"
                         @remove-task="removeTask"
                         @update-task="updateTask"
