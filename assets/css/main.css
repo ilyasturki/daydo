@@ -1,6 +1,21 @@
 @import 'tailwindcss';
 @plugin "tailwindcss-motion";
 
+:root {
+    --background: var(--color-blue-50);
+    --foreground: var(--color-blue-900);
+
+    @variant dark {
+        --background: var(--color-blue-950);
+        --foreground: var(--color-blue-100);
+    }
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+}
+
 @theme {
     --default-font-family: 'DM Sans', 'sans-serif';
     --default-mono-font-family: 'Iosevka', 'monospace';
@@ -83,7 +98,6 @@
     --color-background-900: oklch(0.379 0.146 265.522);
     --color-background-950: oklch(0.282 0.091 267.935);
 
-    /* Custom Breakpoint */
     --breakpoint-xs: 30rem;
 
     --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);

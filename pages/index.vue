@@ -1,11 +1,23 @@
 <script setup lang="ts">
 import { Temporal } from 'temporal-polyfill'
+import {
+    PATTERN_BACKGROUND_DIRECTION,
+    PATTERN_BACKGROUND_SPEED,
+    PATTERN_BACKGROUND_VARIANT,
+} from '@/components/visual-ui/background/pattern-variants'
 
 const currentDate = ref(Temporal.Now.plainDateISO())
 const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>
 
 <template>
+    <VisualUiBackgroundPattern
+        :animate="true"
+        :speed="PATTERN_BACKGROUND_SPEED.Slow"
+        :direction="PATTERN_BACKGROUND_DIRECTION.TopRight"
+        :variant="PATTERN_BACKGROUND_VARIANT.Grid"
+        class="absolute inset-0 -z-10"
+    />
     <div
         class="mx-auto flex max-w-lg flex-col gap-20 px-5 py-7 md:max-w-2xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
     >
@@ -63,7 +75,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                         v-model:date="currentDate"
                         :tasks="tasks"
                         class="grow scale-80 overflow-x-hidden overflow-y-scroll"
-                        daytask-class="w-full pe-1"
+                        daytask-class="w-full p-1"
                         @add-task="addTask"
                         @remove-task="removeTask"
                         @update-task="updateTask"

@@ -52,6 +52,11 @@ export default defineNuxtConfig({
                 prefix: 'Ui',
                 pathPrefix: false,
             },
+            // Visual UI Components should contains the prefix + path of the component. This folder is used for styling and animated components.
+            {
+                path: '~/components/visual-ui',
+                prefix: 'VisualUi',
+            },
             // Disable auto import for examples directory
             {
                 path: '~/components/examples',
