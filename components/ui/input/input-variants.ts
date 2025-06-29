@@ -42,6 +42,54 @@ export const inputVariants = tv({
                 // AUTOFILL
                 'autofill:!shadow-brutal autofill:focus:!shadow-none',
             ],
+            secondary: [
+                'border-2 shadow-brutal',
+
+                // LIGHT
+                'border-secondary-800 bg-secondary-50 text-secondary-900 shadow-secondary-800',
+
+                // DARK
+                'dark:border-secondary-300 dark:bg-secondary-600 dark:text-secondary-100 dark:shadow-secondary-100',
+
+                // HOVER
+                'hover:bg-secondary-100 dark:hover:bg-secondary-700',
+                // FOCUS
+                'focus:shadow-brutal-md',
+
+                // INVALID
+                'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
+                // READ-ONLY
+                'read-only:text-secondary-500',
+                'dark:read-only:text-secondary-500',
+                // DISABLED
+                'disabled:opacity-70',
+                // AUTOFILL
+                'autofill:!shadow-brutal autofill:focus:!shadow-none',
+            ],
+            tertiary: [
+                'border-2 shadow-brutal',
+
+                // LIGHT
+                'border-tertiary-800 bg-tertiary-50 text-tertiary-900 shadow-tertiary-800',
+
+                // DARK
+                'dark:border-tertiary-300 dark:bg-tertiary-600 dark:text-tertiary-100 dark:shadow-tertiary-100',
+
+                // HOVER
+                'hover:bg-tertiary-100 dark:hover:bg-tertiary-700',
+                // FOCUS
+                'focus:shadow-brutal-md',
+
+                // INVALID
+                'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
+                // READ-ONLY
+                'read-only:text-tertiary-500',
+                'dark:read-only:text-tertiary-500',
+                // DISABLED
+                'disabled:opacity-70',
+                // AUTOFILL
+                'autofill:!shadow-brutal autofill:focus:!shadow-none',
+            ],
         },
         size: {
             xs: 'h-6 px-1.5 text-sm',

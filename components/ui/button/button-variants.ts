@@ -18,7 +18,7 @@ export const buttonVariants = tv({
         ],
     },
     defaultVariants: {
-        intent: 'outline',
+        intent: 'solid',
         size: 'md',
         isSquared: false,
         isGrouped: false,
@@ -27,7 +27,7 @@ export const buttonVariants = tv({
         intent: {
             unset: null,
 
-            outline: {
+            solid: {
                 inner: [
                     'border-2 shadow-brutal',
 
@@ -49,18 +49,62 @@ export const buttonVariants = tv({
                 ],
             },
 
-            'outline-accent': {
+            accent: {
                 inner: [
                     'border-2 shadow-brutal',
 
                     // LIGHT
-                    'border-accent-800 bg-accent-50 text-accent-950 shadow-accent-800',
+                    'border-accent-800 bg-accent-50 text-accent-900 shadow-accent-800',
 
                     // DARK
                     'dark:border-accent-300 dark:bg-accent-600 dark:text-accent-100 dark:shadow-accent-100',
 
                     // HOVER
                     'hover:bg-accent-200 hover:dark:bg-accent-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            secondary: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-secondary-800 bg-secondary-50 text-secondary-900 shadow-secondary-800',
+
+                    // DARK
+                    'dark:border-secondary-300 dark:bg-secondary-600 dark:text-secondary-100 dark:shadow-secondary-100',
+
+                    // HOVER
+                    'hover:bg-secondary-100 hover:dark:bg-secondary-700',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
+
+            tertiary: {
+                inner: [
+                    'border-2 shadow-brutal',
+
+                    // LIGHT
+                    'border-tertiary-800 bg-tertiary-50 text-tertiary-900 shadow-tertiary-800',
+
+                    // DARK
+                    'dark:border-tertiary-300 dark:bg-tertiary-600 dark:text-tertiary-100 dark:shadow-tertiary-100',
+
+                    // HOVER
+                    'hover:bg-tertiary-200 hover:dark:bg-tertiary-700',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,

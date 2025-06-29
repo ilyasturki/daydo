@@ -14,18 +14,17 @@ export const menuVariants = tv({
         itemInner: [buttonVariants.slots.inner, 'justify-between'],
     },
     defaultVariants: {
-        intent: 'outline',
+        intent: 'solid',
         size: 'md',
     },
     variants: {
         intent: {
-            outline: {
+            solid: {
                 itemOuter:
                     // HIGHLIGHTED
-                    // 'data-highlighted:translate-[3px] data-highlighted:bg-gray-200 data-highlighted:shadow-none dark:data-highlighted:bg-gray-700',
                     'data-highlighted:[&>span]:bg-gray-200 data-highlighted:[&>span]:dark:bg-gray-700',
                 itemInner: [
-                    buttonVariants.variants.intent.outline.inner,
+                    buttonVariants.variants.intent.solid.inner,
                     'hover:bg-gray-50 hover:dark:bg-gray-600',
                 ],
             },

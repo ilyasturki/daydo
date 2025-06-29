@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import ExampleSection from './components/example-section.vue'
 import { inputVariants } from '@/components/ui/input/input-variants'
-import { constantCase } from 'change-case'
+import { capitalCase, constantCase } from 'change-case'
 
 const value = ref('')
 const undefinedDefaultValue = ref(undefined)
@@ -77,6 +77,17 @@ const isTextareaAutoResized = ref(false)
             :name="undefined"
             placeholder="Invalid input"
             aria-invalid="true"
+        />
+    </ExampleSection>
+
+    <ExampleSection name="intent">
+        <UiInputText
+            v-for="intent in typedObjectKeys(inputVariants.variants.intent)"
+            :key="intent"
+            v-model="value"
+            :name="undefined"
+            :placeholder="`${capitalCase(intent)} input`"
+            :intent="intent"
         />
     </ExampleSection>
 

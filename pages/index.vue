@@ -6,12 +6,13 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>
 
 <template>
-    <div class="mx-5 my-7 flex flex-col gap-8">
+    <div class="flex flex-col gap-8 bg-accent-50 px-5 py-7">
         <div class="flex h-[calc(100vh-3.5rem)] flex-col gap-8">
             <header class="flex items-center justify-between">
                 <AppLogo />
                 <UiButton
                     href="/auth"
+                    intent="accent"
                     size="sm"
                     icon="account"
                     icon-position="end"
@@ -24,7 +25,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <div>
                     <h1 class="text-4xl font-bold">
                         Manage Your Day,
-                        <span class="text-accent-500">Plan Your Life</span>
+                        <span class="text-secondary-500">Plan Your Life</span>
                     </h1>
                     <p class="mt-4 text-lg">
                         Your one-stop solution for managing your daily tasks
@@ -36,6 +37,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <div class="flex justify-center">
                     <UiButton
                         href="/auth"
+                        intent="secondary"
                         size="lg"
                         icon="line-md:chevron-right-circle"
                         icon-position="end"

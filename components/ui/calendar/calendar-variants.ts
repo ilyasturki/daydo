@@ -17,14 +17,14 @@ export const calendarVariants = tv({
         itemInner: [buttonVariants.slots.inner],
     },
     defaultVariants: {
-        intent: 'outline',
+        intent: 'solid',
         size: 'sm',
     },
     variants: {
         intent: {
-            outline: {
+            solid: {
                 itemOuter: [
-                    buttonVariants.variants.intent.outline.outer,
+                    buttonVariants.variants.intent.solid.outer,
                     // SELECTED
                     'data-selected:[&>span]:bg-gray-800 data-selected:[&>span]:text-gray-50',
                     'dark:data-selected:[&>span]:bg-gray-50 dark:data-selected:[&>span]:text-gray-900',
@@ -35,7 +35,7 @@ export const calendarVariants = tv({
                     '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-gray-800 data-selected:data-today:[&>span]:before:bg-gray-50',
                     'dark:data-today:[&>span]:before:bg-gray-50 dark:data-selected:data-today:[&>span]:before:bg-gray-800',
                 ],
-                itemInner: [buttonVariants.variants.intent.outline.inner],
+                itemInner: [buttonVariants.variants.intent.solid.inner],
             },
         },
         size: {

@@ -3,7 +3,7 @@
         <UiCheckbox
             :model-value="true"
             name="title"
-            intent="outline-accent"
+            intent="accent"
             size="xs"
             class="-translate-y-[1px]"
         />

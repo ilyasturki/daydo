@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
+import type { TaskIntent } from './task.vue'
 
 const props = defineProps<{
     tasks: TaskSelect[]
+    intent?: TaskIntent
 }>()
 const emit = defineEmits<{
     remove: [id: string]
@@ -72,6 +74,7 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
                 firstTask === undefined ? true : task.id === firstTask.id
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
+            :intent="props.intent"
             @update="emit('update', task.id, $event)"
             @change-date="onChangeDate(task.id, $event)"
             @move-down="moveDown(task.id)"

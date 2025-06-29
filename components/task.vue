@@ -1,16 +1,22 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
+import type { InputVariantProps } from './ui/input/input-variants'
+import type { ButtonVariantProps } from './ui/button/button-variants'
 
+export type TaskIntent = ButtonVariantProps['intent']
+    & InputVariantProps['intent']
 type TaskProps = {
     task: TaskSelect
     isFirst?: boolean
     isLast?: boolean
+    intent?: TaskIntent
 }
 
 const props = withDefaults(defineProps<TaskProps>(), {
     isFirst: false,
     isLast: false,
+    intent: 'solid',
 })
 const emit = defineEmits<{
     remove: []
@@ -90,6 +96,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             >
                 <UiCheckbox
                     v-model="isChecked"
+                    :intent="props.intent"
                     name="task-is-done"
                     size="sm"
                     :is-grouped="true"
@@ -99,6 +106,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 :model-value="props.task.title"
                 name="task-title"
                 placeholder="What needs to be done?"
+                :intent="props.intent"
                 size="sm"
                 :is-grouped="true"
                 class="w-full"
@@ -111,6 +119,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             <UiTooltip content="Move Up">
                 <UiButton
                     v-if="!props.isFirst"
+                    :intent="props.intent"
                     icon="chevron-up"
                     icon-size="1.8em"
                     aria-label="Move up"
@@ -124,6 +133,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             <UiTooltip content="Move Down">
                 <UiButton
                     v-if="!props.isLast"
+                    :intent="props.intent"
                     icon="chevron-down"
                     icon-size="1.8em"
                     aria-label="Move down"
@@ -137,6 +147,7 @@ const taskMenuItems: DropdownMenuItem[] = [
             <UiDropdownMenu
                 size="sm"
                 :trigger="{
+                    intent: props.intent,
                     icon: 'dots-vertical',
                     iconSize: '1.7em',
                     isSquared: true,
@@ -152,6 +163,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 placeholder="Add details, notes, or context..."
                 :rows="1"
                 :max-rows="8"
+                :intent="props.intent"
                 size="sm"
                 :is-grouped="true"
                 :auto-resize="true"

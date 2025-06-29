@@ -67,7 +67,7 @@ const { overlay, content, header, footer } = alertDialogVariants()
                         as-child
                         @click="$emit('cancel')"
                     >
-                        <UiButton intent="outline">
+                        <UiButton>
                             {{ props.cancelText }}
                         </UiButton>
                     </AlertDialogCancel>

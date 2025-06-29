@@ -32,6 +32,7 @@ function toToday() {
     <header class="flex">
         <UiTooltip content="Previous day">
             <UiButton
+                intent="accent"
                 icon="chevron-left"
                 icon-size="1.8em"
                 :is-grouped="true"
@@ -40,6 +41,7 @@ function toToday() {
         </UiTooltip>
         <UiPopover
             :trigger="{
+                intent: 'accent',
                 icon: 'calendar',
                 isGrouped: true,
                 outerClass: 'w-full',
@@ -67,6 +69,7 @@ function toToday() {
         </UiPopover>
         <UiTooltip content="Next day">
             <UiButton
+                intent="accent"
                 :is-grouped="true"
                 icon="chevron-right"
                 icon-size="1.8em"
