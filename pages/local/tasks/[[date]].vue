@@ -38,6 +38,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
+        class="min-h-screen"
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"

@@ -1,82 +1,109 @@
 <script setup lang="ts">
-definePageMeta({
-    middleware: 'exclude-authenticated',
-})
+import { Temporal } from 'temporal-polyfill'
+
+const currentDate = ref(Temporal.Now.plainDateISO())
+const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>
 
 <template>
-    <header>
-        <div class="mx-auto flex max-w-6xl items-center justify-between">
-            <HomeButton />
-
-            <div>
+    <div class="mx-5 my-7 flex flex-col gap-8">
+        <div class="flex h-screen flex-col gap-8">
+            <header class="flex items-center justify-between">
+                <AppLogo />
                 <UiButton
                     href="/auth"
                     size="sm"
-                    intent="link"
+                    icon="account"
+                    icon-position="end"
                 >
                     Sign In
                 </UiButton>
+            </header>
+
+            <main class="flex grow flex-col gap-8">
+                <div>
+                    <h1 class="text-4xl font-bold">
+                        Manage Your Day,
+                        <span class="text-accent-500">Plan Your Life</span>
+                    </h1>
+                    <p class="mt-4 text-lg">
+                        Your one-stop solution for managing your daily tasks
+                        efficiently. DayDo is a google tasks like app that helps
+                        you manage your tasks day by day.
+                    </p>
+                </div>
+
+                <div class="flex justify-center">
+                    <UiButton
+                        href="/auth"
+                        size="lg"
+                        icon="line-md:chevron-right-circle"
+                        icon-position="end"
+                    >
+                        Get Started
+                    </UiButton>
+                </div>
+
+                <!-- class="scale-75" -->
+                <div class="flex grow">
+                    <DayTaskView
+                        v-model:date="currentDate"
+                        :tasks="tasks"
+                        class="grow -translate-y-10 scale-75 overflow-x-hidden overflow-y-scroll"
+                        @add-task="addTask"
+                        @remove-task="removeTask"
+                        @update-task="updateTask"
+                    />
+                </div>
+            </main>
+        </div>
+
+        <footer class="flex shrink-0 flex-col gap-4">
+            <div
+                class="flex flex-col items-center justify-between gap-8 md:flex-row"
+            >
+                <AppLogo />
+
+                <!-- <ul class="flex items-center gap-8">
+                    <li>
+                        <UiButton
+                            href="#"
+                            size="sm"
+                            intent="lighted"
+                            inner-class="font-normal"
+                        >
+                            Privacy
+                        </UiButton>
+                    </li>
+                    <li>
+                        <UiButton
+                            href="#"
+                            size="sm"
+                            intent="lighted"
+                            inner-class="font-normal"
+                        >
+                            Terms
+                        </UiButton>
+                    </li>
+                    <li>
+                        <UiButton
+                            href="#"
+                            size="sm"
+                            intent="lighted"
+                            inner-class="font-normal"
+                        >
+                            Support
+                        </UiButton>
+                    </li>
+                </ul> -->
             </div>
-        </div>
-    </header>
 
-    <main class="mx-auto flex max-w-6xl">
-        <div>
-            <h1 class="text-4xl font-bold">
-                Welcome to Day<span class="text-accent-400">Do</span>
-            </h1>
-            <p class="mt-4 text-lg">
-                Your one-stop solution for managing your daily tasks
-                efficiently.
-            </p>
-        </div>
-    </main>
+            <UiSeparator />
 
-    <footer class="mx-auto flex max-w-6xl flex-col gap-6">
-        <div
-            class="flex flex-col items-center justify-between gap-8 md:flex-row"
-        >
-            <HomeButton />
-
-            <ul class="flex items-center gap-8">
-                <li>
-                    <UiButton
-                        href="#"
-                        size="sm"
-                        intent="lighted"
-                        inner-class="font-normal"
-                    >
-                        Privacy
-                    </UiButton>
-                </li>
-                <li>
-                    <UiButton
-                        href="#"
-                        size="sm"
-                        intent="lighted"
-                        inner-class="font-normal"
-                    >
-                        Terms
-                    </UiButton>
-                </li>
-                <li>
-                    <UiButton
-                        href="#"
-                        size="sm"
-                        intent="lighted"
-                        inner-class="font-normal"
-                    >
-                        Support
-                    </UiButton>
-                </li>
-            </ul>
-        </div>
-
-        <UiSeparator class="my-10" />
-
-        <div class="text-center text-sm text-gray-500 dark:text-gray-400">
-            © 2024 DayDo. Built with modern technology for the modern world.
-        </div>
-    </footer>
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400">
+                © 2024 DayDo. Built with modern technology for the modern
+                world.
+            </div>
+        </footer>
+    </div>
 </template>

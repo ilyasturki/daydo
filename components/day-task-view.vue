@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
+import type { HTMLAttributes } from 'vue'
 
 interface Props {
     tasks: TaskSelect[] | Readonly<TaskSelect[]>
+    class?: HTMLAttributes['class']
 }
 
 const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
@@ -84,7 +86,8 @@ function updateDialogDate(date: Temporal.PlainDate) {
 </script>
 
 <template>
-    <main class="relative flex min-h-screen w-full justify-center">
+    <!-- min-h-screen -->
+    <main :class="cn('relative flex w-full justify-center', props.class)">
         <DayTaskTransition v-model:direction="transitionDirection">
             <DayTask
                 :key="currentDate.toString()"
