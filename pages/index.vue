@@ -18,7 +18,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
             <header class="flex items-center justify-between">
                 <AppLogo />
                 <UiButton
-                    href="/auth"
+                    :href="AUTH_URL"
                     intent="secondary"
                     size="sm"
                     icon="account"
@@ -46,7 +46,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     </p>
 
                     <UiButton
-                        href="/auth"
+                        :href="AUTH_URL"
                         intent="primary"
                         size="lg"
                         icon="line-md:chevron-right-circle"

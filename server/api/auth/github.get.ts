@@ -8,7 +8,7 @@ export default defineOAuthGitHubEventHandler({
     async onSuccess(event, { user }) {
         if (!user.email) {
             logger.error('GitHub OAuth user does not have an email')
-            return sendRedirect(event, '/auth')
+            return sendRedirect(event, AUTH_URL)
         }
 
         const newUser = await updateOrInsertUser({
@@ -27,11 +27,11 @@ export default defineOAuthGitHubEventHandler({
                 maxAge: sessionDuration.total('seconds'),
             },
         )
-        return sendRedirect(event, '/tasks')
+        return sendRedirect(event, TASKS_URL)
     },
     // Optional, will return a json error and 401 status code by default
     onError(event, error) {
         logger.error('GitHub OAuth error:', error)
-        return sendRedirect(event, '/auth')
+        return sendRedirect(event, AUTH_URL)
     },
 })

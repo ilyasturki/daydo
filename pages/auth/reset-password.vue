@@ -17,7 +17,7 @@ async function onSubmit(values: CreatePasswordData) {
     })
 
     shouldResetPassword.value = false
-    await navigateTo('/tasks')
+    await navigateTo(TASKS_URL)
 }
 </script>
 
@@ -35,7 +35,7 @@ async function onSubmit(values: CreatePasswordData) {
     </UiFormCard>
 
     <UiButton
-        href="/tasks"
+        :href="TASKS_URL"
         intent="link"
         icon="skip"
         icon-position="end"

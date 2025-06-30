@@ -21,11 +21,11 @@ export default defineOAuthGoogleEventHandler({
                 maxAge: sessionDuration.total('seconds'),
             },
         )
-        return sendRedirect(event, '/tasks')
+        return sendRedirect(event, TASKS_URL)
     },
     // Optional, will return a json error and 401 status code by default
     onError(event, error) {
         logger.error('Google OAuth error:', error)
-        return sendRedirect(event, '/auth')
+        return sendRedirect(event, AUTH_URL)
     },
 })

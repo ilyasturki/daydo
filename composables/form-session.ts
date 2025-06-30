@@ -15,12 +15,14 @@ export const useRequiredFormSession = () => {
     }
 
     const { path } = useRoute()
-    if (path === '/auth') {
-        logger.error("Can't redirect to /auth page. Already in /auth page")
+    if (path === AUTH_URL) {
+        logger.error(
+            `Can't redirect to ${AUTH_URL} page. Already in ${AUTH_URL} page`,
+        )
         return formSession
     }
 
-    navigateTo('/auth')
+    navigateTo(AUTH_URL)
 
     return formSession
 }

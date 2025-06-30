@@ -20,7 +20,7 @@ async function onSubmit(values: SignInData) {
     await refresh()
 
     logger.info('User successfully signed in')
-    await navigateTo('/tasks')
+    await navigateTo(TASKS_URL)
 }
 </script>
 

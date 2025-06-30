@@ -12,7 +12,7 @@ useHead({
 async function signOut() {
     await clear()
     await refresh()
-    await navigateTo('/auth')
+    await navigateTo(AUTH_URL)
 }
 
 const showRemoveAccountDialog = ref(false)
@@ -31,7 +31,7 @@ async function removeAccount() {
         method: 'DELETE',
     })
     await refresh()
-    await navigateTo('/auth')
+    await navigateTo(AUTH_URL)
 }
 
 import { Temporal } from 'temporal-polyfill'
