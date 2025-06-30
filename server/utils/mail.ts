@@ -65,7 +65,7 @@ export async function sendVerificationTokenByMail(
             
             <div style="background: #f9fafb; padding: 24px 30px; border-top: 1px solid #e5e7eb;">
                 <p style="color: #9ca3af; margin: 0; font-size: 12px; text-align: center;">
-                    © 2024 DayDo. All rights reserved.
+                    © 2025 DayDo. All rights reserved.
                 </p>
             </div>
         </div>
@@ -83,15 +83,14 @@ Verification Code: ${verificationToken}
 
 If you didn't create an account with DayDo, you can safely ignore this email.
 
-© 2024 DayDo. All rights reserved.
+© 2025 DayDo. All rights reserved.
         `,
     })
 
     if (error) {
-        logger.error(`Failed to send verification token to ${email}:`, error)
         throw createError({
             statusCode: 500,
-            statusMessage: `Failed to send verification token to ${email}: ${error.name} - ${error.message}`,
+            statusMessage: `Failed to send mail. Try to sign in with a Google or GitHub account instead.`,
         })
     }
 
