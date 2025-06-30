@@ -40,6 +40,8 @@ async function signInWithGoogle() {
     openInPopup('/api/auth/google')
 }
 
+// Used for redirecting after login with oauth.
+// The oauth popup will close and the main window will be redirected to the tasks page.
 watch(loggedIn, () => {
     if (loggedIn.value === true) {
         navigateTo('/tasks')

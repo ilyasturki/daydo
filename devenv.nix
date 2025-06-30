@@ -7,7 +7,7 @@
 }:
 
 {
-  name = "todoo.day";
+  name = "daydo";
   packages = with pkgs; [
     pkgs.nodejs_22
     pkgs.railway

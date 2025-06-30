@@ -4,7 +4,7 @@ const defaultLocale = computed(() => language.value || 'en-US')
 
 useHead({
     titleTemplate: (titleChunk) => {
-        return titleChunk ? `${titleChunk} - ToDoo` : 'ToDoo'
+        return titleChunk ? `${titleChunk} - DayDo` : 'DayDo'
     },
     htmlAttrs: {
         lang: 'en',
@@ -20,11 +20,11 @@ useHead({
 
 useSeoMeta({
     description: 'A simple and fast todo app to manage day by day tasks.',
-    ogTitle: 'ToDoo',
+    ogTitle: 'DayDo',
     ogDescription: 'A simple and fast todo app to manage day by day tasks.',
     ogImage: '/desktop.png',
-    ogUrl: 'https://todoo.day',
-    twitterTitle: 'ToDoo',
+    ogUrl: 'https://daydo.io',
+    twitterTitle: 'DayDo',
     twitterDescription:
         'A simple and fast todo app to manage day by day tasks.',
     twitterImage: '/desktop.png',

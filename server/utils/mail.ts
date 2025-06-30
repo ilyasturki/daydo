@@ -21,7 +21,7 @@ export async function sendVerificationTokenByMail(
 
     // Send email
     const { error } = await resend.emails.send({
-        from: `DayDo <auth@notify.todoo.day>`,
+        from: `DayDo <auth@notify.daydo.io>`,
         to: [email],
         subject: 'Verify Your Email Address',
         html: `
