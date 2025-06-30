@@ -6,12 +6,14 @@
 >
 import type { BaseSchema, BaseIssue } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
+import type { InputProps } from './input-text.vue'
 
 const model = defineModel<string>({ required: true })
 const props = defineProps<{
     name: string
     schemaEntry: Schema
     errorMessage?: string
+    intent?: InputProps['intent']
 }>()
 
 const capitalName = useChangeCase(props.name, 'capitalCase')
@@ -78,6 +80,7 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
                 :readonly="isReadonly"
                 :aria-invalid="isInvalid"
                 :aria-describedby="ariaDescribedBy"
+                :intent="props.intent"
                 size="lg"
                 class="peer w-full pt-4"
             />

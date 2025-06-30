@@ -61,7 +61,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     class="relative flex min-h-130 w-full grow flex-col items-center self-center sm:w-md lg:basis-1/2"
                 >
                     <div
-                        class="absolute inset-0 -z-1 rounded-lg border-2 border-blue-900 bg-card/50 shadow-brutal shadow-blue-950 backdrop-blur-[2px]"
+                        class="absolute inset-0 -z-1 rounded-lg border-2 border-gray-900 bg-card/50 shadow-brutal shadow-gray-800 backdrop-blur-[2px] dark:border-gray-50 dark:shadow-gray-200"
                     />
                     <h2 class="mt-3 text-foreground/50">See DayDo in Action</h2>
                     <DayTaskView

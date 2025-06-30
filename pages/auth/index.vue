@@ -51,6 +51,7 @@ watch(loggedIn, () => {
     <UiFormCard
         title="Welcome"
         subtitle="Enter your email"
+        slot-class="flex flex-col gap-5"
     >
         <UiForm
             v-model:errors="errors"
@@ -75,7 +76,7 @@ watch(loggedIn, () => {
 
         <div class="space-y-3">
             <UiButton
-                intent="github"
+                intent="secondary"
                 icon="line-md:github"
                 class="w-full"
                 @click="signInWithGitHub"
@@ -83,7 +84,7 @@ watch(loggedIn, () => {
                 Continue with GitHub
             </UiButton>
             <UiButton
-                intent="google"
+                intent="secondary"
                 icon="lucide:chrome"
                 class="w-full"
                 @click="signInWithGoogle"

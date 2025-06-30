@@ -158,7 +158,12 @@ function onUpdateInput(fieldName: string) {
                 <span>{{ errors.global }}</span>
             </UiText>
 
-            <UiButton type="submit">
+            <UiButton
+                type="submit"
+                intent="primary"
+                icon="line-md:arrow-right"
+                icon-position="end"
+            >
                 {{ submitLabel }}
             </UiButton>
 
