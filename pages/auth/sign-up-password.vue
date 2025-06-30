@@ -39,7 +39,7 @@ async function onSubmit(values: CreatePasswordData) {
     </UiFormCard>
 
     <UiButton
-        href="/"
+        href="/tasks"
         intent="link"
         icon="skip"
         icon-position="end"
