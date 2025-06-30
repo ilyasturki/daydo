@@ -29,38 +29,7 @@ export const buttonVariants = tv({
 
             solid: {
                 inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800',
-
-                    // DARK
-                    'dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300',
-
-                    // HOVER
-                    'hover:bg-gray-200 hover:dark:bg-gray-700',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                    ,
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
-            },
-
-            secondary: {
-                inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-secondary-800 bg-secondary-50 text-secondary-900 shadow-secondary-800',
-
-                    // DARK
-                    'dark:border-secondary-300 dark:bg-secondary-600 dark:text-secondary-100 dark:shadow-secondary-100',
-
-                    // HOVER
-                    'hover:bg-secondary-200 hover:dark:bg-secondary-700',
+                    'btn btn-solid',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
@@ -73,16 +42,20 @@ export const buttonVariants = tv({
 
             primary: {
                 inner: [
-                    'border-2 shadow-brutal',
+                    'btn btn-primary',
+                    // ACTIVE
+                    'active:translate-[3px] active:shadow-none',
+                    ,
+                ],
+                outer: [
+                    // FOCUS VISIBLE
+                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+                ],
+            },
 
-                    // LIGHT
-                    'border-primary-800 bg-primary-50 text-primary-900 shadow-primary-800',
-
-                    // DARK
-                    'dark:border-primary-300 dark:bg-primary-600 dark:text-primary-100 dark:shadow-primary-100',
-
-                    // HOVER
-                    'hover:bg-primary-100 hover:dark:bg-primary-700',
+            secondary: {
+                inner: [
+                    'btn btn-secondary',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
@@ -95,16 +68,7 @@ export const buttonVariants = tv({
 
             completed: {
                 inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-orange-800 bg-orange-50 text-orange-900 shadow-orange-800',
-
-                    // DARK
-                    'dark:border-orange-300 dark:bg-orange-600 dark:text-orange-100 dark:shadow-orange-100',
-
-                    // HOVER
-                    'hover:bg-orange-200 hover:dark:bg-orange-700',
+                    'btn btn-completed',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
@@ -117,16 +81,7 @@ export const buttonVariants = tv({
 
             pending: {
                 inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-pending-800 bg-pending-50 text-pending-900 shadow-pending-800',
-
-                    // DARK
-                    'dark:border-pending-300 dark:bg-pending-600 dark:text-pending-100 dark:shadow-pending-100',
-
-                    // HOVER
-                    'hover:bg-pending-200 hover:dark:bg-pending-700',
+                    'btn btn-pending',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,
@@ -139,16 +94,7 @@ export const buttonVariants = tv({
 
             destructive: {
                 inner: [
-                    'border-2 shadow-brutal',
-
-                    // LIGHT
-                    'border-red-800 bg-red-50 text-red-950 shadow-red-800',
-
-                    // DARK
-                    'dark:border-red-300 dark:bg-red-600 dark:text-red-100 dark:shadow-red-100',
-
-                    // HOVER
-                    'hover:bg-red-200 hover:dark:bg-red-700',
+                    'btn btn-destructive',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
                     ,

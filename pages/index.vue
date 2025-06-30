@@ -34,10 +34,12 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 >
                     <h1 class="text-4xl leading-snug font-bold">
                         Manage Your Day,<br />
-                        <span class="text-primary-700">Plan Your Life</span>
+                        <span class="text-primary-foreground">
+                            Plan Your Life
+                        </span>
                     </h1>
 
-                    <p class="text-lg text-primary-950">
+                    <p class="text-lg">
                         Your one-stop solution for managing your daily tasks
                         efficiently. DayDo is a google tasks like app that helps
                         you manage your tasks day by day.
@@ -59,11 +61,9 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     class="relative flex min-h-130 w-full grow flex-col items-center self-center sm:w-md lg:basis-1/2"
                 >
                     <div
-                        class="absolute inset-0 -z-1 rounded-lg border-2 border-background-900/40 bg-background-100 shadow-brutal shadow-background-900/60"
+                        class="absolute inset-0 -z-1 rounded-lg border-2 border-blue-900 bg-card/50 shadow-brutal shadow-blue-950 backdrop-blur-[2px]"
                     />
-                    <h2 class="mt-3 text-background-950/50">
-                        See DayDo in Action
-                    </h2>
+                    <h2 class="mt-3 text-foreground/50">See DayDo in Action</h2>
                     <DayTaskView
                         v-model:date="currentDate"
                         :tasks="tasks"

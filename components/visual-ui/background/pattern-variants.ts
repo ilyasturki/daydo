@@ -25,7 +25,7 @@ export type PatternBackgroundVariants = VariantProps<
 >
 
 export const patternBackgroundMaskVariants = tv({
-    base: 'bg-background-50',
+    base: 'bg-background',
     defaultVariants: {
         mask: 'ellipse',
     },

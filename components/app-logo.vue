@@ -7,8 +7,8 @@
             size="xs"
             class="-translate-y-[1px]"
         />
-        <div class="text-primary-950 dark:text-primary-50 text-xl font-bold">
-            Day<span class="text-primary-700">Do</span>
+        <div class="text-xl font-bold text-foreground">
+            Day<span class="text-primary-foreground">Do</span>
         </div>
     </div>
 </template>

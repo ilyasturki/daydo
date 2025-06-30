@@ -7,9 +7,9 @@ import {
 } from './pattern-variants'
 
 const BACKGROUND_PATTERN_SPEED = {
-    slow: 25000,
-    medium: 10000,
-    fast: 5000,
+    slow: 50000,
+    medium: 25000,
+    fast: 10000,
 } as const
 
 export type BackgroundPatternProps = {
