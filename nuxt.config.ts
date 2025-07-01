@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     },
     // Email configuration
     runtimeConfig: {
-        resendApiKey: process.env.NUXT_RESEND_API_KEY,
+        resendApiKey: process.env.RESEND_API_KEY,
         databaseUrl: process.env.DATABASE_URL,
     },
     imports: {
