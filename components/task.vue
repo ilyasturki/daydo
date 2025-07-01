@@ -154,6 +154,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     isGrouped: true,
                 }"
                 :items="taskMenuItems"
+                :intent="props.intent"
             />
         </div>
         <div class="group flex">

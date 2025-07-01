@@ -28,6 +28,42 @@ export const menuVariants = tv({
                     'hover:bg-gray-50 hover:dark:bg-gray-600',
                 ],
             },
+            primary: {
+                itemOuter:
+                    // HIGHLIGHTED
+                    'data-highlighted:[&>span]:bg-primary-200 data-highlighted:[&>span]:dark:bg-primary-700',
+                itemInner: [
+                    buttonVariants.variants.intent.primary.inner,
+                    'hover:bg-primary-50 hover:dark:bg-primary-600',
+                ],
+            },
+            secondary: {
+                itemOuter:
+                    // HIGHLIGHTED
+                    'data-highlighted:[&>span]:bg-secondary-200 data-highlighted:[&>span]:dark:bg-secondary-700',
+                itemInner: [
+                    buttonVariants.variants.intent.secondary.inner,
+                    'hover:bg-secondary-50 hover:dark:bg-secondary-600',
+                ],
+            },
+            completed: {
+                itemOuter:
+                    // HIGHLIGHTED
+                    'data-highlighted:[&>span]:bg-completed-200 data-highlighted:[&>span]:dark:bg-completed-700',
+                itemInner: [
+                    buttonVariants.variants.intent.completed.inner,
+                    'hover:bg-completed-50 hover:dark:bg-completed-600',
+                ],
+            },
+            pending: {
+                itemOuter:
+                    // HIGHLIGHTED
+                    'data-highlighted:[&>span]:bg-pending-200 data-highlighted:[&>span]:dark:bg-pending-700',
+                itemInner: [
+                    buttonVariants.variants.intent.pending.inner,
+                    'hover:bg-pending-50 hover:dark:bg-pending-600',
+                ],
+            },
         },
         size: {
             xs: {
