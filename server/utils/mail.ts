@@ -88,10 +88,7 @@ If you didn't create an account with DayDo, you can safely ignore this email.
     })
 
     if (error) {
-        throw createError({
-            statusCode: 500,
-            statusMessage: `Failed to send mail. Try to sign in with a Google or GitHub account instead.`,
-        })
+        throw createMailError()
     }
 
     logger.info(`Verification token sent to ${email}`)
@@ -118,6 +115,6 @@ function formatExpiration(expiration: Temporal.Instant) {
 function createMailError() {
     return createError({
         statusCode: 500,
-        statusMessage: 'Failed to send verification token',
+        statusMessage: `Failed to send mail. Try to sign in with a Google or GitHub account instead.`,
     })
 }

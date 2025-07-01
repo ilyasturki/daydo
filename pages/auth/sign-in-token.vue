@@ -27,8 +27,6 @@ async function onSubmit(token: string) {
 
     await refresh()
 
-    logger.info('Email successfully verified', shouldResetPassword.value)
-
     if (shouldResetPassword.value === true) {
         shouldResetPassword.value = false
         await navigateTo('/auth/reset-password')
