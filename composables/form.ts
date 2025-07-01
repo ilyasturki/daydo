@@ -2,6 +2,7 @@ import { flatten } from 'valibot'
 
 export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
     const errors = ref<FormErrors>({ global: undefined, fields: {} })
+    const isLoading = ref(false)
 
     function resetErrors() {
         errors.value = { global: undefined, fields: {} }
@@ -45,13 +46,15 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
     }
 
     async function handleSubmit(values: T) {
+        isLoading.value = true
         resetErrors()
 
         try {
             await onSubmit(values)
         } catch (error) {
             logger.error('Issue when submitting form.\n', error)
-            return
+        } finally {
+            isLoading.value = false
         }
     }
 
@@ -63,6 +66,7 @@ export const useForm = <T>(onSubmit: (x: T) => Promise<void>) => {
 
     return {
         errors,
+        isLoading,
         resetErrors,
         handleSubmit,
         formFetch,

@@ -4,12 +4,12 @@ export const buttonVariants = tv({
     slots: {
         outer: [
             'inline-flex rounded-sm focus-visible:outline-none',
+            'disabled:pointer-events-none disabled:opacity-70',
             // 'ring-1 ring-red-600', // Uncomment for debugging
         ],
         inner: [
             'flex items-center justify-center',
             'whitespace-nowrap select-none',
-            'disabled:pointer-events-none',
 
             'transition duration-50',
             'h-full w-full',

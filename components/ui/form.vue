@@ -23,6 +23,7 @@ const props = defineProps<{
     submitLabel: string
     // errors?: FormErrors
     initialValues?: Partial<FormSchemaData>
+    loading?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -163,6 +164,7 @@ function onUpdateInput(fieldName: string) {
                 intent="primary"
                 icon="line-md:arrow-right"
                 icon-position="end"
+                :loading="props.loading"
             >
                 {{ submitLabel }}
             </UiButton>

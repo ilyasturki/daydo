@@ -12,7 +12,7 @@ if (user.value.hasPassword) {
 
 useHead({ title: 'Create Password' })
 
-const { errors, handleSubmit, formFetch } =
+const { errors, isLoading, handleSubmit, formFetch } =
     useForm<CreatePasswordData>(onSubmit)
 
 async function onSubmit(values: CreatePasswordData) {
@@ -34,6 +34,7 @@ async function onSubmit(values: CreatePasswordData) {
             v-model:errors="errors"
             :schema="CreatePasswordSchema"
             submit-label="Create"
+            :loading="isLoading"
             @submit="handleSubmit"
         />
     </UiFormCard>

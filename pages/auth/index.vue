@@ -6,7 +6,8 @@ definePageMeta({
 
 useHead({ title: 'Authentication' })
 
-const { errors, handleSubmit, formFetch } = useForm<AuthData>(onSubmit)
+const { errors, isLoading, handleSubmit, formFetch } =
+    useForm<AuthData>(onSubmit)
 const { email } = useFormSession()
 
 async function onSubmit(values: AuthData) {
@@ -60,6 +61,7 @@ watch(loggedIn, () => {
             :schema="AuthSchema"
             submit-label="Continue"
             :initial-values="{ email: email }"
+            :loading="isLoading"
             @update="onUpdateForm"
             @submit="handleSubmit"
         >

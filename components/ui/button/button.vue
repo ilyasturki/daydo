@@ -10,6 +10,7 @@ export type ButtonProps = PrimitiveProps & {
     iconSize?: string
     iconPosition?: 'start' | 'end'
     iconClass?: HTMLAttributes['class']
+    loading?: boolean
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
@@ -23,6 +24,7 @@ export type ButtonProps = PrimitiveProps & {
 const props = withDefaults(defineProps<ButtonProps>(), {
     type: 'button',
     iconPosition: 'start',
+    loading: false,
 })
 defineSlots<{ default: unknown }>()
 
@@ -68,6 +70,7 @@ const variants = computed(() =>
         :type="type"
         :to="props.href"
         :class="variants.outer({ class: props.outerClass })"
+        :disabled="props.loading"
         @mouseenter="animateIcon"
     >
         <!-- @click="logger.debug('click')" -->
@@ -82,7 +85,13 @@ const variants = computed(() =>
             "
         >
             <UiIcon
-                v-if="props.icon"
+                v-if="props.loading"
+                name="loading"
+                :size="props.iconSize"
+                :class="props.iconClass"
+            />
+            <UiIcon
+                v-else-if="props.icon"
                 ref="icon"
                 :name="props.icon"
                 :size="props.iconSize"

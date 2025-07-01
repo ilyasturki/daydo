@@ -8,7 +8,8 @@ const { email } = useRequiredFormSession()
 
 useHead({ title: 'Sign In' })
 
-const { errors, handleSubmit, formFetch } = useForm<SignInData>(onSubmit)
+const { errors, isLoading, handleSubmit, formFetch } =
+    useForm<SignInData>(onSubmit)
 const { fetch: refresh } = useUserSession()
 
 async function onSubmit(values: SignInData) {
@@ -34,6 +35,7 @@ async function onSubmit(values: SignInData) {
             :schema="SignInSchema"
             submit-label="Here we go !"
             :initial-values="{ email: email }"
+            :loading="isLoading"
             @submit="handleSubmit"
         >
             <template #extra-submit>

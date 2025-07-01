@@ -6,7 +6,7 @@ definePageMeta({
 
 useHead({ title: 'Reset Password' })
 
-const { errors, handleSubmit, formFetch } =
+const { errors, isLoading, handleSubmit, formFetch } =
     useForm<CreatePasswordData>(onSubmit)
 const { shouldResetPassword } = useFormSession()
 
@@ -30,6 +30,7 @@ async function onSubmit(values: CreatePasswordData) {
             v-model:errors="errors"
             :schema="CreatePasswordSchema"
             submit-label="Reset Password"
+            :loading="isLoading"
             @submit="handleSubmit"
         />
     </UiFormCard>
