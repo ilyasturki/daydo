@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+logger.debug('Loading tasks page')
 import { Temporal } from 'temporal-polyfill'
 
 definePageMeta({
