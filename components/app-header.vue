@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+
 const props = withDefaults(
     defineProps<{
         isLogoLink?: boolean
+        class?: HTMLAttributes['class']
     }>(),
     {
         isLogoLink: true,
@@ -10,7 +13,7 @@ const props = withDefaults(
 </script>
 
 <template>
-    <header class="flex items-center justify-between">
+    <header :class="cn('flex items-center justify-between', props.class)">
         <AppLinkLogo v-if="props.isLogoLink" />
         <AppLogo v-else />
 
