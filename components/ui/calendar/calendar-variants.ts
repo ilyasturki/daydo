@@ -4,7 +4,7 @@ export type CalendarVariantProps = VariantProps<typeof calendarVariants>
 
 export const calendarVariants = tv({
     slots: {
-        root: 'flex w-full flex-col-reverse gap-2 backdrop-blur-xs',
+        root: 'flex w-full flex-col-reverse gap-2',
         headGridRow: 'grid grid-cols-7',
         bodyGridRow: 'group grid grid-cols-7',
         itemOuter: [

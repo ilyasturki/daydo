@@ -54,12 +54,21 @@ function withPopoverProtection(callback: () => void) {
         isTransitioning.value = false
     }, 300)
 }
+
+const headerRef = useTemplateRef('headerRef')
+const previousButtonRef = useTemplateRef('previousButtonRef')
+const { width: headerWidth } = useElementSize(headerRef)
+const { width: previousButtonWidth } = useElementSize(previousButtonRef)
 </script>
 
 <template>
-    <header class="flex">
+    <header
+        ref="headerRef"
+        class="flex"
+    >
         <UiTooltip content="Previous day">
             <UiButton
+                ref="previousButtonRef"
                 :intent="props.intent"
                 icon="chevron-left"
                 icon-size="1.8em"
@@ -78,24 +87,19 @@ function withPopoverProtection(callback: () => void) {
                 disabled: isTransitioning,
             }"
             :trigger-label="formatedDate"
-            content-class="w-[var(--reka-popover-trigger-width)]"
+            content-class="w-[var(--reka-popover-trigger-width)] "
         >
             <UiCalendar
                 v-model="date"
                 calendar-label="Select date"
                 :prevent-deselect="true"
                 :intent="props.intent"
-            >
-                <!-- <template #header-right>
-                    <UiTooltip content="Today">
-                        <UiButton
-                            icon="calendar-today"
-                            size="sm"
-                            @click="toToday"
-                        />
-                    </UiTooltip>
-                </template> -->
-            </UiCalendar>
+                class="relative shadow-lg backdrop-blur-xs"
+                :style="{
+                    width: `${headerWidth}px`,
+                    right: `${previousButtonWidth}px`,
+                }"
+            />
         </UiPopover>
         <UiTooltip content="Next day">
             <UiButton

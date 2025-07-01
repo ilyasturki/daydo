@@ -7,6 +7,7 @@ import {
 import type { DateValue } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
 import { toCalendarDate, toTemporal } from './calendar-utils'
+import type { HTMLAttributes } from 'vue'
 
 export type CalendarProps = {
     defaultValue?: Temporal.PlainDate
@@ -16,6 +17,7 @@ export type CalendarProps = {
     title?: string
 
     intent?: CalendarVariantProps['intent']
+    class?: HTMLAttributes['class']
 }
 
 const date = defineModel<Temporal.PlainDate>()
@@ -51,6 +53,13 @@ const defaultValueCalDate = computed(() => {
     return toCalendarDate(props.defaultValue)
 })
 
+const placeholder = ref<DateValue | undefined>()
+
+function toCurrentMonth() {
+    const today = Temporal.Now.plainDateISO()
+    placeholder.value = toCalendarDate(today)
+}
+
 const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
     calendarVariants({ intent: props.intent })
 </script>
@@ -58,12 +67,14 @@ const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
 <template>
     <CalendarRoot
         v-slot="{ weekDays, grid }"
-        :class="root()"
+        :class="root({ class: props.class })"
         :model-value="calendarDate"
         :default-value="defaultValueCalDate"
+        :placeholder="placeholder"
         weekday-format="short"
         v-bind="forwarded"
         @update:model-value="parseCalendarDate"
+        @update:placeholder="(value) => (placeholder = value)"
     >
         <CalendarHeader class="z-1 grid grid-cols-7">
             <CalendarPrev as-child>
@@ -80,6 +91,7 @@ const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
                 size="sm"
                 :is-grouped="true"
                 outer-class="grow col-span-5"
+                @click="toCurrentMonth"
             >
                 <CalendarHeading />
             </UiButton>
