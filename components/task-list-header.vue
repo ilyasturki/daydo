@@ -40,9 +40,9 @@ function toNextDate() {
         date.value = nextDate
     })
 }
-function toToday() {
-    date.value = Temporal.Now.plainDateISO()
-}
+// function toToday() {
+//     date.value = Temporal.Now.plainDateISO()
+// }
 
 function withPopoverProtection(callback: () => void) {
     isTransitioning.value = true
@@ -84,8 +84,9 @@ function withPopoverProtection(callback: () => void) {
                 v-model="date"
                 calendar-label="Select date"
                 :prevent-deselect="true"
+                :intent="props.intent"
             >
-                <template #header-right>
+                <!-- <template #header-right>
                     <UiTooltip content="Today">
                         <UiButton
                             icon="calendar-today"
@@ -93,7 +94,7 @@ function withPopoverProtection(callback: () => void) {
                             @click="toToday"
                         />
                     </UiTooltip>
-                </template>
+                </template> -->
             </UiCalendar>
         </UiPopover>
         <UiTooltip content="Next day">

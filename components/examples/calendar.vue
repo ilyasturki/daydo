@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { calendarVariants } from '@/components/ui/calendar/calendar-variants'
 import ExampleSection from './components/example-section.vue'
 import { Temporal } from 'temporal-polyfill'
 
@@ -11,7 +12,12 @@ const date = ref(Temporal.Now.plainDateISO())
     </ExampleSection>
 
     <ExampleSection name="default">
-        <UiCalendar v-model="date" />
+        <UiCalendar
+            v-for="intent in typedObjectKeys(calendarVariants.variants.intent)"
+            :key="intent"
+            v-model="date"
+            :intent="intent"
+        />
     </ExampleSection>
 
     <ExampleSection name="prevent-selection">

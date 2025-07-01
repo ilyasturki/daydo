@@ -1,18 +1,16 @@
 import { buttonVariants } from '@/components/ui/button/button-variants'
 
+export type CalendarVariantProps = VariantProps<typeof calendarVariants>
+
 export const calendarVariants = tv({
     slots: {
-        root: [
-            'flex w-full flex-col gap-5',
-            'rounded border-2 bg-white p-2 dark:bg-gray-800',
-        ],
-        header: 'flex items-center justify-between gap-3',
+        root: 'flex w-full flex-col-reverse gap-2 backdrop-blur-xs',
         headGridRow: 'grid grid-cols-7',
         bodyGridRow: 'group grid grid-cols-7',
-        cell: undefined,
         itemOuter: [
             buttonVariants.slots.outer,
             buttonVariants.variants.isGrouped.true.outer,
+            'data-outside-view:[&>span]:brightness-90',
         ],
         itemInner: [buttonVariants.slots.inner],
     },
@@ -23,19 +21,69 @@ export const calendarVariants = tv({
     variants: {
         intent: {
             solid: {
+                root: undefined,
                 itemOuter: [
                     buttonVariants.variants.intent.solid.outer,
                     // SELECTED
                     'data-selected:[&>span]:bg-gray-800 data-selected:[&>span]:text-gray-50',
                     'dark:data-selected:[&>span]:bg-gray-50 dark:data-selected:[&>span]:text-gray-900',
-                    // OUTSIDE VIEW
-                    'data-outside-view:[&>span]:border-gray-500 data-outside-view:[&>span]:bg-gray-200 data-outside-view:[&>span]:text-gray-500',
-                    'dark:data-outside-view:[&>span]:border-gray-400 dark:data-outside-view:[&>span]:bg-gray-700 dark:data-outside-view:[&>span]:text-gray-400',
                     // TODAY
                     '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-gray-800 data-selected:data-today:[&>span]:before:bg-gray-50',
                     'dark:data-today:[&>span]:before:bg-gray-50 dark:data-selected:data-today:[&>span]:before:bg-gray-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.solid.inner],
+            },
+            primary: {
+                root: 'border-primary-800',
+                itemOuter: [
+                    buttonVariants.variants.intent.primary.outer,
+                    // SELECTED
+                    'data-selected:[&>span]:bg-primary-800 data-selected:[&>span]:text-primary-50',
+                    'dark:data-selected:[&>span]:bg-primary-50 dark:data-selected:[&>span]:text-primary-900',
+                    // TODAY
+                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-primary-800 data-selected:data-today:[&>span]:before:bg-primary-50',
+                    'dark:data-today:[&>span]:before:bg-primary-50 dark:data-selected:data-today:[&>span]:before:bg-primary-800',
+                ],
+                itemInner: [buttonVariants.variants.intent.primary.inner],
+            },
+            secondary: {
+                root: 'border-secondary-800',
+                itemOuter: [
+                    buttonVariants.variants.intent.secondary.outer,
+                    // SELECTED
+                    'data-selected:[&>span]:bg-secondary-800 data-selected:[&>span]:text-secondary-50',
+                    'dark:data-selected:[&>span]:bg-secondary-50 dark:data-selected:[&>span]:text-secondary-900',
+                    // TODAY
+                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-secondary-800 data-selected:data-today:[&>span]:before:bg-secondary-50',
+                    'dark:data-today:[&>span]:before:bg-secondary-50 dark:data-selected:data-today:[&>span]:before:bg-secondary-800',
+                ],
+                itemInner: [buttonVariants.variants.intent.secondary.inner],
+            },
+            completed: {
+                root: 'border-completed-800',
+                itemOuter: [
+                    buttonVariants.variants.intent.completed.outer,
+                    // SELECTED
+                    'data-selected:[&>span]:bg-completed-800 data-selected:[&>span]:text-completed-50',
+                    'dark:data-selected:[&>span]:bg-completed-50 dark:data-selected:[&>span]:text-completed-900',
+                    // TODAY
+                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-completed-800 data-selected:data-today:[&>span]:before:bg-completed-50',
+                    'dark:data-today:[&>span]:before:bg-completed-50 dark:data-selected:data-today:[&>span]:before:bg-completed-800',
+                ],
+                itemInner: [buttonVariants.variants.intent.completed.inner],
+            },
+            pending: {
+                root: 'border-pending-800',
+                itemOuter: [
+                    buttonVariants.variants.intent.pending.outer,
+                    // SELECTED
+                    'data-selected:[&>span]:bg-pending-800 data-selected:[&>span]:text-pending-50',
+                    'dark:data-selected:[&>span]:bg-pending-50 dark:data-selected:[&>span]:text-pending-900',
+                    // TODAY
+                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-pending-800 data-selected:data-today:[&>span]:before:bg-pending-50',
+                    'dark:data-today:[&>span]:before:bg-pending-50 dark:data-selected:data-today:[&>span]:before:bg-pending-800',
+                ],
+                itemInner: [buttonVariants.variants.intent.pending.inner],
             },
         },
         size: {

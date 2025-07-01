@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { useForwardProps, type CalendarRootProps } from 'reka-ui'
-import { calendarVariants } from './calendar-variants'
+import {
+    calendarVariants,
+    type CalendarVariantProps,
+} from './calendar-variants'
 import type { DateValue } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
 import { toCalendarDate, toTemporal } from './calendar-utils'
@@ -10,15 +13,13 @@ export type CalendarProps = {
     calendarLabel?: string
     fixedWeeks?: boolean
     preventDeselect?: boolean
+    title?: string
+
+    intent?: CalendarVariantProps['intent']
 }
 
 const date = defineModel<Temporal.PlainDate>()
 const props = withDefaults(defineProps<CalendarProps>(), { fixedWeeks: true })
-
-defineSlots<{
-    'header-right': void
-    'header-left': void
-}>()
 
 const rootProps = reactivePick(
     props,
@@ -50,8 +51,8 @@ const defaultValueCalDate = computed(() => {
     return toCalendarDate(props.defaultValue)
 })
 
-const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
-    calendarVariants()
+const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
+    calendarVariants({ intent: props.intent })
 </script>
 
 <template>
@@ -60,39 +61,52 @@ const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
         :class="root()"
         :model-value="calendarDate"
         :default-value="defaultValueCalDate"
+        weekday-format="short"
         v-bind="forwarded"
         @update:model-value="parseCalendarDate"
     >
-        <CalendarHeader :class="header()">
+        <CalendarHeader class="z-1 grid grid-cols-7">
             <CalendarPrev as-child>
                 <UiButton
                     icon="chevron-left"
+                    :intent="props.intent"
                     size="sm"
-                    :is-squared="true"
+                    :is-grouped="true"
                 />
             </CalendarPrev>
 
-            <slot name="header-left" />
-
-            <UiText :as-child="true">
+            <UiButton
+                :intent="props.intent"
+                size="sm"
+                :is-grouped="true"
+                outer-class="grow col-span-5"
+            >
                 <CalendarHeading />
-            </UiText>
-
-            <slot name="header-right" />
+            </UiButton>
 
             <CalendarNext as-child>
                 <UiButton
                     icon="chevron-right"
+                    :intent="props.intent"
                     size="sm"
-                    :is-squared="true"
+                    :is-grouped="true"
                 />
             </CalendarNext>
         </CalendarHeader>
         <CalendarGrid
             v-for="month in grid"
             :key="month.value.toString()"
+            class="flex flex-col gap-2"
         >
-            <CalendarGridHead>
+            <CalendarGridHead
+                class="flex flex-col gap-2 rounded-sm border-2 bg-white py-1.5 shadow-brutal shadow-gray-800"
+            >
+                <p
+                    v-if="props.calendarLabel"
+                    class="self-center text-lg font-semibold"
+                >
+                    {{ props.calendarLabel }}
+                </p>
                 <CalendarGridRow :class="headGridRow()">
                     <CalendarHeadCell
                         v-for="day in weekDays"
@@ -114,7 +128,6 @@ const { root, header, headGridRow, bodyGridRow, cell, itemOuter, itemInner } =
                         v-for="weekDate in weekDates"
                         :key="weekDate.toString()"
                         :date="weekDate"
-                        :class="cell()"
                         as-child
                     >
                         <CalendarCellTrigger
