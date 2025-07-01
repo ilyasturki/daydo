@@ -3,12 +3,12 @@ import { Resend } from 'resend'
 import { Temporal } from 'temporal-polyfill'
 
 export async function sendVerificationTokenByMail(
-    event: H3Event,
+    _event: H3Event,
     email: string,
     verificationToken: string,
     expiration: Temporal.Instant,
 ) {
-    const config = useRuntimeConfig(event)
+    const config = useRuntimeConfig()
     const password = config.resendApiKey
     if (password === undefined || password === '') {
         logger.error('NUXT_RESEND_API_KEY is not set', password)
