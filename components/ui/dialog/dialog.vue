@@ -92,52 +92,54 @@ const contentPropsBinded = computed(() =>
                 "
                 @close-auto-focus="onCloseAutoFocus"
             >
-                <component
-                    :is="titleWrapperComponent"
-                    v-if="slots.title || props.title"
-                    as-child
-                >
-                    <UiText
+                <div class="flex w-full max-w-2xl flex-col gap-5 p-5">
+                    <component
+                        :is="titleWrapperComponent"
+                        v-if="slots.title || props.title"
                         as-child
-                        intent="title"
-                        size="lg"
                     >
-                        <DialogTitle>
-                            <slot name="title">
-                                {{ props.title }}
-                            </slot>
-                        </DialogTitle>
-                    </UiText>
-                </component>
+                        <UiText
+                            as-child
+                            intent="title"
+                            size="lg"
+                        >
+                            <DialogTitle>
+                                <slot name="title">
+                                    {{ props.title }}
+                                </slot>
+                            </DialogTitle>
+                        </UiText>
+                    </component>
 
-                <component
-                    :is="descriptionWrapperComponent"
-                    v-if="slots.description || props.description"
-                    as-child
-                >
-                    <UiText
+                    <component
+                        :is="descriptionWrapperComponent"
+                        v-if="slots.description || props.description"
                         as-child
-                        intent="muted"
+                    >
+                        <UiText
+                            as-child
+                            intent="muted"
+                            size="sm"
+                        >
+                            <DialogDescription>
+                                <slot name="description">
+                                    {{ props.description }}
+                                </slot>
+                            </DialogDescription>
+                        </UiText>
+                    </component>
+
+                    <slot />
+
+                    <UiDialogClose
+                        v-if="props.closeButton"
+                        aria-label="Close"
+                        icon="close"
                         size="sm"
-                    >
-                        <DialogDescription>
-                            <slot name="description">
-                                {{ props.description }}
-                            </slot>
-                        </DialogDescription>
-                    </UiText>
-                </component>
-
-                <slot />
-
-                <UiDialogClose
-                    v-if="props.closeButton"
-                    aria-label="Close"
-                    icon="close"
-                    size="sm"
-                    :is-squared="true"
-                    outer-class="absolute top-2 right-2"
-                />
+                        :is-squared="true"
+                        outer-class="absolute top-2 right-2"
+                    />
+                </div>
             </DialogContent>
         </DialogPortal>
     </DialogRoot>

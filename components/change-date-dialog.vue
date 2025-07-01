@@ -43,17 +43,23 @@ function cancel() {
         @close="emit('close')"
     >
         <template #title>
-            Change date of
-            <code
-                class="rounded-xs border-1 border-dashed border-gray-600 bg-white px-1"
-            >
-                {{ taskTitle }}
-            </code>
+            <span class="truncate">
+                Change date
+                <template v-if="taskTitle">
+                    of
+                    <code
+                        class="rounded-xs border-1 border-dashed border-gray-600 bg-white px-1 dark:border-gray-400 dark:bg-black"
+                    >
+                        {{ taskTitle }}
+                    </code>
+                </template>
+            </span>
         </template>
 
         <UiCalendar
             :model-value="temporalDate"
             :prevent-deselect="true"
+            class="self-center"
             @update:model-value="onUpdateDate"
         />
 

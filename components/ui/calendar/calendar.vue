@@ -63,8 +63,9 @@ function toCurrentMonth() {
     placeholder.value = toCalendarDate(today)
 }
 
-const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
-    calendarVariants({ intent: props.intent })
+const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
+    intent: props.intent,
+})
 </script>
 
 <template>
@@ -120,15 +121,15 @@ const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
             class="flex flex-col gap-2"
         >
             <CalendarGridHead
-                class="flex flex-col gap-2 rounded-sm border-2 bg-white py-1.5 shadow-brutal shadow-gray-800"
+                class="flex flex-col gap-0.5 rounded-sm border-2 bg-white shadow-brutal shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
             >
                 <p
                     v-if="props.calendarLabel"
-                    class="self-center text-lg font-semibold"
+                    class="self-center pt-0.5 text-lg font-semibold"
                 >
                     {{ props.calendarLabel }}
                 </p>
-                <CalendarGridRow :class="headGridRow()">
+                <CalendarGridRow class="grid h-8 grid-cols-7 items-center">
                     <CalendarHeadCell
                         v-for="day in weekDays"
                         :key="day"

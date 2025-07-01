@@ -2,9 +2,9 @@ export type DialogVariantProps = VariantProps<typeof dialogVariants>
 export const dialogVariants = tv({
     base: [
         'fixed z-50',
-        'flex flex-col gap-5',
-        'p-5',
-        'bg-gray-100 shadow-sm focus:outline-none dark:bg-gray-900',
+        'flex justify-center',
+        'shadow-sm focus:outline-none',
+        'bg-gray-100 dark:bg-gray-900',
         'border-gray-400 dark:border-gray-700',
         'motion-duration-200',
     ],
