@@ -94,6 +94,7 @@ const { width: previousButtonWidth } = useElementSize(previousButtonRef)
                 calendar-label="Select date"
                 :prevent-deselect="true"
                 :intent="props.intent"
+                :reverse-header="true"
                 class="relative shadow-lg backdrop-blur-xs"
                 :style="{
                     width: `${headerWidth}px`,

@@ -14,14 +14,17 @@ export type CalendarProps = {
     calendarLabel?: string
     fixedWeeks?: boolean
     preventDeselect?: boolean
-    title?: string
+    reverseHeader?: boolean
 
     intent?: CalendarVariantProps['intent']
     class?: HTMLAttributes['class']
 }
 
 const date = defineModel<Temporal.PlainDate>()
-const props = withDefaults(defineProps<CalendarProps>(), { fixedWeeks: true })
+const props = withDefaults(defineProps<CalendarProps>(), {
+    fixedWeeks: true,
+    reverseHeader: false,
+})
 
 const rootProps = reactivePick(
     props,
@@ -67,7 +70,11 @@ const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
 <template>
     <CalendarRoot
         v-slot="{ weekDays, grid }"
-        :class="root({ class: props.class })"
+        :class="
+            root({
+                class: cn(reverseHeader ? 'flex-col-reverse' : '', props.class),
+            })
+        "
         :model-value="calendarDate"
         :default-value="defaultValueCalDate"
         :placeholder="placeholder"
@@ -76,7 +83,9 @@ const { root, headGridRow, bodyGridRow, itemOuter, itemInner } =
         @update:model-value="parseCalendarDate"
         @update:placeholder="(value) => (placeholder = value)"
     >
-        <CalendarHeader class="z-1 grid grid-cols-7">
+        <CalendarHeader
+            :class="cn('grid grid-cols-7', reverseHeader ? 'z-1' : '')"
+        >
             <CalendarPrev as-child>
                 <UiButton
                     icon="chevron-left"

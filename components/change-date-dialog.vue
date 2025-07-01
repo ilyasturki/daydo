@@ -6,7 +6,7 @@ const props = defineProps<{
     date: string
 }>()
 const temporalDate = computed(() => Temporal.PlainDate.from(props.date))
-const initialDate = Temporal.PlainDate.from(props.date)
+const initialDate = temporalDate.value
 
 const emit = defineEmits<{
     'update-date': [date: Temporal.PlainDate]
@@ -17,9 +17,16 @@ function onUpdateDate(newDate: Temporal.PlainDate | undefined) {
         logger.warn('New date is undefined')
         return
     }
+
     emit('update-date', newDate)
 }
 function cancel() {
+    if (initialDate.equals(temporalDate.value)) {
+        // No need to update
+        emit('close')
+        return
+    }
+
     emit('update-date', initialDate)
 }
 </script>
@@ -27,7 +34,7 @@ function cancel() {
 <template>
     <UiDialog
         v-model:open="isOpen"
-        title="Change date"
+        title="Change date of task"
         :description="`Current date: ${date}`"
         :show-description="false"
         :disable-trigger="true"
@@ -51,6 +58,7 @@ function cancel() {
                 Cancel
             </UiDialogClose>
             <UiDialogClose
+                intent="primary"
                 icon="check"
                 size="sm"
                 icon-position="end"

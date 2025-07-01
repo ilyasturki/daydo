@@ -178,13 +178,6 @@ const taskMenuItems: DropdownMenuItem[] = [
             />
         </div>
 
-        <!-- <ChangeDateDialog
-            v-model:open="isDialogOpen"
-            :date="Temporal.PlainDate.from(props.task.date)"
-            @update:date="changeDate"
-        >
-        </ChangeDateDialog> -->
-
         <UiAlertDialog
             v-model:open="showDeleteDialog"
             title="Delete Task"
