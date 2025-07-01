@@ -52,6 +52,7 @@
         "@iconify-json/tabler": "^1.2.19",
         "@nuxt/eslint-plugin": "^1.4.1",
         "@nuxt/icon": "^1.14.0",
+        "@tailwindcss/typography": "^0.5.16",
         "@types/lodash-es": "^4.17.12",
         "@vueuse/core": "^13.4.0",
         "@vueuse/nuxt": "^13.4.0",

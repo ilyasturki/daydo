@@ -8,11 +8,9 @@ export async function sendVerificationTokenByMail(
     verificationToken: string,
     expiration: Temporal.Instant,
 ) {
-    const config = useRuntimeConfig()
-    const password = config.resendApiKey
+    const password = process.env.RESEND_API_KEY
     if (password === undefined || password === '') {
         logger.error('RESEND_API_KEY is not set', password)
-        logger.error('process.env.RESEND_API_KEY', process.env.RESEND_API_KEY)
         throw createMailError()
     }
 

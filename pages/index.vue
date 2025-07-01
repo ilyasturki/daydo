@@ -15,18 +15,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
         class="mx-auto flex max-w-lg flex-col gap-20 px-5 py-7 md:max-w-2xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
     >
         <div class="flex min-h-[calc(100vh-3.5rem)] flex-col gap-16">
-            <header class="flex items-center justify-between">
-                <AppLogo />
-                <UiButton
-                    :href="AUTH_URL"
-                    intent="secondary"
-                    size="sm"
-                    icon="account"
-                    icon-position="end"
-                >
-                    Sign In
-                </UiButton>
-            </header>
+            <AppHeader :is-logo-link="false" />
 
             <main class="flex grow flex-col gap-14 lg:flex-row">
                 <div
@@ -83,10 +72,10 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
             >
                 <AppLogo />
 
-                <!-- <ul class="flex items-center gap-8">
+                <ul class="flex items-center gap-8">
                     <li>
                         <UiButton
-                            href="#"
+                            href="/privacy-policy"
                             size="sm"
                             intent="lighted"
                             inner-class="font-normal"
@@ -96,7 +85,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     </li>
                     <li>
                         <UiButton
-                            href="#"
+                            href="/terms-of-service"
                             size="sm"
                             intent="lighted"
                             inner-class="font-normal"
@@ -106,7 +95,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     </li>
                     <li>
                         <UiButton
-                            href="#"
+                            href="/support"
                             size="sm"
                             intent="lighted"
                             inner-class="font-normal"
@@ -114,7 +103,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                             Support
                         </UiButton>
                     </li>
-                </ul> -->
+                </ul>
             </div>
 
             <UiSeparator />

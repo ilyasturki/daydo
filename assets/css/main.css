@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @plugin "tailwindcss-motion";
+@plugin "@tailwindcss/typography";
 
 :root {
     --background: var(--color-blue-50);
@@ -134,7 +135,7 @@
 
 @layer components {
     .btn {
-        @apply border-2 shadow-brutal;
+        @apply shadow-brutal border-2;
     }
 
     .btn-solid {
