@@ -11,7 +11,8 @@ export async function sendVerificationTokenByMail(
     const config = useRuntimeConfig()
     const password = config.resendApiKey
     if (password === undefined || password === '') {
-        logger.error('NUXT_RESEND_API_KEY is not set', password)
+        logger.error('RESEND_API_KEY is not set', password)
+        logger.error('process.env.RESEND_API_KEY', process.env.RESEND_API_KEY)
         throw createMailError()
     }
 

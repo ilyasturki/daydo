@@ -81,7 +81,7 @@ watch(loggedIn, () => {
         <div class="space-y-3">
             <UiButton
                 intent="secondary"
-                icon="line-md:github"
+                icon="github"
                 class="w-full"
                 @click="signInWithGitHub"
             >
@@ -89,7 +89,7 @@ watch(loggedIn, () => {
             </UiButton>
             <UiButton
                 intent="secondary"
-                icon="lucide:chrome"
+                icon="google"
                 class="w-full"
                 @click="signInWithGoogle"
             >
