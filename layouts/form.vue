@@ -9,7 +9,7 @@ import { version } from '@/package.json'
         class="absolute inset-0 -z-10"
     />
     <div class="mx-7 grid h-screen grid-rows-[1fr_auto_1fr] place-items-center">
-        <AppLinkLogo class="scale-200" />
+        <AppLogo class="scale-200" />
 
         <div class="flex flex-col gap-2">
             <slot />

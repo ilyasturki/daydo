@@ -44,7 +44,7 @@ import { version } from '@/package.json'
 <template>
     <div class="grid h-screen grid-rows-3 place-items-center">
         <div class="mb-10 self-end">
-            <AppLinkLogo class="scale-150" />
+            <AppLogo class="scale-150" />
         </div>
 
         <main class="w-full space-y-6 self-start p-6 sm:w-sm">
