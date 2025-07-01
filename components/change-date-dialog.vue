@@ -4,6 +4,7 @@ import { Temporal } from 'temporal-polyfill'
 const isOpen = defineModel<boolean>('open')
 const props = defineProps<{
     date: string
+    taskTitle: string
 }>()
 const temporalDate = computed(() => Temporal.PlainDate.from(props.date))
 const initialDate = temporalDate.value
@@ -34,7 +35,6 @@ function cancel() {
 <template>
     <UiDialog
         v-model:open="isOpen"
-        title="Change date of task"
         :description="`Current date: ${date}`"
         :show-description="false"
         :disable-trigger="true"
@@ -42,6 +42,15 @@ function cancel() {
         position="bottom"
         @close="emit('close')"
     >
+        <template #title>
+            Change date of
+            <code
+                class="rounded-xs border-1 border-dashed border-gray-600 bg-white px-1"
+            >
+                {{ taskTitle }}
+            </code>
+        </template>
+
         <UiCalendar
             :model-value="temporalDate"
             :prevent-deselect="true"

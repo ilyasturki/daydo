@@ -66,6 +66,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
 type ChangeDate = {
     id: string
     date: string
+    taskTitle: string
 }
 
 const changeDateDialog = ref<ChangeDate | undefined>(undefined)
@@ -73,6 +74,7 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
     changeDateDialog.value = {
         id,
         date: currentDate,
+        taskTitle: props.tasks.find((task) => task.id === id)?.title ?? '',
     }
 }
 function updateDialogDate(date: Temporal.PlainDate) {
@@ -111,6 +113,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
         v-if="changeDateDialog !== undefined"
         :open="changeDateDialog !== undefined"
         :date="changeDateDialog.date"
+        :task-title="changeDateDialog.taskTitle"
         @update-date="updateDialogDate"
         @close="changeDateDialog = undefined"
     >

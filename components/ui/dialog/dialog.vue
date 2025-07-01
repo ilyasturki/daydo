@@ -5,7 +5,7 @@ import { dialogVariants, type DialogVariantProps } from './dialog-variants'
 import { VisuallyHidden } from 'reka-ui'
 
 export type DialogProps = {
-    title: string
+    title?: string
     description?: string
     showTitle?: boolean
     showDescription?: boolean
@@ -38,7 +38,10 @@ whenever(
 defineSlots<{
     default: void
     label: void
+    title: void
+    description: void
 }>()
+const slots = useSlots()
 
 function onCloseAutoFocus(event: Event) {
     if (props.closeAutoFocus === false) {
@@ -91,7 +94,7 @@ const contentPropsBinded = computed(() =>
             >
                 <component
                     :is="titleWrapperComponent"
-                    v-if="props.title"
+                    v-if="slots.title || props.title"
                     as-child
                 >
                     <UiText
@@ -100,14 +103,16 @@ const contentPropsBinded = computed(() =>
                         size="lg"
                     >
                         <DialogTitle>
-                            {{ props.title }}
+                            <slot name="title">
+                                {{ props.title }}
+                            </slot>
                         </DialogTitle>
                     </UiText>
                 </component>
 
                 <component
                     :is="descriptionWrapperComponent"
-                    v-if="props.description"
+                    v-if="slots.description || props.description"
                     as-child
                 >
                     <UiText
@@ -116,7 +121,9 @@ const contentPropsBinded = computed(() =>
                         size="sm"
                     >
                         <DialogDescription>
-                            {{ props.description }}
+                            <slot name="description">
+                                {{ props.description }}
+                            </slot>
                         </DialogDescription>
                     </UiText>
                 </component>
