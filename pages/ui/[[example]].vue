@@ -189,7 +189,7 @@ const isHomeButtonSquared = computed(() => {
             <UiButton
                 aria-label="Return to Home"
                 icon="undo"
-                href="/"
+                :href="HOME_URL"
                 :is-squared="isHomeButtonSquared"
                 outer-class="justify-self-start"
                 inner-class="gap-2"

@@ -15,7 +15,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
         class="mx-auto flex max-w-lg flex-col gap-20 px-5 py-7 md:max-w-2xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
     >
         <div class="flex min-h-[calc(100vh-3.5rem)] flex-col gap-16">
-            <AppHeader :is-logo-link="false" />
+            <AppHeader />
 
             <main class="flex grow flex-col gap-14 lg:flex-row">
                 <div

@@ -31,7 +31,7 @@ async function onSubmit(token: string) {
         shouldResetPassword.value = false
         await navigateTo('/auth/reset-password')
     } else if (hasPassword) {
-        await navigateTo('/')
+        await navigateTo(TASKS_URL)
     } else {
         await navigateTo('/auth/sign-up-password')
     }

@@ -1,21 +1,18 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
-const props = withDefaults(
-    defineProps<{
-        isLogoLink?: boolean
-        class?: HTMLAttributes['class']
-    }>(),
-    {
-        isLogoLink: true,
-    },
-)
+const props = defineProps<{
+    class?: HTMLAttributes['class']
+}>()
+
+const route = useRoute()
+const isHomePage = computed(() => route.path === HOME_URL)
 </script>
 
 <template>
     <header :class="cn('flex items-center justify-between', props.class)">
-        <AppLinkLogo v-if="props.isLogoLink" />
-        <AppLogo v-else />
+        <AppLogo v-if="isHomePage" />
+        <AppLinkLogo v-else />
 
         <UiButton
             :href="AUTH_URL"

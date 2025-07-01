@@ -7,7 +7,7 @@ definePageMeta({
 const user = useRequiredUser()
 if (user.value.hasPassword) {
     logger.warn('User already has a password. Ne need to create one.')
-    await navigateTo('/')
+    await navigateTo(TASKS_URL)
 }
 
 useHead({ title: 'Create Password' })

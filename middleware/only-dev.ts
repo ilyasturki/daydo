@@ -3,6 +3,6 @@ export default defineNuxtRouteMiddleware(() => {
         logger.info(
             'This route is only available in development mode, redirecting to home',
         )
-        return navigateTo('/')
+        return navigateTo(HOME_URL)
     }
 })

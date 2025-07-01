@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
     <UiButton
-        href="/"
+        :href="HOME_URL"
         intent="ghost"
         :class="props.class"
     >
