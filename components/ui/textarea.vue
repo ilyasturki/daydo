@@ -13,6 +13,7 @@ export type TextareaProps = {
     required?: boolean
     readonly?: boolean
     disabled?: boolean
+    spellcheck?: boolean
 
     rows?: number
     autoResize?: boolean
@@ -29,6 +30,7 @@ const props = withDefaults(defineProps<TextareaProps>(), {
     required: false,
     readonly: false,
     disabled: false,
+    spellcheck: true,
     rows: 8,
     autoResize: false,
 })
@@ -117,7 +119,7 @@ watch(
         :readonly="props.readonly"
         :disabled="props.disabled"
         autocorrect="on"
-        :spellcheck="true"
+        :spellcheck="props.spellcheck"
         :rows="props.rows"
         :class="
             inputVariants({

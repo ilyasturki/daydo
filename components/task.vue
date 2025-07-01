@@ -163,6 +163,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 placeholder="Add details, notes, or context..."
                 :rows="1"
                 :max-rows="8"
+                :spellcheck="false"
                 :intent="props.intent"
                 size="sm"
                 :is-grouped="true"
