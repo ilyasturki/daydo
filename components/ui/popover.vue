@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { ButtonHTMLAttributes } from 'vue'
 import type { ButtonProps } from './button/button.vue'
 
 export type PopoverProps = {
     triggerLabel?: string
-    trigger?: ButtonProps & HTMLAttributes
+    trigger?: ButtonProps & ButtonHTMLAttributes
     closeButton?: boolean
 
     contentClass?: HTMLAttributes['class']

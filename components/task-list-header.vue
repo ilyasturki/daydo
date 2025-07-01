@@ -25,16 +25,34 @@ const formatedDate = computed(() => {
     })
 })
 
+const isTransitioning = useState('isHeaderTransitioning', () => false)
+let currentTimeout: undefined | NodeJS.Timeout = undefined
+
 function toPreviousDate() {
-    const previousDate = date.value.subtract({ days: 1 })
-    date.value = previousDate
+    withPopoverProtection(() => {
+        const previousDate = date.value.subtract({ days: 1 })
+        date.value = previousDate
+    })
 }
 function toNextDate() {
-    const nextDate = date.value.add({ days: 1 })
-    date.value = nextDate
+    withPopoverProtection(() => {
+        const nextDate = date.value.add({ days: 1 })
+        date.value = nextDate
+    })
 }
 function toToday() {
     date.value = Temporal.Now.plainDateISO()
+}
+
+function withPopoverProtection(callback: () => void) {
+    isTransitioning.value = true
+    clearTimeout(currentTimeout)
+
+    callback()
+
+    currentTimeout = setTimeout(() => {
+        isTransitioning.value = false
+    }, 300)
 }
 </script>
 
@@ -54,9 +72,10 @@ function toToday() {
                 intent: props.intent,
                 icon: 'calendar',
                 isGrouped: true,
-                outerClass: 'w-full',
+                outerClass: 'w-full disabled:opacity-100',
                 innerClass: 'gap-3 text-lg',
                 iconClass: 'hidden mt-[1px] sm:block',
+                disabled: isTransitioning,
             }"
             :trigger-label="formatedDate"
             content-class="w-[var(--reka-popover-trigger-width)]"
