@@ -1,10 +1,11 @@
-import { randomInt } from 'crypto'
+import { randomBytes } from 'crypto'
 import { verificationTokens } from '@/server/database/schema'
 import { Temporal } from 'temporal-polyfill'
 
 function generateOTP() {
-    // TODO: Implement a more secure OTP generation method if needed
-    return randomInt(100000, 999999).toString()
+    const buffer = randomBytes(4)
+    const value = buffer.readUInt32BE(0)
+    return ((value % 900000) + 100000).toString()
 }
 
 // Generate a unique verification token
