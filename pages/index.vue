@@ -12,7 +12,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
         class="absolute inset-0 -z-10"
     />
     <div
-        class="mx-auto flex max-w-lg flex-col gap-20 px-5 py-7 md:max-w-2xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
+        class="mx-auto flex max-w-xl flex-col gap-20 px-5 py-7 lg:max-w-4xl xl:max-w-5xl"
     >
         <div class="flex min-h-[calc(100vh-3.5rem)] flex-col gap-16">
             <AppHeader />

@@ -10,14 +10,27 @@ const props = defineProps<{
     <header :class="cn('flex items-center justify-between', props.class)">
         <AppLogo />
 
-        <UiButton
-            :href="AUTH_URL"
-            intent="secondary"
-            size="sm"
-            icon="account"
-            icon-position="end"
-        >
-            Sign In
-        </UiButton>
+        <AuthState v-slot="{ loggedIn }">
+            <UiButton
+                v-if="loggedIn"
+                :href="TASKS_URL"
+                intent="secondary"
+                size="sm"
+                icon="tasks"
+                icon-position="end"
+            >
+                Go to Tasks
+            </UiButton>
+            <UiButton
+                v-else
+                :href="AUTH_URL"
+                intent="secondary"
+                size="sm"
+                icon="account"
+                icon-position="end"
+            >
+                Sign In
+            </UiButton>
+        </AuthState>
     </header>
 </template>

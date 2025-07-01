@@ -131,7 +131,7 @@ export default defineNuxtConfig({
             'dots-vertical': 'mdi:dots-vertical',
             'calendar-today': 'base-icons:calendar-today',
             home: 'base-icons:home',
-            'check-list': 'base-icons:check-list',
+            tasks: 'base-icons:check-list',
             'sign-out': 'base-icons:sign-out',
             'account-delete': 'base-icons:account-delete',
             loading: 'base-icons:loading',

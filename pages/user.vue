@@ -75,7 +75,7 @@ import { version } from '@/package.json'
                 <UiButton
                     class="w-full"
                     :href="tasksUrl"
-                    icon="check-list"
+                    icon="tasks"
                 >
                     Go to Tasks
                 </UiButton>
