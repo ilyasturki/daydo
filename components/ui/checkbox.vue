@@ -30,21 +30,23 @@ watch(model, (value) => {
     }
 })
 
-const { outer, inner } = buttonVariants({
-    intent: props.intent,
-    size: props.size,
-    isSquared: true,
-    isGrouped: props.isGrouped,
-})
+const variants = computed(() =>
+    buttonVariants({
+        intent: props.intent,
+        size: props.size,
+        isSquared: true,
+        isGrouped: props.isGrouped,
+    }),
+)
 </script>
 
 <template>
     <CheckboxRoot
         v-model="model"
         :name="props.name"
-        :class="outer({ class: cn('w-auto', props.class) })"
+        :class="variants.outer({ class: cn('w-auto', props.class) })"
     >
-        <span :class="inner()">
+        <span :class="variants.inner()">
             <CheckboxIndicator as-child>
                 <UiIcon
                     name="check"

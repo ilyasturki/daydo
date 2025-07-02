@@ -1,3 +1,4 @@
+import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
 import { parse } from 'valibot'
 
@@ -15,6 +16,14 @@ export const useTasksLocal = () => {
             } catch (error) {
                 logger.error('Failed to parse tasks from localStorage', error)
             }
+        }
+
+        // Add example tasks if no tasks exist for today
+        const today = Temporal.Now.plainDateISO().toString()
+        const todayTasks = tasks.value.filter((task) => task.date === today)
+
+        if (todayTasks.length === 0) {
+            addExampleTasks(today)
         }
     })
 
@@ -59,6 +68,53 @@ export const useTasksLocal = () => {
             ...fields,
             updatedAt: Temporal.Now.instant().toString(),
         }
+    }
+
+    function addExampleTasks(date: string) {
+        const sortKeyA = generateKeyBetween(undefined, undefined)
+        addTask({
+            title: 'Welcome to DayDo! 👋',
+            description:
+                'Get started by adding your first task. Click the + button or press "a" to add a new task.',
+            date,
+            sortKey: sortKeyA,
+            status: 'pending',
+        })
+        const sortKeyB = generateKeyBetween(sortKeyA, undefined)
+        addTask({
+            title: 'Try completing a task',
+            description: 'Click the checkbox to mark this task as complete.',
+            date,
+            sortKey: sortKeyB,
+            status: 'pending',
+        })
+        const sortKeyC = generateKeyBetween(sortKeyB, undefined)
+        addTask({
+            title: 'Organize with drag & drop',
+            description:
+                'Move tasks with the arrow button to reorder them according to your priorities.',
+            date,
+            sortKey: sortKeyC,
+            status: 'pending',
+        })
+        // const sortKeyD = generateKeyBetween(sortKeyC, undefined)
+        // addTask({
+        //     title: 'Use keyboard shortcuts',
+        //     description:
+        //         'Press "?" to see all available keyboard shortcuts for efficient task management.',
+        //     date,
+        //     sortKey: sortKeyD,
+        //     status: 'pending',
+        // })
+        const sortKeyD = generateKeyBetween(sortKeyC, undefined)
+        addTask({
+            title: 'Example completed task',
+            description:
+                'This is what a completed task looks like. You can still edit or delete it.',
+            date,
+            sortKey: sortKeyD,
+            status: 'completed',
+        })
     }
 
     return {
