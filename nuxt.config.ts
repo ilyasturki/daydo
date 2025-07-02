@@ -114,6 +114,12 @@ export default defineNuxtConfig({
         // xssValidator: {
         //     methods: ['GET'],
         // },
+
+        xssValidator: {
+            // Allow > and < characters to be sent in API requests.
+            // https://github.com/Baroshem/nuxt-security/issues/206
+            escapeHtml: false,
+        },
     },
     icon: {
         provider: 'server',
