@@ -21,7 +21,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 <div
                     class="flex flex-col justify-center gap-8 lg:basis-1/2 lg:gap-12"
                 >
-                    <h1 class="text-4xl leading-snug font-bold">
+                    <h1 class="text-4xl leading-snug font-bold xl:text-5xl">
                         Manage Your Day,<br />
                         <span class="text-primary-foreground">
                             Plan Your Life
@@ -58,6 +58,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                         :tasks="tasks"
                         :is-shrinked="true"
                         class="grow overflow-x-hidden overflow-y-scroll"
+                        bg-class="bg-transparent backdrop-blur-3xl"
                         daytask-class="w-full p-1"
                         @add-task="addTask"
                         @remove-task="removeTask"

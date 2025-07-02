@@ -2,12 +2,15 @@
 import { generateKeyBetween } from 'fractional-indexing'
 import { isEmpty } from 'lodash'
 import type { Temporal } from 'temporal-polyfill'
+import { injectTasksRootContext } from './day-task-view.vue'
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]
     completedTasks: TaskSelect[]
     date: Temporal.PlainDate
 }>()
+const { bgClass } = injectTasksRootContext()
+
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdateClient]
@@ -71,6 +74,7 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
             v-if="section.label"
             :label="section.label"
             class="my-4"
+            :label-class="bgClass"
         />
 
         <TaskList

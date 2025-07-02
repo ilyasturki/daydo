@@ -1,6 +1,8 @@
 <script lang="ts">
-export const [injectTasksRootContext, provideTasksRootContext] =
-    createContext<{ isShrinked: boolean }>('TasksRoot')
+export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
+    isShrinked: boolean
+    bgClass: string
+}>('TasksRoot')
 </script>
 
 <script lang="ts" setup>
@@ -13,6 +15,7 @@ interface Props {
     tasks: TaskSelect[] | Readonly<TaskSelect[]>
     isShrinked?: boolean
     class?: HTMLAttributes['class']
+    bgClass?: HTMLAttributes['class']
     daytaskClass?: HTMLAttributes['class']
 }
 
@@ -22,7 +25,10 @@ const props = withDefaults(defineProps<Props>(), {
     isShrinked: false,
 })
 
-provideTasksRootContext({ isShrinked: props.isShrinked })
+provideTasksRootContext({
+    isShrinked: props.isShrinked,
+    bgClass: props.bgClass,
+})
 
 const emit = defineEmits<{
     addTask: [task: TaskInsertClient]

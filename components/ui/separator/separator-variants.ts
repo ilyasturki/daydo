@@ -32,7 +32,7 @@ export const labelSeparatorVariants = tv({
     base: [
         'flex flex-shrink-0 items-center justify-center',
         'absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2',
-        'bg-gray-100 dark:bg-gray-900',
+        'bg-background',
     ],
     defaultVariants: {
         orientation: 'horizontal',
