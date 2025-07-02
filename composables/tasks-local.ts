@@ -3,22 +3,11 @@ import { Temporal } from 'temporal-polyfill'
 import { parse } from 'valibot'
 
 export const useTasksLocal = () => {
-    const tasks = ref<TaskSelect[]>([])
-
+    const tasks = useLocalStorage<TaskSelect[]>('tasks', [])
     const userId = useLocalStorage<string>('localUserId', crypto.randomUUID())
 
-    // Load tasks from localStorage on init
+    // Add example tasks if no tasks exist for today
     onMounted(() => {
-        const stored = localStorage.getItem('tasks')
-        if (stored) {
-            try {
-                tasks.value = JSON.parse(stored)
-            } catch (error) {
-                logger.error('Failed to parse tasks from localStorage', error)
-            }
-        }
-
-        // Add example tasks if no tasks exist for today
         const today = Temporal.Now.plainDateISO().toString()
         const todayTasks = tasks.value.filter((task) => task.date === today)
 
@@ -26,15 +15,6 @@ export const useTasksLocal = () => {
             addExampleTasks(today)
         }
     })
-
-    // Save tasks to localStorage whenever they change
-    watch(
-        tasks,
-        (newTasks) => {
-            localStorage.setItem('tasks', JSON.stringify(newTasks))
-        },
-        { deep: true },
-    )
 
     async function addTask(task: TaskInsertClient) {
         const fullTask: TaskInsert = {
@@ -75,7 +55,7 @@ export const useTasksLocal = () => {
         addTask({
             title: 'Welcome to DayDo! 👋',
             description:
-                'Get started by adding your first task. Click the + button or press "a" to add a new task.',
+                'Get started by adding your first task. Click the + button to add a new task.',
             date,
             sortKey: sortKeyA,
             status: 'pending',
@@ -83,36 +63,19 @@ export const useTasksLocal = () => {
         const sortKeyB = generateKeyBetween(sortKeyA, undefined)
         addTask({
             title: 'Try completing a task',
-            description: 'Click the checkbox to mark this task as complete.',
+            description:
+                'Click the checkbox if the top left of the task to mark it as complete.',
             date,
             sortKey: sortKeyB,
             status: 'pending',
         })
         const sortKeyC = generateKeyBetween(sortKeyB, undefined)
         addTask({
-            title: 'Organize with drag & drop',
-            description:
-                'Move tasks with the arrow button to reorder them according to your priorities.',
-            date,
-            sortKey: sortKeyC,
-            status: 'pending',
-        })
-        // const sortKeyD = generateKeyBetween(sortKeyC, undefined)
-        // addTask({
-        //     title: 'Use keyboard shortcuts',
-        //     description:
-        //         'Press "?" to see all available keyboard shortcuts for efficient task management.',
-        //     date,
-        //     sortKey: sortKeyD,
-        //     status: 'pending',
-        // })
-        const sortKeyD = generateKeyBetween(sortKeyC, undefined)
-        addTask({
             title: 'Example completed task',
             description:
-                'This is what a completed task looks like. You can still edit or delete it.',
+                'This is what a completed task looks like. You can still edit or delete it via the context menu.',
             date,
-            sortKey: sortKeyD,
+            sortKey: sortKeyC,
             status: 'completed',
         })
     }

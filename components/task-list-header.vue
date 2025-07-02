@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 import type { TaskIntent } from './task.vue'
+import { injectTasksRootContext } from './day-task-view.vue'
 
 const date = defineModel<Temporal.PlainDate>('date', {
     required: true,
@@ -14,6 +15,7 @@ const props = withDefaults(
         intent: 'solid',
     },
 )
+const { isShrinked } = injectTasksRootContext()
 
 const { language } = useNavigatorLanguage()
 const formatedDate = computed(() => {
@@ -59,6 +61,11 @@ const headerRef = useTemplateRef('headerRef')
 const previousButtonRef = useTemplateRef('previousButtonRef')
 const { width: headerWidth } = useElementSize(headerRef)
 const { width: previousButtonWidth } = useElementSize(previousButtonRef)
+const previousButtonWidthScaled = computed(() => {
+    return isShrinked ?
+            previousButtonWidth.value * 0.8
+        :   previousButtonWidth.value
+})
 </script>
 
 <template>
@@ -95,10 +102,15 @@ const { width: previousButtonWidth } = useElementSize(previousButtonRef)
                 :prevent-deselect="true"
                 :intent="props.intent"
                 :reverse-header="true"
-                class="relative shadow-lg backdrop-blur-xs"
+                :class="
+                    cn(
+                        'relative shadow-lg backdrop-blur-xs',
+                        isShrinked ? 'origin-top-left scale-80' : '',
+                    )
+                "
                 :style="{
                     width: `${headerWidth}px`,
-                    right: `${previousButtonWidth}px`,
+                    right: `${previousButtonWidthScaled}px`,
                 }"
             />
         </UiPopover>

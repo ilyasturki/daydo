@@ -1,17 +1,28 @@
+<script lang="ts">
+export const [injectTasksRootContext, provideTasksRootContext] =
+    createContext<{ isShrinked: boolean }>('TasksRoot')
+</script>
+
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
+import { createContext } from 'reka-ui'
 import { Temporal } from 'temporal-polyfill'
 import type { HTMLAttributes } from 'vue'
 
 interface Props {
     tasks: TaskSelect[] | Readonly<TaskSelect[]>
+    isShrinked?: boolean
     class?: HTMLAttributes['class']
     daytaskClass?: HTMLAttributes['class']
 }
 
 const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+    isShrinked: false,
+})
+
+provideTasksRootContext({ isShrinked: props.isShrinked })
 
 const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
@@ -90,7 +101,15 @@ function updateDialogDate(date: Temporal.PlainDate) {
 
 <template>
     <!-- min-h-screen -->
-    <main :class="cn('relative flex w-full justify-center', props.class)">
+    <main
+        :class="
+            cn(
+                'relative flex w-full justify-center',
+                props.isShrinked ? 'scale-80' : '',
+                props.class,
+            )
+        "
+    >
         <DayTaskTransition v-model:direction="transitionDirection">
             <DayTask
                 :key="currentDate.toString()"
