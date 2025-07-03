@@ -17,9 +17,15 @@ function animate(event: MouseEvent) {
         return
     }
 
-    const animateEl = target.querySelector('animate')
-    // animate if there is an animation inside the svg
-    animateEl?.beginElement()
+    // Find the SVG element within the NuxtIcon component
+    const svgElement = target.querySelector('svg')
+    if (!svgElement) {
+        logger.warn('restartAnimation: SVG element not found')
+        return
+    }
+
+    // restart animation
+    svgElement.setCurrentTime(0)
 }
 
 defineExpose({ animate })
