@@ -6,22 +6,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Tech Stack
 
-- **Framework**: Nuxt 3 (SSR disabled, SPA mode, Nitro for backend) and Vue 3
-- **Database**: PostgreSQL with Drizzle ORM
+- **Framework**: Nuxt 3 (SSR disabled, SPA mode, Nitro for backend) and Vue 3 with Composition API
+- **UI**: Reka UI components wrapped in `components/ui` directory
+- **Styling**: TailwindCSS v4 `assets/css/main.css`
+- **Animations**: TailwindCSS animations using `tailwindcss-motion` Rombo plugin
+- **Database**: Drizzle ORM with PostgreSQL
 - **Authentication**: nuxt-auth-utils
-- **UI**: Reka UI components with TailwindCSS v4 `assets/css/main.css`
+- **Validation**: Valibot schemas in `shared/valibot/`
 - **Real-time**: Server-Sent Events (SSE) for live task updates
-- **State Management**: Vue composables
-- **Validation**: Valibot schemas
 
 ### Project Structure
 
 - **`/server`** - Backend API routes, database schema, utilities
 - **`/shared`** - Code shared between client and server (types, schemas, utils)
-- **`/composables`** - Vue composables for state management
+- **`/composables`** - Vue composables
+- **`/utils`** - Utility functions and helpers
 - **`/components/ui`** - Reusable UI components (auto-imported with `Ui` prefix)
 - **`/pages`** - File-based routing
 - **`/middleware`** - Route middleware for authentication
+- **`/types`** - Global typeScript types and interfaces
+- **`/assets/icons`** - SVG icons
 
 ### Key Architectural Patterns
 
@@ -58,7 +62,6 @@ All task operations use optimistic updates with automatic rollback on failure:
 ### Database Schema
 
 - **users**: Basic user info with email verification
-- **sessions**: Authentication sessions
 - **verification_tokens**: Email verification tokens
 - **tasks**: User tasks with fractional indexing for sorting
 
@@ -66,7 +69,6 @@ All task operations use optimistic updates with automatic rollback on failure:
 
 - Shared code auto-imported from `shared/` directory
 - UI components auto-imported with `Ui` prefix
-- Types and schemas auto-imported globally
 
 ### Code Style Requirements
 

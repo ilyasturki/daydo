@@ -12,7 +12,6 @@ export default defineNuxtConfig({
         },
     },
     modules: [
-        '@pinia/nuxt',
         'reka-ui/nuxt',
         '@vueuse/nuxt',
         '@nuxt/fonts',

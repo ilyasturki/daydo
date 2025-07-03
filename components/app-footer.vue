@@ -50,7 +50,7 @@ const props = defineProps<{
         <UiSeparator />
 
         <div class="text-center text-sm text-gray-500 dark:text-gray-400">
-            © 2024 DayDo. Built with modern technology for the modern world.
+            © 2025 DayDo. Built with modern technology for the modern world.
         </div>
     </footer>
 </template>

@@ -50,7 +50,12 @@ import { version } from '@/package.json'
         <main class="w-full space-y-6 self-start p-6 sm:w-sm">
             <header class="space-y-2 text-center">
                 <h1 class="text-3xl font-semibold">Preferences</h1>
-                <p class="text-gray-600">{{ user?.email }}</p>
+                <p
+                    v-if="user"
+                    class="text-foreground/60"
+                >
+                    {{ user.email }}
+                </p>
             </header>
 
             <div class="space-y-3">
