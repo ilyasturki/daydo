@@ -75,7 +75,7 @@ watch(loggedIn, () => {
 
         <UiSeparator
             label="or"
-            label-class="bg-gray-200"
+            label-class="bg-transparent backdrop-blur-3xl"
         />
 
         <div class="space-y-3">
