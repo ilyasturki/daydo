@@ -42,11 +42,18 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                         </VisualUiBoxReveal>
                     </h1>
 
-                    <p class="text-lg">
-                        Your one-stop solution for managing your daily tasks
-                        efficiently. DayDo is a google tasks like app that helps
-                        you manage your tasks day by day.
-                    </p>
+                    <VisualUiBoxReveal
+                        :duration="1"
+                        :style="{
+                            '--box-reveal-color': 'var(--foreground)',
+                        }"
+                    >
+                        <p class="text-lg">
+                            Your one-stop solution for managing your daily tasks
+                            efficiently. DayDo is a google tasks like app that
+                            helps you manage your tasks day by day.
+                        </p>
+                    </VisualUiBoxReveal>
 
                     <UiButton
                         :href="AUTH_URL"
@@ -61,7 +68,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                 </div>
 
                 <div
-                    class="relative flex min-h-130 w-full grow flex-col items-center self-center sm:w-md lg:basis-1/2"
+                    class="relative flex min-h-130 w-full grow motion-blur-in-md motion-opacity-in-0 motion-translate-y-in-50 flex-col items-center self-center sm:w-md lg:basis-1/2"
                 >
                     <div
                         class="absolute inset-0 -z-1 rounded-lg border-2 border-gray-900 bg-card/50 shadow-brutal shadow-gray-800 backdrop-blur-[2px] dark:border-gray-50 dark:shadow-gray-200"
