@@ -70,15 +70,15 @@ export const useTasks = () => {
         }
 
         const parsedTask = parse(TaskInsertSchema, fullTask)
-        await optimisticPush(parsedTask, () =>
-            $fetch('/api/tasks', {
+        await optimisticPush(parsedTask, async () => {
+            await $fetch('/api/tasks', {
                 method: 'POST',
                 body: parsedTask,
                 query: {
                     clientUUID: clientId.value,
                 },
-            }),
-        )
+            })
+        })
     }
 
     async function removeTask(id: TaskDelete) {
@@ -88,14 +88,14 @@ export const useTasks = () => {
             return
         }
 
-        await optimisticRemove(index, () =>
-            $fetch(`/api/tasks/${id}`, {
+        await optimisticRemove(index, async () => {
+            await $fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
                 query: {
                     clientUUID: clientId.value,
                 },
-            }),
-        )
+            })
+        })
     }
 
     const { queueUpdate } = useQueue()
@@ -108,15 +108,15 @@ export const useTasks = () => {
         }
 
         await optimisticUpdate({ index: taskIndex, fields }, () =>
-            queueUpdate({ id, fields }, async ({ id, fields }) =>
+            queueUpdate({ id, fields }, async ({ id, fields }) => {
                 $fetch(`/api/tasks/${id}`, {
                     method: 'PATCH',
                     body: fields,
                     query: {
                         clientUUID: clientId.value,
                     },
-                }),
-            ),
+                })
+            }),
         )
     }
 

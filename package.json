@@ -30,6 +30,7 @@
         "drizzle-valibot": "^0.4.2",
         "fractional-indexing": "^3.2.0",
         "lodash-es": "^4.17.21",
+        "motion-v": "^1.4.0",
         "nuxt": "^3.17.5",
         "nuxt-auth-utils": "^0.5.20",
         "nuxt-security": "^2.2.0",

@@ -22,10 +22,24 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                     class="flex flex-col justify-center gap-8 lg:basis-1/2 lg:gap-12"
                 >
                     <h1 class="text-4xl leading-snug font-bold xl:text-5xl">
-                        Manage Your Day,<br />
-                        <span class="text-primary-foreground">
-                            Plan Your Life
-                        </span>
+                        <VisualUiBoxReveal
+                            :style="{
+                                '--box-reveal-color': 'var(--foreground)',
+                            }"
+                        >
+                            <span>Manage Your Day,</span><br />
+                        </VisualUiBoxReveal>
+                        <VisualUiBoxReveal
+                            :duration="0.75"
+                            :style="{
+                                '--box-reveal-color':
+                                    'var(--primary-foreground)',
+                            }"
+                        >
+                            <span class="text-primary-foreground">
+                                Plan Your Life
+                            </span>
+                        </VisualUiBoxReveal>
                     </h1>
 
                     <p class="text-lg">
