@@ -131,9 +131,9 @@ export default defineNuxtConfig({
             account: 'base-icons:account',
             trash: 'base-icons:trash',
             calendar: 'base-icons:calendar',
-            alert: 'line-md:alert-circle-loop',
-            skip: 'line-md:chevron-small-triple-right',
-            'dots-vertical': 'mdi:dots-vertical',
+            alert: 'base-icons:alert',
+            skip: 'base-icons:skip',
+            'dots-vertical': 'base-icons:dots-vertical',
             'calendar-today': 'base-icons:calendar-today',
             home: 'base-icons:home',
             tasks: 'base-icons:check-list',
@@ -142,6 +142,9 @@ export default defineNuxtConfig({
             loading: 'base-icons:loading',
             github: 'base-icons:github',
             google: 'base-icons:google',
+            clock: 'base-icons:clock',
+            'arrow-right': 'base-icons:arrow-right',
+            start: 'base-icons:start',
 
             // Required Icons
             'chevron-up': 'base-icons:chevron-up',

@@ -61,13 +61,13 @@ const isChecked = computed({
 const taskMenuItems: DropdownMenuItem[] = [
     {
         value: 'moveToTomorrow',
-        label: '+1 day',
-        icon: 'mdi:clock-time-five-outline',
+        label: 'To Tomorrow',
+        icon: 'clock',
         select: changeDateToTomorrow,
     },
     {
         value: 'changeDate',
-        label: 'Change day',
+        label: 'Move To...',
         icon: 'calendar',
         select: () => {
             emit('openChangeDateDialog')
@@ -151,6 +151,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 size="sm"
                 :trigger="{
                     intent: props.intent,
+                    // icon: 'menu',
                     icon: 'dots-vertical',
                     iconSize: '1.7em',
                     isSquared: true,

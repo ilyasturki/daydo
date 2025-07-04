@@ -59,7 +59,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                         :href="AUTH_URL"
                         intent="primary"
                         size="lg"
-                        icon="line-md:chevron-right-circle"
+                        icon="start"
                         icon-position="end"
                         outer-class="self-center"
                     >

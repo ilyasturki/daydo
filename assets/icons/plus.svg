@@ -1,3 +1,4 @@
+<!-- https://icon-sets.iconify.design/line-md/plus/ -->
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -11,13 +12,13 @@
         stroke-dashoffset="16"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="3"
+        stroke-width="3.5"
     >
         <path d="M5 12h14">
             <animate
                 fill="freeze"
                 attributeName="stroke-dashoffset"
-                dur="0.4s"
+                dur="0.16s"
                 values="16;0"
             />
         </path>
@@ -25,8 +26,8 @@
             <animate
                 fill="freeze"
                 attributeName="stroke-dashoffset"
-                begin="0.4s"
-                dur="0.4s"
+                begin="0.16s"
+                dur="0.16s"
                 values="16;0"
             />
         </path>

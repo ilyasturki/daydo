@@ -162,7 +162,7 @@ function onUpdateInput(fieldName: string) {
             <UiButton
                 type="submit"
                 intent="primary"
-                icon="line-md:arrow-right"
+                icon="arrow-right"
                 icon-position="end"
                 :loading="props.loading"
             >

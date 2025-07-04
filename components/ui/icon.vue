@@ -25,7 +25,9 @@ function animate(event: MouseEvent) {
     }
 
     // restart animation
+    svgElement.pauseAnimations()
     svgElement.setCurrentTime(0)
+    svgElement.unpauseAnimations()
 }
 
 defineExpose({ animate })

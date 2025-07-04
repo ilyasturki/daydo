@@ -1,0 +1,81 @@
+<!-- Inspired by https://icon-sets.iconify.design/line-md/grid-3-filled/ and customized -->
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+>
+    <g
+        fill="currentColor"
+        fill-opacity="0"
+        stroke="currentColor"
+        stroke-dasharray="12"
+        stroke-dashoffset="12"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+    >
+        <!-- Top dot -->
+        <circle
+            cx="12"
+            cy="5"
+            r="1.5"
+        >
+            <animate
+                fill="freeze"
+                attributeName="fill-opacity"
+                begin="0.245s"
+                dur="0.175s"
+                values="0;1"
+            />
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                dur="0.07s"
+                values="12;0"
+            />
+        </circle>
+        <!-- Middle dot -->
+        <circle
+            cx="12"
+            cy="12"
+            r="1.5"
+        >
+            <animate
+                fill="freeze"
+                attributeName="fill-opacity"
+                begin="0.35s"
+                dur="0.175s"
+                values="0;1"
+            />
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                begin="0.105s"
+                dur="0.07s"
+                values="12;0"
+            />
+        </circle>
+        <!-- Bottom dot -->
+        <circle
+            cx="12"
+            cy="19"
+            r="1.5"
+        >
+            <animate
+                fill="freeze"
+                attributeName="fill-opacity"
+                begin="0.455s"
+                dur="0.175s"
+                values="0;1"
+            />
+            <animate
+                fill="freeze"
+                attributeName="stroke-dashoffset"
+                begin="0.21s"
+                dur="0.07s"
+                values="12;0"
+            />
+        </circle>
+    </g>
+</svg>
