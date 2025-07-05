@@ -135,7 +135,7 @@
 
 @layer components {
     .btn {
-        @apply shadow-brutal border-2;
+        @apply border-2 shadow-brutal;
     }
 
     .btn-solid {

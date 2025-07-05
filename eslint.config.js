@@ -1,12 +1,12 @@
-import globals from 'globals'
-import eslint from '@eslint/js'
-import tseslint from 'typescript-eslint'
-import pluginVue from 'eslint-plugin-vue'
-import pluginNuxt from '@nuxt/eslint-plugin'
+import eslintConfigPrettier from 'eslint-config-prettier'
+import antiTrojanSource from 'eslint-plugin-anti-trojan-source'
 import drizzle from 'eslint-plugin-drizzle'
 import securityNode from 'eslint-plugin-security-node'
-import antiTrojanSource from 'eslint-plugin-anti-trojan-source'
-import eslintConfigPrettier from 'eslint-config-prettier'
+import pluginVue from 'eslint-plugin-vue'
+import globals from 'globals'
+import tseslint from 'typescript-eslint'
+import eslint from '@eslint/js'
+import pluginNuxt from '@nuxt/eslint-plugin'
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [

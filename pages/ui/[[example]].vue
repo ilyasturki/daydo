@@ -1,14 +1,14 @@
 <script lang="ts" setup>
+import { UiDialogClose } from '#components'
+import { capitalCase } from 'change-case'
+import { breakpointsTailwind } from '@vueuse/core'
+
+import type { TableOfContentItem } from '@/components/examples/components/table-of-content.vue'
+import TableOfContent from '@/components/examples/components/table-of-content.vue'
+
 definePageMeta({
     middleware: 'only-dev',
 })
-
-import TableOfContent, {
-    type TableOfContentItem,
-} from '@/components/examples/components/table-of-content.vue'
-import { UiDialogClose } from '#components'
-import { breakpointsTailwind } from '@vueuse/core'
-import { capitalCase } from 'change-case'
 
 type ExampleDef = {
     value: string

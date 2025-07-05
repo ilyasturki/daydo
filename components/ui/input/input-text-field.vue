@@ -4,8 +4,9 @@
     lang="ts"
     generic="Schema extends BaseSchema<unknown, unknown, BaseIssue<unknown>>"
 >
-import type { BaseSchema, BaseIssue } from 'valibot'
+import type { BaseIssue, BaseSchema } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
+
 import type { InputProps } from './input-text.vue'
 
 const model = defineModel<string>({ required: true })

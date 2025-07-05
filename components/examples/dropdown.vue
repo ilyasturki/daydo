@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { capitalCase, constantCase } from 'change-case'
-import { menuVariants } from '@/components/ui/select/menu-variants'
+
 import type { DropdownMenuItem } from '@/components/ui/dropdown-menu.vue'
+import { menuVariants } from '@/components/ui/select/menu-variants'
 import ExampleSection from './components/example-section.vue'
 
 const items: DropdownMenuItem[] = [

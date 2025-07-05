@@ -6,10 +6,10 @@ export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
 </script>
 
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
 import { createContext } from 'reka-ui'
 import { Temporal } from 'temporal-polyfill'
-import type { HTMLAttributes } from 'vue'
 
 interface Props {
     tasks: TaskSelect[] | Readonly<TaskSelect[]>

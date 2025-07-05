@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { useForwardPropsEmits } from 'reka-ui'
-import type { ButtonProps } from './button/button.vue'
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
-import { menuVariants, type MenuVariantProps } from './select/menu-variants'
 import { capitalCase } from 'change-case'
+import { useForwardPropsEmits } from 'reka-ui'
+
+import type { ButtonProps } from './button/button.vue'
+import type { MenuVariantProps } from './select/menu-variants'
+import { menuVariants } from './select/menu-variants'
 
 export type DropdownMenuItemType = 'select' | 'submenu'
 export type DropdownMenuItem = {

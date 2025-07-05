@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type {
+    PatternBackgroundMaskVariants,
+    PatternBackgroundVariants,
+} from './pattern-variants'
 import {
-    type PatternBackgroundVariants,
-    type PatternBackgroundMaskVariants,
     patternBackgroundMaskVariants,
     patternBackgroundVariants,
 } from './pattern-variants'

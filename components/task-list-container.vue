@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+import type { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
 import { isEmpty } from 'lodash'
-import type { Temporal } from 'temporal-polyfill'
+
 import { injectTasksRootContext } from './day-task-view.vue'
 
 const props = defineProps<{

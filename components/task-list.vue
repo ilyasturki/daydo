@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
+import { Temporal } from 'temporal-polyfill'
+
 import type { TaskIntent } from './task.vue'
 
 const props = defineProps<{

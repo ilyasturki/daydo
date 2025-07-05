@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
+
 import type { TaskIntent } from './task.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
 

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import { useForwardProps, type SwitchRootProps } from 'reka-ui'
+import type { SwitchRootProps } from 'reka-ui'
+import { useForwardProps } from 'reka-ui'
+
 import { switchVariants } from './switch-variants'
 
 type SwitchModel = boolean

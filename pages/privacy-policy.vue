@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { Temporal } from 'temporal-polyfill'
+
 definePageMeta({
     layout: 'article',
 })
-
-import { Temporal } from 'temporal-polyfill'
 
 useHead({ title: 'Privacy Policy' })
 

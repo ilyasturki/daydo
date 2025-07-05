@@ -1,5 +1,6 @@
-import { CalendarDate, type DateValue } from '@internationalized/date'
+import type { DateValue } from '@internationalized/date'
 import { Temporal } from 'temporal-polyfill'
+import { CalendarDate } from '@internationalized/date'
 
 export function toCalendarDate(temporalDate: Temporal.PlainDate): DateValue {
     return new CalendarDate(

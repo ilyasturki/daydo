@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import type { ButtonProps } from '@/components/ui/button/button.vue'
-import { Transition, type HTMLAttributes } from 'vue'
-import { dialogVariants, type DialogVariantProps } from './dialog-variants'
+import type { HTMLAttributes } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
+import { Transition } from 'vue'
+
+import type { ButtonProps } from '@/components/ui/button/button.vue'
+import type { DialogVariantProps } from './dialog-variants'
+import { dialogVariants } from './dialog-variants'
 
 export type DialogProps = {
     title?: string

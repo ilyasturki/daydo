@@ -7,13 +7,13 @@
             | ObjectSchema<ObjectEntries, undefined>
     "
 >
-import { flatten, safeParse } from 'valibot'
 import type {
     InferInput,
-    ObjectSchema,
     ObjectEntries,
+    ObjectSchema,
     StrictObjectSchema,
 } from 'valibot'
+import { flatten, safeParse } from 'valibot'
 
 type FormSchemaData = InferInput<Schema>
 

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { useForwardProps, type CalendarRootProps } from 'reka-ui'
-import {
-    calendarVariants,
-    type CalendarVariantProps,
-} from './calendar-variants'
-import type { DateValue } from '@internationalized/date'
-import { Temporal } from 'temporal-polyfill'
-import { toCalendarDate, toTemporal } from './calendar-utils'
+import type { CalendarRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { DateValue } from '@internationalized/date'
+import { useForwardProps } from 'reka-ui'
+import { Temporal } from 'temporal-polyfill'
+
+import type { CalendarVariantProps } from './calendar-variants'
+import { toCalendarDate, toTemporal } from './calendar-utils'
+import { calendarVariants } from './calendar-variants'
 
 export type CalendarProps = {
     defaultValue?: Temporal.PlainDate

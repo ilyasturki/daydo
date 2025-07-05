@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { capitalCase } from 'change-case'
 import type {
     AcceptableValue,
     SelectItemSelectEvent,
     SelectRootProps,
 } from 'reka-ui'
-import { menuVariants, type MenuVariantProps } from './menu-variants'
+import { capitalCase } from 'change-case'
+
 import type { ButtonProps } from '@/components/ui/button/button.vue'
+import type { MenuVariantProps } from './menu-variants'
+import { menuVariants } from './menu-variants'
 
 export type SelectItem = {
     value: string

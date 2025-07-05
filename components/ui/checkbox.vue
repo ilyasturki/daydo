@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import {
-    buttonVariants,
-    type ButtonVariantProps,
-} from './button/button-variants'
+import type { ButtonVariantProps } from './button/button-variants'
+import { buttonVariants } from './button/button-variants'
 
 type CheckboxModel = boolean
 export type CheckboxProps = {

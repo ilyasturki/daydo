@@ -1,7 +1,10 @@
 <script lang="ts" setup>
+import type { PrimitiveProps } from 'reka-ui'
 import { NuxtLink } from '#components'
-import { useForwardProps, type PrimitiveProps } from 'reka-ui'
-import { buttonVariants, type ButtonVariantProps } from './button-variants'
+import { useForwardProps } from 'reka-ui'
+
+import type { ButtonVariantProps } from './button-variants'
+import { buttonVariants } from './button-variants'
 
 export type ButtonProps = PrimitiveProps & {
     href?: Link

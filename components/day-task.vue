@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { generateKeyBetween } from 'fractional-indexing'
 import type { Temporal } from 'temporal-polyfill'
+import { generateKeyBetween } from 'fractional-indexing'
 
 type DayTaskProps = {
     tasks: TaskSelect[] | readonly TaskSelect[]

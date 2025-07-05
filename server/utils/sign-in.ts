@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+
 import { getUserSessionData, sessionDuration } from './session'
 
 export async function signIn(event: H3Event, userId: string) {

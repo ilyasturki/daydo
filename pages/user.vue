@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+import { Temporal } from 'temporal-polyfill'
+
+import { version } from '@/package.json'
+
 definePageMeta({
     middleware: 'only-authenticated',
 })
@@ -34,11 +38,8 @@ async function removeAccount() {
     await navigateTo(AUTH_URL)
 }
 
-import { Temporal } from 'temporal-polyfill'
 const currentDate = Temporal.Now.plainDateISO()
 const tasksUrl = `/tasks/${currentDate.toString()}`
-
-import { version } from '@/package.json'
 </script>
 
 <template>

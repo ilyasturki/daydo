@@ -14,8 +14,8 @@
         "clear": "rm -rf .nuxt/ .output/ node_modules/ .wrangler/ dist/",
         "check": "nuxt typecheck",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
-        "eslint": "eslint",
-        "full-check": "npm run check; npm run eslint"
+        "lint": "eslint",
+        "full-check": "npm run check; npm run lint"
     },
     "dependencies": {
         "@formkit/auto-animate": "^0.8.2",
@@ -46,6 +46,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.29.0",
+        "@ianvs/prettier-plugin-sort-imports": "^4.4.2",
         "@iconify-json/line-md": "^1.2.8",
         "@iconify-json/mdi": "^1.2.3",
         "@iconify-json/tabler": "^1.2.19",

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { Motion } from 'motion-v'
 import type { HTMLAttributes } from 'vue'
+import { Motion } from 'motion-v'
 
 type BoxRevealProps = {
     color?: string

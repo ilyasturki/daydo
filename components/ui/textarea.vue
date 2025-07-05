@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import {
-    inputVariants,
-    type InputVariantProps,
-} from '@/components/ui/input/input-variants'
+import type { InputVariantProps } from '@/components/ui/input/input-variants'
+import { inputVariants } from '@/components/ui/input/input-variants'
 
 const model = defineModel<string | undefined>({ required: true })
 

@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { PrimitiveProps } from 'reka-ui'
-import { textVariants, type TextVariantProps } from './text-variants'
+
+import type { TextVariantProps } from './text-variants'
+import { textVariants } from './text-variants'
 
 export type TextProps = PrimitiveProps & {
     as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'label' | 'p' | 'span'

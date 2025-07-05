@@ -1,12 +1,12 @@
 <script lang="ts" setup>
+import { pick } from 'valibot'
+
 definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
 })
 
 useHead({ title: 'Verification' })
-
-import { pick } from 'valibot'
 
 const { email, shouldResetPassword } = useRequiredFormSession()
 const { errors, handleSubmit, formFetch, resetErrors } =
