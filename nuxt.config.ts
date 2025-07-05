@@ -12,13 +12,13 @@ export default defineNuxtConfig({
         },
     },
     modules: [
+        'nuxt-auth-utils',
         'reka-ui/nuxt',
         '@vueuse/nuxt',
-        '@nuxt/fonts',
         '@nuxt/icon',
-        'nuxt-auth-utils',
-        'nuxt-security',
+        '@nuxt/fonts',
         '@formkit/auto-animate/nuxt',
+        'nuxt-security',
         '@nuxtjs/seo',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
@@ -120,6 +120,9 @@ export default defineNuxtConfig({
             // https://github.com/Baroshem/nuxt-security/issues/206
             escapeHtml: false,
         },
+
+        // https://github.com/Baroshem/nuxt-security/issues/297
+        sri: false,
     },
     icon: {
         provider: 'server',
@@ -177,21 +180,17 @@ export default defineNuxtConfig({
         defaultLocale: 'en',
     },
     ogImage: {
-        enabled: false, // Disable OG Image since SSR is disabled
+        enabled: false, // Disable because SSR disabled
+    },
+    schemaOrg: {
+        enabled: false, // Disable because SSR disabled
     },
     robots: {
         groups: [
             {
                 userAgent: ['*'],
                 allow: ['/'],
-                disallow: [
-                    '/auth/',
-                    '/api/',
-                    '/ui/',
-                    '/user',
-                    '/local/',
-                    '/tasks/',
-                ],
+                disallow: ['/auth/', '/ui/', '/user', '/local/', '/tasks/'],
             },
         ],
     },

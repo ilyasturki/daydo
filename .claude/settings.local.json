@@ -1,13 +1,16 @@
 {
-  "permissions": {
-    "allow": [
-      "Bash(grep:*)",
-      "Bash(cat:*)",
-      "WebFetch(domain:github.com)",
-      "WebFetch(domain:nuxt-security.vercel.app)",
-      "Bash(npx tsc:*)",
-      "Bash(npx nuxi module:*)"
-    ],
-    "deny": []
-  }
+    "permissions": {
+        "allow": [
+            "WebFetch(domain:github.com)",
+            "WebFetch(domain:nuxt-security.vercel.app)",
+            "Bash(grep:*)",
+            "Bash(cat:*)",
+            "Bash(npx tsc:*)",
+            "Bash(npx nuxi module:*)",
+            "Bash(find:*)",
+            "Bash(ls:*)",
+            "Bash(rg:*)"
+        ],
+        "deny": []
+    }
 }
