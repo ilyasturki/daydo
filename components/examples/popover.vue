@@ -6,7 +6,7 @@ import ExampleSection from './components/example-section.vue'
     <ExampleSection name="default">
         <UiPopover
             trigger-label="Open Popover"
-            content-class="p-4 border-2 rounded bg-white shadow-lg dark:bg-gray-800"
+            content-class="rounded border-2 bg-white p-4 shadow-lg dark:bg-gray-800"
         >
             Content of the popover
         </UiPopover>

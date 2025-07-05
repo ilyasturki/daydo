@@ -166,7 +166,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 }"
                 :items="taskMenuItems"
                 :intent="props.intent"
-                :menu-class="isShrinked ? 'scale-80 origin-top' : ''"
+                :menu-class="isShrinked ? 'origin-top scale-80' : ''"
             />
         </div>
         <div class="group flex">

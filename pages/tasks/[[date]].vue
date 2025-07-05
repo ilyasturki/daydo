@@ -41,7 +41,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
 <template>
     <UiTooltip content="Preferences">
         <UiButton
-            outer-class="fixed left-2 bottom-2 z-10 drop-shadow-lg"
+            outer-class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
             href="/user"
             size="sm"
             icon="account"

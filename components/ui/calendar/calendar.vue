@@ -100,7 +100,7 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                 :intent="props.intent"
                 size="sm"
                 :is-grouped="true"
-                outer-class="grow col-span-5"
+                outer-class="col-span-5 grow"
                 @click="toCurrentMonth"
             >
                 <CalendarHeading />

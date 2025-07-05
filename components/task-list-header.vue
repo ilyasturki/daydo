@@ -89,15 +89,15 @@ const { width: headerWidth } = useElementSize(headerRef)
                 intent: props.intent,
                 icon: 'calendar',
                 isGrouped: true,
-                outerClass: 'w-full disabled:opacity-100',
-                innerClass: 'gap-3 text-lg',
-                iconClass: 'hidden mt-[1px] sm:block',
+                outerClass: tw`w-full disabled:opacity-100`,
+                innerClass: tw`gap-3 text-lg`,
+                iconClass: tw`hidden mt-[1px] sm:block`,
                 disabled: isTransitioning,
             }"
             :trigger-label="formatedDate"
             :content-class="
                 isShrinked ?
-                    'scale-80 data-[side=bottom]:origin-top data-[side=top]:origin-bottom data-[side=left]:origin-right data-[side=right]:origin-left'
+                    'scale-80 data-[side=bottom]:origin-top data-[side=left]:origin-right data-[side=right]:origin-left data-[side=top]:origin-bottom'
                 :   ''
             "
             :content-style="{

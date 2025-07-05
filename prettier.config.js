@@ -18,6 +18,15 @@ const config = {
 
     // tailwindcss plugin options
     tailwindStylesheet: './assets/css/main.css',
+    tailwindAttributes: [
+        'outer-class',
+        'inner-class',
+        'menu-class',
+        'slot-class',
+        'content-class',
+        'daytask-class',
+        'bg-class',
+    ],
     tailwindFunctions: ['tw', 'cn', 'tv'],
 
     // sort imports plugin options
