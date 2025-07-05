@@ -1,15 +1,20 @@
+export type PatternBackgroundVariants = VariantProps<
+    typeof patternBackgroundVariants
+>
+
 export const patternBackgroundVariants = tv({
     base: 'relative text-clip',
     defaultVariants: {
-        variant: 'grid',
+        intent: 'grid',
         size: 'md',
     },
     variants: {
-        variant: {
+        intent: {
             unset: undefined,
             grid: 'bg-[linear-gradient(to_right,oklch(from_var(--foreground)_l_c_h_/_0.2)_1px,transparent_1px),linear-gradient(to_bottom,oklch(from_var(--foreground)_l_c_h_/_0.2)_1px,transparent_1px)]',
             dot: 'bg-[radial-gradient(oklch(from_var(--foreground)_l_c_h_/_0.3)_1px,transparent_1px)]',
-            bigDot: 'bg-[radial-gradient(oklch(from_var(--foreground)_l_c_h_/_0.3)_3px,transparent_3px)]',
+            'big-dot':
+                'bg-[radial-gradient(oklch(from_var(--foreground)_l_c_h_/_0.3)_3px,transparent_3px)]',
         },
         size: {
             xs: 'bg-[size:8px_8px]',
@@ -20,8 +25,8 @@ export const patternBackgroundVariants = tv({
     },
 })
 
-export type PatternBackgroundVariants = VariantProps<
-    typeof patternBackgroundVariants
+export type PatternBackgroundMaskVariants = VariantProps<
+    typeof patternBackgroundMaskVariants
 >
 
 export const patternBackgroundMaskVariants = tv({
@@ -34,12 +39,8 @@ export const patternBackgroundMaskVariants = tv({
             unset: undefined,
             ellipse:
                 '[mask-image:radial-gradient(ellipse_at_center,transparent,black_80%)]',
-            ellipseTop:
+            'ellipse-top':
                 '[mask-image:radial-gradient(ellipse_at_top,transparent,black_80%)]',
         },
     },
 })
-
-export type PatternBackgroundMaskVariants = VariantProps<
-    typeof patternBackgroundMaskVariants
->

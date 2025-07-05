@@ -25,7 +25,7 @@ export type BackgroundPatternProps = {
         | 'top-right'
         | 'bottom-left'
         | 'bottom-right'
-    variant?: PatternBackgroundVariants['variant']
+    intent?: PatternBackgroundVariants['intent']
     size?: PatternBackgroundVariants['size']
     mask?: PatternBackgroundMaskVariants['mask']
     speed?: keyof typeof BACKGROUND_PATTERN_SPEED
@@ -44,7 +44,7 @@ const durationFormSpeed = computed(
     <div
         :class="
             patternBackgroundVariants({
-                variant: props.variant,
+                intent: props.intent,
                 size: props.size,
                 class: cn(
                     ` ${props.animationDirection ? 'move move-' + props.animationDirection : ''} `,

@@ -39,6 +39,13 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
 </script>
 
 <template>
+    <!-- <VisualUiBackgroundPattern
+        animation-direction="top-right"
+        class="absolute inset-0 -z-10"
+        intent="dot"
+        mask="ellipseTop"
+    /> -->
+
     <UiTooltip content="Preferences">
         <UiButton
             outer-class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
