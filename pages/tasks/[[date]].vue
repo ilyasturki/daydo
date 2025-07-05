@@ -46,13 +46,14 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
             size="sm"
             icon="account"
             :is-squared="true"
+            aria-label="Go to user preferences"
         />
     </UiTooltip>
 
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
-        class="min-h-screen"
+        class="min-h-screen overflow-x-hidden"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="addTask"
         @remove-task="removeTask"
