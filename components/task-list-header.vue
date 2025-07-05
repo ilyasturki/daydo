@@ -59,14 +59,14 @@ function withPopoverProtection(callback: () => void) {
 }
 
 const headerRef = useTemplateRef('headerRef')
-const previousButtonRef = useTemplateRef('previousButtonRef')
+// const previousButtonRef = useTemplateRef('previousButtonRef')
 const { width: headerWidth } = useElementSize(headerRef)
-const { width: previousButtonWidth } = useElementSize(previousButtonRef)
-const previousButtonWidthScaled = computed(() => {
-    return isShrinked ?
-            previousButtonWidth.value * 0.8
-        :   previousButtonWidth.value
-})
+// const { width: previousButtonWidth } = useElementSize(previousButtonRef)
+// const previousButtonWidthScaled = computed(() => {
+//     return isShrinked ?
+//             previousButtonWidth.value * 0.8
+//         :   previousButtonWidth.value
+// })
 </script>
 
 <template>
@@ -76,7 +76,6 @@ const previousButtonWidthScaled = computed(() => {
     >
         <UiTooltip content="Previous day">
             <UiButton
-                ref="previousButtonRef"
                 :intent="props.intent"
                 icon="chevron-left"
                 icon-size="1.8em"
@@ -96,7 +95,14 @@ const previousButtonWidthScaled = computed(() => {
                 disabled: isTransitioning,
             }"
             :trigger-label="formatedDate"
-            content-class="w-[var(--reka-popover-trigger-width)] "
+            :content-class="
+                isShrinked ?
+                    'scale-80 data-[side=bottom]:origin-top data-[side=top]:origin-bottom data-[side=left]:origin-right data-[side=right]:origin-left'
+                :   ''
+            "
+            :content-style="{
+                width: `${headerWidth}px`,
+            }"
         >
             <UiCalendar
                 v-model="date"
@@ -104,16 +110,7 @@ const previousButtonWidthScaled = computed(() => {
                 :prevent-deselect="true"
                 :intent="props.intent"
                 :reverse-header="true"
-                :class="
-                    cn(
-                        'relative shadow-lg backdrop-blur-xs',
-                        isShrinked ? 'origin-top-left scale-80' : '',
-                    )
-                "
-                :style="{
-                    width: `${headerWidth}px`,
-                    right: `${previousButtonWidthScaled}px`,
-                }"
+                class="backdrop-blur-xs"
             />
         </UiPopover>
         <UiTooltip content="Next day">

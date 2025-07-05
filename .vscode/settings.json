@@ -42,9 +42,5 @@
     ]
     // https://beta.cva.style/getting-started/installation#tab-4
     // Class variance authority proper support
-    // "tailwindCSS.classFunctions": [
-    //     "cva",
-    //     "cx",
-    //     "tv"
-    // ]
+    // "tailwindCSS.classFunctions": ["cn"]
 }

@@ -12,13 +12,13 @@ const config = {
     singleAttributePerLine: true,
 
     plugins: [
-        'prettier-plugin-tailwindcss',
         '@ianvs/prettier-plugin-sort-imports',
+        'prettier-plugin-tailwindcss',
     ],
 
     // tailwindcss plugin options
     tailwindStylesheet: './assets/css/main.css',
-    tailwindFunctions: ['tw', 'cva', 'tv'],
+    tailwindFunctions: ['tw', 'cn', 'tv'],
 
     // sort imports plugin options
     importOrder: [

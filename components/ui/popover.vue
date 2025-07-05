@@ -9,6 +9,7 @@ export type PopoverProps = {
     closeButton?: boolean
 
     contentClass?: HTMLAttributes['class']
+    contentStyle?: HTMLAttributes['style']
 }
 
 const props = withDefaults(defineProps<PopoverProps>(), {
@@ -31,6 +32,7 @@ defineSlots<{
                 side="bottom"
                 :side-offset="4"
                 :class="cn('shadow-lg', props.contentClass)"
+                :style="props.contentStyle"
             >
                 <slot />
             </PopoverContent>
