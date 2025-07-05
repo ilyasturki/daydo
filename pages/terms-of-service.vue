@@ -5,7 +5,17 @@ definePageMeta({
     layout: 'article',
 })
 
-useHead({ title: 'Terms of Service' })
+useSeoMeta({
+    title: 'Terms of Service',
+    ogTitle: 'Terms of Service',
+    description:
+        'Read the terms and conditions for using Daydo, our task management application.',
+    ogDescription:
+        'Read the terms and conditions for using Daydo, our task management application.',
+    robots: 'index, follow',
+    keywords:
+        'terms of service, user agreement, terms and conditions, task management',
+})
 
 const lastUpdated = Temporal.PlainDate.from({
     year: 2025,

@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@formkit/auto-animate/nuxt',
+        '@nuxtjs/seo',
     ],
     // https://nuxt.com/docs/guide/concepts/typescript#type-checking
     typescript: {
@@ -166,5 +167,32 @@ export default defineNuxtConfig({
     fonts: {
         // You can enable support for processing CSS variables for font family names.
         processCSSVariables: true,
+    },
+    // SEO Configuration
+    site: {
+        url: 'https://daydo.io',
+        name: 'DayDo',
+        description:
+            'A simple, elegant task management app that helps you organize your daily tasks efficiently.',
+        defaultLocale: 'en',
+    },
+    ogImage: {
+        enabled: false, // Disable OG Image since SSR is disabled
+    },
+    robots: {
+        groups: [
+            {
+                userAgent: ['*'],
+                allow: ['/'],
+                disallow: [
+                    '/auth/',
+                    '/api/',
+                    '/ui/',
+                    '/user',
+                    '/local/',
+                    '/tasks/',
+                ],
+            },
+        ],
     },
 })

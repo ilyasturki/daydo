@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Temporal } from 'temporal-polyfill'
 
+useSeoMeta({
+    title: 'Simple Task Management',
+    ogTitle: 'DayDo - Simple Task Management',
+    robots: 'index, follow',
+})
+
 const currentDate = ref(Temporal.Now.plainDateISO())
 const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
 </script>

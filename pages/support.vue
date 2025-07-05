@@ -3,7 +3,16 @@ definePageMeta({
     layout: 'article',
 })
 
-useHead({ title: 'Support' })
+useSeoMeta({
+    title: 'Support',
+    ogTitle: 'Support',
+    description:
+        'Get help and support for using Daydo, our task management application.',
+    ogDescription:
+        'Get help and support for using Daydo, our task management application.',
+    robots: 'index, follow',
+    keywords: 'support, help, customer service, task management',
+})
 </script>
 
 <template>

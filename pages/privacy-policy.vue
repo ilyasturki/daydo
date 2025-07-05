@@ -5,7 +5,17 @@ definePageMeta({
     layout: 'article',
 })
 
-useHead({ title: 'Privacy Policy' })
+useSeoMeta({
+    title: 'Privacy Policy',
+    ogTitle: 'Privacy Policy',
+    description:
+        'Learn how Daydo protects your privacy and handles your personal information in our task management app.',
+    ogDescription:
+        'Learn how Daydo protects your privacy and handles your personal information in our task management app.',
+    robots: 'index, follow',
+    keywords:
+        'privacy policy, data protection, personal information, task management',
+})
 
 const lastUpdated = Temporal.PlainDate.from({
     year: 2025,

@@ -26,16 +26,20 @@ useHead({
 })
 
 useSeoMeta({
-    description: 'A simple and fast todo app to manage day by day tasks.',
-    ogTitle: 'DayDo',
-    ogDescription: 'A simple and fast todo app to manage day by day tasks.',
+    description:
+        'A simple, elegant task management app that helps you organize your daily tasks efficiently. Plan your day, manage your life.',
+    ogDescription:
+        'A simple, elegant task management app that helps you organize your daily tasks efficiently. Plan your day, manage your life.',
+    keywords:
+        'task management, productivity, daily tasks, todo app, organization',
     ogImage: '/desktop.png',
     ogUrl: 'https://daydo.io',
     twitterTitle: 'DayDo',
     twitterDescription:
-        'A simple and fast todo app to manage day by day tasks.',
+        'A simple, elegant task management app that helps you organize your daily tasks efficiently. Plan your day, manage your life.',
     twitterImage: '/desktop.png',
     twitterCard: 'summary',
+    author: 'Ilyas Turki',
 })
 </script>
 
