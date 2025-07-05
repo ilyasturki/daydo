@@ -78,12 +78,10 @@ export default defineNuxtConfig({
                 'shared/valibot',
             ],
         },
-        experimental: {
-            websocket: true,
-            // Used in nuxthub
-            // openAPI: true,
-            // sqlite database embedded in the nitro server
-            // database: true,
+        // Minimize total network bytes
+        compressPublicAssets: {
+            gzip: true,
+            brotli: true,
         },
     },
     vite: {
