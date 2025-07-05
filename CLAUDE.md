@@ -53,7 +53,7 @@ All task operations use optimistic updates with automatic rollback on failure:
 
 - Tasks use fractional indexing for sorting (`utils/fractionnal-indexing.ts`)
 - Status: `pending` | `completed`
-- Priority levels: `lowest` | `low` | `medium` | `high` | `highest`
+- Title and description fields
 - Date-based organization with ISO date format
 
 ### Authentication Flow

@@ -55,9 +55,10 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
                         }"
                     >
                         <p class="text-lg">
-                            Your one-stop solution for managing your daily tasks
-                            efficiently. DayDo is a google tasks like app that
-                            helps you manage your tasks day by day.
+                            Track your progress day by day using a modern,
+                            distraction-free interface designed for real
+                            productivity. Focus on what matters today while
+                            keeping tomorrow in sight.
                         </p>
                     </VisualUiBoxReveal>
 
