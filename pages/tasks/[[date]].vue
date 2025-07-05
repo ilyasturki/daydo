@@ -22,7 +22,7 @@ watch(
     currentDate,
     () => {
         window.history.replaceState(
-            null,
+            window.history.state,
             '',
             `/tasks/${currentDate.value.toString()}`,
         )
