@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
+import type { ButtonHTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
 import { useForwardPropsEmits } from 'reka-ui'
 
@@ -21,7 +22,7 @@ export type DropdownMenuProps = DropdownMenuRootProps & {
 
     triggerLabel?: string
     triggerAriaLabel?: string
-    trigger?: ButtonProps & HTMLAttributes
+    trigger?: ButtonProps & ButtonHTMLAttributes
 
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']

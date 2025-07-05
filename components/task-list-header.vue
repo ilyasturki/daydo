@@ -81,6 +81,7 @@ const previousButtonWidthScaled = computed(() => {
                 icon="chevron-left"
                 icon-size="1.8em"
                 :is-grouped="true"
+                aria-label="Previous day"
                 @click="toPreviousDate"
             />
         </UiTooltip>
@@ -121,6 +122,7 @@ const previousButtonWidthScaled = computed(() => {
                 :is-grouped="true"
                 icon="chevron-right"
                 icon-size="1.8em"
+                aria-label="Next day"
                 @click="toNextDate"
             />
         </UiTooltip>

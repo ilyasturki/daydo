@@ -20,6 +20,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
             intent="primary"
             size="xs"
             class="-translate-y-[1px]"
+            aria-label="Interactive app icon"
         />
         <div class="text-xl font-bold text-foreground">
             Day<span class="text-primary-foreground">Do</span>
@@ -38,6 +39,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
             intent="primary"
             size="xs"
             class="-translate-y-[1px]"
+            aria-label="Interactive app icon"
             @click.prevent
         />
         <div class="text-xl font-bold text-foreground">

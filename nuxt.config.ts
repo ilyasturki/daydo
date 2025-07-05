@@ -121,6 +121,7 @@ export default defineNuxtConfig({
             escapeHtml: false,
         },
 
+        // Shows error : failed to find a valid digest in the 'integrity' attribute
         // https://github.com/Baroshem/nuxt-security/issues/297
         sri: false,
     },

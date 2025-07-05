@@ -104,6 +104,11 @@ const taskMenuItems: DropdownMenuItem[] = [
                     name="task-is-done"
                     size="sm"
                     :is-grouped="true"
+                    :aria-label="
+                        isChecked ?
+                            'Mark task as incomplete'
+                        :   'Mark task as complete'
+                    "
                 />
             </UiTooltip>
             <UiInputText
@@ -157,6 +162,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     iconSize: '1.7em',
                     isSquared: true,
                     isGrouped: true,
+                    'aria-label': 'Task options menu',
                 }"
                 :items="taskMenuItems"
                 :intent="props.intent"
