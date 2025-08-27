@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { ButtonProps } from '~/components/ui/button/button.vue'
 import type { HTMLAttributes } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { Transition } from 'vue'
 
-import type { ButtonProps } from '@/components/ui/button/button.vue'
 import type { DialogVariantProps } from './dialog-variants'
 import { dialogVariants } from './dialog-variants'
 
@@ -83,7 +83,7 @@ const contentPropsBinded = computed(() =>
         </DialogTrigger>
         <DialogPortal>
             <DialogOverlay
-                class="fixed inset-0 z-30 bg-gray-950/60 motion-duration-200 data-[state=closed]:motion-opacity-out-0 data-[state=open]:motion-opacity-in-0 dark:bg-gray-950/80"
+                class="motion-duration-200 data-[state=closed]:motion-opacity-out-0 data-[state=open]:motion-opacity-in-0 fixed inset-0 z-30 bg-gray-950/60 dark:bg-gray-950/80"
             />
             <DialogContent
                 v-bind="contentPropsBinded"
@@ -140,7 +140,7 @@ const contentPropsBinded = computed(() =>
                         icon="close"
                         size="sm"
                         :is-squared="true"
-                        outer-class="absolute top-2 right-2"
+                        outer-class="absolute right-2 top-2"
                     />
                 </div>
             </DialogContent>

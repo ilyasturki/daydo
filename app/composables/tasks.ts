@@ -1,6 +1,5 @@
+import type { SSETasks } from '~~/server/types/sse'
 import { parse } from 'valibot'
-
-import type { SSETasks } from '@/server/types/sse'
 
 export const useTasks = () => {
     const user = useRequiredUser()

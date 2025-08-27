@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { buttonVariants } from '@/components/ui/button/button-variants'
+import { buttonVariants } from '~/components/ui/button/button-variants'
+
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 </script>

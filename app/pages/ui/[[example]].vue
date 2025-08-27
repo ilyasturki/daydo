@@ -1,10 +1,9 @@
 <script lang="ts" setup>
+import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
 import { UiDialogClose } from '#components'
+import TableOfContent from '~/components/examples/components/table-of-content.vue'
 import { capitalCase } from 'change-case'
 import { breakpointsTailwind } from '@vueuse/core'
-
-import type { TableOfContentItem } from '@/components/examples/components/table-of-content.vue'
-import TableOfContent from '@/components/examples/components/table-of-content.vue'
 
 definePageMeta({
     middleware: 'only-dev',
@@ -23,7 +22,7 @@ const examples: ExampleDef[] = [
         label: 'Button',
         link: '/ui/button',
         component: defineAsyncComponent(
-            () => import('@/components/examples/button.vue'),
+            () => import('~/components/examples/button.vue'),
         ),
     },
     {
@@ -31,7 +30,7 @@ const examples: ExampleDef[] = [
         label: 'Select',
         link: '/ui/select',
         component: defineAsyncComponent(
-            () => import('@/components/examples/select.vue'),
+            () => import('~/components/examples/select.vue'),
         ),
     },
     {
@@ -39,7 +38,7 @@ const examples: ExampleDef[] = [
         label: 'Input',
         link: '/ui/input',
         component: defineAsyncComponent(
-            () => import('@/components/examples/input.vue'),
+            () => import('~/components/examples/input.vue'),
         ),
     },
     {
@@ -47,7 +46,7 @@ const examples: ExampleDef[] = [
         label: 'Text',
         link: '/ui/text',
         component: defineAsyncComponent(
-            () => import('@/components/examples/text.vue'),
+            () => import('~/components/examples/text.vue'),
         ),
     },
     {
@@ -55,7 +54,7 @@ const examples: ExampleDef[] = [
         label: 'Checkbox',
         link: '/ui/checkbox',
         component: defineAsyncComponent(
-            () => import('@/components/examples/checkbox.vue'),
+            () => import('~/components/examples/checkbox.vue'),
         ),
     },
     {
@@ -63,7 +62,7 @@ const examples: ExampleDef[] = [
         label: 'Switch',
         link: '/ui/switch',
         component: defineAsyncComponent(
-            () => import('@/components/examples/switch.vue'),
+            () => import('~/components/examples/switch.vue'),
         ),
     },
     {
@@ -71,7 +70,7 @@ const examples: ExampleDef[] = [
         label: 'Dialog',
         link: '/ui/dialog',
         component: defineAsyncComponent(
-            () => import('@/components/examples/dialog.vue'),
+            () => import('~/components/examples/dialog.vue'),
         ),
     },
     {
@@ -79,7 +78,7 @@ const examples: ExampleDef[] = [
         label: 'Combobox',
         link: '/ui/combobox',
         component: defineAsyncComponent(
-            () => import('@/components/examples/combobox.vue'),
+            () => import('~/components/examples/combobox.vue'),
         ),
     },
     {
@@ -87,7 +86,7 @@ const examples: ExampleDef[] = [
         label: 'Dropdown Menu',
         link: '/ui/dropdown',
         component: defineAsyncComponent(
-            () => import('@/components/examples/dropdown.vue'),
+            () => import('~/components/examples/dropdown.vue'),
         ),
     },
     {
@@ -95,7 +94,7 @@ const examples: ExampleDef[] = [
         label: 'Calendar',
         link: '/ui/calendar',
         component: defineAsyncComponent(
-            () => import('@/components/examples/calendar.vue'),
+            () => import('~/components/examples/calendar.vue'),
         ),
     },
     {
@@ -103,7 +102,7 @@ const examples: ExampleDef[] = [
         label: 'Popover',
         link: '/ui/popover',
         component: defineAsyncComponent(
-            () => import('@/components/examples/popover.vue'),
+            () => import('~/components/examples/popover.vue'),
         ),
     },
 ]
@@ -130,7 +129,7 @@ const emptyExample: ExampleDef = {
     label: 'Empty',
     link: '/ui/empty',
     component: defineAsyncComponent(
-        () => import('@/components/examples/empty-example.vue'),
+        () => import('~/components/examples/empty-example.vue'),
     ),
 }
 
@@ -203,7 +202,7 @@ const isHomeButtonSquared = computed(() => {
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
                     :items="examples"
-                    class="w-fit min-w-50"
+                    class="min-w-50 w-fit"
                 />
             </h1>
 

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { InputVariantProps } from '@/components/ui/input/input-variants'
-import { inputVariants } from '@/components/ui/input/input-variants'
+import type { InputVariantProps } from '~/components/ui/input/input-variants'
+import { inputVariants } from '~/components/ui/input/input-variants'
 
 const model = defineModel<string | undefined>({ required: true })
 
@@ -124,7 +124,7 @@ watch(
                 intent: props.intent,
                 size: props.size,
                 isGrouped: props.isGrouped,
-                class: cn('h-auto resize-none leading-7.5', props.class),
+                class: cn('leading-7.5 h-auto resize-none', props.class),
             })
         "
     />

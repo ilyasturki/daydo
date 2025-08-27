@@ -21,14 +21,19 @@ export default defineNuxtConfig({
         'nuxt-security',
         '@nuxtjs/seo',
     ],
-    // https://nuxt.com/docs/guide/concepts/typescript#type-checking
+
+    router: {
+        options: {
+            scrollBehaviorType: 'smooth',
+        },
+    },
+
+    // Tailwind CSS
+    css: ['./app/assets/css/main.css'],
+    vite: { plugins: [tailwindcss()] },
+
     typescript: {
         typeCheck: true,
-    },
-    // Email configuration
-    runtimeConfig: {
-        resendApiKey: process.env.RESEND_API_KEY,
-        databaseUrl: process.env.DATABASE_URL,
     },
     imports: {
         dirs: ['types', 'shared/types', 'shared/utils', 'shared/valibot'],
@@ -64,8 +69,12 @@ export default defineNuxtConfig({
             },
         ],
     },
-    // TailwindCSS v4
-    css: ['@/assets/css/main.css'],
+
+    runtimeConfig: {
+        resendApiKey: process.env.RESEND_API_KEY,
+        databaseUrl: process.env.DATABASE_URL,
+    },
+
     nitro: {
         imports: {
             dirs: [
@@ -84,18 +93,7 @@ export default defineNuxtConfig({
             brotli: true,
         },
     },
-    vite: {
-        plugins: [tailwindcss()],
-        server: {
-            // Does not change automatically the focus to my browser
-            open: false,
-        },
-    },
-    router: {
-        options: {
-            scrollBehaviorType: 'smooth',
-        },
-    },
+
     security: {
         headers: {
             contentSecurityPolicy: {
@@ -123,6 +121,7 @@ export default defineNuxtConfig({
         // https://github.com/Baroshem/nuxt-security/issues/297
         sri: false,
     },
+
     icon: {
         provider: 'server',
         componentName: 'NuxtIcon',
@@ -166,11 +165,8 @@ export default defineNuxtConfig({
             },
         ],
     },
-    fonts: {
-        // You can enable support for processing CSS variables for font family names.
-        processCSSVariables: true,
-    },
-    // SEO Configuration
+
+    // SEO
     site: {
         url: 'https://daydo.io',
         name: 'DayDo',

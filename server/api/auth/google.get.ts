@@ -1,5 +1,5 @@
-import { updateOrInsertUser } from '@/server/utils/oauth'
-import { getUserSessionData, sessionDuration } from '@/server/utils/session'
+import { updateOrInsertUser } from '~~/server/utils/oauth'
+import { getUserSessionData, sessionDuration } from '~~/server/utils/session'
 
 export default defineOAuthGoogleEventHandler({
     async onSuccess(event, { user }) {

@@ -1,9 +1,8 @@
 <script lang="ts" setup>
+import type { TextVariantProps } from '~/components/ui/text/text-variants'
 import type { LabelProps as RekaLabelProps } from 'reka-ui'
+import { textVariants } from '~/components/ui/text/text-variants'
 import { useForwardProps } from 'reka-ui'
-
-import type { TextVariantProps } from '@/components/ui/text/text-variants'
-import { textVariants } from '@/components/ui/text/text-variants'
 
 export type LabelProps = RekaLabelProps & {
     intent?: TextVariantProps['intent']

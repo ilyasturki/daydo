@@ -1,8 +1,8 @@
 <script lang="ts" setup>
+import type { TextProps } from '~/components/ui/text/text.vue'
 import type { SeparatorProps as RekaSeparatorProps } from 'reka-ui'
 import { useForwardProps } from 'reka-ui'
 
-import type { TextProps } from '@/components/ui/text/text.vue'
 import type { SeparatorVariantProps } from './separator-variants'
 import { labelSeparatorVariants, separatorVariants } from './separator-variants'
 

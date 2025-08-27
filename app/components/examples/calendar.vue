@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+import { calendarVariants } from '~/components/ui/calendar/calendar-variants'
 import { Temporal } from 'temporal-polyfill'
 
-import { calendarVariants } from '@/components/ui/calendar/calendar-variants'
 import ExampleSection from './components/example-section.vue'
 
 const date = ref(Temporal.Now.plainDateISO())

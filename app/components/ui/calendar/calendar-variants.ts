@@ -1,4 +1,4 @@
-import { buttonVariants } from '@/components/ui/button/button-variants'
+import { buttonVariants } from '~/components/ui/button/button-variants'
 
 export type CalendarVariantProps = VariantProps<typeof calendarVariants>
 
@@ -27,7 +27,7 @@ export const calendarVariants = tv({
                     'data-selected:[&>span]:bg-gray-800 data-selected:[&>span]:text-gray-50',
                     'dark:data-selected:[&>span]:bg-gray-50 dark:data-selected:[&>span]:text-gray-900',
                     // TODAY
-                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-gray-800 data-selected:data-today:[&>span]:before:bg-gray-50',
+                    'data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-gray-800 data-selected:data-today:[&>span]:before:bg-gray-50 [&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white',
                     'dark:data-today:[&>span]:before:bg-gray-50 dark:data-selected:data-today:[&>span]:before:bg-gray-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.solid.inner],
@@ -40,7 +40,7 @@ export const calendarVariants = tv({
                     'data-selected:[&>span]:bg-primary-800 data-selected:[&>span]:text-primary-50',
                     'dark:data-selected:[&>span]:bg-primary-50 dark:data-selected:[&>span]:text-primary-900',
                     // TODAY
-                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-primary-800 data-selected:data-today:[&>span]:before:bg-primary-50',
+                    'data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-primary-800 data-selected:data-today:[&>span]:before:bg-primary-50 [&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white',
                     'dark:data-today:[&>span]:before:bg-primary-50 dark:data-selected:data-today:[&>span]:before:bg-primary-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.primary.inner],
@@ -53,7 +53,7 @@ export const calendarVariants = tv({
                     'data-selected:[&>span]:bg-secondary-800 data-selected:[&>span]:text-secondary-50',
                     'dark:data-selected:[&>span]:bg-secondary-50 dark:data-selected:[&>span]:text-secondary-900',
                     // TODAY
-                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-secondary-800 data-selected:data-today:[&>span]:before:bg-secondary-50',
+                    'data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-secondary-800 data-selected:data-today:[&>span]:before:bg-secondary-50 [&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white',
                     'dark:data-today:[&>span]:before:bg-secondary-50 dark:data-selected:data-today:[&>span]:before:bg-secondary-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.secondary.inner],
@@ -66,7 +66,7 @@ export const calendarVariants = tv({
                     'data-selected:[&>span]:bg-completed-800 data-selected:[&>span]:text-completed-50',
                     'dark:data-selected:[&>span]:bg-completed-50 dark:data-selected:[&>span]:text-completed-900',
                     // TODAY
-                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-completed-800 data-selected:data-today:[&>span]:before:bg-completed-50',
+                    'data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-completed-800 data-selected:data-today:[&>span]:before:bg-completed-50 [&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white',
                     'dark:data-today:[&>span]:before:bg-completed-50 dark:data-selected:data-today:[&>span]:before:bg-completed-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.completed.inner],
@@ -79,7 +79,7 @@ export const calendarVariants = tv({
                     'data-selected:[&>span]:bg-pending-800 data-selected:[&>span]:text-pending-50',
                     'dark:data-selected:[&>span]:bg-pending-50 dark:data-selected:[&>span]:text-pending-900',
                     // TODAY
-                    '[&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-pending-800 data-selected:data-today:[&>span]:before:bg-pending-50',
+                    'data-today:[&>span]:pt-1.5 data-today:[&>span]:before:block data-today:[&>span]:before:bg-pending-800 data-selected:data-today:[&>span]:before:bg-pending-50 [&>span]:before:absolute [&>span]:before:top-1 [&>span]:before:hidden [&>span]:before:h-1 [&>span]:before:w-1 [&>span]:before:rounded-full [&>span]:before:bg-white',
                     'dark:data-today:[&>span]:before:bg-pending-50 dark:data-selected:data-today:[&>span]:before:bg-pending-800',
                 ],
                 itemInner: [buttonVariants.variants.intent.pending.inner],

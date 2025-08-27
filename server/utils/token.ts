@@ -1,7 +1,6 @@
 import { randomBytes } from 'crypto'
+import { verificationTokens } from '~~/server/database/schema'
 import { Temporal } from 'temporal-polyfill'
-
-import { verificationTokens } from '@/server/database/schema'
 
 function generateOTP() {
     const buffer = randomBytes(4)

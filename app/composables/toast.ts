@@ -1,4 +1,4 @@
-import type { ToastVariants } from '@/components/ui/toast/toast-variants'
+import type { ToastVariants } from '~/components/ui/toast/toast-variants'
 
 export type Toast = {
     id: string

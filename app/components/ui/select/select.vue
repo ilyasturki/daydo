@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ButtonProps } from '~/components/ui/button/button.vue'
 import type {
     AcceptableValue,
     SelectItemSelectEvent,
@@ -6,7 +7,6 @@ import type {
 } from 'reka-ui'
 import { capitalCase } from 'change-case'
 
-import type { ButtonProps } from '@/components/ui/button/button.vue'
 import type { MenuVariantProps } from './menu-variants'
 import { menuVariants } from './menu-variants'
 

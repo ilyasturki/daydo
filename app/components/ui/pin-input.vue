@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inputVariants } from '@/components/ui/input/input-variants'
+import { inputVariants } from '~/components/ui/input/input-variants'
 
 defineOptions({
     inheritAttrs: false,

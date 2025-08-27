@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+import { inputVariants } from '~/components/ui/input/input-variants'
 import { capitalCase, constantCase } from 'change-case'
 
-import { inputVariants } from '@/components/ui/input/input-variants'
 import ExampleSection from './components/example-section.vue'
 
 const value = ref('')

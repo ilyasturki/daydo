@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ButtonProps } from '@/components/ui/button/button.vue'
+import type { ButtonProps } from '~/components/ui/button/button.vue'
 
 const props = defineProps<ButtonProps>()
 </script>

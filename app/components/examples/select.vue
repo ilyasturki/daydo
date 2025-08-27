@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { menuVariants } from '~/components/ui/select/menu-variants'
 import { capitalCase, constantCase } from 'change-case'
 
-import { menuVariants } from '@/components/ui/select/menu-variants'
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 

@@ -1,4 +1,4 @@
-import { buttonVariants } from '@/components/ui/button/button-variants'
+import { buttonVariants } from '~/components/ui/button/button-variants'
 
 export type MenuVariantProps = VariantProps<typeof menuVariants>
 

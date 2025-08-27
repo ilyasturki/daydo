@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { buttonVariants } from '~/components/ui/button/button-variants'
 import { constantCase } from 'change-case'
 
-import { buttonVariants } from '@/components/ui/button/button-variants'
 import ExampleSection from './components/example-section.vue'
 
 const isChecked = ref(false)
