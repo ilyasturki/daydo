@@ -22,15 +22,3 @@ logs
 .env
 .env.*
 !.env.example
-
-# Local dev files
-# Can't use it in gitignore because of tailwindcss : https://github.com/tailwindlabs/tailwindcss/issues/16920
-# pages/dev.vue
-
-# Devenv
-.devenv*
-devenv.local.nix
-# direnv
-.direnv
-# pre-commit
-.pre-commit-config.yaml

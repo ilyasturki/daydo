@@ -1,9 +1,14 @@
 {
-    // Prettier formatter
+    // FORMAT
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "[jsonc]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
+
+    // NUXT
+    "nuxtr.defaultPackageManager": "Bun",
+
+    // TAILWIND CSS
     "tailwindCSS.experimental.classRegex": [
         // tw helper support
         "tw`(.*?)`",
@@ -12,9 +17,6 @@
         // tailwind-variants support
         // https://www.tailwind-variants.org/docs/getting-started#headlessui-tabs-tab-:r6:
         ["([\"'`][^\"'`]*.*?[\"'`])", "[\"'`]([^\"'`]*).*?[\"'`]"]
-        // cva support : https://cva.style/docs/getting-started/installation
-        // ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
-        // ["cx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
     ],
     // tailwindcss intellisense on css files
     "files.associations": {
@@ -40,7 +42,4 @@
         "enter-class",
         "leave-class"
     ]
-    // https://beta.cva.style/getting-started/installation#tab-4
-    // Class variance authority proper support
-    // "tailwindCSS.classFunctions": ["cn"]
 }

@@ -1,1 +1,5 @@
 server/database/migrations
+
+# Editor configuration files
+# Prettier doesn't seems to support global git ignore files : https://github.com/prettier/prettier/issues/16336
+.vscode/save-restore-editors.json
