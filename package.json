@@ -15,7 +15,8 @@
         "check": "nuxt typecheck",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json}'",
         "lint": "eslint",
-        "full-check": "npm run check; npm run lint"
+        "full-check": "npm run check; npm run lint",
+        "db:start": "docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 postgres:16"
     },
     "dependencies": {
         "@formkit/auto-animate": "^0.8.2",

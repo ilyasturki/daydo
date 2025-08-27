@@ -2,11 +2,8 @@
     "permissions": {
         "allow": [
             "WebFetch(domain:github.com)",
-            "WebFetch(domain:nuxt-security.vercel.app)",
             "Bash(grep:*)",
             "Bash(cat:*)",
-            "Bash(npx tsc:*)",
-            "Bash(npx nuxi module:*)",
             "Bash(find:*)",
             "Bash(ls:*)",
             "Bash(rg:*)"
