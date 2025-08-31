@@ -1,31 +1,44 @@
 <script lang="ts" setup>
-import type { DropdownMenuItem } from '~/components/ui/dropdown-menu.vue'
-import { menuVariants } from '~/components/ui/select/menu-variants'
 import { capitalCase, constantCase } from 'change-case'
 
+import type { DropdownMenuItem } from '~/components/ui/dropdown-menu.vue'
+import DropdownMenu from '~/components/ui/dropdown-menu.vue'
+import { menuVariants } from '~/components/ui/select/menu-variants'
+import { useToast } from '~/components/ui/toast/use-toast'
+import { typedObjectKeys } from '~/utils/utils'
 import ExampleSection from './components/example-section.vue'
+
+const { toastInfo } = useToast()
 
 const items: DropdownMenuItem[] = [
     {
         value: 'New Tab',
         label: 'New Tab',
-        select: () => alert('New Tab !'),
+        select: () => {
+            toastInfo({ title: 'New Tab !' })
+        },
         icon: 'plus',
     },
     {
         value: 'New Window',
         label: 'New Window',
-        select: () => alert('New Window !'),
+        select: () => {
+            toastInfo({ title: 'New Window !' })
+        },
     },
     {
         value: 'Open Location',
         label: 'Open Location',
-        select: () => alert('Open Location !'),
+        select: () => {
+            toastInfo({ title: 'Open Location !' })
+        },
     },
     {
         value: 'close',
         label: 'Close Dropdown',
-        select: () => {},
+        select: () => {
+            toastInfo({ title: 'Close Dropdown !' })
+        },
         icon: 'close',
     },
 ]
@@ -33,37 +46,45 @@ const items: DropdownMenuItem[] = [
 const baseItems: DropdownMenuItem[] = [
     {
         value: 'new-tab',
-        select: () => {},
+        select: () => {
+            toastInfo({ title: 'New Tab !' })
+        },
     },
     {
         value: 'new-window',
-        select: () => {},
+        select: () => {
+            toastInfo({ title: 'New Window !' })
+        },
     },
     {
         value: 'open-location',
-        select: () => {},
+        select: () => {
+            toastInfo({ title: 'Open Location !' })
+        },
     },
     {
         value: 'close-dropdown',
-        select: () => {},
+        select: () => {
+            toastInfo({ title: 'Close Dropdown !' })
+        },
     },
 ]
 </script>
 
 <template>
     <ExampleSection name="default">
-        <UiDropdownMenu
+        <DropdownMenu
             trigger-label="Dropdown"
             :items="items"
         />
-        <UiDropdownMenu
+        <DropdownMenu
             :trigger="{ icon: 'menu' }"
             :items="items"
         />
     </ExampleSection>
 
     <ExampleSection name="intents">
-        <UiDropdownMenu
+        <DropdownMenu
             v-for="intent in typedObjectKeys(menuVariants.variants.intent)"
             :key="intent"
             :items="items"
@@ -72,7 +93,7 @@ const baseItems: DropdownMenuItem[] = [
         />
     </ExampleSection>
     <ExampleSection name="sizes">
-        <UiDropdownMenu
+        <DropdownMenu
             v-for="size in typedObjectKeys(menuVariants.variants.size)"
             :key="size"
             :items="items"
@@ -82,7 +103,7 @@ const baseItems: DropdownMenuItem[] = [
     </ExampleSection>
 
     <ExampleSection name="miscellaneous">
-        <UiDropdownMenu
+        <DropdownMenu
             :items="baseItems"
             trigger-label="Without Labels and Icons"
         />

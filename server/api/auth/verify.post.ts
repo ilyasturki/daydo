@@ -1,5 +1,10 @@
+import { and, eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 import { parse } from 'valibot'
+
+import { useDB } from '~~/server/database/drizzle'
+import { users, verificationTokens } from '~~/server/database/schema'
+import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { email, token } = await readValidatedBody(event, (body) => {
@@ -28,7 +33,7 @@ export default defineEventHandler(async (event) => {
     await signIn(event, user.id)
 
     return {
-        hasPassword: !!user.hashedPassword,
+        hasPassword: Boolean(user.hashedPassword),
     }
 })
 

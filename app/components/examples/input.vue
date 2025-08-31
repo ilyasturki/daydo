@@ -1,11 +1,18 @@
 <script lang="ts" setup>
-import { inputVariants } from '~/components/ui/input/input-variants'
 import { capitalCase, constantCase } from 'change-case'
 
+import InputText from '~/components/ui/input/input-text.vue'
+import { inputVariants } from '~/components/ui/input/input-variants'
+import Label from '~/components/ui/label.vue'
+import PinInput from '~/components/ui/pin-input.vue'
+import Switch from '~/components/ui/switch/switch.vue'
+import Text from '~/components/ui/text/text.vue'
+import Textarea from '~/components/ui/textarea.vue'
+import { typedObjectKeys } from '~/utils/utils'
 import ExampleSection from './components/example-section.vue'
 
 const value = ref('')
-const undefinedDefaultValue = ref(undefined)
+const undefinedDefaultValue = ref<string>()
 const email = ref('test@example.com')
 // const password = ref('PASSWORD')
 
@@ -17,34 +24,37 @@ const isTextareaAutoResized = ref(false)
 
 <template>
     <ExampleSection name="values">
-        <UiText>"{{ value }}"</UiText>
-        <UiText>"{{ undefinedDefaultValue ?? 'undefined' }}"</UiText>
-        <UiText>"{{ email }}"</UiText>
+        <Text>"{{ value }}"</Text>
+        <Text>"{{ undefinedDefaultValue ?? 'undefined' }}"</Text>
+        <Text>"{{ email }}"</Text>
     </ExampleSection>
 
     <ExampleSection name="default">
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Enter text here"
+            aria-label="Base Text Input"
         />
 
-        <UiInputText
+        <InputText
             v-model="undefinedDefaultValue"
             :name="undefined"
             placeholder="Undefined default value"
+            aria-label="Undefined Default Value"
         />
 
-        <UiInputText
+        <InputText
             v-model="email"
             name="test-email"
             type="email"
             placeholder="Email input"
             autocomplete="nope"
+            aria-label="Email Input"
         />
 
         <!-- 
-        <UiInputText
+        <InputText
             v-model="password"
             name=""
             type="password"
@@ -55,25 +65,27 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="attributes">
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Required input"
             required
+            aria-label="Required Input"
         />
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Readonly input"
             readonly
+            aria-label="Read only Input"
         />
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Disabled input"
             disabled
         />
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Invalid input"
@@ -82,7 +94,7 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="intent">
-        <UiInputText
+        <InputText
             v-for="intent in typedObjectKeys(inputVariants.variants.intent)"
             :key="intent"
             v-model="value"
@@ -93,33 +105,34 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="types">
-        <UiPinInput :name="undefined" />
+        <PinInput :name="undefined" />
 
         <div class="flex w-full flex-col gap-2">
             <div class="flex w-full items-center gap-3">
-                <UiSwitch
+                <Switch
                     id="auto-resize-switch"
                     v-model="isTextareaAutoResized"
                 />
-                <UiLabel
+                <Label
                     for="auto-resize-switch"
                     size="sm"
                 >
                     Is auto-resize enabled ?
-                </UiLabel>
+                </Label>
             </div>
-            <UiTextarea
+            <Textarea
                 v-model="textarea"
                 :name="undefined"
                 placeholder="Textarea"
                 :auto-resize="isTextareaAutoResized"
-                :spellcheck="false"
+                :disable-spellcheck="false"
+                aria-label="Example Textarea"
             />
         </div>
     </ExampleSection>
 
     <ExampleSection name="sizes">
-        <UiInputText
+        <InputText
             v-for="size in typedObjectKeys(inputVariants.variants.size)"
             :key="size"
             v-model="value"
@@ -130,7 +143,7 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="width">
-        <UiInputText
+        <InputText
             v-model="value"
             :name="undefined"
             placeholder="Full width input"

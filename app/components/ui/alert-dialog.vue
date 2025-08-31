@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { AlertDialog } from 'reka-ui/namespaced'
+
+import Button from '~/components/ui/button/button.vue'
+import { dialogVariants } from '~/components/ui/dialog/dialog-variants'
+
+export interface AlertDialogProps {
+    title?: string
+    description?: string
+    confirmText?: string
+    cancelText?: string
+}
+
+export interface AlertDialogEmits {
+    confirm: []
+    cancel: []
+}
+
+const isOpen = defineModel<boolean>('open')
+
+const props = withDefaults(defineProps<AlertDialogProps>(), {
+    title: 'Are you sure?',
+    description: 'This action cannot be undone.',
+    confirmText: 'Continue',
+    cancelText: 'Cancel',
+})
+
+defineEmits<AlertDialogEmits>()
+
+defineSlots<{ default: void; trigger: void }>()
+
+const { overlay, content } = dialogVariants({ type: 'alert' })
+</script>
+
+<template>
+    <AlertDialog.Root
+        v-slot="{ close }"
+        v-model:open="isOpen"
+    >
+        <AlertDialog.Trigger as-child>
+            <slot name="trigger" />
+        </AlertDialog.Trigger>
+        <AlertDialog.Portal>
+            <AlertDialog.Overlay :class="overlay()" />
+            <AlertDialog.Content
+                :class="content()"
+                @interact-outside="() => close()"
+            >
+                <header class="space-y-2 text-center sm:text-left">
+                    <AlertDialog.Title class="text-lg font-semibold">
+                        {{ props.title }}
+                    </AlertDialog.Title>
+                    <AlertDialog.Description
+                        class="text-foreground/70 text-sm font-semibold"
+                    >
+                        {{ props.description }}
+                    </AlertDialog.Description>
+                </header>
+
+                <footer
+                    class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"
+                >
+                    <AlertDialog.Cancel
+                        as-child
+                        @click="() => $emit('cancel')"
+                    >
+                        <Button>
+                            {{ props.cancelText }}
+                        </Button>
+                    </AlertDialog.Cancel>
+                    <AlertDialog.Action
+                        as-child
+                        @click="() => $emit('confirm')"
+                    >
+                        <Button intent="destructive">
+                            {{ props.confirmText }}
+                        </Button>
+                    </AlertDialog.Action>
+                </footer>
+            </AlertDialog.Content>
+        </AlertDialog.Portal>
+    </AlertDialog.Root>
+</template>

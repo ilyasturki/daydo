@@ -1,10 +1,10 @@
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
+
 import type { InputVariantProps } from './input-variants'
 import { inputVariants } from './input-variants'
 
-const model = defineModel<string | undefined>({ required: true })
-
-export type InputProps = {
+export interface InputProps {
     name: string | undefined
     type?: 'text' | 'password' | 'email'
     placeholder?: string
@@ -12,18 +12,20 @@ export type InputProps = {
     required?: boolean
     readonly?: boolean
     disabled?: boolean
+    minLength?: number
+    maxLength?: number
 
     intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
     isGrouped?: InputVariantProps['isGrouped']
     class?: HTMLAttributes['class']
 }
+
+const model = defineModel<string | undefined>({ required: true })
+
 const props = withDefaults(defineProps<InputProps>(), {
     type: 'text',
     autocomplete: 'off',
-    required: false,
-    readonly: false,
-    disabled: false,
 })
 
 const input = useTemplateRef('input')
@@ -38,6 +40,7 @@ defineExpose({
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
     <input
         ref="input"
         v-model="model"
@@ -48,6 +51,8 @@ defineExpose({
         :autocomplete="props.autocomplete"
         :readonly="props.readonly"
         :disabled="props.disabled"
+        :minlength="props.minLength"
+        :maxlength="props.maxLength"
         :class="
             inputVariants({
                 intent: props.intent,

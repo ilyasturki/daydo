@@ -1,26 +1,32 @@
+import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
+
+import { useDB } from '~~/server/database/drizzle'
+import { tasks } from '~~/server/database/schema'
+import { TaskSelectSchema } from '~~/shared/utils/valibot/task-schema'
+import { ClientIdSchema, IDParamSchema } from '~~/shared/utils/valibot/valibot'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
-
-    // SSE
-    const query = await getValidatedQuery(event, (query) =>
-        parse(TaskQuerySchema, query),
+    const query = await getValidatedQuery(event, (q) =>
+        parse(ClientIdSchema, q),
     )
 
     const param = await getValidatedRouterParams(event, (params) =>
         parse(IDParamSchema, params),
     )
 
-    await useDB()
+    const [deletedTask] = await useDB()
         .delete(tasks)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
+        .returning()
 
     useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'remove',
-        payload: param.id,
+        payload: { id: param.id },
         clientId: query.clientUUID,
     })
 
-    return { id: param.id }
+    const validatedTask = parse(TaskSelectSchema, deletedTask)
+    return validatedTask
 })

@@ -1,11 +1,14 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
+import DayTaskView from '~/components/day-task-view.vue'
+import { useLocalTasks } from '~/composables/data/use-local-tasks'
+
 function safeParseDate(str: string) {
     try {
         return Temporal.PlainDate.from(str)
     } catch {
-        return undefined
+        return
     }
 }
 
@@ -17,8 +20,8 @@ const currentDate = ref(parsedDate ?? Temporal.Now.plainDateISO())
 watch(
     currentDate,
     () => {
-        window.history.replaceState(
-            window.history.state,
+        globalThis.history.replaceState(
+            globalThis.history.state,
             '',
             `/local/tasks/${currentDate.value.toString()}`,
         )
@@ -31,7 +34,7 @@ watch(
 // Reactive title
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
-const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
+const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
 </script>
 
 <template>
@@ -39,9 +42,9 @@ const { tasks, addTask, removeTask, updateTask } = useTasksLocal()
         v-model:date="currentDate"
         :tasks="tasks"
         class="min-h-screen overflow-x-hidden"
-        daytask-class="w-full p-3 sm:w-lg sm:p-5"
-        @add-task="addTask"
-        @remove-task="removeTask"
-        @update-task="updateTask"
+        daytask-class="sm:w-lg w-full p-3 sm:p-5"
+        @add-task="(...args) => addTask(...args)"
+        @remove-task="(...args) => removeTask(...args)"
+        @update-task="(...args) => updateTask(...args)"
     />
 </template>

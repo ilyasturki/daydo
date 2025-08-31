@@ -16,7 +16,7 @@ DayDo is a simple, elegant task management application designed to help users or
 - **Animations**: TailwindCSS animations using `tailwindcss-motion` Rombo plugin
 - **Database**: Drizzle ORM with PostgreSQL
 - **Authentication**: nuxt-auth-utils
-- **Validation**: Valibot schemas in `shared/valibot/`
+- **Validation**: Valibot schemas in `shared/utils/valibot/`
 - **Real-time**: Server-Sent Events (SSE) for live task updates
 
 ### Project Structure

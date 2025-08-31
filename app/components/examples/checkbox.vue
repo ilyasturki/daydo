@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { buttonVariants } from '~/components/ui/button/button-variants'
 import { constantCase } from 'change-case'
 
+import { buttonVariants } from '~/components/ui/button/button-variants'
+import Checkbox from '~/components/ui/checkbox.vue'
+import Label from '~/components/ui/label.vue'
+import { typedObjectKeys } from '~/utils/utils'
 import ExampleSection from './components/example-section.vue'
 
 const isChecked = ref(false)
@@ -16,20 +19,20 @@ const isCheckedInverted = computed({
 <template>
     <ExampleSection name="default">
         <div class="flex items-center gap-2">
-            <UiCheckbox
+            <Checkbox
                 id="default-checkbox"
                 v-model="isChecked"
                 name="default-checkbox"
             />
-            <UiLabel for="default-checkbox">Default Checkbox</UiLabel>
+            <Label for="default-checkbox">Default Checkbox</Label>
         </div>
         <div class="flex items-center gap-2">
-            <UiCheckbox
+            <Checkbox
                 id="inverted-checkbox"
                 v-model="isCheckedInverted"
                 name="inverted-checkbox"
             />
-            <UiLabel for="inverted-checkbox">Inverted Checkbox</UiLabel>
+            <Label for="inverted-checkbox">Inverted Checkbox</Label>
         </div>
     </ExampleSection>
 
@@ -39,15 +42,15 @@ const isCheckedInverted = computed({
             :key="size"
             class="flex items-center gap-2"
         >
-            <UiCheckbox
-                :id="`${size}-checkbox`"
+            <Checkbox
+                :id="`${size.toString()}-checkbox`"
                 v-model="isChecked"
-                :name="`${size}-checkbox`"
+                :name="`${size.toString()}-checkbox`"
                 :size="size"
             />
-            <UiLabel :for="`${size}-checkbox`">
-                {{ constantCase(size) }} Checkbox
-            </UiLabel>
+            <Label :for="`${size.toString()}-checkbox`">
+                {{ constantCase(size.toString()) }} Checkbox
+            </Label>
         </div>
     </ExampleSection>
 </template>

@@ -1,33 +1,38 @@
 <script lang="ts" setup>
 import type { PrimitiveProps } from 'reka-ui'
-import { NuxtLink } from '#components'
-import { useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { Primitive, useForwardProps } from 'reka-ui'
 
 import type { ButtonVariantProps } from './button-variants'
+import { NuxtLink } from '#components'
+import Icon from '~/components/ui/icon.vue'
 import { buttonVariants } from './button-variants'
 
 export type ButtonProps = PrimitiveProps & {
     href?: Link
+    external?: boolean
+
     type?: 'button' | 'submit' | 'reset'
+
+    loading?: boolean
+
     icon?: string
     iconSize?: string
     iconPosition?: 'start' | 'end'
     iconClass?: HTMLAttributes['class']
-    loading?: boolean
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
 
-    outerClass?: HTMLAttributes['class']
+    class?: HTMLAttributes['class']
     innerClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
     type: 'button',
     iconPosition: 'start',
-    loading: false,
 })
 defineSlots<{ default: unknown }>()
 
@@ -46,12 +51,13 @@ const component = computed(() => {
         return defaultComponent.value
     }
     // If primitive passed, then the props will be used as the component
+    return
 })
 
 const type = computed(() => (props.href ? undefined : props.type))
 
 const iconRef = useTemplateRef('icon')
-function animateIcon(event: MouseEvent) {
+function animateIcon(event: MouseEvent | FocusEvent) {
     iconRef.value?.animate(event)
 }
 
@@ -65,18 +71,17 @@ const variants = computed(() =>
 )
 </script>
 
-<!-- :class="cn('group h-fit outline-none', props.class)" -->
 <template>
     <Primitive
-        :v-bind="forwardedProps"
+        v-bind="forwardedProps"
         :as="component"
         :type="type"
         :to="props.href"
-        :class="variants.outer({ class: props.outerClass })"
         :disabled="props.loading"
-        @mouseenter="animateIcon"
+        :class="variants.outer({ class: props.class })"
+        @mouseenter="(e: MouseEvent) => animateIcon(e)"
+        @focusin="(e: FocusEvent) => animateIcon(e)"
     >
-        <!-- @click="logger.debug('click')" -->
         <span
             :class="
                 variants.inner({
@@ -87,13 +92,13 @@ const variants = computed(() =>
                 })
             "
         >
-            <UiIcon
+            <Icon
                 v-if="props.loading"
                 name="loading"
                 :size="props.iconSize"
                 :class="props.iconClass"
             />
-            <UiIcon
+            <Icon
                 v-else-if="props.icon"
                 ref="icon"
                 :name="props.icon"

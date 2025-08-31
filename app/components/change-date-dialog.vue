@@ -1,25 +1,30 @@
 <script setup lang="ts">
 import { Temporal } from 'temporal-polyfill'
 
+import { logger } from '~~/shared/utils/logger'
+import Calendar from '~/components/ui/calendar/calendar.vue'
+import DialogClose from '~/components/ui/dialog/dialog-close.vue'
+import Dialog from '~/components/ui/dialog/dialog.vue'
+
 const isOpen = defineModel<boolean>('open')
 const props = defineProps<{
     date: string
     taskTitle: string
 }>()
-const temporalDate = computed(() => Temporal.PlainDate.from(props.date))
-const initialDate = temporalDate.value
-
 const emit = defineEmits<{
-    'update-date': [date: Temporal.PlainDate]
+    updateDate: [date: Temporal.PlainDate]
     close: []
 }>()
+const temporalDate = computed(() => Temporal.PlainDate.from(props.date))
+const initialDate = Temporal.PlainDate.from(props.date)
+
 function onUpdateDate(newDate: Temporal.PlainDate | undefined) {
     if (newDate === undefined) {
         logger.warn('New date is undefined')
         return
     }
 
-    emit('update-date', newDate)
+    emit('updateDate', newDate)
 }
 function cancel() {
     if (initialDate.equals(temporalDate.value)) {
@@ -28,19 +33,20 @@ function cancel() {
         return
     }
 
-    emit('update-date', initialDate)
+    emit('updateDate', initialDate)
 }
 </script>
 
 <template>
-    <UiDialog
+    <Dialog
         v-model:open="isOpen"
+        title="Change date"
         :description="`Current date: ${date}`"
         :show-description="false"
-        :disable-trigger="true"
-        :close-button="false"
+        disable-trigger
+        disable-close-button
         position="bottom"
-        @close="emit('close')"
+        @close="() => emit('close')"
     >
         <template #title>
             <span class="truncate">
@@ -56,30 +62,30 @@ function cancel() {
             </span>
         </template>
 
-        <UiCalendar
+        <Calendar
             :model-value="temporalDate"
-            :prevent-deselect="true"
+            prevent-deselect
             class="self-center"
-            @update:model-value="onUpdateDate"
+            @update:model-value="(date) => onUpdateDate(date)"
         />
 
         <div class="flex justify-end gap-2">
-            <UiDialogClose
+            <DialogClose
                 icon="cancel"
                 icon-position="end"
                 size="sm"
-                @click="cancel"
+                @click="() => cancel()"
             >
                 Cancel
-            </UiDialogClose>
-            <UiDialogClose
+            </DialogClose>
+            <DialogClose
                 intent="primary"
                 icon="check"
                 size="sm"
                 icon-position="end"
             >
                 Save
-            </UiDialogClose>
+            </DialogClose>
         </div>
-    </UiDialog>
+    </Dialog>
 </template>

@@ -1,124 +1,25 @@
 @import 'tailwindcss';
 @plugin "tailwindcss-motion";
+
 @plugin "@tailwindcss/typography";
 
-:root {
-    --background: var(--color-blue-50);
-    --foreground: var(--color-blue-950);
-    --card: var(--color-blue-100);
-    --primary-foreground: var(--color-primary-700);
-
-    @variant dark {
-        --background: var(--color-gray-900);
-        --foreground: var(--color-blue-50);
-        --card: var(--color-gray-800);
-        --primary-foreground: var(--color-primary-200);
-    }
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-primary-foreground: var(--primary-foreground);
-}
+@import './colors.css';
+@import './font.css';
+@import './z-index.css';
+@import './radius.css';
+@import './text-rel.css';
+@import './fixed-size.css';
 
 @theme {
-    --default-font-family: 'DM Sans', 'sans-serif';
-    --default-mono-font-family: 'Iosevka', 'monospace';
-
-    /* ZINC */
-    --color-gray-50: oklch(0.985 0 0);
-    --color-gray-100: oklch(0.967 0.001 286.375);
-    --color-gray-200: oklch(0.92 0.004 286.32);
-    --color-gray-300: oklch(0.871 0.006 286.286);
-    --color-gray-400: oklch(0.705 0.015 286.067);
-    --color-gray-500: oklch(0.552 0.016 285.938);
-    --color-gray-600: oklch(0.442 0.017 285.786);
-    --color-gray-700: oklch(0.37 0.013 285.805);
-    --color-gray-800: oklch(0.274 0.006 286.033);
-    --color-gray-900: oklch(0.21 0.006 285.885);
-    --color-gray-950: oklch(0.141 0.005 285.823);
-
-    /* CYAN */
-    --color-primary-50: oklch(0.984 0.019 200.873);
-    --color-primary-100: oklch(0.956 0.045 203.388);
-    --color-primary-200: oklch(0.917 0.08 205.041);
-    --color-primary-300: oklch(0.865 0.127 207.078);
-    --color-primary-400: oklch(0.789 0.154 211.53);
-    --color-primary-500: oklch(0.715 0.143 215.221);
-    --color-primary-600: oklch(0.609 0.126 221.723);
-    --color-primary-700: oklch(0.52 0.105 223.128);
-    --color-primary-800: oklch(0.45 0.085 224.283);
-    --color-primary-900: oklch(0.398 0.07 227.392);
-    --color-primary-950: oklch(0.302 0.056 229.695);
-
-    /* INDIGO */
-    --color-secondary-50: oklch(0.962 0.018 272.314);
-    --color-secondary-100: oklch(0.93 0.034 272.788);
-    --color-secondary-200: oklch(0.87 0.065 274.039);
-    --color-secondary-300: oklch(0.785 0.115 274.713);
-    --color-secondary-400: oklch(0.673 0.182 276.935);
-    --color-secondary-500: oklch(0.585 0.233 277.117);
-    --color-secondary-600: oklch(0.511 0.262 276.966);
-    --color-secondary-700: oklch(0.457 0.24 277.023);
-    --color-secondary-800: oklch(0.398 0.195 277.366);
-    --color-secondary-900: oklch(0.359 0.144 278.697);
-    --color-secondary-950: oklch(0.257 0.09 281.288);
-
-    /* FUSCHIA */
-    --color-pending-50: oklch(0.977 0.017 320.058);
-    --color-pending-100: oklch(0.952 0.037 318.852);
-    --color-pending-200: oklch(0.903 0.076 319.62);
-    --color-pending-300: oklch(0.833 0.145 321.434);
-    --color-pending-400: oklch(0.74 0.238 322.16);
-    --color-pending-500: oklch(0.667 0.295 322.15);
-    --color-pending-600: oklch(0.591 0.293 322.896);
-    --color-pending-700: oklch(0.518 0.253 323.949);
-    --color-pending-800: oklch(0.452 0.211 324.591);
-    --color-pending-900: oklch(0.401 0.17 325.612);
-    --color-pending-950: oklch(0.293 0.136 325.661);
-
-    /* ORANGE */
-    --color-completed-50: oklch(0.98 0.016 73.684);
-    --color-completed-100: oklch(0.954 0.038 75.164);
-    --color-completed-200: oklch(0.901 0.076 70.697);
-    --color-completed-300: oklch(0.837 0.128 66.29);
-    --color-completed-400: oklch(0.75 0.183 55.934);
-    --color-completed-500: oklch(0.705 0.213 47.604);
-    --color-completed-600: oklch(0.646 0.222 41.116);
-    --color-completed-700: oklch(0.553 0.195 38.402);
-    --color-completed-800: oklch(0.47 0.157 37.304);
-    --color-completed-900: oklch(0.408 0.123 38.172);
-    --color-completed-950: oklch(0.266 0.079 36.259);
-
-    --breakpoint-xs: 30rem;
-
     --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);
     --shadow-brutal-md: 6px 6px 0px 0px var(--tw-shadow-color);
     --shadow-brutal-lg: 8px 8px 0px 0px var(--tw-shadow-color);
 
-    --animate-toast-swipe-right: toastSwipeRight 200ms ease-out;
-    @keyframes toastSwipeRight {
-        from {
-            transform: translateX(var(--reka-toast-swipe-end-x));
-        }
-        to {
-            transform: translateX(150%);
-        }
-    }
+    --breakpoint-xs: 30rem;
 }
 
-@utility w-fixed-* {
-    width: calc(var(--spacing) * --value(number));
-    min-width: calc(var(--spacing) * --value(number));
-    max-width: calc(var(--spacing) * --value(number));
-}
-@utility h-fixed-* {
-    height: calc(var(--spacing) * --value(number));
-    min-height: calc(var(--spacing) * --value(number));
-    max-height: calc(var(--spacing) * --value(number));
-}
+@import './toast-animation.css';
+@import './components.css';
 
 @layer base {
     body {
@@ -130,60 +31,5 @@
         @variant dark {
             @apply bg-primary-50 text-primary-950;
         }
-    }
-}
-
-@layer components {
-    .btn {
-        @apply border-2 shadow-brutal;
-    }
-
-    .btn-solid {
-        /* LIGHT */
-        @apply border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800;
-        /* DARK */
-        @apply dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300;
-        /* HOVER */
-        @apply hover:bg-gray-200 hover:dark:bg-gray-700;
-    }
-    .btn-primary {
-        /* LIGHT */
-        @apply border-primary-800 bg-primary-50 text-primary-900 shadow-primary-800;
-        /* DARK */
-        @apply dark:border-primary-200 dark:bg-primary-900 dark:text-primary-50 dark:shadow-primary-100;
-        /* HOVER */
-        @apply hover:bg-primary-100 dark:hover:bg-primary-700;
-    }
-    .btn-secondary {
-        /* LIGHT */
-        @apply border-secondary-800 bg-secondary-50 text-secondary-900 shadow-secondary-800;
-        /* DARK */
-        @apply dark:border-secondary-100 dark:bg-secondary-900 dark:text-secondary-100 dark:shadow-secondary-100;
-        /* HOVER */
-        @apply hover:bg-secondary-100 dark:hover:bg-secondary-700;
-    }
-    .btn-completed {
-        /* LIGHT */
-        @apply border-completed-800 bg-completed-50 text-completed-900 shadow-completed-800;
-        /* DARK */
-        @apply dark:border-completed-100 dark:bg-completed-900 dark:text-completed-50 dark:shadow-completed-100;
-        /* HOVER */
-        @apply hover:bg-completed-100 dark:hover:bg-completed-800;
-    }
-    .btn-pending {
-        /* LIGHT */
-        @apply border-pending-800 bg-pending-50 text-pending-900 shadow-pending-800;
-        /* DARK */
-        @apply dark:border-pending-100 dark:bg-pending-900 dark:text-pending-50 dark:shadow-pending-100;
-        /* HOVER */
-        @apply hover:bg-pending-100 dark:hover:bg-pending-800;
-    }
-    .btn-destructive {
-        /* LIGHT */
-        @apply border-red-800 bg-red-50 text-red-950 shadow-red-800;
-        /* DARK */
-        @apply dark:border-red-100 dark:bg-red-800 dark:text-red-50 dark:shadow-red-100;
-        /* HOVER */
-        @apply hover:bg-red-200 dark:hover:bg-red-700;
     }
 }

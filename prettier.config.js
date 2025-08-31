@@ -17,15 +17,15 @@ const config = {
     ],
 
     // tailwindcss plugin options
-    tailwindStylesheet: './assets/css/main.css',
+    tailwindStylesheet: './app/assets/css/main.css',
     tailwindAttributes: [
-        'outer-class',
-        'inner-class',
         'menu-class',
         'slot-class',
         'content-class',
-        'daytask-class',
         'bg-class',
+        'class',
+        'inner-class',
+        'daytask-class',
     ],
     tailwindFunctions: ['tw', 'cn', 'tv'],
 
@@ -39,13 +39,22 @@ const config = {
         '<BUILTIN_MODULES>',
         // Imports not matched by other special words or groups.
         '<THIRD_PARTY_MODULES>',
-        // import starts with `@` but not starting with `/`
-        '^@(?!/)',
+        // import starts with `@` but not followed with `/` or `@` (e.g. `@vue/`)
+        '^@(?!/|@)',
         '',
         // project types
+        '<TYPES>^#',
+        '<TYPES>^~~/',
+        '<TYPES>^~/',
+        '<TYPES>^@@/',
         '<TYPES>^@/',
         '<TYPES>^[.]',
+        // Nuxt imports
+        '^#',
         // project imports
+        '^~~/',
+        '^~/',
+        '^@@/',
         '^@/',
         // relative imports
         '^[.]',

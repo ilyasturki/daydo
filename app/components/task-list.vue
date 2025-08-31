@@ -1,8 +1,11 @@
 <script lang="ts" setup>
+import type { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
-import { Temporal } from 'temporal-polyfill'
 
+import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import type { TaskIntent } from './task.vue'
+import { logger } from '~~/shared/utils/logger'
+import Task from './task.vue'
 
 const props = defineProps<{
     tasks: TaskSelect[]
@@ -10,7 +13,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
     remove: [id: string]
-    update: [id: string, task: TaskUpdateClient]
+    update: [id: string, task: TaskUpdate]
     changeDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
@@ -24,8 +27,8 @@ function moveUp(id: string) {
         return
     }
 
-    const above = list[pos - 1]?.sortKey ?? undefined
-    const aboveEven = list[pos - 2]?.sortKey ?? undefined
+    const above = list.at(pos - 1)?.sortKey ?? undefined
+    const aboveEven = list.at(pos - 2)?.sortKey ?? undefined
 
     emit('update', id, {
         sortKey: generateKeyBetween(aboveEven, above),
@@ -41,8 +44,8 @@ function moveDown(id: string) {
         return
     }
 
-    const below = list[pos + 1]?.sortKey ?? undefined
-    const belowEven = list[pos + 2]?.sortKey ?? undefined
+    const below = list.at(pos + 1)?.sortKey ?? undefined
+    const belowEven = list.at(pos + 2)?.sortKey ?? undefined
 
     emit('update', id, {
         sortKey: generateKeyBetween(below, belowEven),
@@ -76,13 +79,13 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
             "
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             :intent="props.intent"
-            @update="emit('update', task.id, $event)"
-            @change-date="onChangeDate(task.id, $event)"
-            @move-down="moveDown(task.id)"
-            @move-up="moveUp(task.id)"
-            @remove="emit('remove', task.id)"
+            @update="(t) => emit('update', task.id, t)"
+            @change-date="(d) => onChangeDate(task.id, d)"
+            @move-down="() => moveDown(task.id)"
+            @move-up="() => moveUp(task.id)"
+            @remove="() => emit('remove', task.id)"
             @open-change-date-dialog="
-                emit('openChangeDateDialog', task.id, task.date)
+                () => emit('openChangeDateDialog', task.id, task.date)
             "
         />
     </ul>

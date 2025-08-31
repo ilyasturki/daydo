@@ -1,17 +1,17 @@
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
+
 import type { InputVariantProps } from '~/components/ui/input/input-variants'
 import { inputVariants } from '~/components/ui/input/input-variants'
 
-const model = defineModel<string | undefined>({ required: true })
-
-export type TextareaProps = {
+export interface TextareaProps {
     name: string | undefined
     placeholder?: string
     autocomplete?: string
     required?: boolean
     readonly?: boolean
     disabled?: boolean
-    spellcheck?: boolean
+    disableSpellcheck?: boolean
 
     rows?: number
     autoResize?: boolean
@@ -23,25 +23,15 @@ export type TextareaProps = {
     isGrouped?: InputVariantProps['isGrouped']
     class?: HTMLAttributes['class']
 }
+
+const model = defineModel<string | undefined>({ required: true })
+
 const props = withDefaults(defineProps<TextareaProps>(), {
     autocomplete: 'off',
-    required: false,
-    readonly: false,
-    disabled: false,
-    spellcheck: true,
     rows: 8,
-    autoResize: false,
 })
 
 const textarea = useTemplateRef('textarea')
-defineExpose({
-    focus: () => {
-        textarea.value?.focus()
-    },
-    select: () => {
-        textarea.value?.select()
-    },
-})
 
 // Auto-resize function
 async function adjustHeight() {
@@ -62,14 +52,14 @@ async function adjustHeight() {
 
     // Add the border to not have a scrollbar
     const style = getComputedStyle(textarea.value)
-    const borderTop = parseFloat(style.borderTopWidth)
-    const borderBottom = parseFloat(style.borderBottomWidth)
+    const borderTop = Number.parseFloat(style.borderTopWidth)
+    const borderBottom = Number.parseFloat(style.borderBottomWidth)
 
     // Calculate desired height based on content
     const contentHeight = textarea.value.scrollHeight + borderTop + borderBottom
     let newHeight = contentHeight
     if (props.maxRows) {
-        const lineHeight = parseFloat(style.lineHeight)
+        const lineHeight = Number.parseFloat(style.lineHeight)
         const maxHeight = lineHeight * props.maxRows + borderTop + borderBottom
         newHeight = Math.min(contentHeight, maxHeight)
         textarea.value.style.maxHeight = `${maxHeight}px`
@@ -104,9 +94,19 @@ watch(
         }
     },
 )
+
+defineExpose({
+    focus: () => {
+        textarea.value?.focus()
+    },
+    select: () => {
+        textarea.value?.select()
+    },
+})
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
     <textarea
         ref="textarea"
         v-model="model"
@@ -117,7 +117,7 @@ watch(
         :readonly="props.readonly"
         :disabled="props.disabled"
         autocorrect="on"
-        :spellcheck="props.spellcheck"
+        :spellcheck="!props.disableSpellcheck"
         :rows="props.rows"
         :class="
             inputVariants({

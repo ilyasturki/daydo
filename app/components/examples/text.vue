@@ -1,49 +1,53 @@
-<template>
-    <UiText>This is default text.</UiText>
+<script setup lang="ts">
+import Text from '~/components/ui/text/text.vue'
+</script>
 
-    <UiText
+<template>
+    <Text>This is default text.</Text>
+
+    <Text
         as="h1"
         intent="title"
         size="xl"
     >
         This is a Main Title.
-    </UiText>
+    </Text>
 
-    <UiText
+    <Text
         as="h2"
         intent="subtitle"
         size="lg"
     >
         This is a Subtitle.
-    </UiText>
+    </Text>
 
-    <UiText
+    <Text
         as="p"
         intent="secondary"
     >
         Accent text with a different color.
-    </UiText>
+    </Text>
 
-    <UiText
+    <Text
         as="p"
         intent="muted"
         size="xs"
     >
         Small muted text indicating a disabled or example state.
-    </UiText>
+    </Text>
 
-    <UiText
+    <Text
         as="p"
         intent="error"
     >
         Error text indicating a problem.
-    </UiText>
+    </Text>
 
-    <UiText
+    <Text
         as="h3"
         intent="default"
         class="bg-yellow-300 text-yellow-950 dark:bg-yellow-100 dark:text-yellow-900"
     >
         Heading 3 with a custom text and background color.
-    </UiText>
+    </Text>
 </template>

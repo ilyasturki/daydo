@@ -1,0 +1,43 @@
+@theme {
+    /* Z-Index layer system using CSS custom properties */
+    /* Provides semantic layering for consistent UI element stacking */
+
+    --z-base: 0; /* Default layer for normal content */
+    --z-dropdown: 10; /* Basic dropdowns, combobox content */
+    --z-sticky: 20; /* Sticky elements, background animations */
+    --z-overlay: 30; /* Modal and dialog overlays (backgrounds) */
+    --z-modal: 40; /* Modal and dialog content */
+    --z-popover: 50; /* Popovers, select menus, advanced dropdowns */
+    --z-alert: 60; /* Alert dialogs (higher than regular modals) */
+    --z-toast: 70; /* Toast notifications */
+    --z-tooltip: 80; /* Tooltips that need to be above everything */
+}
+
+/* Custom z-index utilities */
+@utility z-base {
+    z-index: var(--z-base);
+}
+@utility z-dropdown {
+    z-index: var(--z-dropdown);
+}
+@utility z-sticky {
+    z-index: var(--z-sticky);
+}
+@utility z-overlay {
+    z-index: var(--z-overlay);
+}
+@utility z-modal {
+    z-index: var(--z-modal);
+}
+@utility z-popover {
+    z-index: var(--z-popover);
+}
+@utility z-alert {
+    z-index: var(--z-alert);
+}
+@utility z-toast {
+    z-index: var(--z-toast);
+}
+@utility z-tooltip {
+    z-index: var(--z-tooltip);
+}

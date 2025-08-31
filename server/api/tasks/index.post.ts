@@ -1,11 +1,17 @@
 import { parse } from 'valibot'
 
+import { useDB } from '~~/server/database/drizzle'
+import { tasks } from '~~/server/database/schema'
+import {
+    TaskInsertSchema,
+    TaskSelectSchema,
+} from '~~/shared/utils/valibot/task-schema'
+import { ClientIdSchema } from '~~/shared/utils/valibot/valibot'
+
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
-
-    // SSE
-    const query = await getValidatedQuery(event, (query) =>
-        parse(TaskQuerySchema, query),
+    const query = await getValidatedQuery(event, (q) =>
+        parse(ClientIdSchema, q),
     )
 
     // New task added
@@ -17,17 +23,24 @@ export default defineEventHandler(async (event) => {
     if (task.userId !== user.id) {
         throw createError({
             statusCode: 403,
-            statusMessage: 'Forbidden',
+            statusMessage: 'Not Authorized',
+        })
+    }
+    const [insertedTask] = await useDB().insert(tasks).values(task).returning()
+
+    if (insertedTask === undefined) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'Internal Server Error',
         })
     }
 
-    const [insertedTask] = await useDB().insert(tasks).values(task).returning()
-    const finalInsertedTask = nullToUndefined(insertedTask)
-
     useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'add',
-        payload: finalInsertedTask,
+        payload: insertedTask,
         clientId: query.clientUUID,
     })
-    return { task: finalInsertedTask }
+
+    const validatedTask = parse(TaskSelectSchema, insertedTask)
+    return validatedTask
 })

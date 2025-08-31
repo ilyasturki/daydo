@@ -1,7 +1,11 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
+import type { Temporal } from 'temporal-polyfill'
 
 import type { TaskIntent } from './task.vue'
+import Button from '~/components/ui/button/button.vue'
+import Calendar from '~/components/ui/calendar/calendar.vue'
+import Popover from '~/components/ui/popover.vue'
+import Tooltip from '~/components/ui/tooltip.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
 
 const date = defineModel<Temporal.PlainDate>('date', {
@@ -29,7 +33,7 @@ const formatedDate = computed(() => {
 })
 
 const isTransitioning = useState('isHeaderTransitioning', () => false)
-let currentTimeout: undefined | NodeJS.Timeout = undefined
+let currentTimeout: undefined | NodeJS.Timeout
 
 function toPreviousDate() {
     withPopoverProtection(() => {
@@ -47,6 +51,7 @@ function toNextDate() {
 //     date.value = Temporal.Now.plainDateISO()
 // }
 
+const transitionDuration = 300
 function withPopoverProtection(callback: () => void) {
     isTransitioning.value = true
     clearTimeout(currentTimeout)
@@ -55,7 +60,7 @@ function withPopoverProtection(callback: () => void) {
 
     currentTimeout = setTimeout(() => {
         isTransitioning.value = false
-    }, 300)
+    }, transitionDuration)
 }
 
 const headerRef = useTemplateRef('headerRef')
@@ -74,22 +79,22 @@ const { width: headerWidth } = useElementSize(headerRef)
         ref="headerRef"
         class="flex"
     >
-        <UiTooltip content="Previous day">
-            <UiButton
+        <Tooltip content="Previous day">
+            <Button
                 :intent="props.intent"
                 icon="chevron-left"
                 icon-size="1.8em"
-                :is-grouped="true"
+                is-grouped
                 aria-label="Previous day"
-                @click="toPreviousDate"
+                @click="() => toPreviousDate()"
             />
-        </UiTooltip>
-        <UiPopover
+        </Tooltip>
+        <Popover
             :trigger="{
                 intent: props.intent,
                 icon: 'calendar',
                 isGrouped: true,
-                outerClass: tw`w-full disabled:opacity-100`,
+                class: tw`w-full disabled:opacity-100`,
                 innerClass: tw`gap-3 text-lg`,
                 iconClass: tw`hidden mt-[1px] sm:block`,
                 disabled: isTransitioning,
@@ -104,24 +109,24 @@ const { width: headerWidth } = useElementSize(headerRef)
                 width: `${headerWidth}px`,
             }"
         >
-            <UiCalendar
+            <Calendar
                 v-model="date"
                 calendar-label="Select date"
-                :prevent-deselect="true"
+                prevent-deselect
                 :intent="props.intent"
-                :reverse-header="true"
+                reverse-header
                 class="backdrop-blur-xs"
             />
-        </UiPopover>
-        <UiTooltip content="Next day">
-            <UiButton
+        </Popover>
+        <Tooltip content="Next day">
+            <Button
                 :intent="props.intent"
-                :is-grouped="true"
+                is-grouped
                 icon="chevron-right"
                 icon-size="1.8em"
                 aria-label="Next day"
-                @click="toNextDate"
+                @click="() => toNextDate()"
             />
-        </UiTooltip>
+        </Tooltip>
     </header>
 </template>

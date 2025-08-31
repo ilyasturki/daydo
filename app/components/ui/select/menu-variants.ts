@@ -1,10 +1,13 @@
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
 import { buttonVariants } from '~/components/ui/button/button-variants'
 
 export type MenuVariantProps = VariantProps<typeof menuVariants>
 
 export const menuVariants = tv({
     slots: {
-        content: 'min-w-[calc(var(--reka-select-trigger-width)+32px)]',
+        content: 'z-50min-w-[calc(var(--reka-select-trigger-width)+32px)]',
         group: 'mx-4 mb-4',
         itemOuter: [
             buttonVariants.slots.outer,
@@ -12,6 +15,7 @@ export const menuVariants = tv({
             'flex',
         ],
         itemInner: [buttonVariants.slots.inner, 'justify-between'],
+        itemText: 'overflow-hidden text-ellipsis',
     },
     defaultVariants: {
         intent: 'solid',

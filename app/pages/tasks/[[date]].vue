@@ -1,6 +1,11 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
+import DayTaskView from '~/components/day-task-view.vue'
+import Button from '~/components/ui/button/button.vue'
+import Tooltip from '~/components/ui/tooltip.vue'
+import { useTasks } from '~/composables/data/use-tasks'
+
 definePageMeta({
     middleware: 'only-authenticated',
 })
@@ -9,7 +14,7 @@ function safeParseDate(str: string) {
     try {
         return Temporal.PlainDate.from(str)
     } catch {
-        return undefined
+        return
     }
 }
 
@@ -21,8 +26,8 @@ const currentDate = ref(parsedDate ?? Temporal.Now.plainDateISO())
 watch(
     currentDate,
     () => {
-        window.history.replaceState(
-            window.history.state,
+        globalThis.history.replaceState(
+            globalThis.history.state,
             '',
             `/tasks/${currentDate.value.toString()}`,
         )
@@ -39,31 +44,24 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
 </script>
 
 <template>
-    <!-- <VisualUiBackgroundPattern
-        animation-direction="top-right"
-        class="absolute inset-0 -z-10"
-        intent="dot"
-        mask="ellipseTop"
-    /> -->
-
-    <UiTooltip content="Preferences">
-        <UiButton
-            outer-class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
+    <Tooltip content="Preferences">
+        <Button
+            class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
             href="/user"
             size="sm"
             icon="account"
-            :is-squared="true"
+            is-squared
             aria-label="Go to user preferences"
         />
-    </UiTooltip>
+    </Tooltip>
 
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
         class="min-h-screen overflow-x-hidden"
-        daytask-class="w-full p-3 sm:w-lg sm:p-5"
-        @add-task="addTask"
-        @remove-task="removeTask"
-        @update-task="updateTask"
+        daytask-class="sm:w-lg w-full p-3 sm:p-5"
+        @add-task="(e) => addTask(e)"
+        @remove-task="(e) => removeTask(e)"
+        @update-task="(...args) => updateTask(...args)"
     />
 </template>

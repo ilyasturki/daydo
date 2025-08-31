@@ -2,19 +2,20 @@ import type { H3Event } from 'h3'
 import { Resend } from 'resend'
 import { Temporal } from 'temporal-polyfill'
 
+import { logger } from '~~/shared/utils/logger'
+
 export async function sendVerificationTokenByMail(
-    _event: H3Event,
+    event: H3Event,
     email: string,
     verificationToken: string,
     expiration: Temporal.Instant,
 ) {
-    const password = process.env.RESEND_API_KEY
-    if (password === undefined || password === '') {
-        logger.error('RESEND_API_KEY is not set', password)
+    const config = useRuntimeConfig(event)
+    if (config.resendApiKey === '') {
+        logger.error('RESEND_API_KEY is not set')
         throw createMailError()
     }
-
-    const resend = new Resend(password)
+    const resend = new Resend(config.resendApiKey)
 
     const durationFormat = formatExpiration(expiration)
 
@@ -104,9 +105,9 @@ function formatExpiration(expiration: Temporal.Instant) {
 
     // Intl.DurationFormat is not available in Node.js yet
 
-    const hours = roundedDuration.hours
+    const { hours } = roundedDuration
 
-    return `${hours} hour${hours !== 1 ? 's' : ''}`
+    return `${hours} hour${hours === 1 ? '' : 's'}`
     // const minutes = roundedDuration.minutes
     // return `${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`
 }

@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import type { ButtonProps } from '~/components/ui/button/button.vue'
 import type { HTMLAttributes } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
-import { Transition } from 'vue'
+import { Dialog } from 'reka-ui/namespaced'
 
+import type { ButtonProps } from '~/components/ui/button/button.vue'
 import type { DialogVariantProps } from './dialog-variants'
+import Button from '~/components/ui/button/button.vue'
+import DialogClose from './dialog-close.vue'
+import DialogHeader from './dialog-header.vue'
 import { dialogVariants } from './dialog-variants'
 
-export type DialogProps = {
-    title?: string
+export interface DialogProps {
+    title: string
     description?: string
-    showTitle?: boolean
-    showDescription?: boolean
+    isHeaderHidden?: boolean
 
     triggerLabel?: string
     trigger?: ButtonProps & HTMLAttributes
     disableTrigger?: boolean
-    closeButton?: boolean
+    disableCloseButton?: boolean
     closeAutoFocus?: boolean
 
     position?: DialogVariantProps['position']
@@ -24,27 +26,21 @@ export type DialogProps = {
 }
 
 const isOpen = defineModel<boolean>('open')
-const props = withDefaults(defineProps<DialogProps>(), {
-    showTitle: true,
-    showDescription: true,
-    disableTrigger: false,
-    closeButton: true,
-    closeAutoFocus: undefined,
-})
+const props = defineProps<DialogProps>()
 const emit = defineEmits<{
     close: []
+    keydown: [event: KeyboardEvent]
 }>()
+defineSlots<{
+    default: (props: { close: () => void }) => void
+    trigger: void
+    label: void
+}>()
+
 whenever(
     () => isOpen.value === false,
     () => emit('close'),
 )
-defineSlots<{
-    default: void
-    label: void
-    title: void
-    description: void
-}>()
-const slots = useSlots()
 
 function onCloseAutoFocus(event: Event) {
     if (props.closeAutoFocus === false) {
@@ -52,98 +48,68 @@ function onCloseAutoFocus(event: Event) {
     }
 }
 
-const titleWrapperComponent = computed(() => {
-    if (props.showTitle) {
-        return Transition
-    }
-    return VisuallyHidden
-})
-const descriptionWrapperComponent = computed(() => {
-    if (props.showDescription) {
-        return Transition
-    }
-    return VisuallyHidden
-})
-
 // only include `aria-describedby` in the object when the condition is met
 const contentPropsBinded = computed(() =>
     props.description ? { 'aria-describedby': undefined } : {},
 )
+
+const { overlay, content } = dialogVariants({
+    type: 'dialog',
+    position: props.position,
+})
 </script>
 
 <template>
-    <DialogRoot v-model:open="isOpen">
-        <DialogTrigger
-            v-if="disableTrigger !== true"
+    <Dialog.Root
+        v-slot="{ close }"
+        v-model:open="isOpen"
+    >
+        <Dialog.Trigger
+            v-if="props.disableTrigger !== true"
             as-child
         >
-            <UiButton v-bind="props.trigger">
-                {{ triggerLabel }}
-            </UiButton>
-        </DialogTrigger>
-        <DialogPortal>
-            <DialogOverlay
-                class="motion-duration-200 data-[state=closed]:motion-opacity-out-0 data-[state=open]:motion-opacity-in-0 fixed inset-0 z-30 bg-gray-950/60 dark:bg-gray-950/80"
-            />
-            <DialogContent
+            <slot name="trigger">
+                <Button v-bind="props.trigger">
+                    {{ triggerLabel }}
+                </Button>
+            </slot>
+        </Dialog.Trigger>
+        <Dialog.Portal>
+            <Dialog.Overlay :class="overlay()" />
+            <Dialog.Content
                 v-bind="contentPropsBinded"
                 :class="
-                    dialogVariants({
-                        position: props.position,
+                    content({
                         class: props.class,
                     })
                 "
-                @close-auto-focus="onCloseAutoFocus"
+                @keydown="(e: KeyboardEvent) => emit('keydown', e)"
+                @close-auto-focus="(e) => onCloseAutoFocus(e)"
             >
-                <div class="flex w-full max-w-2xl flex-col gap-5 p-5">
-                    <component
-                        :is="titleWrapperComponent"
-                        v-if="slots.title || props.title"
-                        as-child
-                    >
-                        <UiText
-                            as-child
-                            intent="title"
-                            size="lg"
-                        >
-                            <DialogTitle>
-                                <slot name="title">
-                                    {{ props.title }}
-                                </slot>
-                            </DialogTitle>
-                        </UiText>
-                    </component>
-
-                    <component
-                        :is="descriptionWrapperComponent"
-                        v-if="slots.description || props.description"
-                        as-child
-                    >
-                        <UiText
-                            as-child
-                            intent="muted"
-                            size="sm"
-                        >
-                            <DialogDescription>
-                                <slot name="description">
-                                    {{ props.description }}
-                                </slot>
-                            </DialogDescription>
-                        </UiText>
-                    </component>
-
-                    <slot />
-
-                    <UiDialogClose
-                        v-if="props.closeButton"
-                        aria-label="Close"
-                        icon="close"
-                        size="sm"
-                        :is-squared="true"
-                        outer-class="absolute right-2 top-2"
+                <VisuallyHidden v-if="props.isHeaderHidden">
+                    <DialogHeader
+                        :title="props.title"
+                        :description="props.description"
                     />
-                </div>
-            </DialogContent>
-        </DialogPortal>
-    </DialogRoot>
+                </VisuallyHidden>
+                <DialogHeader
+                    v-else
+                    :title="props.title"
+                    :description="props.description"
+                />
+
+                <slot :close="close" />
+
+                <DialogClose
+                    v-if="!props.disableCloseButton"
+                    aria-label="Close"
+                    icon="close"
+                    intent="ghost"
+                    size="xs"
+                    is-squared
+                    class="absolute right-2 top-2"
+                />
+            </Dialog.Content>
+        </Dialog.Portal>
+    </Dialog.Root>
 </template>

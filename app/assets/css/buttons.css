@@ -1,0 +1,54 @@
+@layer components {
+    .btn {
+        @apply shadow-brutal border-2;
+    }
+
+    .btn-solid {
+        /* LIGHT */
+        @apply border-gray-800 bg-gray-50 text-gray-950 shadow-gray-800;
+        /* DARK */
+        @apply dark:border-gray-400 dark:bg-gray-600 dark:text-gray-200 dark:shadow-gray-300;
+        /* HOVER */
+        @apply hover:bg-gray-200 hover:dark:bg-gray-700;
+    }
+    .btn-primary {
+        /* LIGHT */
+        @apply border-primary-800 bg-primary-50 text-primary-900 shadow-primary-800;
+        /* DARK */
+        @apply dark:border-primary-200 dark:bg-primary-900 dark:text-primary-50 dark:shadow-primary-100;
+        /* HOVER */
+        @apply hover:bg-primary-100 dark:hover:bg-primary-700;
+    }
+    .btn-secondary {
+        /* LIGHT */
+        @apply border-secondary-800 bg-secondary-50 text-secondary-900 shadow-secondary-800;
+        /* DARK */
+        @apply dark:border-secondary-100 dark:bg-secondary-900 dark:text-secondary-100 dark:shadow-secondary-100;
+        /* HOVER */
+        @apply hover:bg-secondary-100 dark:hover:bg-secondary-700;
+    }
+    .btn-completed {
+        /* LIGHT */
+        @apply border-completed-800 bg-completed-50 text-completed-900 shadow-completed-800;
+        /* DARK */
+        @apply dark:border-completed-100 dark:bg-completed-900 dark:text-completed-50 dark:shadow-completed-100;
+        /* HOVER */
+        @apply hover:bg-completed-100 dark:hover:bg-completed-800;
+    }
+    .btn-pending {
+        /* LIGHT */
+        @apply border-pending-800 bg-pending-50 text-pending-900 shadow-pending-800;
+        /* DARK */
+        @apply dark:border-pending-100 dark:bg-pending-900 dark:text-pending-50 dark:shadow-pending-100;
+        /* HOVER */
+        @apply hover:bg-pending-100 dark:hover:bg-pending-800;
+    }
+    .btn-destructive {
+        /* LIGHT */
+        @apply border-red-800 bg-red-50 text-red-950 shadow-red-800;
+        /* DARK */
+        @apply dark:border-red-100 dark:bg-red-800 dark:text-red-50 dark:shadow-red-100;
+        /* HOVER */
+        @apply hover:bg-red-200 dark:hover:bg-red-700;
+    }
+}

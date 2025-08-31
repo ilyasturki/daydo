@@ -1,4 +1,13 @@
 <script setup lang="ts">
+import type { AuthData } from '~~/shared/types/database/user'
+import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Form from '~/components/ui/form/form.vue'
+import Separator from '~/components/ui/separator/separator.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useFormSession } from '~/composables/auth/use-form-session'
+
 definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
@@ -11,8 +20,7 @@ const { errors, isLoading, handleSubmit, formFetch } =
 const { email } = useFormSession()
 
 async function onSubmit(values: AuthData) {
-    // <' '> because of https://github.com/nuxt/nuxt/issues/26171#issuecomment-2505999741
-    const { canSignIn } = await formFetch(`/api/users/${<' '>values.email}`)
+    const { canSignIn } = await formFetch(`/api/users/${values.email}`)
 
     if (canSignIn) {
         email.value = values.email
@@ -34,10 +42,10 @@ function onUpdateForm(values: AuthData) {
 
 const { loggedIn, openInPopup } = useUserSession()
 
-async function signInWithGitHub() {
+function signInWithGitHub() {
     openInPopup('/api/auth/github')
 }
-async function signInWithGoogle() {
+function signInWithGoogle() {
     openInPopup('/api/auth/google')
 }
 
@@ -51,50 +59,51 @@ watch(loggedIn, () => {
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Welcome"
         subtitle="Enter your email"
         slot-class="flex flex-col gap-5"
     >
-        <UiForm
+        <Form
             v-model:errors="errors"
             :schema="AuthSchema"
             submit-label="Continue"
-            :initial-values="{ email: email }"
+            :initial-values="{ email }"
             :loading="isLoading"
-            @update="onUpdateForm"
-            @submit="handleSubmit"
+            @update="(data) => onUpdateForm(data)"
+            @submit="(data) => handleSubmit(data)"
         >
-            <template #hidden>
+            <template #hidden-fields>
                 <input
                     type="password"
                     autocomplete="current-password"
+                    aria-label="Password"
                 />
             </template>
-        </UiForm>
+        </Form>
 
-        <UiSeparator
+        <Separator
             label="or"
             label-class="bg-transparent backdrop-blur-3xl"
         />
 
         <div class="space-y-3">
-            <UiButton
+            <Button
                 intent="secondary"
                 icon="github"
                 class="w-full"
-                @click="signInWithGitHub"
+                @click="() => signInWithGitHub()"
             >
                 Continue with GitHub
-            </UiButton>
-            <UiButton
+            </Button>
+            <Button
                 intent="secondary"
                 icon="google"
                 class="w-full"
-                @click="signInWithGoogle"
+                @click="() => signInWithGoogle()"
             >
                 Continue with Google
-            </UiButton>
+            </Button>
         </div>
-    </UiFormCard>
+    </FormCard>
 </template>

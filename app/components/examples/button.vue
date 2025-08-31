@@ -1,126 +1,121 @@
 <script lang="ts" setup>
 import { buttonVariants } from '~/components/ui/button/button-variants'
-
+import Button from '~/components/ui/button/button.vue'
+import { typedObjectKeys } from '~/utils/utils'
 import ExampleSection from './components/example-section.vue'
 import WithIndicator from './components/with-indicator.vue'
 </script>
 
 <template>
     <ExampleSection name="default">
-        <UiButton>Default Button</UiButton>
+        <Button>Default Button</Button>
     </ExampleSection>
 
     <ExampleSection name="intents">
-        <UiButton
+        <Button
             v-for="intent in typedObjectKeys(buttonVariants.variants.intent)"
             :key="intent"
             :intent="intent"
         >
             <span class="capitalize">{{ intent }}</span> Button
-        </UiButton>
+        </Button>
     </ExampleSection>
 
     <ExampleSection name="sizes">
-        <UiButton
+        <Button
             v-for="size in typedObjectKeys(buttonVariants.variants.size)"
             :key="size"
             :size="size"
         >
             <span class="uppercase">{{ size }}</span> Button
-        </UiButton>
+        </Button>
     </ExampleSection>
 
     <ExampleSection name="icons">
-        <UiButton
-            icon="tabler:check"
+        <Button
+            icon="check"
             icon-position="start"
         >
             Icon at Start
-        </UiButton>
+        </Button>
 
-        <UiButton
-            icon="tabler:chevron-up"
+        <Button
+            icon="chevron-up"
             icon-position="end"
         >
             Icon at End
-        </UiButton>
+        </Button>
 
-        <UiButton
+        <Button
             aria-label="Copy"
-            icon="tabler:copy"
-            :is-squared="true"
+            icon="menu"
+            is-squared
         />
 
-        <UiButton
-            icon="tabler:copy"
+        <Button
+            icon="undo"
             icon-size="2em"
         >
             Custom Icon Size
-        </UiButton>
+        </Button>
     </ExampleSection>
 
     <ExampleSection name="links">
-        <UiButton
-            href="/ui/button"
-            intent="link"
-        >
-            Go To Overview
-        </UiButton>
+        <Button href="/ui/button"> Go To Overview </Button>
 
-        <UiButton
+        <Button
             href="/ui/button"
-            icon="plus"
-            intent="link"
+            icon="check"
         >
             Link with Icon
-        </UiButton>
+        </Button>
     </ExampleSection>
 
     <ExampleSection name="groups">
         <div class="flex">
-            <UiButton :is-grouped="true">Horizontal</UiButton>
-            <UiButton :is-grouped="true">Group</UiButton>
+            <Button is-grouped>Horizontal</Button>
+            <Button is-grouped>Group</Button>
         </div>
 
         <div class="flex flex-col">
             <div class="group">
-                <UiButton :is-grouped="true">Vertical</UiButton>
+                <Button is-grouped>Vertical</Button>
             </div>
             <div class="group">
-                <UiButton
-                    :is-grouped="true"
-                    outer-class="w-full"
+                <Button
+                    is-grouped
+                    class="w-full"
                 >
                     Group
-                </UiButton>
+                </Button>
             </div>
         </div>
 
         <div class="flex flex-col">
             <div class="group flex">
-                <UiButton :is-grouped="true">Rectangle</UiButton>
-                <UiButton :is-grouped="true">Group</UiButton>
+                <Button is-grouped>Rectangle</Button>
+                <Button is-grouped>Group</Button>
             </div>
             <div class="group flex">
-                <UiButton
-                    outer-class="grow"
-                    :is-grouped="true"
+                <Button
+                    class="grow"
+                    is-grouped
                 >
                     All
-                </UiButton>
-                <UiButton :is-grouped="true">Around</UiButton>
+                </Button>
+                <Button is-grouped>Around</Button>
             </div>
         </div>
     </ExampleSection>
 
     <ExampleSection name="edge_case">
         <WithIndicator label="Empty Button">
-            <UiButton />
+            <Button />
         </WithIndicator>
         <WithIndicator label="Empty Squared Button">
-            <UiButton :is-squared="true" />
+            <Button is-squared />
         </WithIndicator>
 
-        <UiButton outer-class="w-full">Full Width Button</UiButton>
+        <Button class="w-full">Full Width Button</Button>
     </ExampleSection>
 </template>

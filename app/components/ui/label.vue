@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import type { TextVariantProps } from '~/components/ui/text/text-variants'
 import type { LabelProps as RekaLabelProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { Label, useForwardProps } from 'reka-ui'
+
+import type { TextVariantProps } from '~/components/ui/text/text-variants'
 import { textVariants } from '~/components/ui/text/text-variants'
-import { useForwardProps } from 'reka-ui'
 
 export type LabelProps = RekaLabelProps & {
     intent?: TextVariantProps['intent']
@@ -11,13 +13,14 @@ export type LabelProps = RekaLabelProps & {
 }
 
 const props = defineProps<LabelProps>()
-const forwardedProps = useForwardProps(
-    reactiveOmit(props, 'intent', 'size', 'class'),
-)
 
 defineSlots<{
     default: void
 }>()
+
+const forwardedProps = useForwardProps(
+    reactiveOmit(props, 'intent', 'size', 'class'),
+)
 </script>
 
 <template>

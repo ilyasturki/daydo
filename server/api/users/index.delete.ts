@@ -1,3 +1,8 @@
+import { eq } from 'drizzle-orm'
+
+import { useDB } from '~~/server/database/drizzle'
+import { users } from '~~/server/database/schema'
+
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 

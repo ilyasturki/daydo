@@ -1,4 +1,21 @@
 <script lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { generateKeyBetween } from 'fractional-indexing'
+import { createContext } from 'reka-ui'
+import { Temporal } from 'temporal-polyfill'
+
+import type {
+    TaskInsertClient,
+    TaskSelect,
+    TaskUpdate,
+} from '~~/shared/types/database/task'
+import { logger } from '~~/shared/utils/logger'
+import ChangeDateDialog from '~/components/change-date-dialog.vue'
+import DayTaskTransition from '~/components/day-task-transition.vue'
+import DayTask from '~/components/day-task.vue'
+import { SlideDirection } from '~/types/slide-direction'
+import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
+
 export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
     isShrinked: boolean
     bgClass: string
@@ -6,13 +23,8 @@ export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
 </script>
 
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
-import { generateKeyBetween } from 'fractional-indexing'
-import { createContext } from 'reka-ui'
-import { Temporal } from 'temporal-polyfill'
-
 interface Props {
-    tasks: TaskSelect[] | Readonly<TaskSelect[]>
+    tasks: TaskSelect[] | readonly TaskSelect[]
     isShrinked?: boolean
     class?: HTMLAttributes['class']
     bgClass?: HTMLAttributes['class']
@@ -21,20 +33,18 @@ interface Props {
 
 const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
 
-const props = withDefaults(defineProps<Props>(), {
-    isShrinked: false,
-})
+const props = defineProps<Props>()
+
+const emit = defineEmits<{
+    addTask: [task: TaskInsertClient]
+    removeTask: [id: string]
+    updateTask: [id: string, fields: TaskUpdate]
+}>()
 
 provideTasksRootContext({
     isShrinked: props.isShrinked,
     bgClass: props.bgClass,
 })
-
-const emit = defineEmits<{
-    addTask: [task: TaskInsertClient]
-    removeTask: [id: TaskDelete]
-    updateTask: [update: TaskUpdatePayloadClient]
-}>()
 
 const transitionDirection = ref<SlideDirection | undefined>(undefined)
 
@@ -72,15 +82,15 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     const firstTask = tasksNewDate.at(0)
     const sortKeyBelow = firstTask?.sortKey ?? undefined
     const sortKey = generateKeyBetween(undefined, sortKeyBelow)
-    const fields: TaskUpdateClient = {
+    const fields: TaskUpdate = {
         date: newDate.toString(),
         sortKey,
     }
-    emit('updateTask', { id, fields })
+    emit('updateTask', id, fields)
     goToDay(newDate)
 }
 
-type ChangeDate = {
+interface ChangeDate {
     id: string
     date: string
     taskTitle: string
@@ -122,14 +132,14 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 :date="currentDate"
                 :tasks="currentTasks"
                 :class="cn('absolute', props.daytaskClass)"
-                @to-day="goToDay"
-                @add-task="emit('addTask', $event)"
-                @remove-task="emit('removeTask', $event)"
-                @update-task="
-                    (id, fields) => emit('updateTask', { id, fields })
+                @to-day="(date) => goToDay(date)"
+                @add-task="(e) => emit('addTask', e)"
+                @remove-task="(e) => emit('removeTask', e)"
+                @update-task="(...args) => emit('updateTask', ...args)"
+                @change-task-date="(...args) => changeTaskDate(...args)"
+                @open-change-date-dialog="
+                    (...args) => onOpenChangeDateDialog(...args)
                 "
-                @change-task-date="changeTaskDate"
-                @open-change-date-dialog="onOpenChangeDateDialog"
             />
         </DayTaskTransition>
     </main>
@@ -139,8 +149,8 @@ function updateDialogDate(date: Temporal.PlainDate) {
         :open="changeDateDialog !== undefined"
         :date="changeDateDialog.date"
         :task-title="changeDateDialog.taskTitle"
-        @update-date="updateDialogDate"
-        @close="changeDateDialog = undefined"
+        @update-date="(date) => updateDialogDate(date)"
+        @close="() => (changeDateDialog = undefined)"
     >
     </ChangeDateDialog>
 </template>

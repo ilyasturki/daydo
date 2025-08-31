@@ -1,43 +1,69 @@
-<script setup lang="ts">
-import type { ButtonProps } from '~/components/ui/button/button.vue'
-import type {
-    AcceptableValue,
-    SelectItemSelectEvent,
-    SelectRootProps,
-} from 'reka-ui'
+<script lang="ts">
+import type { AcceptableValue, SelectItemSelectEvent } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
+import { createContext } from 'reka-ui'
+import { Select } from 'reka-ui/namespaced'
 
 import type { MenuVariantProps } from './menu-variants'
+import Button from '~/components/ui/button/button.vue'
+import Icon from '~/components/ui/icon.vue'
 import { menuVariants } from './menu-variants'
+import SelectTrigger from './select-trigger.vue'
 
-export type SelectItem = {
-    value: string
+export const [injectSelectContext, provideSelectContext] = createContext<{
     label?: string
-    link?: Link
-}
+    placeholder: string
+    intent?: SelectProps['intent']
+    size?: SelectProps['size']
+}>('select')
 
-type SelectModel = string | undefined
-export type SelectProps = {
+export interface SelectProps {
     items: SelectItem[] | string[]
 
     label?: string
     placeholder: string
     showArrow?: boolean
 
-    root?: SelectRootProps
-    trigger?: ButtonProps & HTMLAttributes
+    reactiveValue?: boolean
 
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']
-    class?: HTMLAttributes['class']
+
+    triggerClass?: HTMLAttributes['class']
+}
+</script>
+
+<script setup lang="ts">
+export interface SelectItem {
+    value: string
+    label?: string
+    link?: Link
 }
 
+type SelectModel = string | undefined
+
 const model = defineModel<SelectModel>({ required: true })
-const props = withDefaults(defineProps<SelectProps>(), {
-    showArrow: false,
+const isSelectOpen = defineModel<boolean>('open')
+const props = defineProps<SelectProps>()
+defineSlots<{
+    trigger: [value: string | undefined]
+    group: [
+        itemVariant: string,
+        itemInnerVariant: string,
+        open: () => void,
+        close: () => void,
+    ]
+}>()
+
+provideSelectContext({
+    label: props.label,
+    placeholder: props.placeholder,
+    intent: props.intent,
+    size: props.size,
 })
 
-const { content, group, itemOuter, itemInner } = menuVariants({
+const { content, group, itemOuter, itemInner, itemText } = menuVariants({
     intent: props.intent,
     size: props.size,
 })
@@ -51,11 +77,11 @@ const selectItems = computed<SelectItem[]>(() => {
             }
         }
 
-        if (item.label === undefined) {
-            item.label = capitalCase(item.value)
+        return {
+            label: item.label ?? capitalCase(item.value),
+            value: item.value,
+            link: item.link,
         }
-
-        return item
     })
 })
 
@@ -74,81 +100,104 @@ function onSelectItem(
         navigateTo(item.link)
     }
 }
+
+const currentValue = computed(() => {
+    const selectedItem = selectItems.value.find(
+        (item) => item.value === model.value,
+    )
+    return selectedItem ? selectedItem.label : props.placeholder
+})
+
+const triggerValue = computed(() => {
+    return props.reactiveValue ? currentValue.value : undefined
+})
+
+function open() {
+    isSelectOpen.value = true
+}
+function close() {
+    isSelectOpen.value = false
+}
+
+defineExpose({
+    open,
+    close,
+})
 </script>
 
 <template>
-    <SelectRoot
+    <Select.Root
         v-model="model"
-        v-bind="props.root"
+        v-model:open="isSelectOpen"
     >
-        <SelectTrigger
-            :aria-label="props.label"
-            as-child
+        <slot
+            name="trigger"
+            :value="triggerValue"
         >
-            <UiButton
-                icon="chevron-down"
-                icon-size="1.8em"
-                icon-position="end"
-                :intent="props.intent"
-                :size="props.size"
-                :inner-class="cn(props.class, 'justify-between')"
-                v-bind="props.trigger"
-            >
-                <SelectValue :placeholder="props.placeholder" />
-            </UiButton>
-        </SelectTrigger>
+            <SelectTrigger
+                :value="triggerValue"
+                :class="triggerClass"
+            />
+        </slot>
 
-        <SelectPortal>
-            <SelectContent
+        <Select.Portal>
+            <Select.Content
                 position="popper"
                 align="center"
                 side="bottom"
                 :side-offset="4"
                 :class="content()"
             >
-                <SelectArrow
+                <Select.Arrow
                     v-if="showArrow"
                     class="text-gray-800"
                 />
 
-                <SelectScrollUpButton as-child>
-                    <UiButton
+                <Select.ScrollUpButton as-child>
+                    <Button
                         icon="chevron-up"
                         size="xs"
                     />
-                </SelectScrollUpButton>
+                </Select.ScrollUpButton>
 
-                <SelectViewport>
-                    <SelectGroup :class="group()">
-                        <SelectItem
-                            v-for="(item, index) in selectItems"
-                            :key="index"
+                <Select.Viewport>
+                    <Select.Group :class="group()">
+                        <Select.Item
+                            v-for="item in selectItems"
+                            :key="item.value"
                             :value="item.value"
                             :class="itemOuter()"
-                            @select="onSelectItem($event, item)"
+                            @select="(e) => onSelectItem(e, item)"
                         >
                             <span :class="itemInner()">
-                                <SelectItemText>
+                                <Select.ItemText :class="itemText()">
                                     {{ item.label }}
-                                </SelectItemText>
-                                <SelectItemIndicator as-child>
-                                    <UiIcon
+                                </Select.ItemText>
+                                <Select.ItemIndicator as-child>
+                                    <Icon
                                         name="check"
-                                        size="1.3em"
+                                        class="fixed-h-5 fixed-w-5"
                                     />
-                                </SelectItemIndicator>
+                                </Select.ItemIndicator>
                             </span>
-                        </SelectItem>
-                    </SelectGroup>
-                </SelectViewport>
+                        </Select.Item>
+                        <slot
+                            name="group"
+                            :item-variant="itemOuter()"
+                            :item-inner-variant="itemInner()"
+                            :open="open"
+                            :close="close"
+                        />
+                    </Select.Group>
+                </Select.Viewport>
 
-                <SelectScrollDownButton as-child>
-                    <UiButton
+                <Select.ScrollDownButton as-child>
+                    <Button
                         icon="chevron-down"
                         size="xs"
                     />
-                </SelectScrollDownButton>
-            </SelectContent>
-        </SelectPortal>
-    </SelectRoot>
+                </Select.ScrollDownButton>
+            </Select.Content>
+        </Select.Portal>
+    </Select.Root>
 </template>

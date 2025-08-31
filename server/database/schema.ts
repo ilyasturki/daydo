@@ -6,11 +6,8 @@ import {
     text,
     timestamp,
 } from 'drizzle-orm/pg-core'
-import { Temporal } from 'temporal-polyfill'
 
-function currentDate() {
-    return Temporal.Now.instant().toString()
-}
+import { currentDate } from '~~/server/database/db-utils'
 
 export const users = pgTable('users', {
     id: text()
@@ -49,10 +46,19 @@ export const priorityEnum = pgEnum('priority', [
 ])
 
 export const tasks = pgTable('tasks', {
-    id: text().primaryKey().notNull(),
+    id: text()
+        .primaryKey()
+        .notNull()
+        .$default(() => crypto.randomUUID()),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
+    sortKey: text().notNull(),
+    title: text(),
+    description: text(),
+    date: text().notNull(),
+    status: statusEnum().notNull(),
+    priority: priorityEnum().notNull().default('medium'),
     createdAt: timestamp({ mode: 'string', withTimezone: true })
         .notNull()
         .defaultNow(),
@@ -60,10 +66,4 @@ export const tasks = pgTable('tasks', {
         .notNull()
         .defaultNow()
         .$onUpdate(currentDate),
-    sortKey: text().notNull(),
-    title: text(),
-    description: text(),
-    date: text().notNull(),
-    status: statusEnum().notNull(),
-    priority: priorityEnum().notNull().default('medium'),
 })

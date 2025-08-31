@@ -1,10 +1,19 @@
 <script setup lang="ts">
+import type { SignInData } from '~~/shared/types/database/user'
+import { logger } from '~~/shared/utils/logger'
+import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Form from '~/components/ui/form/form.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useRequiredFormSession } from '~/composables/auth/use-form-session'
+
 definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
 })
 
-const { email } = useRequiredFormSession()
+const { email } = await useRequiredFormSession()
 
 useHead({ title: 'Sign In' })
 
@@ -26,35 +35,35 @@ async function onSubmit(values: SignInData) {
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Sign In"
         subtitle="Use your password to Sign In"
     >
-        <UiForm
+        <Form
             v-model:errors="errors"
             :schema="SignInSchema"
             submit-label="Here we go !"
-            :initial-values="{ email: email }"
+            :initial-values="{ email }"
             :loading="isLoading"
-            @submit="handleSubmit"
+            @submit="(data) => handleSubmit(data)"
         >
             <template #extra-submit>
-                <UiButton
+                <Button
                     href="/auth/forgot-password"
                     intent="link"
                 >
                     Forgot Password?
-                </UiButton>
+                </Button>
             </template>
-        </UiForm>
-    </UiFormCard>
+        </Form>
+    </FormCard>
 
-    <UiButton
+    <Button
         href="/auth"
         intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
     >
         Change Email
-    </UiButton>
+    </Button>
 </template>

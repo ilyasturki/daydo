@@ -1,0 +1,11 @@
+@theme {
+    --animate-toast-swipe-right: toastSwipeRight 200ms ease-out;
+    @keyframes toastSwipeRight {
+        from {
+            transform: translateX(var(--reka-toast-swipe-end-x));
+        }
+        to {
+            transform: translateX(150%);
+        }
+    }
+}

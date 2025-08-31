@@ -1,4 +1,12 @@
 <script lang="ts" setup>
+import type { CreatePasswordData } from '~~/shared/types/database/user'
+import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Form from '~/components/ui/form/form.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useFormSession } from '~/composables/auth/use-form-session'
+
 definePageMeta({
     middleware: 'only-authenticated',
     layout: 'form',
@@ -22,20 +30,20 @@ async function onSubmit(values: CreatePasswordData) {
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Reset Password"
         subtitle="You have requested to reset your password. Please create a new one."
     >
-        <UiForm
+        <Form
             v-model:errors="errors"
             :schema="CreatePasswordSchema"
             submit-label="Reset Password"
             :loading="isLoading"
-            @submit="handleSubmit"
+            @submit="(data) => handleSubmit(data)"
         />
-    </UiFormCard>
+    </FormCard>
 
-    <UiButton
+    <Button
         :href="TASKS_URL"
         intent="link"
         icon="skip"
@@ -43,5 +51,5 @@ async function onSubmit(values: CreatePasswordData) {
         inner-class="font-medium"
     >
         Skip password change
-    </UiButton>
+    </Button>
 </template>

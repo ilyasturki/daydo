@@ -1,6 +1,10 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
 
+import AppLogo from '~/components/app-logo.vue'
+import Button from '~/components/ui/button/button.vue'
+import Separator from '~/components/ui/separator/separator.vue'
+
 const props = defineProps<{
     class?: HTMLAttributes['class']
 }>()
@@ -15,39 +19,39 @@ const props = defineProps<{
 
             <ul class="flex items-center gap-8">
                 <li>
-                    <UiButton
+                    <Button
                         href="/privacy-policy"
                         size="sm"
                         intent="lighted"
                         inner-class="font-normal"
                     >
                         Privacy
-                    </UiButton>
+                    </Button>
                 </li>
                 <li>
-                    <UiButton
+                    <Button
                         href="/terms-of-service"
                         size="sm"
                         intent="lighted"
                         inner-class="font-normal"
                     >
                         Terms
-                    </UiButton>
+                    </Button>
                 </li>
                 <li>
-                    <UiButton
+                    <Button
                         href="/support"
                         size="sm"
                         intent="lighted"
                         inner-class="font-normal"
                     >
                         Support
-                    </UiButton>
+                    </Button>
                 </li>
             </ul>
         </div>
 
-        <UiSeparator />
+        <Separator />
 
         <div class="text-center text-sm text-gray-500 dark:text-gray-400">
             © 2025 DayDo. Built with modern technology for the modern world.

@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-import type { TextProps } from '~/components/ui/text/text.vue'
 import type { SeparatorProps as RekaSeparatorProps } from 'reka-ui'
-import { useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { Separator, useForwardProps } from 'reka-ui'
 
+import type { TextProps } from '~/components/ui/text/text.vue'
 import type { SeparatorVariantProps } from './separator-variants'
+import Text from '~/components/ui/text/text.vue'
 import { labelSeparatorVariants, separatorVariants } from './separator-variants'
 
 export type SeparatorProps = RekaSeparatorProps & {
@@ -37,7 +39,7 @@ const forwardedProps = useForwardProps(
             })
         "
     >
-        <UiText
+        <Text
             v-if="props.label"
             v-bind="props.labelProps"
             :class="
@@ -48,6 +50,6 @@ const forwardedProps = useForwardProps(
             "
         >
             {{ props.label }}
-        </UiText>
+        </Text>
     </Separator>
 </template>

@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { PinInput } from 'reka-ui/namespaced'
+
 import { inputVariants } from '~/components/ui/input/input-variants'
+
+interface PinInputProps {
+    class?: HTMLAttributes['class']
+}
 
 defineOptions({
     inheritAttrs: false,
 })
 
-type PinInputProps = {
-    class?: HTMLAttributes['class']
-}
 const props = defineProps<PinInputProps>()
 const emit = defineEmits<{
     complete: [value: string]
@@ -25,19 +29,19 @@ function handleUpdate(values: number[]) {
 </script>
 
 <template>
-    <PinInputRoot
+    <PinInput.Root
         type="number"
         placeholder="○"
         class="flex"
-        @complete="handleComplete"
-        @update:model-value="handleUpdate"
+        @complete="(e) => handleComplete(e)"
+        @update:model-value="(e) => handleUpdate(e)"
     >
-        <PinInputInput
+        <PinInput.Input
             v-for="(id, index) in 6"
             v-bind="$attrs"
             :key="id"
             :index="index"
-            :otp="true"
+            otp
             autocomplete="off"
             :class="
                 inputVariants({
@@ -46,5 +50,5 @@ function handleUpdate(values: number[]) {
                 })
             "
         />
-    </PinInputRoot>
+    </PinInput.Root>
 </template>

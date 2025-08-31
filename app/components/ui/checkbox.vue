@@ -1,9 +1,13 @@
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
+import { Checkbox } from 'reka-ui/namespaced'
+
 import type { ButtonVariantProps } from './button/button-variants'
+import Icon from '~/components/ui/icon.vue'
 import { buttonVariants } from './button/button-variants'
 
 type CheckboxModel = boolean
-export type CheckboxProps = {
+export interface CheckboxProps {
     name: string
 
     intent?: ButtonVariantProps['intent']
@@ -28,6 +32,7 @@ watch(model, (value) => {
     }
 })
 
+// TODO destructure
 const variants = computed(() =>
     buttonVariants({
         intent: props.intent,
@@ -39,18 +44,18 @@ const variants = computed(() =>
 </script>
 
 <template>
-    <CheckboxRoot
+    <Checkbox.Root
         v-model="model"
         :name="props.name"
         :class="variants.outer({ class: cn('w-auto', props.class) })"
     >
         <span :class="variants.inner()">
-            <CheckboxIndicator as-child>
-                <UiIcon
+            <Checkbox.Indicator as-child>
+                <Icon
                     name="check"
                     class="scale-110"
                 />
-            </CheckboxIndicator>
+            </Checkbox.Indicator>
         </span>
-    </CheckboxRoot>
+    </Checkbox.Root>
 </template>

@@ -1,3 +1,6 @@
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
 export type SwitchVariants = VariantProps<typeof switchVariants>
 
 export const switchVariants = tv({

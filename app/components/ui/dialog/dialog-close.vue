@@ -1,12 +1,21 @@
 <script setup lang="ts">
+import { useForwardProps } from 'reka-ui'
+import { Dialog } from 'reka-ui/namespaced'
+
 import type { ButtonProps } from '~/components/ui/button/button.vue'
+import Button from '~/components/ui/button/button.vue'
 
 const props = defineProps<ButtonProps>()
+
+defineSlots<{ default: void }>()
+
+const forwarded = useForwardProps(props)
 </script>
+
 <template>
-    <DialogClose as-child>
-        <UiButton v-bind="props">
+    <Dialog.Close as-child>
+        <Button v-bind="forwarded">
             <slot />
-        </UiButton>
-    </DialogClose>
+        </Button>
+    </Dialog.Close>
 </template>

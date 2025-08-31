@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Temporal } from 'temporal-polyfill'
 
+import ArticleLastUpdated from '~/components/article-last-updated.vue'
+
 definePageMeta({
     layout: 'article',
 })

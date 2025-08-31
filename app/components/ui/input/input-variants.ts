@@ -1,3 +1,6 @@
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
 export type InputVariantProps = VariantProps<typeof inputVariants>
 
 export const inputVariants = tv({
@@ -7,7 +10,7 @@ export const inputVariants = tv({
         'disabled:cursor-not-allowed',
         'focus-visible:outline-none',
 
-        'transition duration-50',
+        'duration-50 transition',
 
         'rounded-sm font-medium',
 

@@ -1,3 +1,5 @@
+import { logger } from '~~/shared/utils/logger'
+
 export default defineNuxtRouteMiddleware(async () => {
     const { loggedIn } = useUserSession()
 
@@ -5,6 +7,6 @@ export default defineNuxtRouteMiddleware(async () => {
         logger.trace(
             'User is logged in, no need to authenticate. Redirecting to tasks',
         )
-        return navigateTo(TASKS_URL)
+        return await navigateTo(TASKS_URL)
     }
 })

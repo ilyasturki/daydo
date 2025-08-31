@@ -3,17 +3,18 @@ import type { CalendarRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { DateValue } from '@internationalized/date'
 import { useForwardProps } from 'reka-ui'
+import { Calendar } from 'reka-ui/namespaced'
 import { Temporal } from 'temporal-polyfill'
 
 import type { CalendarVariantProps } from './calendar-variants'
+import Button from '~/components/ui/button/button.vue'
+import Text from '~/components/ui/text/text.vue'
 import { toCalendarDate, toTemporal } from './calendar-utils'
 import { calendarVariants } from './calendar-variants'
 
-export type CalendarProps = {
+export interface CalendarProps {
     defaultValue?: Temporal.PlainDate
     calendarLabel?: string
-    fixedWeeks?: boolean
-    preventDeselect?: boolean
     reverseHeader?: boolean
 
     intent?: CalendarVariantProps['intent']
@@ -21,22 +22,17 @@ export type CalendarProps = {
 }
 
 const date = defineModel<Temporal.PlainDate>()
-const props = withDefaults(defineProps<CalendarProps>(), {
-    fixedWeeks: true,
-    reverseHeader: false,
-})
+const props = defineProps<CalendarProps>()
 
 const rootProps = reactivePick(
     props,
     'calendarLabel',
-    'fixedWeeks',
-    'preventDeselect',
 ) satisfies CalendarRootProps
 const forwarded = useForwardProps(rootProps)
 
 const calendarDate = computed(() => {
     if (date.value === undefined) {
-        return undefined
+        return
     }
     return toCalendarDate(date.value)
 })
@@ -51,7 +47,7 @@ function parseCalendarDate(calDate: DateValue | undefined) {
 
 const defaultValueCalDate = computed(() => {
     if (props.defaultValue === undefined) {
-        return undefined
+        return
     }
     return toCalendarDate(props.defaultValue)
 })
@@ -69,7 +65,7 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
 </script>
 
 <template>
-    <CalendarRoot
+    <Calendar.Root
         v-slot="{ weekDays, grid }"
         :class="
             root({
@@ -81,47 +77,47 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
         :placeholder="placeholder"
         weekday-format="short"
         v-bind="forwarded"
-        @update:model-value="parseCalendarDate"
+        @update:model-value="(e) => parseCalendarDate(e)"
         @update:placeholder="(value) => (placeholder = value)"
     >
-        <CalendarHeader
+        <Calendar.Header
             :class="cn('grid grid-cols-7', reverseHeader ? 'z-1' : '')"
         >
-            <CalendarPrev as-child>
-                <UiButton
+            <Calendar.Prev as-child>
+                <Button
                     icon="chevron-left"
                     :intent="props.intent"
                     size="sm"
-                    :is-grouped="true"
+                    is-grouped
                 />
-            </CalendarPrev>
+            </Calendar.Prev>
 
-            <UiButton
+            <Button
                 :intent="props.intent"
                 size="sm"
-                :is-grouped="true"
-                outer-class="col-span-5 grow"
-                @click="toCurrentMonth"
+                is-grouped
+                class="col-span-5 grow"
+                @click="() => toCurrentMonth()"
             >
-                <CalendarHeading />
-            </UiButton>
+                <Calendar.Heading />
+            </Button>
 
-            <CalendarNext as-child>
-                <UiButton
+            <Calendar.Next as-child>
+                <Button
                     icon="chevron-right"
                     :intent="props.intent"
                     size="sm"
-                    :is-grouped="true"
+                    is-grouped
                 />
-            </CalendarNext>
-        </CalendarHeader>
-        <CalendarGrid
+            </Calendar.Next>
+        </Calendar.Header>
+        <Calendar.Grid
             v-for="month in grid"
             :key="month.value.toString()"
             class="flex flex-col gap-2"
         >
-            <CalendarGridHead
-                class="flex flex-col gap-0.5 rounded-sm border-2 bg-white shadow-brutal shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
+            <Calendar.GridHead
+                class="shadow-brutal flex flex-col gap-0.5 rounded border-2 bg-white shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
             >
                 <p
                     v-if="props.calendarLabel"
@@ -129,30 +125,30 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                 >
                     {{ props.calendarLabel }}
                 </p>
-                <CalendarGridRow class="grid h-8 grid-cols-7 items-center">
-                    <CalendarHeadCell
+                <Calendar.GridRow class="grid h-8 grid-cols-7 items-center">
+                    <Calendar.HeadCell
                         v-for="day in weekDays"
                         :key="day"
                     >
-                        <UiText>
+                        <Text>
                             {{ day }}
-                        </UiText>
-                    </CalendarHeadCell>
-                </CalendarGridRow>
-            </CalendarGridHead>
-            <CalendarGridBody>
-                <CalendarGridRow
+                        </Text>
+                    </Calendar.HeadCell>
+                </Calendar.GridRow>
+            </Calendar.GridHead>
+            <Calendar.GridBody>
+                <Calendar.GridRow
                     v-for="(weekDates, index) in month.rows"
                     :key="`weekDate-${index}`"
                     :class="bodyGridRow()"
                 >
-                    <CalendarCell
+                    <Calendar.Cell
                         v-for="weekDate in weekDates"
                         :key="weekDate.toString()"
                         :date="weekDate"
                         as-child
                     >
-                        <CalendarCellTrigger
+                        <Calendar.CellTrigger
                             v-slot="{ dayValue }"
                             as="td"
                             :day="weekDate"
@@ -160,10 +156,10 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                             :class="itemOuter()"
                         >
                             <span :class="itemInner()">{{ dayValue }}</span>
-                        </CalendarCellTrigger>
-                    </CalendarCell>
-                </CalendarGridRow>
-            </CalendarGridBody>
-        </CalendarGrid>
-    </CalendarRoot>
+                        </Calendar.CellTrigger>
+                    </Calendar.Cell>
+                </Calendar.GridRow>
+            </Calendar.GridBody>
+        </Calendar.Grid>
+    </Calendar.Root>
 </template>

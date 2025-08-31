@@ -1,21 +1,20 @@
 <script lang="ts" setup>
-import { UiButton } from '#components'
+import Button from '~/components/ui/button/button.vue'
 
-export type TableOfContentItem = {
+export interface TableOfContentItem {
     label: string
     link: Link
 }
 
-const props = withDefaults(
-    defineProps<{
-        title: TableOfContentItem
-        items: TableOfContentItem[]
-        buttonComponent?: Component
-    }>(),
-    {
-        buttonComponent: UiButton,
-    },
-)
+export interface TableOfContentProps {
+    title: TableOfContentItem
+    items: TableOfContentItem[]
+    buttonComponent?: Component
+}
+
+const props = withDefaults(defineProps<TableOfContentProps>(), {
+    buttonComponent: Button,
+})
 </script>
 
 <template>
@@ -27,14 +26,14 @@ const props = withDefaults(
                         :is="props.buttonComponent"
                         :href="props.title.link"
                         size="sm"
-                        outer-class="inline-flex justify-start"
+                        class="inline-flex justify-start"
                     >
                         {{ props.title.label }}
                     </component>
                 </h3>
             </li>
             <li
-                v-for="item of props.items"
+                v-for="item in props.items"
                 :key="item.label"
             >
                 <component
@@ -42,7 +41,7 @@ const props = withDefaults(
                     :href="item.link"
                     intent="lighted"
                     size="sm"
-                    outer-class="inline-flex justify-start"
+                    class="inline-flex justify-start"
                 >
                     {{ item.label }}
                 </component>

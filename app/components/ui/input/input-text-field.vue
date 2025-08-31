@@ -1,4 +1,4 @@
-<!-- eslint-disable @typescript-eslint/no-explicit-any -->
+<!-- eslint-disable ts/no-explicit-any -->
 <script
     setup
     lang="ts"
@@ -8,6 +8,10 @@ import type { BaseIssue, BaseSchema } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
 
 import type { InputProps } from './input-text.vue'
+import Button from '~/components/ui/button/button.vue'
+import Icon from '~/components/ui/icon.vue'
+import Text from '~/components/ui/text/text.vue'
+import InputText from './input-text.vue'
 
 const model = defineModel<string>({ required: true })
 const props = defineProps<{
@@ -17,6 +21,8 @@ const props = defineProps<{
     intent?: InputProps['intent']
 }>()
 
+defineSlots<{ action: void }>()
+
 const capitalName = useChangeCase(props.name, 'capitalCase')
 
 const pipe = computed(() => {
@@ -24,7 +30,8 @@ const pipe = computed(() => {
     if (entry.pipe !== undefined) {
         return entry.pipe
     }
-    return undefined
+
+    return
 })
 
 function isItemRequired(item: any) {
@@ -38,7 +45,9 @@ const hasRequiredItem = computed(() => {
     return (
         pipe.value?.some((item: any) => {
             const itemRequired = isItemRequired(item)
-            const nestedRequired = item.pipe?.some(isItemRequired) ?? false
+            const nestedRequired =
+                item.pipe?.some((element: any) => isItemRequired(element))
+                ?? false
 
             return itemRequired || nestedRequired
         }) ?? false
@@ -63,18 +72,32 @@ const uniqueId = useId()
 const id = `${props.name}-${uniqueId}`
 const errorId = `${props.name}-error-${uniqueId}`
 
-const isInvalid = computed(() => !!props.errorMessage)
+const isInvalid = computed(() => Boolean(props.errorMessage))
 const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
+
+// Password visibility toggle
+const showPassword = ref(false)
+const isPasswordField = computed(() => type.value === 'password')
+const actualType = computed(() => {
+    if (isPasswordField.value) {
+        return showPassword.value ? 'text' : 'password'
+    }
+    return type.value
+})
+
+function togglePasswordVisibility() {
+    showPassword.value = !showPassword.value
+}
 </script>
 
 <template>
     <div class="flex flex-col gap-3">
         <div class="relative">
-            <UiInputText
+            <InputText
                 :id="id"
                 v-model="model"
                 :name="props.name"
-                :type="type"
+                :type="actualType"
                 :autocomplete="autocomplete"
                 placeholder=" "
                 :required="hasRequiredItem"
@@ -84,23 +107,43 @@ const ariaDescribedBy = computed(() => (isInvalid.value ? errorId : undefined))
                 :intent="props.intent"
                 size="lg"
                 class="peer w-full pt-4"
+                :class="[isPasswordField ? 'pr-12' : '']"
             />
-            <UiText
+            <Text
                 as-child
                 intent="muted"
-                class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all select-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
+                class="scale-70 peer-focus:scale-70 absolute start-1 top-2 origin-[0] -translate-y-2 select-none px-3 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2"
             >
                 <label :for="id">{{ capitalName }}</label>
-            </UiText>
+            </Text>
+
+            <Button
+                v-if="isPasswordField"
+                intent="ghost"
+                class="absolute right-3 top-1/2 -translate-y-1/2"
+                :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                @click="() => togglePasswordVisibility()"
+            >
+                <Icon
+                    :name="showPassword ? 'ph:eye-slash' : 'ph:eye'"
+                    class="size-4"
+                />
+            </Button>
         </div>
 
-        <UiText
-            v-show="props.errorMessage"
-            :id="errorId"
-            intent="error"
-        >
-            <UiIcon name="alert" />
-            {{ props.errorMessage }}
-        </UiText>
+        <div class="flex items-center justify-between">
+            <p
+                v-show="props.errorMessage"
+                :id="errorId"
+                class="text-red inline-flex items-center gap-1 text-sm"
+            >
+                <Icon name="alert" />
+                {{ props.errorMessage }}
+            </p>
+
+            <div class="ml-auto">
+                <slot name="action" />
+            </div>
+        </div>
     </div>
 </template>

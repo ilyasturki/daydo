@@ -1,6 +1,10 @@
 <script lang="ts" setup>
-import { version } from '~/package.json'
 import { Temporal } from 'temporal-polyfill'
+
+import AppLogo from '~/components/app-logo.vue'
+import AlertDialog from '~/components/ui/alert-dialog.vue'
+import Button from '~/components/ui/button/button.vue'
+import { version } from '~/utils/app-info'
 
 definePageMeta({
     middleware: 'only-authenticated',
@@ -59,43 +63,43 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
             </header>
 
             <div class="space-y-3">
-                <UiButton
+                <Button
                     class="w-full"
                     intent="destructive"
                     icon="sign-out"
-                    @click="signOut"
+                    @click="() => signOut()"
                 >
                     Sign Out
-                </UiButton>
+                </Button>
 
-                <UiButton
+                <Button
                     class="w-full"
                     intent="destructive"
                     icon="account-delete"
-                    @click="showRemoveAccountDialog = true"
+                    @click="() => (showRemoveAccountDialog = true)"
                 >
                     Remove Account
-                </UiButton>
+                </Button>
 
-                <UiButton
+                <Button
                     class="w-full"
                     :href="tasksUrl"
                     icon="tasks"
                 >
                     Go to Tasks
-                </UiButton>
+                </Button>
             </div>
         </main>
     </div>
 
-    <UiAlertDialog
+    <AlertDialog
         v-model:open="showRemoveAccountDialog"
         title="Remove Account ?"
         description="Are you sure you want to permanently remove your account? This action cannot be undone and all your data will be lost."
         confirm-text="Remove Account"
         cancel-text="Cancel"
-        @confirm="handleRemoveAccountConfirm"
-        @cancel="handleRemoveAccountCancel"
+        @confirm="() => handleRemoveAccountConfirm()"
+        @cancel="() => handleRemoveAccountCancel()"
     />
 
     <p class="fixed bottom-1.5 left-1.5 text-xs text-gray-500">

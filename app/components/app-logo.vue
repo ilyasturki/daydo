@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
+import Button from '~/components/ui/button/button.vue'
+import Checkbox from '~/components/ui/checkbox.vue'
+
 const props = defineProps<{
     class?: HTMLAttributes['class']
 }>()
@@ -14,27 +17,27 @@ const isHomePage = computed(() => route.path === HOME_URL)
         v-if="isHomePage"
         :class="cn('flex items-center gap-2', props.class)"
     >
-        <UiCheckbox
-            :model-value="true"
+        <Checkbox
+            model-value
             name="title"
             intent="primary"
             size="xs"
             class="-translate-y-[1px]"
             aria-label="Interactive app icon"
         />
-        <div class="text-xl font-bold text-foreground">
+        <div class="text-foreground text-xl font-bold">
             Day<span class="text-primary-foreground">Do</span>
         </div>
     </div>
-    <UiButton
+    <Button
         v-else
         :href="HOME_URL"
         intent="ghost"
-        :outer-class="props.class"
+        :class="props.class"
         inner-class="gap-2 p-1"
     >
-        <UiCheckbox
-            :model-value="true"
+        <Checkbox
+            model-value
             name="title"
             intent="primary"
             size="xs"
@@ -42,8 +45,8 @@ const isHomePage = computed(() => route.path === HOME_URL)
             aria-label="Interactive app icon"
             @click.prevent
         />
-        <div class="text-xl font-bold text-foreground">
+        <div class="text-foreground text-xl font-bold">
             Day<span class="text-primary-foreground">Do</span>
         </div>
-    </UiButton>
+    </Button>
 </template>

@@ -1,3 +1,6 @@
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
 import { buttonVariants } from '~/components/ui/button/button-variants'
 
 export type CalendarVariantProps = VariantProps<typeof calendarVariants>

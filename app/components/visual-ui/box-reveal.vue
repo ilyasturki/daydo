@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 import { Motion } from 'motion-v'
 
-type BoxRevealProps = {
-    color?: string
+interface BoxRevealProps {
     duration?: number
     delay?: number
     class?: HTMLAttributes['class']
@@ -13,6 +12,8 @@ const props = withDefaults(defineProps<BoxRevealProps>(), {
     duration: 0.5,
     delay: 0.25,
 })
+
+defineSlots<{ default: void }>()
 
 // Motion variants
 const initialMainVariants = { opacity: 0, y: 25 }

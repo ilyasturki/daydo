@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import { NuxtIcon } from '#components'
+import { logger } from '~~/shared/utils/logger'
+
 interface IconProps {
     name: string
     size?: string
@@ -6,11 +9,10 @@ interface IconProps {
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
-    size: '1.5em',
-    animateOnHover: false,
+    size: '1.3em',
 })
 
-function animate(event: MouseEvent) {
+function animate(event: MouseEvent | FocusEvent) {
     const target = event.target as HTMLElement | null
     if (!target) {
         logger.warn('restartAnimation: target not found')
@@ -30,15 +32,21 @@ function animate(event: MouseEvent) {
     svgElement.unpauseAnimations()
 }
 
+function onIconHover(event: MouseEvent | FocusEvent) {
+    if (props.animateOnHover) {
+        animate(event)
+    }
+}
+
 defineExpose({ animate })
 </script>
 
 <template>
     <NuxtIcon
-        ref="icon"
         :name="props.name"
         :size="props.size"
         mode="svg"
-        @mouseenter="props.animateOnHover ? animate($event) : undefined"
+        @mouseenter="(e: MouseEvent) => onIconHover(e)"
+        @focusin="(e: FocusEvent) => onIconHover(e)"
     />
 </template>

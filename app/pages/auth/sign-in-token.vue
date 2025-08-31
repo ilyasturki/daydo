@@ -1,6 +1,15 @@
 <script lang="ts" setup>
 import { pick } from 'valibot'
 
+import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Icon from '~/components/ui/icon.vue'
+import InputTextField from '~/components/ui/input/input-text-field.vue'
+import PinInput from '~/components/ui/pin-input.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useRequiredFormSession } from '~/composables/auth/use-form-session'
+
 definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
@@ -8,7 +17,7 @@ definePageMeta({
 
 useHead({ title: 'Verification' })
 
-const { email, shouldResetPassword } = useRequiredFormSession()
+const { email, shouldResetPassword } = await useRequiredFormSession()
 const { errors, handleSubmit, formFetch, resetErrors } =
     useForm<string>(onSubmit)
 const { fetch: refresh } = useUserSession()
@@ -44,18 +53,18 @@ const errorMessage = computed(() => {
 const emailSchema = pick(VerificationSchema, ['email']).entries.email
 
 const isTokenInvalid = computed(() => {
-    return !!errorMessage.value
+    return Boolean(errorMessage.value)
 })
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Email Verification"
         subtitle="Enter the verification code sent to your email address"
         class="pb-20"
     >
         <div class="flex w-full flex-col gap-4">
-            <UiInputTextField
+            <InputTextField
                 v-if="email"
                 :model-value="email"
                 name="email"
@@ -65,36 +74,36 @@ const isTokenInvalid = computed(() => {
 
             <div class="flex flex-col gap-3">
                 <div>
-                    <UiText
+                    <Text
                         as-child
                         intent="muted"
                     >
                         <label for="token">Token</label>
-                    </UiText>
-                    <UiPinInput
+                    </Text>
+                    <PinInput
                         id="token"
                         :aria-invalid="isTokenInvalid"
-                        @update="resetErrors"
-                        @complete="handleSubmit"
+                        @update="() => resetErrors()"
+                        @complete="(data) => handleSubmit(data)"
                     />
                 </div>
-                <UiText
+                <Text
                     v-if="errorMessage"
                     intent="error"
                 >
-                    <UiIcon name="alert" />
+                    <Icon name="alert" />
                     {{ errorMessage }}
-                </UiText>
+                </Text>
             </div>
         </div>
-    </UiFormCard>
+    </FormCard>
 
-    <UiButton
+    <Button
         href="/auth"
         intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
     >
         Change Email
-    </UiButton>
+    </Button>
 </template>

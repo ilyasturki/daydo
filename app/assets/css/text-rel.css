@@ -1,0 +1,17 @@
+@theme {
+    /* Relative text sizes using em units for proportional scaling */
+    --text-rel-xs: 0.75em;
+    --text-rel-sm: 0.875em;
+    --text-rel-base: 1em;
+    --text-rel-lg: 1.125em;
+    --text-rel-xl: 1.25em;
+    --text-rel-2xl: 1.5em;
+    --text-rel-3xl: 1.875em;
+    --text-rel-4xl: 2.25em;
+    --text-rel-5xl: 3em;
+    --text-rel-6xl: 3.75em;
+}
+
+@utility text-rel-* {
+    font-size: var(--text-rel-*);
+}

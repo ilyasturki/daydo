@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import type { AuthData } from '~~/shared/types/database/user'
+import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Form from '~/components/ui/form/form.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useFormSession } from '~/composables/auth/use-form-session'
+
 definePageMeta({
     layout: 'form',
     middleware: 'exclude-authenticated',
@@ -27,27 +35,27 @@ function onUpdateForm(values: AuthData) {
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Forgot Password"
         subtitle="Enter your email to receive a password reset token"
     >
-        <UiForm
+        <Form
             v-model:errors="errors"
             :schema="AuthSchema"
             submit-label="Send Verification Token"
-            :initial-values="{ email: email }"
+            :initial-values="{ email }"
             :loading="isLoading"
-            @update="onUpdateForm"
-            @submit="handleSubmit"
+            @update="(data) => onUpdateForm(data)"
+            @submit="(data) => handleSubmit(data)"
         />
-    </UiFormCard>
+    </FormCard>
 
-    <UiButton
+    <Button
         href="/auth/sign-in-password"
         intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
     >
         Back to Sign In
-    </UiButton>
+    </Button>
 </template>

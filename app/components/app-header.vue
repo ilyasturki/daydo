@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
+import { AuthState } from '#components'
+import AppLogo from '~/components/app-logo.vue'
+import Button from '~/components/ui/button/button.vue'
+
 const props = defineProps<{
     class?: HTMLAttributes['class']
 }>()
@@ -11,7 +15,7 @@ const props = defineProps<{
         <AppLogo />
 
         <AuthState v-slot="{ loggedIn }">
-            <UiButton
+            <Button
                 v-if="loggedIn"
                 :href="TASKS_URL"
                 intent="secondary"
@@ -20,8 +24,8 @@ const props = defineProps<{
                 icon-position="end"
             >
                 Go to Tasks
-            </UiButton>
-            <UiButton
+            </Button>
+            <Button
                 v-else
                 :href="AUTH_URL"
                 intent="secondary"
@@ -30,7 +34,7 @@ const props = defineProps<{
                 icon-position="end"
             >
                 Sign In
-            </UiButton>
+            </Button>
         </AuthState>
     </header>
 </template>

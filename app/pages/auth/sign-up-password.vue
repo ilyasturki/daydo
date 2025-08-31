@@ -1,4 +1,13 @@
 <script lang="ts" setup>
+import type { CreatePasswordData } from '~~/shared/types/database/user'
+import { logger } from '~~/shared/utils/logger'
+import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import Button from '~/components/ui/button/button.vue'
+import FormCard from '~/components/ui/form/form-card.vue'
+import Form from '~/components/ui/form/form.vue'
+import { useForm } from '~/composables/auth/use-form'
+import { useRequiredUser } from '~/composables/auth/use-required-user'
+
 definePageMeta({
     middleware: 'only-authenticated',
     layout: 'form',
@@ -26,20 +35,20 @@ async function onSubmit(values: CreatePasswordData) {
 </script>
 
 <template>
-    <UiFormCard
+    <FormCard
         title="Create Password"
         subtitle="You don't have a password yet. Create one now so you can sign in faster."
     >
-        <UiForm
+        <Form
             v-model:errors="errors"
             :schema="CreatePasswordSchema"
             submit-label="Create"
             :loading="isLoading"
-            @submit="handleSubmit"
+            @submit="(data) => handleSubmit(data)"
         />
-    </UiFormCard>
+    </FormCard>
 
-    <UiButton
+    <Button
         :href="TASKS_URL"
         intent="link"
         icon="skip"
@@ -47,5 +56,5 @@ async function onSubmit(values: CreatePasswordData) {
         inner-class="font-medium"
     >
         Skip password creation
-    </UiButton>
+    </Button>
 </template>

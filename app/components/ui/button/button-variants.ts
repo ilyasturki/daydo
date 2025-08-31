@@ -1,3 +1,6 @@
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
 export const buttonVariants = tv({
@@ -9,9 +12,9 @@ export const buttonVariants = tv({
         ],
         inner: [
             'flex items-center justify-center',
-            'whitespace-nowrap select-none',
+            'select-none whitespace-nowrap',
 
-            'transition duration-50',
+            'duration-50 transition',
             'h-full w-full',
 
             'rounded-sm font-semibold',
@@ -25,14 +28,13 @@ export const buttonVariants = tv({
     },
     variants: {
         intent: {
-            unset: null,
+            unset: undefined,
 
             solid: {
                 inner: [
                     'btn btn-solid',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -45,7 +47,6 @@ export const buttonVariants = tv({
                     'btn btn-primary',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -58,7 +59,6 @@ export const buttonVariants = tv({
                     'btn btn-secondary',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -71,7 +71,6 @@ export const buttonVariants = tv({
                     'btn btn-completed',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -84,7 +83,6 @@ export const buttonVariants = tv({
                     'btn btn-pending',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -97,7 +95,6 @@ export const buttonVariants = tv({
                     'btn btn-destructive',
                     // ACTIVE
                     'active:translate-[3px] active:shadow-none',
-                    ,
                 ],
                 outer: [
                     // FOCUS VISIBLE
@@ -113,7 +110,7 @@ export const buttonVariants = tv({
 
                     'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
                 ],
-                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
+                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
             },
 
             lighted: {
@@ -125,17 +122,17 @@ export const buttonVariants = tv({
                     'focus-visible:text-gray-950',
                     'dark:focus-visible:text-gray-50',
                 ],
-                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
+                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
             },
 
             ghost: {
                 inner: ['hover:bg-gray-200', 'dark:hover:bg-gray-700'],
-                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
+                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
             },
 
             github: {
                 inner: [
-                    'border-2 shadow-brutal',
+                    'shadow-brutal border-2',
 
                     // LIGHT
                     'border-gray-900 bg-gray-300 text-gray-900 shadow-gray-900',
@@ -155,7 +152,7 @@ export const buttonVariants = tv({
 
             google: {
                 inner: [
-                    'border-2 shadow-brutal',
+                    'shadow-brutal border-2',
 
                     // LIGHT
                     'border-red-800 bg-red-100 text-red-950 shadow-red-900',
@@ -174,10 +171,10 @@ export const buttonVariants = tv({
             },
         },
         size: {
-            xs: { outer: 'h-fixed-6', inner: 'gap-0.5 px-1.5 text-xs' },
-            sm: { outer: 'h-fixed-8', inner: 'gap-1 px-1.5 text-sm' },
-            md: { outer: 'h-fixed-10', inner: 'gap-1 px-2 text-base' },
-            lg: { outer: 'h-fixed-12', inner: 'gap-1 px-3 text-lg' },
+            xs: { outer: 'fixed-h-6', inner: 'gap-0.5 px-1.5 text-xs' },
+            sm: { outer: 'fixed-h-8', inner: 'gap-1 px-1.5 text-sm' },
+            md: { outer: 'fixed-h-10', inner: 'gap-1 px-2 text-base' },
+            lg: { outer: 'fixed-h-12', inner: 'gap-1 px-3 text-lg' },
         },
         isGrouped: {
             true: {

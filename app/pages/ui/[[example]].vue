@@ -1,15 +1,20 @@
 <script lang="ts" setup>
-import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
-import { UiDialogClose } from '#components'
-import TableOfContent from '~/components/examples/components/table-of-content.vue'
 import { capitalCase } from 'change-case'
 import { breakpointsTailwind } from '@vueuse/core'
+
+import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
+import { logger } from '~~/shared/utils/logger'
+import TableOfContent from '~/components/examples/components/table-of-content.vue'
+import Button from '~/components/ui/button/button.vue'
+import DialogClose from '~/components/ui/dialog/dialog-close.vue'
+import Dialog from '~/components/ui/dialog/dialog.vue'
+import Select from '~/components/ui/select/select.vue'
 
 definePageMeta({
     middleware: 'only-dev',
 })
 
-type ExampleDef = {
+interface ExampleDef {
     value: string
     label: string
     link: string
@@ -122,7 +127,7 @@ if (param === undefined || !examplesRouteParameters.includes(param)) {
 }
 const selectedComponent = ref(param || 'button')
 
-useHead({ title: `${capitalCase(selectedComponent.value)} UI` })
+useHead({ title: () => `${capitalCase(selectedComponent.value)} UI` })
 
 const emptyExample: ExampleDef = {
     value: 'empty',
@@ -158,22 +163,22 @@ onMounted(() => {
         'h1, h2, h3, h4, h5, h6',
     )
 
-    Array.from(headings).forEach((el) => {
+    for (const el of headings) {
         const id = el.parentElement?.id
         if (id === undefined) {
             logger.warn('No ID found for heading element.')
-            return
+            continue
         }
         const label = el.textContent?.trim()
         if (label === undefined) {
             logger.warn('No label found for heading element.')
-            return
+            continue
         }
         links.value.push({
             link: `#${id}`,
             label,
         })
-    })
+    }
 })
 
 const isHomeButtonSquared = computed(() => {
@@ -185,28 +190,29 @@ const isHomeButtonSquared = computed(() => {
 <template>
     <div class="flex flex-col gap-5 p-5">
         <header class="grid w-full grid-cols-3 justify-items-center">
-            <UiButton
+            <Button
                 aria-label="Return to Home"
                 icon="undo"
                 :href="HOME_URL"
                 :is-squared="isHomeButtonSquared"
-                outer-class="justify-self-start"
+                class="justify-self-start"
                 inner-class="gap-2"
             >
                 <span class="hidden sm:inline">Return to Home</span>
-            </UiButton>
+            </Button>
 
             <h1>
-                <UiSelect
+                <Select
                     v-model="selectedComponent"
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
                     :items="examples"
                     class="min-w-50 w-fit"
+                    aria-label="Component Example Selection"
                 />
             </h1>
 
-            <UiDialog
+            <Dialog
                 title="Table of Content"
                 :show-title="false"
                 :description="`Table of Content for the page ${currentExample}`"
@@ -215,7 +221,7 @@ const isHomeButtonSquared = computed(() => {
                     'aria-label': 'Open table of content',
                     icon: 'menu',
                     isSquared: true,
-                    outerClass: 'justify-self-end md:hidden',
+                    class: 'justify-self-end md:hidden',
                 }"
                 position="bottom"
                 :close-auto-focus="false"
@@ -223,9 +229,9 @@ const isHomeButtonSquared = computed(() => {
                 <TableOfContent
                     :title="selectedTableOfContent"
                     :items="links"
-                    :button-component="UiDialogClose"
+                    :button-component="DialogClose"
                 />
-            </UiDialog>
+            </Dialog>
         </header>
 
         <div

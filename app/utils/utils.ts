@@ -6,6 +6,6 @@
  * @param obj - The object from which to retrieve the keys.
  * @returns An array of keys of the object, strongly typed as `keyof T`.
  */
-export function typedObjectKeys<T extends object>(obj: T): Array<keyof T> {
-    return Object.keys(obj) as Array<keyof T>
+export function typedObjectKeys<T extends object>(obj: T): (keyof T)[] {
+    return Object.keys(obj) as (keyof T)[]
 }

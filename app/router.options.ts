@@ -1,5 +1,7 @@
 import type { RouterConfig } from '@nuxt/schema'
 
+const logger = createLogger({ tag: 'router', level: LogLevels.debug })
+
 function isPathDelayed(path: string) {
     // Delay ui page because of async component loading
     if (path.startsWith('/ui/')) {
@@ -16,8 +18,11 @@ export default {
 
         // Delay only if the path changed and the path should be delayed
         if (from.path !== to.path && isPathDelayed(to.path)) {
-            logger.trace('scrollBehavior delayed for 200 ms')
-            await new Promise((resolve) => setTimeout(resolve, 200))
+            const delayedMs = 200
+            logger.trace(`scrollBehavior delayed for ${delayedMs} ms`)
+            await new Promise((resolve) => {
+                setTimeout(resolve, delayedMs)
+            })
         }
 
         // respect browser back/forward

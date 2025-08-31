@@ -1,19 +1,44 @@
 <script setup lang="ts">
-const props = defineProps<{
-    closeButtonLabel: string
-}>()
+import type { HTMLAttributes } from 'vue'
 
-const isVisible = computed(() => {
-    return props.closeButtonLabel
+import DialogClose from './dialog-close.vue'
+
+export interface DialogFooterProps {
+    cancelText?: string
+    confirmText?: string
+    hiddenConfirm?: boolean
+
+    class?: HTMLAttributes['class']
+}
+
+const props = withDefaults(defineProps<DialogFooterProps>(), {
+    cancelText: 'Cancel',
+    confirmText: 'Confirm',
 })
+
+const emit = defineEmits<{
+    confirm: [event: MouseEvent]
+}>()
 </script>
+
 <template>
     <footer
-        v-if="isVisible"
-        class="flex justify-end"
+        :class="
+            cn(
+                'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+                props.class,
+            )
+        "
     >
-        <UiDialogClose v-if="props.closeButtonLabel">
-            {{ props.closeButtonLabel }}
-        </UiDialogClose>
+        <DialogClose intent="secondary">
+            {{ props.cancelText }}
+        </DialogClose>
+
+        <DialogClose
+            v-if="!props.hiddenConfirm"
+            @click="(e: MouseEvent) => emit('confirm', e)"
+        >
+            {{ props.confirmText }}
+        </DialogClose>
     </footer>
 </template>

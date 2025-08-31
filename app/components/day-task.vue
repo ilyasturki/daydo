@@ -1,8 +1,19 @@
 <script lang="ts" setup>
 import type { Temporal } from 'temporal-polyfill'
+import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
 
-type DayTaskProps = {
+import type {
+    TaskInsertClient,
+    TaskSelect,
+    TaskUpdate,
+} from '~~/shared/types/database/task'
+import TaskListContainer from '~/components/task-list-container.vue'
+import TaskListHeader from '~/components/task-list-header.vue'
+import Button from '~/components/ui/button/button.vue'
+import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
+
+interface DayTaskProps {
     tasks: TaskSelect[] | readonly TaskSelect[]
     date: Temporal.PlainDate
     class?: HTMLAttributes['class']
@@ -13,7 +24,7 @@ const emit = defineEmits<{
     toDay: [date: Temporal.PlainDate]
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
-    updateTask: [id: string, task: TaskUpdateClient]
+    updateTask: [id: string, task: TaskUpdate]
     changeTaskDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
@@ -30,7 +41,7 @@ const completedTasksSorted = computed(() =>
 )
 
 const isFirstTaskEmpty = computed(() => {
-    const task = pendingTasksSorted.value[0]
+    const [task] = pendingTasksSorted.value
     if (task === undefined) {
         return false
     }
@@ -54,7 +65,7 @@ function addNewPendingTask() {
         status: 'pending',
     }
 
-    let removedTaskId = undefined
+    let removedTaskId
     if (isFirstTaskEmpty.value) {
         removedTaskId = firstPendingTask?.id ?? undefined
     }
@@ -69,7 +80,7 @@ function addNewPendingTask() {
 function onRemove(id: string) {
     emit('removeTask', id)
 }
-function onUpdate(id: string, task: TaskUpdateClient) {
+function onUpdate(id: string, task: TaskUpdate) {
     emit('updateTask', id, task)
 }
 function onChangeDate(id: string, date: Temporal.PlainDate) {
@@ -81,33 +92,32 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
 </script>
 
 <template>
-    <div
-        ref="target"
-        :class="cn('flex flex-col gap-5', props.class)"
-    >
+    <div :class="cn('flex flex-col gap-5', props.class)">
         <TaskListHeader
             :date="props.date"
             intent="primary"
-            @update:date="emit('toDay', $event)"
+            @update:date="(e) => emit('toDay', e)"
         />
 
-        <UiButton
+        <Button
             icon="plus"
             intent="secondary"
             size="sm"
-            @click="addNewPendingTask"
+            @click="() => addNewPendingTask()"
         >
             Add Task
-        </UiButton>
+        </Button>
 
         <TaskListContainer
             :pending-tasks="pendingTasksSorted"
             :completed-tasks="completedTasksSorted"
             :date="props.date"
-            @update="onUpdate"
-            @change-date="onChangeDate"
-            @remove="onRemove"
-            @open-change-date-dialog="onOpenChangeDateDialog"
+            @update="(...args) => onUpdate(...args)"
+            @change-date="(...args) => onChangeDate(...args)"
+            @remove="(id) => onRemove(id)"
+            @open-change-date-dialog="
+                (...args) => onOpenChangeDateDialog(...args)
+            "
         />
     </div>
 </template>

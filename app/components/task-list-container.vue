@@ -3,6 +3,14 @@ import type { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
 import { isEmpty } from 'lodash'
 
+import type {
+    TaskSelect,
+    TaskStatus,
+    TaskUpdate,
+} from '~~/shared/types/database/task'
+import EmptyTaskList from '~/components/empty-task-list.vue'
+import TaskList from '~/components/task-list.vue'
+import Separator from '~/components/ui/separator/separator.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
 
 const props = defineProps<{
@@ -10,14 +18,14 @@ const props = defineProps<{
     completedTasks: TaskSelect[]
     date: Temporal.PlainDate
 }>()
-const { bgClass } = injectTasksRootContext()
-
 const emit = defineEmits<{
     remove: [id: string]
-    update: [id: string, task: TaskUpdateClient]
+    update: [id: string, task: TaskUpdate]
     changeDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
+
+const { bgClass } = injectTasksRootContext()
 
 const sections = computed(() => {
     const out: { label?: string; tasks: TaskSelect[] }[] = []
@@ -71,7 +79,7 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
         v-for="(section, idx) in sections"
         :key="idx"
     >
-        <UiSeparator
+        <Separator
             v-if="section.label"
             :label="section.label"
             class="my-4"
@@ -81,10 +89,12 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
         <TaskList
             :tasks="section.tasks"
             :intent="section.label ? 'completed' : 'pending'"
-            @update="onUpdate"
-            @change-date="onChangeDate"
-            @remove="onRemove"
-            @open-change-date-dialog="onOpenChangeDateDialog"
+            @update="(...arg) => onUpdate(...arg)"
+            @change-date="(...arg) => onChangeDate(...arg)"
+            @remove="(...arg) => onRemove(...arg)"
+            @open-change-date-dialog="
+                (...arg) => onOpenChangeDateDialog(...arg)
+            "
         />
     </template>
 

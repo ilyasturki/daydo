@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { SwitchRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 import { useForwardProps } from 'reka-ui'
+import { Switch } from 'reka-ui/namespaced'
 
 import { switchVariants } from './switch-variants'
 
@@ -20,11 +22,11 @@ const { root, thumb } = switchVariants()
 </script>
 
 <template>
-    <SwitchRoot
+    <Switch.Root
         v-model="switchStateModel"
         v-bind="forwardedProps"
         :class="root({ class: props.class })"
     >
-        <SwitchThumb :class="thumb({ class: props.thumbClass })" />
-    </SwitchRoot>
+        <Switch.Thumb :class="thumb({ class: props.thumbClass })" />
+    </Switch.Root>
 </template>

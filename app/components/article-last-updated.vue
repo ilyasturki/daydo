@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
+import type { Temporal } from 'temporal-polyfill'
 
 const props = defineProps<{
     date: Temporal.PlainDate

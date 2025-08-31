@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
-import type { ButtonHTMLAttributes } from 'vue'
+import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
 import { useForwardPropsEmits } from 'reka-ui'
+import { DropdownMenu } from 'reka-ui/namespaced'
 
 import type { ButtonProps } from './button/button.vue'
 import type { MenuVariantProps } from './select/menu-variants'
+import Button from '~/components/ui/button/button.vue'
+import Icon from '~/components/ui/icon.vue'
 import { menuVariants } from './select/menu-variants'
 
 export type DropdownMenuItemType = 'select' | 'submenu'
-export type DropdownMenuItem = {
+export interface DropdownMenuItem {
     type?: DropdownMenuItemType
     value: string
     label?: string
@@ -62,27 +65,27 @@ const isThereAnyIcon = computed(() => {
 </script>
 
 <template>
-    <DropdownMenuRoot v-bind="forwarded">
-        <DropdownMenuTrigger
+    <DropdownMenu.Root v-bind="forwarded">
+        <DropdownMenu.Trigger
             as-child
             :aria-label="triggerAriaLabel"
         >
-            <UiButton
+            <Button
                 :intent="props.intent"
                 :size="props.size"
                 v-bind="props.trigger"
             >
                 {{ triggerLabel }}
-            </UiButton>
-        </DropdownMenuTrigger>
+            </Button>
+        </DropdownMenu.Trigger>
 
-        <DropdownMenuPortal>
-            <DropdownMenuContent
+        <DropdownMenu.Portal>
+            <DropdownMenu.Content
                 :side-offset="4"
                 :class="content({ class: props.menuClass })"
             >
-                <DropdownMenuGroup :class="group()">
-                    <DropdownMenuItem
+                <DropdownMenu.Group :class="group()">
+                    <DropdownMenu.Item
                         v-for="item in dropdownItems"
                         :key="item.value"
                         :value="item.value"
@@ -90,15 +93,15 @@ const isThereAnyIcon = computed(() => {
                         @select="item.select"
                     >
                         <span :class="itemInner({ class: 'justify-start' })">
-                            <UiIcon
+                            <Icon
                                 v-if="isThereAnyIcon"
                                 :name="item.icon || ''"
                             />
                             {{ item.label }}
                         </span>
-                    </DropdownMenuItem>
-                </DropdownMenuGroup>
-            </DropdownMenuContent>
-        </DropdownMenuPortal>
-    </DropdownMenuRoot>
+                    </DropdownMenu.Item>
+                </DropdownMenu.Group>
+            </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+    </DropdownMenu.Root>
 </template>

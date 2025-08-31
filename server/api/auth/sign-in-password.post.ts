@@ -1,4 +1,10 @@
+import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
+
+import { useDB } from '~~/server/database/drizzle'
+import { users } from '~~/server/database/schema'
+import { signIn } from '~~/server/utils/auth/sign-in'
+import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
     const { email, password } = await readValidatedBody(event, (body) => {
@@ -20,7 +26,7 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Email is not verified',
         })
     }
-    if (!user.hashedPassword) {
+    if (user.hashedPassword === null) {
         throw createError({
             statusCode: 400,
             statusMessage: 'User does not have a password',
