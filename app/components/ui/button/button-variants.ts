@@ -12,9 +12,9 @@ export const buttonVariants = tv({
         ],
         inner: [
             'flex items-center justify-center',
-            'select-none whitespace-nowrap',
+            'whitespace-nowrap select-none',
 
-            'duration-50 transition',
+            'transition duration-50',
             'h-full w-full',
 
             'rounded-sm font-semibold',
@@ -110,7 +110,7 @@ export const buttonVariants = tv({
 
                     'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
                 ],
-                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 
             lighted: {
@@ -122,17 +122,17 @@ export const buttonVariants = tv({
                     'focus-visible:text-gray-950',
                     'dark:focus-visible:text-gray-50',
                 ],
-                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 
             ghost: {
                 inner: ['hover:bg-gray-200', 'dark:hover:bg-gray-700'],
-                outer: 'focus-visible:[&>span]:ring-offset-3 focus-visible:[&>span]:ring-2',
+                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 
             github: {
                 inner: [
-                    'shadow-brutal border-2',
+                    'border-2 shadow-brutal',
 
                     // LIGHT
                     'border-gray-900 bg-gray-300 text-gray-900 shadow-gray-900',
@@ -152,7 +152,7 @@ export const buttonVariants = tv({
 
             google: {
                 inner: [
-                    'shadow-brutal border-2',
+                    'border-2 shadow-brutal',
 
                     // LIGHT
                     'border-red-800 bg-red-100 text-red-950 shadow-red-900',
