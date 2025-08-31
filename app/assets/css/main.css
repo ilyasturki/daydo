@@ -19,7 +19,7 @@
 }
 
 @import './toast-animation.css';
-@import './components.css';
+@import './buttons.css';
 
 @layer base {
     body {

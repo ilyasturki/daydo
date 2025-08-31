@@ -7,6 +7,7 @@ import FormCard from '~/components/ui/form/form-card.vue'
 import Icon from '~/components/ui/icon.vue'
 import InputTextField from '~/components/ui/input/input-text-field.vue'
 import PinInput from '~/components/ui/pin-input.vue'
+import Text from '~/components/ui/text/text.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredFormSession } from '~/composables/auth/use-form-session'
 

@@ -14,7 +14,7 @@ export function createLogger(options?: LoggerOptions) {
     const { level = devLogLevel, tag } = options ?? {}
 
     const loggerInstance = createConsola({
-        level: import.meta.dev ? prodLogLevel : level,
+        level: import.meta.dev ? level : prodLogLevel,
     })
 
     return tag === undefined ? loggerInstance : loggerInstance.withTag(tag)
