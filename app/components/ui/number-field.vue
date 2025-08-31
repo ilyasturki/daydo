@@ -41,7 +41,7 @@ const props = withDefaults(defineProps<NumberFieldProps>(), {
         :step="props.step"
         :required="props.required"
         :disabled="props.disabled"
-        invert-wheel-change
+        :invert-wheel-change="true"
     >
         <NumberField.Input
             :placeholder="props.placeholder"

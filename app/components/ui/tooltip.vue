@@ -12,7 +12,7 @@ defineSlots<{
 
 <template>
     <Tooltip.Root>
-        <Tooltip.Trigger as-child>
+        <Tooltip.Trigger :as-child="true">
             <slot />
         </Tooltip.Trigger>
 

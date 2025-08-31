@@ -50,7 +50,7 @@ const variants = computed(() =>
         :class="variants.outer({ class: cn('w-auto', props.class) })"
     >
         <span :class="variants.inner()">
-            <Checkbox.Indicator as-child>
+            <Checkbox.Indicator :as-child="true">
                 <Icon
                     name="check"
                     class="scale-110"

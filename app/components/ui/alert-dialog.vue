@@ -37,7 +37,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
         v-slot="{ close }"
         v-model:open="isOpen"
     >
-        <AlertDialog.Trigger as-child>
+        <AlertDialog.Trigger :as-child="true">
             <slot name="trigger" />
         </AlertDialog.Trigger>
         <AlertDialog.Portal>
@@ -51,7 +51,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         {{ props.title }}
                     </AlertDialog.Title>
                     <AlertDialog.Description
-                        class="text-foreground/70 text-sm font-semibold"
+                        class="text-sm font-semibold text-foreground/70"
                     >
                         {{ props.description }}
                     </AlertDialog.Description>
@@ -61,7 +61,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                     class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"
                 >
                     <AlertDialog.Cancel
-                        as-child
+                        :as-child="true"
                         @click="() => $emit('cancel')"
                     >
                         <Button>
@@ -69,7 +69,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         </Button>
                     </AlertDialog.Cancel>
                     <AlertDialog.Action
-                        as-child
+                        :as-child="true"
                         @click="() => $emit('confirm')"
                     >
                         <Button intent="destructive">

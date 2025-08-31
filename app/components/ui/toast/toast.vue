@@ -44,12 +44,12 @@ const { root, title, description, icon, closeButton } = toastVariants({
             {{ props.description }}
         </Toast.Description>
 
-        <Toast.Close as-child>
+        <Toast.Close :as-child="true">
             <Button
                 intent="ghost"
                 size="xs"
                 icon="close"
-                is-squared
+                :is-squared="true"
                 :class="closeButton()"
             />
         </Toast.Close>

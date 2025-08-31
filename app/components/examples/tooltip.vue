@@ -15,7 +15,7 @@ import WithIndicator from './components/with-indicator.vue'
         <Tooltip content="Short tip">
             <Button
                 icon="alert"
-                is-squared
+                :is-squared="true"
                 aria-label="Information"
             />
         </Tooltip>
@@ -78,7 +78,7 @@ import WithIndicator from './components/with-indicator.vue'
     <ExampleSection name="disabled_elements">
         <WithIndicator label="Tooltip on disabled button">
             <Tooltip content="This button is currently disabled">
-                <Button disabled>Disabled Button</Button>
+                <Button :disabled="true">Disabled Button</Button>
             </Tooltip>
         </WithIndicator>
 
@@ -86,8 +86,8 @@ import WithIndicator from './components/with-indicator.vue'
             <Tooltip content="Feature not available">
                 <Button
                     icon="lock"
-                    is-squared
-                    disabled
+                    :is-squared="true"
+                    :disabled="true"
                 />
             </Tooltip>
         </WithIndicator>
@@ -96,7 +96,7 @@ import WithIndicator from './components/with-indicator.vue'
             <Tooltip content="Login required to access this feature">
                 <div class="inline-block">
                     <Button
-                        disabled
+                        :disabled="true"
                         intent="primary"
                     >
                         Premium Feature

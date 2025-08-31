@@ -82,7 +82,7 @@ import SplitterPanel from '~/components/ui/splitter/splitter-panel.vue'
             class="rounded border"
         >
             <SplitterPanel
-                collapsible
+                :collapsible="true"
                 :collapsed-size="0"
                 :min-size="35"
                 class="flex flex-col items-center justify-center"

@@ -42,13 +42,13 @@ const options = computed<ComboboxItem[]>(() => {
         class="relative"
     >
         <Combobox.Anchor
-            class="fixed-h-10 inline-flex items-center justify-between gap-1 border bg-gray-50 pl-3 pr-1 leading-none hover:bg-gray-100"
+            class="inline-flex fixed-h-10 items-center justify-between gap-1 border bg-gray-50 pr-1 pl-3 leading-none hover:bg-gray-100"
         >
             <Combobox.Input
                 class="h-full placeholder-gray-400 outline-none"
                 :placeholder="props.placeholder"
             />
-            <Combobox.Trigger as-child>
+            <Combobox.Trigger :as-child="true">
                 <Button
                     icon="chevron-down"
                     icon-size="1.5em"
@@ -67,13 +67,13 @@ const options = computed<ComboboxItem[]>(() => {
                         v-for="option in options"
                         :key="option.value"
                         :value="option.value"
-                        class="flex h-10 select-none items-center justify-between px-3 leading-none data-[highlighted]:bg-gray-200"
+                        class="flex h-10 items-center justify-between px-3 leading-none select-none data-[highlighted]:bg-gray-200"
                     >
                         <span>
                             {{ option.label }}
                         </span>
 
-                        <Combobox.ItemIndicator as-child>
+                        <Combobox.ItemIndicator :as-child="true">
                             <Icon name="check" />
                         </Combobox.ItemIndicator>
                     </Combobox.Item>

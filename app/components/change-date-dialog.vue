@@ -43,8 +43,8 @@ function cancel() {
         title="Change date"
         :description="`Current date: ${date}`"
         :show-description="false"
-        disable-trigger
-        disable-close-button
+        :disable-trigger="true"
+        :disable-close-button="true"
         position="bottom"
         @close="() => emit('close')"
     >
@@ -64,7 +64,7 @@ function cancel() {
 
         <Calendar
             :model-value="temporalDate"
-            prevent-deselect
+            :prevent-deselect="true"
             class="self-center"
             @update:model-value="(date) => onUpdateDate(date)"
         />

@@ -26,7 +26,7 @@ const date = ref(Temporal.Now.plainDateISO())
     <ExampleSection name="prevent-selection">
         <Calendar
             v-model="date"
-            prevent-deselect
+            :prevent-deselect="true"
         />
     </ExampleSection>
 </template>

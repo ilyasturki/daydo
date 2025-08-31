@@ -32,7 +32,7 @@ const sectionLabel = computed(() => {
                 <Separator
                     :label="sectionLabel"
                     :label-props="{ intent: 'none' }"
-                    decorative
+                    :decorative="true"
                     color="none"
                     class="bg-current"
                 />

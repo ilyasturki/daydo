@@ -83,31 +83,31 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
         <Calendar.Header
             :class="cn('grid grid-cols-7', reverseHeader ? 'z-1' : '')"
         >
-            <Calendar.Prev as-child>
+            <Calendar.Prev :as-child="true">
                 <Button
                     icon="chevron-left"
                     :intent="props.intent"
                     size="sm"
-                    is-grouped
+                    :is-grouped="true"
                 />
             </Calendar.Prev>
 
             <Button
                 :intent="props.intent"
                 size="sm"
-                is-grouped
+                :is-grouped="true"
                 class="col-span-5 grow"
                 @click="() => toCurrentMonth()"
             >
                 <Calendar.Heading />
             </Button>
 
-            <Calendar.Next as-child>
+            <Calendar.Next :as-child="true">
                 <Button
                     icon="chevron-right"
                     :intent="props.intent"
                     size="sm"
-                    is-grouped
+                    :is-grouped="true"
                 />
             </Calendar.Next>
         </Calendar.Header>
@@ -117,7 +117,7 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
             class="flex flex-col gap-2"
         >
             <Calendar.GridHead
-                class="shadow-brutal flex flex-col gap-0.5 rounded border-2 bg-white shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
+                class="flex flex-col gap-0.5 rounded border-2 bg-white shadow-brutal shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
             >
                 <p
                     v-if="props.calendarLabel"
@@ -146,7 +146,7 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                         v-for="weekDate in weekDates"
                         :key="weekDate.toString()"
                         :date="weekDate"
-                        as-child
+                        :as-child="true"
                     >
                         <Calendar.CellTrigger
                             v-slot="{ dayValue }"

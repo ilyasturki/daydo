@@ -84,7 +84,7 @@ const { width: headerWidth } = useElementSize(headerRef)
                 :intent="props.intent"
                 icon="chevron-left"
                 icon-size="1.8em"
-                is-grouped
+                :is-grouped="true"
                 aria-label="Previous day"
                 @click="() => toPreviousDate()"
             />
@@ -112,16 +112,16 @@ const { width: headerWidth } = useElementSize(headerRef)
             <Calendar
                 v-model="date"
                 calendar-label="Select date"
-                prevent-deselect
+                :prevent-deselect="true"
                 :intent="props.intent"
-                reverse-header
+                :reverse-header="true"
                 class="backdrop-blur-xs"
             />
         </Popover>
         <Tooltip content="Next day">
             <Button
                 :intent="props.intent"
-                is-grouped
+                :is-grouped="true"
                 icon="chevron-right"
                 icon-size="1.8em"
                 aria-label="Next day"

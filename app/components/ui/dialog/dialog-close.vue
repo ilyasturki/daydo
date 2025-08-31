@@ -13,7 +13,7 @@ const forwarded = useForwardProps(props)
 </script>
 
 <template>
-    <Dialog.Close as-child>
+    <Dialog.Close :as-child="true">
         <Button v-bind="forwarded">
             <slot />
         </Button>

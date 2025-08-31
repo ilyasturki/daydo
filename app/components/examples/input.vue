@@ -69,21 +69,21 @@ const isTextareaAutoResized = ref(false)
             v-model="value"
             :name="undefined"
             placeholder="Required input"
-            required
+            :required="true"
             aria-label="Required Input"
         />
         <InputText
             v-model="value"
             :name="undefined"
             placeholder="Readonly input"
-            readonly
+            :readonly="true"
             aria-label="Read only Input"
         />
         <InputText
             v-model="value"
             :name="undefined"
             placeholder="Disabled input"
-            disabled
+            :disabled="true"
         />
         <InputText
             v-model="value"

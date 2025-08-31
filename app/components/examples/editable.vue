@@ -18,17 +18,17 @@ import ExampleSection from './components/example-section.vue'
     <ExampleSection name="states">
         <Editable
             default-value="This is disabled"
-            disabled
+            :disabled="true"
         />
 
         <Editable
             default-value="This is readonly"
-            readonly
+            :readonly="true"
         />
 
         <Editable
             default-value="This text will be selected on focus"
-            select-on-focus
+            :select-on-focus="true"
         />
 
         <Editable
@@ -38,7 +38,7 @@ import ExampleSection from './components/example-section.vue'
 
         <Editable
             default-value="Started in edit mode"
-            start-with-edit-mode
+            :start-with-edit-mode="true"
         />
     </ExampleSection>
 

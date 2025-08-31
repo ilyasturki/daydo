@@ -153,7 +153,7 @@ defineExpose({
                     class="text-gray-800"
                 />
 
-                <Select.ScrollUpButton as-child>
+                <Select.ScrollUpButton :as-child="true">
                     <Button
                         icon="chevron-up"
                         size="xs"
@@ -173,7 +173,7 @@ defineExpose({
                                 <Select.ItemText :class="itemText()">
                                     {{ item.label }}
                                 </Select.ItemText>
-                                <Select.ItemIndicator as-child>
+                                <Select.ItemIndicator :as-child="true">
                                     <Icon
                                         name="check"
                                         class="fixed-h-5 fixed-w-5"
@@ -191,7 +191,7 @@ defineExpose({
                     </Select.Group>
                 </Select.Viewport>
 
-                <Select.ScrollDownButton as-child>
+                <Select.ScrollDownButton :as-child="true">
                     <Button
                         icon="chevron-down"
                         size="xs"

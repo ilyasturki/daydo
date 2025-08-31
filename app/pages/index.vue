@@ -35,7 +35,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                 <div
                     class="flex flex-col justify-center gap-8 lg:basis-1/2 lg:gap-12"
                 >
-                    <h1 class="text-4xl font-bold leading-snug xl:text-5xl">
+                    <h1 class="text-4xl leading-snug font-bold xl:text-5xl">
                         <BoxReveal class="box-reveal-foreground">
                             <span>Manage Your Day,</span><br />
                         </BoxReveal>
@@ -74,16 +74,16 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                 </div>
 
                 <div
-                    class="min-h-130 motion-blur-in-md motion-opacity-in-0 motion-translate-y-in-50 sm:w-md relative flex w-full grow flex-col items-center self-center lg:basis-1/2"
+                    class="relative flex min-h-130 w-full grow motion-blur-in-md motion-opacity-in-0 motion-translate-y-in-50 flex-col items-center self-center sm:w-md lg:basis-1/2"
                 >
                     <div
-                        class="-z-1 bg-card/50 shadow-brutal absolute inset-0 rounded-lg border-2 border-gray-900 shadow-gray-800 backdrop-blur-[2px] dark:border-gray-50 dark:shadow-gray-200"
+                        class="absolute inset-0 -z-1 rounded-lg border-2 border-gray-900 bg-card/50 shadow-brutal shadow-gray-800 backdrop-blur-[2px] dark:border-gray-50 dark:shadow-gray-200"
                     />
-                    <h2 class="text-foreground/50 mt-3">See DayDo in Action</h2>
+                    <h2 class="mt-3 text-foreground/50">See DayDo in Action</h2>
                     <DayTaskView
                         v-model:date="currentDate"
                         :tasks="tasks"
-                        is-shrinked
+                        :is-shrinked="true"
                         class="grow overflow-x-hidden overflow-y-scroll"
                         bg-class="bg-transparent backdrop-blur-3xl"
                         daytask-class="w-full p-1"

@@ -78,7 +78,7 @@ const contextItems = computed(() => {
 
 <template>
     <ContextMenu.Root>
-        <ContextMenu.Trigger as-child>
+        <ContextMenu.Trigger :as-child="true">
             <slot name="trigger" />
         </ContextMenu.Trigger>
 
@@ -116,7 +116,7 @@ const contextItems = computed(() => {
                             }
                         "
                     >
-                        <ContextMenu.ItemIndicator as-child>
+                        <ContextMenu.ItemIndicator :as-child="true">
                             <Icon
                                 v-if="item.checked"
                                 name="check"

@@ -110,7 +110,7 @@ const simpleTreeDataRoot = createRootNode([
         <Tree
             title="Multiple Selection"
             :root-node="simpleTreeDataRoot"
-            multiple
+            :multiple="true"
         />
     </ExampleSection>
 </template>

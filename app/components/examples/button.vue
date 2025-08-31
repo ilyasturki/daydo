@@ -49,7 +49,7 @@ import WithIndicator from './components/with-indicator.vue'
         <Button
             aria-label="Copy"
             icon="menu"
-            is-squared
+            :is-squared="true"
         />
 
         <Button
@@ -73,17 +73,17 @@ import WithIndicator from './components/with-indicator.vue'
 
     <ExampleSection name="groups">
         <div class="flex">
-            <Button is-grouped>Horizontal</Button>
-            <Button is-grouped>Group</Button>
+            <Button :is-grouped="true">Horizontal</Button>
+            <Button :is-grouped="true">Group</Button>
         </div>
 
         <div class="flex flex-col">
             <div class="group">
-                <Button is-grouped>Vertical</Button>
+                <Button :is-grouped="true">Vertical</Button>
             </div>
             <div class="group">
                 <Button
-                    is-grouped
+                    :is-grouped="true"
                     class="w-full"
                 >
                     Group
@@ -93,17 +93,17 @@ import WithIndicator from './components/with-indicator.vue'
 
         <div class="flex flex-col">
             <div class="group flex">
-                <Button is-grouped>Rectangle</Button>
-                <Button is-grouped>Group</Button>
+                <Button :is-grouped="true">Rectangle</Button>
+                <Button :is-grouped="true">Group</Button>
             </div>
             <div class="group flex">
                 <Button
                     class="grow"
-                    is-grouped
+                    :is-grouped="true"
                 >
                     All
                 </Button>
-                <Button is-grouped>Around</Button>
+                <Button :is-grouped="true">Around</Button>
             </div>
         </div>
     </ExampleSection>
@@ -113,7 +113,7 @@ import WithIndicator from './components/with-indicator.vue'
             <Button />
         </WithIndicator>
         <WithIndicator label="Empty Squared Button">
-            <Button is-squared />
+            <Button :is-squared="true" />
         </WithIndicator>
 
         <Button class="w-full">Full Width Button</Button>

@@ -21,7 +21,7 @@ const { label, placeholder, intent, size } = injectSelectContext()
 <template>
     <Select.Trigger
         :aria-label="label"
-        as-child
+        :as-child="true"
     >
         <!-- TODO: icon should not be put on the button but on the Select.Icon -->
         <Button

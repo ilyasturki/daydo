@@ -76,7 +76,7 @@ const isTokenInvalid = computed(() => {
             <div class="flex flex-col gap-3">
                 <div>
                     <Text
-                        as-child
+                        :as-child="true"
                         intent="muted"
                     >
                         <label for="token">Token</label>

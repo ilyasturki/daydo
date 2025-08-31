@@ -55,7 +55,7 @@ export default <TypedFlatConfigItem>{
         'vue/no-v-text': 'warn',
         'vue/padding-line-between-blocks': 'warn',
         'vue/prefer-define-options': 'warn',
-        'vue/prefer-true-attribute-shorthand': 'warn',
+        'vue/prefer-true-attribute-shorthand': ['warn', 'never'],
         'vue/prefer-use-template-ref': 'warn',
         'vue/require-explicit-slots': 'warn',
         'vue/require-macro-variable-name': 'warn',

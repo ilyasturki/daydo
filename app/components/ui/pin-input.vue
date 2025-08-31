@@ -41,7 +41,7 @@ function handleUpdate(values: number[]) {
             v-bind="$attrs"
             :key="id"
             :index="index"
-            otp
+            :otp="true"
             autocomplete="off"
             :class="
                 inputVariants({

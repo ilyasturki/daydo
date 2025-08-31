@@ -108,11 +108,11 @@ const taskMenuItems: DropdownMenuItem[] = [
                     :intent="props.intent"
                     name="task-is-done"
                     size="sm"
-                    is-grouped
+                    :is-grouped="true"
                     :aria-label="
                         isChecked ?
                             'Mark task as incomplete'
-                        :   'Mark task as complete'
+                        :   'Mark task as done'
                     "
                 />
             </Tooltip>
@@ -122,7 +122,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 placeholder="What needs to be done?"
                 :intent="props.intent"
                 size="sm"
-                is-grouped
+                :is-grouped="true"
                 class="w-full"
                 @update:model-value="(title) => emit('update', { title })"
             />
@@ -134,8 +134,8 @@ const taskMenuItems: DropdownMenuItem[] = [
                     icon-size="1.8em"
                     aria-label="Move up"
                     size="sm"
-                    is-squared
-                    is-grouped
+                    :is-squared="true"
+                    :is-grouped="true"
                     :class="props.isLast ? 'min-w-16' : undefined"
                     @click="() => emit('moveUp')"
                 />
@@ -148,8 +148,8 @@ const taskMenuItems: DropdownMenuItem[] = [
                     icon-size="1.8em"
                     aria-label="Move down"
                     size="sm"
-                    is-squared
-                    is-grouped
+                    :is-squared="true"
+                    :is-grouped="true"
                     :class="props.isFirst ? 'min-w-16' : undefined"
                     @click="() => emit('moveDown')"
                 />
@@ -167,7 +167,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 }"
                 :items="taskMenuItems"
                 :intent="props.intent"
-                :menu-class="isShrinked ? 'scale-80 origin-top' : ''"
+                :menu-class="isShrinked ? 'origin-top scale-80' : ''"
             />
         </div>
         <div class="group flex">
@@ -180,8 +180,8 @@ const taskMenuItems: DropdownMenuItem[] = [
                 :spellcheck="false"
                 :intent="props.intent"
                 size="sm"
-                is-grouped
-                auto-resize
+                :is-grouped="true"
+                :auto-resize="true"
                 aria-label="Task description"
                 class="grow"
                 @update:model-value="

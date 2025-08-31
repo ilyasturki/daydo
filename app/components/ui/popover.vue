@@ -21,7 +21,7 @@ defineSlots<{
 
 <template>
     <Popover.Root>
-        <Popover.Trigger as-child>
+        <Popover.Trigger :as-child="true">
             <Button v-bind="props.trigger">
                 {{ triggerLabel }}
             </Button>

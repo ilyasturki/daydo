@@ -67,7 +67,7 @@ const isThereAnyIcon = computed(() => {
 <template>
     <DropdownMenu.Root v-bind="forwarded">
         <DropdownMenu.Trigger
-            as-child
+            :as-child="true"
             :aria-label="triggerAriaLabel"
         >
             <Button
