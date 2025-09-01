@@ -1,7 +1,7 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
 
 import { buttonVariants } from '~/components/ui/button/button-variants'
+import { tv } from '~/utils/tailwind'
 
 export type TreeVariantProps = VariantProps<typeof treeVariants>
 
@@ -19,7 +19,7 @@ export const treeVariants = tv({
             'border-2 border-transparent', // to not shift text when showing border
             'outline-offset-0',
 
-            'text-foreground bg-transparent',
+            'bg-transparent text-foreground',
             'data-selected:bg-background-4',
             'hover:bg-background-1 hover:border-background-3',
             'data-[dragging]:cursor-grabbing data-[dragging]:opacity-50',

@@ -64,7 +64,10 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         :as-child="true"
                         @click="() => $emit('cancel')"
                     >
-                        <Button>
+                        <Button
+                            icon="cancel"
+                            size="sm"
+                        >
                             {{ props.cancelText }}
                         </Button>
                     </AlertDialog.Cancel>
@@ -72,7 +75,11 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         :as-child="true"
                         @click="() => $emit('confirm')"
                     >
-                        <Button intent="destructive">
+                        <Button
+                            icon="trash"
+                            intent="destructive"
+                            size="sm"
+                        >
                             {{ props.confirmText }}
                         </Button>
                     </AlertDialog.Action>

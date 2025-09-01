@@ -1,21 +1,21 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
 
 import { buttonVariants } from '~/components/ui/button/button-variants'
+import { tv } from '~/utils/tailwind'
 
 export type ContextMenuVariantProps = VariantProps<typeof contextMenuVariants>
 
 export const contextMenuVariants = tv({
     slots: {
         content:
-            'z-popover bg-background-dim min-w-[12rem] rounded-lg p-1 shadow-lg shadow-black/20',
+            'bg-background-dim z-popover min-w-[12rem] rounded-lg p-1 shadow-lg shadow-black/20',
         item: [
             buttonVariants.slots.outer,
             buttonVariants.variants.isGrouped.vertical.outer,
             'flex',
         ],
         itemInner: [buttonVariants.slots.inner],
-        separator: 'bg-foreground/50 my-1 h-px',
+        separator: 'my-1 h-px bg-foreground/50',
         label: 'text-muted-foreground py-1.5 pl-6 text-sm font-semibold',
         leftIcon: 'absolute left-2 flex size-4 items-center justify-center',
     },

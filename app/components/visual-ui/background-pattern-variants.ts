@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
+
+import { tv } from '~/utils/tailwind'
 
 export type PatternBackgroundVariants = VariantProps<
     typeof patternBackgroundVariants

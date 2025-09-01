@@ -30,12 +30,16 @@ const emit = defineEmits<{
             )
         "
     >
-        <DialogClose intent="secondary">
+        <DialogClose
+            intent="secondary"
+            size="sm"
+        >
             {{ props.cancelText }}
         </DialogClose>
 
         <DialogClose
             v-if="!props.hiddenConfirm"
+            size="sm"
             @click="(e: MouseEvent) => emit('confirm', e)"
         >
             {{ props.confirmText }}

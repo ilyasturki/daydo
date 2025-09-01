@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
+
+import { tv } from '~/utils/tailwind'
 
 export type TextVariantProps = VariantProps<typeof textVariants>
 
@@ -17,7 +18,7 @@ export const textVariants = tv({
             title: 'font-bold text-gray-950 dark:text-white',
             subtitle: 'font-semibold text-gray-950 dark:text-gray-50',
 
-            secondary: 'text-secondary-700 dark:text-secondary-200 font-medium',
+            secondary: 'font-medium text-secondary-700 dark:text-secondary-200',
             muted: 'font-semibold text-gray-400 dark:text-gray-500',
             error: 'font-medium text-red-600 dark:text-red-400',
         },

@@ -1,17 +1,18 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
+
+import { tv } from '~/utils/tailwind'
 
 export type ToastVariants = VariantProps<typeof toastVariants>
 export const toastVariants = tv({
     slots: {
         root: [
             'flex items-center justify-between gap-x-4',
-            'shadow-brutal rounded-sm border-2 px-2 py-3',
+            'rounded-sm border-2 px-2 py-3 shadow-brutal',
             'min-w-sm',
 
             'fixed',
             // bottom right corner
-            'bottom-5 right-5',
+            'right-5 bottom-5',
 
             // Tailwind motion transitions based on data-state
             'motion-duration-200',
@@ -32,7 +33,7 @@ export const toastVariants = tv({
         title: 'text-md flex items-center gap-2 font-semibold',
         icon: 'mb-0.5 inline-flex size-5',
         description: 'text-sm font-semibold opacity-60',
-        closeButton: 'absolute right-1.5 top-1.5',
+        closeButton: 'absolute top-1.5 right-1.5',
     },
     defaultVariants: {
         intent: 'info',

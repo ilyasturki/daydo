@@ -40,7 +40,6 @@ defineExpose({
 </script>
 
 <template>
-    isGrouped:: {{ props.isGrouped }}
     <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
     <input
         ref="input"

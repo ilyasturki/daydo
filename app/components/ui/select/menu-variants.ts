@@ -1,7 +1,7 @@
 import type { VariantProps } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
 
 import { buttonVariants } from '~/components/ui/button/button-variants'
+import { tv } from '~/utils/tailwind'
 
 export type MenuVariantProps = VariantProps<typeof menuVariants>
 
