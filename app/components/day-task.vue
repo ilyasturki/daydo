@@ -40,19 +40,7 @@ const completedTasksSorted = computed(() =>
     sortedTasks.value.filter((task) => task.status === 'completed'),
 )
 
-const isFirstTaskEmpty = computed(() => {
-    const [task] = pendingTasksSorted.value
-    if (task === undefined) {
-        return false
-    }
-
-    return (
-        (task.title === '' || task.title === undefined)
-        && (task.description === '' || task.description === undefined)
-    )
-})
-
-function addNewPendingTask() {
+function addPendingTask() {
     const firstPendingTask = pendingTasksSorted.value.at(0)
     // The new task will be added before the first pending task
     const sortKeyBelow = firstPendingTask?.sortKey ?? undefined
@@ -66,8 +54,8 @@ function addNewPendingTask() {
     }
 
     let removedTaskId
-    if (isFirstTaskEmpty.value) {
-        removedTaskId = firstPendingTask?.id ?? undefined
+    if (firstPendingTask !== undefined) {
+        removedTaskId = firstPendingTask.id
     }
 
     emit('addTask', newTask)
@@ -103,7 +91,7 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
             icon="plus"
             intent="secondary"
             size="sm"
-            @click="() => addNewPendingTask()"
+            @click="() => addPendingTask()"
         >
             Add Task
         </Button>
