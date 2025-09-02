@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
 
@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
         parse(AuthSchema, params),
     )
 
-    const user = await useDB().query.users.findFirst({
+    const user = await database.query.users.findFirst({
         where: eq(users.email, email),
     })
 

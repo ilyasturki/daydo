@@ -15,7 +15,7 @@ defineSlots<{ default: void }>()
     <main
         :class="
             cn(
-                'space-y-15 bg-card/40 shadow-brutal sm:w-md dark:bg-card/60 w-full rounded-md border-2 border-gray-900 p-5 shadow-gray-800 backdrop-blur-[5px] dark:border-gray-50 dark:shadow-gray-200',
+                'w-full space-y-15 rounded-md border-2 border-gray-900 bg-card/40 p-5 shadow-brutal shadow-gray-800 backdrop-blur-[5px] sm:w-md dark:border-gray-50 dark:bg-card/60 dark:shadow-gray-200',
                 props.class,
             )
         "

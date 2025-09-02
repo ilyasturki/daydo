@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { logger } from '~~/shared/utils/logger'
 
@@ -15,7 +15,7 @@ export async function updateOrInsertUser({
     providerId,
     providerIdKey,
 }: OAuthUser) {
-    const existingUser = await useDB().query.users.findFirst({
+    const existingUser = await database.query.users.findFirst({
         where: eq(users.email, email),
     })
 
@@ -26,7 +26,7 @@ export async function updateOrInsertUser({
         }
 
         // User already exists, update their provider ID
-        const [updatedUser] = await useDB()
+        const [updatedUser] = await database
             .update(users)
             .set({
                 [providerIdKey]: providerId,
@@ -42,7 +42,7 @@ export async function updateOrInsertUser({
         return updatedUser
     }
 
-    const [insertedUser] = await useDB()
+    const [insertedUser] = await database
         .insert(users)
         .values({
             email,

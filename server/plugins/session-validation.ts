@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { getUserSessionData } from '~~/server/utils/auth/session'
 
@@ -20,7 +20,7 @@ export default defineNitroPlugin(() => {
         logger.verbose(`Session data`, session)
 
         // Verify user still exists in database
-        const user = await useDB().query.users.findFirst({
+        const user = await database.query.users.findFirst({
             where: eq(users.id, session.user.id),
         })
 

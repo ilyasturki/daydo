@@ -124,7 +124,7 @@ defineExpose({
                 intent: props.intent,
                 size: props.size,
                 isGrouped: props.isGrouped,
-                class: cn('leading-7.5 h-auto resize-none', props.class),
+                class: cn('h-auto resize-none leading-7.5', props.class),
             })
         "
     />

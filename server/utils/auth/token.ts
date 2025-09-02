@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { verificationTokens } from '~~/server/database/schema'
 
 // Constants to avoid magic numbers
@@ -26,7 +26,7 @@ export async function generateVerificationToken(userId: string) {
     })
 
     // Store token in the database
-    await useDB().insert(verificationTokens).values({
+    await database.insert(verificationTokens).values({
         userId,
         token,
         expiresAt: expiration.toString(),
@@ -43,12 +43,12 @@ export async function generatePasswordResetToken(userId: string) {
     })
 
     // Clear any existing password reset tokens for this user
-    await useDB()
+    await database
         .delete(verificationTokens)
         .where(eq(verificationTokens.userId, userId))
 
     // Store new token in the database
-    await useDB().insert(verificationTokens).values({
+    await database.insert(verificationTokens).values({
         userId,
         token,
         expiresAt: expiration.toString(),

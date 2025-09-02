@@ -1,14 +1,14 @@
 import { eq } from 'drizzle-orm'
 import { array, parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import { TaskSelectSchema } from '~~/shared/utils/valibot/task-schema'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
 
-    const values = await useDB().query.tasks.findMany({
+    const values = await database.query.tasks.findMany({
         where: eq(tasks.userId, user.id),
     })
 

@@ -1,6 +1,6 @@
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import {
     TaskInsertSchema,
@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Not Authorized',
         })
     }
-    const [insertedTask] = await useDB().insert(tasks).values(task).returning()
+    const [insertedTask] = await database.insert(tasks).values(task).returning()
 
     if (insertedTask === undefined) {
         throw createError({

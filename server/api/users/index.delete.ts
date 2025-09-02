@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 
 export default defineEventHandler(async (event) => {
@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
 
     const cleared = await clearUserSession(event)
 
-    const db = useDB()
+    const db = database
     await db.delete(users).where(eq(users.id, user.id))
 
     if (!cleared) {

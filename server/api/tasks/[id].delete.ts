@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import { TaskSelectSchema } from '~~/shared/utils/valibot/task-schema'
 import { ClientIdSchema, IDParamSchema } from '~~/shared/utils/valibot/valibot'
@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
         parse(IDParamSchema, params),
     )
 
-    const [deletedTask] = await useDB()
+    const [deletedTask] = await database
         .delete(tasks)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
         .returning()

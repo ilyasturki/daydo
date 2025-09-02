@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm'
 import { Temporal } from 'temporal-polyfill'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users, verificationTokens } from '~~/server/database/schema'
 import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
 
@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
         return parse(VerificationSchema, body)
     })
 
-    const user = await useDB().query.users.findFirst({
+    const user = await database.query.users.findFirst({
         where: eq(users.email, email),
     })
     if (user === undefined) {
@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
     await requireTokenVerification(token, user.id)
 
     // Mark the user as verified
-    await useDB()
+    await database
         .update(users)
         .set({ isEmailVerified: true })
         .where(eq(users.id, user.id))
@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
 
 async function requireTokenVerification(token: string, userId: string) {
     // Find token in the database
-    const tokenData = await useDB().query.verificationTokens.findFirst({
+    const tokenData = await database.query.verificationTokens.findFirst({
         where: and(
             eq(verificationTokens.userId, userId),
             eq(verificationTokens.token, token),
@@ -53,7 +53,7 @@ async function requireTokenVerification(token: string, userId: string) {
     }
 
     // Delete the verification token
-    await useDB()
+    await database
         .delete(verificationTokens)
         .where(eq(verificationTokens.id, tokenData.id))
 

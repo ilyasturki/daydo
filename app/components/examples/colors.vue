@@ -29,7 +29,7 @@ const colors = [
         <div
             v-for="color in colors"
             :key="color"
-            class="bg-card shadow-xs flex w-full items-center gap-3 rounded-lg border p-4"
+            class="flex w-full items-center gap-3 rounded-lg border bg-card p-4 shadow-xs"
         >
             <div
                 class="size-16 flex-shrink-0 rounded-md border"

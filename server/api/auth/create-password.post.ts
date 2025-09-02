@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
 
@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
         return parse(CreatePasswordSchema, body)
     })
 
-    const userRecord = await useDB().query.users.findFirst({
+    const userRecord = await database.query.users.findFirst({
         where: eq(users.id, user.id),
     })
     if (!userRecord) {
@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
     // }
 
     const hashedPassword = await hashPassword(password)
-    await useDB()
+    await database
         .update(users)
         .set({ hashedPassword })
         .where(eq(users.id, userRecord.id))

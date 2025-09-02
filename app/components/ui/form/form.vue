@@ -135,7 +135,7 @@ function onUpdateInput(fieldName: string) {
 <template>
     <form
         novalidate
-        class="gap-15 flex flex-col items-center"
+        class="flex flex-col items-center gap-15"
         @submit.prevent="() => handleSubmit()"
     >
         <div class="flex w-full flex-col gap-4">

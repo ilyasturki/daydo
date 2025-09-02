@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm'
 import { isEmpty } from 'lodash-es'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import {
     TaskSelectSchema,
@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const [updatedTask] = await useDB()
+    const [updatedTask] = await database
         .update(tasks)
         .set(fields)
         .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))

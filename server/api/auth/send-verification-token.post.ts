@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { parse } from 'valibot'
 
-import { useDB } from '~~/server/database/drizzle'
+import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { logger } from '~~/shared/utils/logger'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
 })
 
 async function fetchOrCreateUser(email: string) {
-    const user = await useDB().query.users.findFirst({
+    const user = await database.query.users.findFirst({
         where: eq(users.email, email),
     })
 
@@ -30,7 +30,7 @@ async function fetchOrCreateUser(email: string) {
     if (user !== undefined) return user
 
     // Create a new user if it does not exist
-    const [newUser] = await useDB()
+    const [newUser] = await database
         .insert(users)
         .values({
             email,

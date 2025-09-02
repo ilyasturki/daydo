@@ -40,11 +40,20 @@ const completedTasksSorted = computed(() =>
     sortedTasks.value.filter((task) => task.status === 'completed'),
 )
 
+function isEmpty(task: TaskSelect) {
+    return (
+        (task.title === null || task.title === '')
+        && (task.description === null || task.description === '')
+    )
+}
+
 function addPendingTask() {
     const firstPendingTask = pendingTasksSorted.value.at(0)
     // The new task will be added before the first pending task
-    const sortKeyBelow = firstPendingTask?.sortKey ?? undefined
-    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
+    const sortKey = generateKeyBetween(
+        undefined,
+        firstPendingTask?.sortKey ?? undefined,
+    )
 
     const newTask: TaskInsertClient = {
         id: crypto.randomUUID(),
@@ -54,7 +63,7 @@ function addPendingTask() {
     }
 
     let removedTaskId
-    if (firstPendingTask !== undefined) {
+    if (firstPendingTask !== undefined && isEmpty(firstPendingTask)) {
         removedTaskId = firstPendingTask.id
     }
 
@@ -63,19 +72,6 @@ function addPendingTask() {
     if (removedTaskId !== undefined) {
         emit('removeTask', removedTaskId)
     }
-}
-
-function onRemove(id: string) {
-    emit('removeTask', id)
-}
-function onUpdate(id: string, task: TaskUpdate) {
-    emit('updateTask', id, task)
-}
-function onChangeDate(id: string, date: Temporal.PlainDate) {
-    emit('changeTaskDate', id, date)
-}
-function onOpenChangeDateDialog(id: string, currentDate: string) {
-    emit('openChangeDateDialog', id, currentDate)
 }
 </script>
 
@@ -100,11 +96,11 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
             :pending-tasks="pendingTasksSorted"
             :completed-tasks="completedTasksSorted"
             :date="props.date"
-            @update="(...args) => onUpdate(...args)"
-            @change-date="(...args) => onChangeDate(...args)"
-            @remove="(id) => onRemove(id)"
+            @update="(...args) => emit('updateTask', ...args)"
+            @change-date="(...args) => emit('changeTaskDate', ...args)"
+            @remove="(id) => emit('removeTask', id)"
             @open-change-date-dialog="
-                (...args) => onOpenChangeDateDialog(...args)
+                (...args) => emit('openChangeDateDialog', ...args)
             "
         />
     </div>

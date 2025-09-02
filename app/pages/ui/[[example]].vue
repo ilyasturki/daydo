@@ -207,7 +207,7 @@ const isHomeButtonSquared = computed(() => {
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
                     :items="examples"
-                    class="min-w-50 w-fit"
+                    class="w-fit min-w-50"
                     aria-label="Component Example Selection"
                 />
             </h1>
