@@ -25,9 +25,7 @@ export default defineNuxtConfig({
     ],
 
     runtimeConfig: {
-        // eslint-disable-next-line node/prefer-global/process
         resendApiKey: process.env.RESEND_API_KEY,
-        // eslint-disable-next-line node/prefer-global/process
         databaseUrl: process.env.DATABASE_URL,
     },
 
@@ -59,6 +57,12 @@ export default defineNuxtConfig({
             brotli: true,
         },
     },
+
+    // Remove example pages in production
+    ignore:
+        process.env.NODE_ENV === 'production' ?
+            ['app/pages/ui/*.vue', 'app/components/examples/**/*.vue']
+        :   undefined,
 
     router: {
         options: {

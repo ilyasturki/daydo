@@ -45,4 +45,8 @@ export default antfu(
     markdown,
     comments,
     { ...eslintConfigPrettier, name: 'prettier-compat' },
-)
+).override('antfu/node/rules', {
+    rules: {
+        'node/prefer-global/process': ['warn', 'always'],
+    },
+})

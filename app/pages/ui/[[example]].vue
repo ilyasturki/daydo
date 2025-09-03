@@ -10,9 +10,9 @@ import DialogClose from '~/components/ui/dialog/dialog-close.vue'
 import Dialog from '~/components/ui/dialog/dialog.vue'
 import Select from '~/components/ui/select/select.vue'
 
-definePageMeta({
-    middleware: 'only-dev',
-})
+// definePageMeta({
+//     middleware: 'only-dev',
+// })
 
 interface ExampleDef {
     value: string

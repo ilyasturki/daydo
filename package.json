@@ -1,7 +1,7 @@
 {
     "name": "daydo",
     "type": "module",
-    "version": "0.1.6",
+    "version": "0.2.0",
     "private": true,
     "description": "A simple, elegant task management app that helps you organize your daily tasks efficiently. Plan your day, manage your life.",
     "license": "UNLICENSED",
@@ -16,6 +16,7 @@
         "prepare": "nuxt prepare",
         "dev": "nuxt dev",
         "build": "nuxt build",
+        "preview": "nuxt preview",
         "start": "node .output/server/index.mjs",
         "typecheck": "nuxt prepare && vue-tsc -b --noEmit",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json,md,yml}'",

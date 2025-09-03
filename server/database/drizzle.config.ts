@@ -6,7 +6,7 @@ export default defineConfig({
     out: './server/database/migrations',
     strict: true,
     dbCredentials: {
-        // eslint-disable-next-line ts/no-non-null-assertion, node/no-process-env, node/prefer-global/process
+        // eslint-disable-next-line ts/no-non-null-assertion
         url: process.env.DATABASE_URL!,
     },
 })
