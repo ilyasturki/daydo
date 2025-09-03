@@ -7,6 +7,7 @@ import Button from '~/components/ui/button/button.vue'
 import { injectSelectContext } from './select.vue'
 
 const props = defineProps<{
+    // Override SelectValue content
     value?: string
 
     isSquared?: ButtonVariantProps['isSquared']

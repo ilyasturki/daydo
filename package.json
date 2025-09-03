@@ -29,7 +29,7 @@
         "db:generate": "bun run drizzle generate",
         "db:migrate": "bun run drizzle migrate",
         "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
-        "db:start": "mkdir -p .data/ && docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:16"
+        "db:start": "docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:16"
     },
     "dependencies": {
         "@formkit/auto-animate": "^0.8.4",

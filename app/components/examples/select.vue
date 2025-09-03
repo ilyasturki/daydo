@@ -96,5 +96,16 @@ const selectItems = [
                 aria-label="Select fruit"
             />
         </WithIndicator>
+
+        <WithIndicator label="Reka Label">
+            <Select
+                v-model="fruit"
+                :items="items"
+                placeholder="Choose Fruit ..."
+                aria-label="Select fruit"
+                trigger-class="min-w-60"
+                :reka-value="true"
+            />
+        </WithIndicator>
     </ExampleSection>
 </template>

@@ -25,7 +25,7 @@ export interface SelectProps {
     placeholder: string
     showArrow?: boolean
 
-    reactiveValue?: boolean
+    rekaValue?: boolean
 
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']
@@ -109,7 +109,7 @@ const currentValue = computed(() => {
 })
 
 const triggerValue = computed(() => {
-    return props.reactiveValue ? currentValue.value : undefined
+    return props.rekaValue ? undefined : currentValue.value
 })
 
 function open() {

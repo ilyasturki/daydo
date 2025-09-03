@@ -7,7 +7,7 @@ export type MenuVariantProps = VariantProps<typeof menuVariants>
 
 export const menuVariants = tv({
     slots: {
-        content: 'z-50min-w-[calc(var(--reka-select-trigger-width)+32px)]',
+        content: 'z-50 min-w-[calc(var(--reka-select-trigger-width)+32px)]',
         group: 'mx-4 mb-4',
         itemOuter: [
             buttonVariants.slots.outer,

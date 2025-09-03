@@ -8,6 +8,24 @@ import * as v from 'valibot'
 import { currentDate } from '~~/server/database/db-utils'
 import { tasks } from '~~/server/database/schema'
 
+export const TaskSelectSchema = createSelectSchema(tasks)
+
+export const TaskInsertSchema = createInsertSchema(tasks, {
+    id: (s) => v.optional(v.pipe(s, v.uuid()), () => crypto.randomUUID()),
+    sortKey: sortKeySchemaFn,
+    date: dateSchemaFn,
+    createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
+    updatedAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
+})
+
+export const TaskUpdateSchema = createUpdateSchema(tasks, {
+    id: (s) => v.pipe(s, v.uuid()),
+    sortKey: sortKeySchemaFn,
+    date: dateSchemaFn,
+    createdAt: (s) => v.pipe(s, v.isoTimestamp()),
+    updatedAt: (s) => v.pipe(s, v.isoTimestamp()),
+})
+
 function sortKeySchemaFn(s: v.StringSchema<undefined>) {
     return v.pipe(
         s,
@@ -19,6 +37,7 @@ function sortKeySchemaFn(s: v.StringSchema<undefined>) {
         ),
     )
 }
+
 function dateSchemaFn(s: v.StringSchema<undefined>) {
     return v.pipe(
         s,
@@ -26,18 +45,3 @@ function dateSchemaFn(s: v.StringSchema<undefined>) {
         v.isoDate('The date must be in the format "YYYY-MM-DD".'),
     )
 }
-
-export const TaskSelectSchema = createSelectSchema(tasks)
-export const TaskInsertSchema = createInsertSchema(tasks, {
-    id: (s) => v.optional(v.pipe(s, v.uuid()), () => crypto.randomUUID()),
-    sortKey: sortKeySchemaFn,
-    date: dateSchemaFn,
-    createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
-    updatedAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
-})
-export const TaskUpdateSchema = createUpdateSchema(tasks, {
-    id: (s) => v.pipe(s, v.uuid()),
-    date: dateSchemaFn,
-    createdAt: (s) => v.pipe(s, v.isoTimestamp()),
-    updatedAt: (s) => v.pipe(s, v.isoTimestamp()),
-})
