@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SignInData } from '~~/shared/types/database/user'
+import type { AuthData, SignInData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'

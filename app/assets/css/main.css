@@ -9,7 +9,6 @@
 @import './radius.css';
 @import './text-rel.css';
 @import './fixed-size.css';
-@import './toast-animations.css';
 
 @theme {
     --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);
