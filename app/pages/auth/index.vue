@@ -1,10 +1,18 @@
 <script setup lang="ts">
+import { safeParse } from 'valibot'
+
 import type { AuthData } from '~~/shared/types/database/user'
+import {
+    OAUTH_ERROR_CODES,
+    OAUTH_ERROR_MESSAGES,
+    OAuthErrorSchema,
+} from '~~/shared/utils/valibot/oauth-schema'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import Separator from '~/components/ui/separator/separator.vue'
+import { useToast } from '~/components/ui/toast/use-toast'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
 
@@ -14,6 +22,40 @@ definePageMeta({
 })
 
 useHead({ title: 'Authentication' })
+
+const errorCode = useRouteQuery('error')
+const { toastError } = useToast()
+
+if (errorCode.value) {
+    await handleError(errorCode.value)
+}
+
+async function handleError(errorIdentifier: string | string[]) {
+    const parseResult = safeParse(OAuthErrorSchema, errorIdentifier)
+
+    if (!parseResult.success) {
+        const fallbackMessage =
+            OAUTH_ERROR_MESSAGES[OAUTH_ERROR_CODES.UNKNOWN_ERROR]
+
+        toastError({
+            title: fallbackMessage.title,
+            description: fallbackMessage.description,
+            icon: fallbackMessage.icon,
+        })
+
+        return
+    }
+
+    const errorMessage = OAUTH_ERROR_MESSAGES[parseResult.output]
+
+    toastError({
+        title: errorMessage.title,
+        description: errorMessage.description,
+        icon: errorMessage.icon,
+    })
+
+    await navigateTo('/auth', { replace: true })
+}
 
 const { errors, isLoading, handleSubmit, formFetch } =
     useForm<AuthData>(onSubmit)
@@ -40,22 +82,14 @@ function onUpdateForm(values: AuthData) {
     email.value = values.email
 }
 
-const { loggedIn, openInPopup } = useUserSession()
-
-function signInWithGitHub() {
-    openInPopup('/api/auth/github')
-}
-function signInWithGoogle() {
-    openInPopup('/api/auth/google')
-}
-
 // Used for redirecting after login with oauth.
-// The oauth popup will close and the main window will be redirected to the tasks page.
-watch(loggedIn, () => {
-    if (loggedIn.value === true) {
-        navigateTo(TASKS_URL)
-    }
-})
+// The oauth popup will close and the main window will be redirected to the app page.
+// const { loggedIn } = useUserSession()
+// watch(loggedIn, () => {
+//     if (loggedIn.value === true) {
+//         navigateTo(TASK_URL)
+//     }
+// })
 </script>
 
 <template>
@@ -73,6 +107,7 @@ watch(loggedIn, () => {
             @update="(data) => onUpdateForm(data)"
             @submit="(data) => handleSubmit(data)"
         >
+            <!-- For email autocompletion -->
             <template #hidden-fields>
                 <input
                     type="password"
@@ -90,19 +125,21 @@ watch(loggedIn, () => {
         <div class="space-y-3">
             <Button
                 intent="secondary"
-                icon="github"
+                icon="google"
                 class="w-full"
-                @click="() => signInWithGitHub()"
+                href="/auth/google"
+                :external="true"
             >
-                Continue with GitHub
+                Continue with Google
             </Button>
             <Button
                 intent="secondary"
-                icon="google"
+                icon="github"
                 class="w-full"
-                @click="() => signInWithGoogle()"
+                href="/auth/github"
+                :external="true"
             >
-                Continue with Google
+                Continue with GitHub
             </Button>
         </div>
     </FormCard>

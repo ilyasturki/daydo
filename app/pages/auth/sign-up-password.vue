@@ -15,7 +15,7 @@ definePageMeta({
 
 const user = useRequiredUser()
 if (user.value.hasPassword) {
-    logger.warn('User already has a password. Ne need to create one.')
+    logger.warn('User already has a password. No need to create one.')
     await navigateTo(TASKS_URL)
 }
 

@@ -3,16 +3,13 @@ import { capitalCase } from 'change-case'
 import { breakpointsTailwind } from '@vueuse/core'
 
 import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
-import { logger } from '~~/shared/utils/logger'
 import TableOfContent from '~/components/examples/components/table-of-content.vue'
 import Button from '~/components/ui/button/button.vue'
 import DialogClose from '~/components/ui/dialog/dialog-close.vue'
 import Dialog from '~/components/ui/dialog/dialog.vue'
 import Select from '~/components/ui/select/select.vue'
 
-// definePageMeta({
-//     middleware: 'only-dev',
-// })
+const logger = createLogger({ tag: 'ui-example', level: LogLevels.warn })
 
 interface ExampleDef {
     value: string
@@ -110,22 +107,87 @@ const examples: ExampleDef[] = [
             () => import('~/components/examples/popover.vue'),
         ),
     },
+    {
+        value: 'editable',
+        label: 'Editable',
+        link: '/ui/editable',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/editable.vue'),
+        ),
+    },
+    {
+        value: 'tree',
+        label: 'Tree',
+        link: '/ui/tree',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/tree.vue'),
+        ),
+    },
+    {
+        value: 'context-menu',
+        label: 'Context Menu',
+        link: '/ui/context-menu',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/context-menu.vue'),
+        ),
+    },
+    {
+        value: 'toast',
+        label: 'Toast',
+        link: '/ui/toast',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/toast.vue'),
+        ),
+    },
+    {
+        value: 'tooltip',
+        label: 'Tooltip',
+        link: '/ui/tooltip',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/tooltip.vue'),
+        ),
+    },
+    {
+        value: 'splitter',
+        label: 'Splitter',
+        link: '/ui/splitter',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/splitter.vue'),
+        ),
+    },
+    {
+        value: 'colors',
+        label: 'Colors',
+        link: '/ui/colors',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/colors.vue'),
+        ),
+    },
 ]
 
 const examplesRouteParameters = examples.map((item) => item.value)
 
 const route = useRoute()
 const exampleParam = route.params.example
-const param =
-    Array.isArray(exampleParam) ? exampleParam[0]
-    : typeof exampleParam === 'string' ? exampleParam
-    : undefined
+
+function getDefaultParam() {
+    if (Array.isArray(exampleParam)) {
+        const [firstParam] = exampleParam
+        return firstParam
+    } else if (typeof exampleParam === 'string') {
+        return exampleParam
+    }
+}
+const defaultParam = getDefaultParam()
 
 // Default page is button
-if (param === undefined || !examplesRouteParameters.includes(param)) {
+if (
+    defaultParam === undefined
+    || !examplesRouteParameters.includes(defaultParam)
+) {
     await navigateTo('/ui/button')
 }
-const selectedComponent = ref(param || 'button')
+const selectedComponent = ref(defaultParam ?? 'button')
 
 useHead({ title: () => `${capitalCase(selectedComponent.value)} UI` })
 
@@ -165,13 +227,13 @@ onMounted(() => {
 
     for (const el of headings) {
         const id = el.parentElement?.id
-        if (id === undefined) {
-            logger.warn('No ID found for heading element.')
+        if (id === undefined || id === '') {
+            logger.debug('No ID found for heading element.')
             continue
         }
         const label = el.textContent?.trim()
-        if (label === undefined) {
-            logger.warn('No label found for heading element.')
+        if (label === undefined || label === '') {
+            logger.debug('No label found for heading element.')
             continue
         }
         links.value.push({
@@ -179,6 +241,8 @@ onMounted(() => {
             label,
         })
     }
+
+    logger.debug('Table of Content links:', links.value)
 })
 
 const isHomeButtonSquared = computed(() => {
@@ -195,8 +259,7 @@ const isHomeButtonSquared = computed(() => {
                 icon="undo"
                 :href="HOME_URL"
                 :is-squared="isHomeButtonSquared"
-                class="justify-self-start"
-                inner-class="gap-2"
+                class="gap-2 justify-self-start"
             >
                 <span class="hidden sm:inline">Return to Home</span>
             </Button>
@@ -206,9 +269,9 @@ const isHomeButtonSquared = computed(() => {
                     v-model="selectedComponent"
                     placeholder="Choose Example ..."
                     label="Component Example Selection"
-                    :items="examples"
-                    class="w-fit min-w-50"
                     aria-label="Component Example Selection"
+                    :items="examples"
+                    trigger-class="w-fit min-w-40"
                 />
             </h1>
 

@@ -5,25 +5,33 @@ import { parse } from 'valibot'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import {
+    TaskIDSchema,
     TaskSelectSchema,
     TaskUpdateSchema,
 } from '~~/shared/utils/valibot/task-schema'
-import { ClientIdSchema, IDParamSchema } from '~~/shared/utils/valibot/valibot'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
+    const clientId = await useServerClientId(event)
 
-    const query = await getValidatedQuery(event, (q) =>
-        parse(ClientIdSchema, q),
-    )
-    const param = await getValidatedRouterParams(event, (params) =>
-        parse(IDParamSchema, params),
+    const { id: taskId } = await getValidatedRouterParams(event, (params) =>
+        parse(TaskIDSchema, params),
     )
     const fields = await readValidatedBody(event, (body) =>
         parse(TaskUpdateSchema, body),
     )
 
-    if (fields.userId && fields.userId !== user.id) {
+    const existingRecord = await database.query.tasks.findFirst({
+        where: and(eq(tasks.id, taskId), eq(tasks.userId, user.id)),
+    })
+    if (existingRecord === undefined) {
+        throw createError({
+            statusCode: 404,
+            statusMessage: 'Record not found',
+        })
+    }
+
+    if (fields.userId !== undefined && fields.userId !== user.id) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Not Authorized.',
@@ -39,13 +47,13 @@ export default defineEventHandler(async (event) => {
     const [updatedTask] = await database
         .update(tasks)
         .set(fields)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, param.id)))
+        .where(and(eq(tasks.userId, user.id), eq(tasks.id, taskId)))
         .returning()
 
     useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
         action: 'update',
-        payload: { id: param.id, fields },
-        clientId: query.clientUUID,
+        payload: { id: taskId, fields },
+        clientId,
     })
 
     const validatedTask = parse(TaskSelectSchema, updatedTask)

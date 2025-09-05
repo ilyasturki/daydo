@@ -106,7 +106,7 @@ const disabledItems: ContextMenuItem[] = [
         <ContextMenu :items="basicItems">
             <template #trigger>
                 <div
-                    class="rounded-lg border border-gray-300 bg-gray-50 p-6 select-none dark:border-gray-700 dark:bg-gray-800"
+                    class="select-none rounded-lg border border-gray-300 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800"
                 >
                     <p class="text-center text-gray-600 dark:text-gray-400">
                         Right-click me to open context menu
@@ -125,7 +125,7 @@ const disabledItems: ContextMenuItem[] = [
         >
             <template #trigger>
                 <div
-                    class="rounded-lg border border-blue-300 bg-blue-50 p-6 select-none dark:border-blue-700 dark:bg-blue-900/20"
+                    class="select-none rounded-lg border border-blue-300 bg-blue-50 p-6 dark:border-blue-700 dark:bg-blue-900/20"
                 >
                     <p class="text-center text-blue-600 dark:text-blue-400">
                         Different item types (labels and checkboxes)
@@ -146,7 +146,7 @@ const disabledItems: ContextMenuItem[] = [
         >
             <template #trigger>
                 <div
-                    class="rounded-lg border border-gray-300 bg-gray-50 p-4 select-none dark:border-gray-700 dark:bg-gray-800"
+                    class="select-none rounded-lg border border-gray-300 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800"
                 >
                     <p class="text-center text-sm">
                         {{ capitalCase(intent) }} Intent
@@ -165,7 +165,7 @@ const disabledItems: ContextMenuItem[] = [
         >
             <template #trigger>
                 <div
-                    class="rounded-lg border border-gray-300 bg-gray-50 p-4 select-none dark:border-gray-700 dark:bg-gray-800"
+                    class="select-none rounded-lg border border-gray-300 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800"
                 >
                     <p class="text-center text-sm uppercase">{{ size }} Size</p>
                 </div>
@@ -177,7 +177,7 @@ const disabledItems: ContextMenuItem[] = [
         <ContextMenu :items="disabledItems">
             <template #trigger>
                 <div
-                    class="rounded-lg border border-orange-300 bg-orange-50 p-4 select-none dark:border-orange-700 dark:bg-orange-900/20"
+                    class="select-none rounded-lg border border-orange-300 bg-orange-50 p-4 dark:border-orange-700 dark:bg-orange-900/20"
                 >
                     <p
                         class="text-center text-sm text-orange-600 dark:text-orange-400"
@@ -191,7 +191,7 @@ const disabledItems: ContextMenuItem[] = [
         <ContextMenu :items="[]">
             <template #trigger>
                 <div
-                    class="rounded-lg border border-red-300 bg-red-50 p-4 select-none dark:border-red-700 dark:bg-red-900/20"
+                    class="select-none rounded-lg border border-red-300 bg-red-50 p-4 dark:border-red-700 dark:bg-red-900/20"
                 >
                     <p
                         class="text-center text-sm text-red-600 dark:text-red-400"

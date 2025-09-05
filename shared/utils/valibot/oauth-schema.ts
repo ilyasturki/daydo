@@ -32,23 +32,23 @@ export const OAUTH_ERROR_MESSAGES: Record<OAuthError, ErrorMessageConfig> = {
         title: 'Email not verified',
         description:
             'Please verify your email with your OAuth provider first, then try signing in again.',
-        icon: 'ph:warning-circle',
+        icon: 'alert',
     },
     [OAUTH_ERROR_CODES.DATABASE_ERROR]: {
         title: 'Unable to save account',
         description:
             'There was a problem saving your account. Please try again.',
-        icon: 'ph:database',
+        icon: 'database',
     },
     [OAUTH_ERROR_CODES.OAUTH_CANCELLED]: {
         title: 'Sign-in cancelled',
         description:
             'You cancelled the sign-in process. Click the button to try again.',
-        icon: 'ph:x-circle',
+        icon: 'cancel',
     },
     [OAUTH_ERROR_CODES.UNKNOWN_ERROR]: {
         title: 'Something went wrong',
         description: 'An unexpected error occurred. Please try again.',
-        icon: 'ph:warning-circle',
+        icon: 'alert',
     },
 }

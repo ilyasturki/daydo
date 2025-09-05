@@ -8,8 +8,7 @@ export default defineEventHandler(async (event) => {
 
     const cleared = await clearUserSession(event)
 
-    const db = database
-    await db.delete(users).where(eq(users.id, user.id))
+    await database.delete(users).where(eq(users.id, user.id))
 
     if (!cleared) {
         throw createError({

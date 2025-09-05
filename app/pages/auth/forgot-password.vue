@@ -53,7 +53,7 @@ function onUpdateForm(values: AuthData) {
     <Button
         href="/auth/sign-in-password"
         intent="link"
-        icon="tabler:arrow-back"
+        icon="back"
         icon-position="end"
     >
         Back to Sign In

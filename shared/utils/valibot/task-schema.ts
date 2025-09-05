@@ -11,7 +11,7 @@ import { tasks } from '~~/server/database/schema'
 export const TaskSelectSchema = createSelectSchema(tasks)
 
 export const TaskInsertSchema = createInsertSchema(tasks, {
-    id: (s) => v.optional(v.pipe(s, v.uuid()), () => crypto.randomUUID()),
+    id: (s) => v.optional(v.pipe(s, v.uuid()), crypto.randomUUID),
     sortKey: sortKeySchemaFn,
     date: dateSchemaFn,
     createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
@@ -25,6 +25,8 @@ export const TaskUpdateSchema = createUpdateSchema(tasks, {
     createdAt: (s) => v.pipe(s, v.isoTimestamp()),
     updatedAt: (s) => v.pipe(s, v.isoTimestamp()),
 })
+
+export const TaskIDSchema = v.pick(TaskSelectSchema, ['id'])
 
 function sortKeySchemaFn(s: v.StringSchema<undefined>) {
     return v.pipe(

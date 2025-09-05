@@ -15,7 +15,7 @@ const props = defineProps<{
 
         <Dialog.Description
             v-if="props.description"
-            class="text-sm font-semibold text-foreground/70"
+            class="text-foreground/70 text-sm font-semibold"
         >
             {{ props.description }}
         </Dialog.Description>

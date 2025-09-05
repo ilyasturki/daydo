@@ -15,7 +15,7 @@ export const contextMenuVariants = tv({
             'flex',
         ],
         itemInner: [buttonVariants.slots.inner],
-        separator: 'my-1 h-px bg-foreground/50',
+        separator: 'bg-foreground/50 my-1 h-px',
         label: 'text-muted-foreground py-1.5 pl-6 text-sm font-semibold',
         leftIcon: 'absolute left-2 flex size-4 items-center justify-center',
     },

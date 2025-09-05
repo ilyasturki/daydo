@@ -10,7 +10,7 @@ const defaultLocale = computed(() => language.value || 'en-US')
 
 useHead({
     titleTemplate: (titleChunk) => {
-        return titleChunk ? `${titleChunk} - DayDo` : 'DayDo'
+        return titleChunk ? `${titleChunk} - ${appName}` : appName
     },
     htmlAttrs: {
         lang: 'en',

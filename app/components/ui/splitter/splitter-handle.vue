@@ -12,11 +12,11 @@ const variants = tv({
     base: [
         'bg-foreground',
 
-        'data-[orientation=horizontal]:w-[1px] data-[orientation=vertical]:h-[1px]',
+        'data-[orientation=vertical]:h-[1px] data-[orientation=horizontal]:w-[1px]',
 
         // HOVER STATE
         'data-[state=hover]:bg-orange',
-        'data-[state=hover]:data-[orientation=horizontal]:w-1 data-[state=hover]:data-[orientation=vertical]:h-1',
+        'data-[state=hover]:data-[orientation=vertical]:h-1 data-[state=hover]:data-[orientation=horizontal]:w-1',
         // wait 400 ms before starting hover transition
         'data-[state=hover]:transition-[width,height,background-color]',
         'data-[state=hover]:delay-400',
@@ -24,7 +24,7 @@ const variants = tv({
 
         // DRAG STATE
         'data-[state=drag]:bg-orange',
-        'data-[state=drag]:data-[orientation=horizontal]:w-1 data-[state=drag]:data-[orientation=vertical]:h-1',
+        'data-[state=drag]:data-[orientation=vertical]:h-1 data-[state=drag]:data-[orientation=horizontal]:w-1',
     ],
     defaultVariants: {
         intent: 'default',

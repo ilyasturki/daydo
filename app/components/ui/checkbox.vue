@@ -32,7 +32,6 @@ watch(model, (value) => {
     }
 })
 
-// TODO destructure
 const variants = computed(() =>
     buttonVariants({
         intent: props.intent,

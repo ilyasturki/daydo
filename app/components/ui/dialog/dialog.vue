@@ -107,7 +107,7 @@ const { overlay, content } = dialogVariants({
                     intent="ghost"
                     size="xs"
                     :is-squared="true"
-                    class="absolute top-2 right-2"
+                    class="absolute right-2 top-2"
                 />
             </Dialog.Content>
         </Dialog.Portal>

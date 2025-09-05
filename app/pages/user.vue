@@ -51,7 +51,7 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
             <AppLogo class="scale-150" />
         </div>
 
-        <main class="w-full space-y-6 self-start p-6 sm:w-sm">
+        <main class="sm:w-sm w-full space-y-6 self-start p-6">
             <header class="space-y-2 text-center">
                 <h1 class="text-3xl font-semibold">Preferences</h1>
                 <p

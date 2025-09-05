@@ -51,7 +51,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         {{ props.title }}
                     </AlertDialog.Title>
                     <AlertDialog.Description
-                        class="text-sm font-semibold text-foreground/70"
+                        class="text-foreground/70 text-sm font-semibold"
                     >
                         {{ props.description }}
                     </AlertDialog.Description>

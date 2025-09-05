@@ -13,9 +13,9 @@ definePageMeta({
     middleware: 'exclude-authenticated',
 })
 
-const { email } = await useRequiredFormSession()
-
 useHead({ title: 'Sign In' })
+
+const { email } = await useRequiredFormSession()
 
 const { errors, isLoading, handleSubmit, formFetch } =
     useForm<SignInData>(onSubmit)
@@ -32,6 +32,9 @@ async function onSubmit(values: SignInData) {
     logger.info('User successfully signed in')
     await navigateTo(TASKS_URL)
 }
+function onUpdateForm(values: AuthData) {
+    email.value = values.email
+}
 </script>
 
 <template>
@@ -45,12 +48,14 @@ async function onSubmit(values: SignInData) {
             submit-label="Here we go !"
             :initial-values="{ email }"
             :loading="isLoading"
+            @update="(data) => onUpdateForm(data)"
             @submit="(data) => handleSubmit(data)"
         >
-            <template #extra-submit>
+            <template #password-action>
                 <Button
                     href="/auth/forgot-password"
                     intent="link"
+                    class="min-h-auto h-auto"
                 >
                     Forgot Password?
                 </Button>
@@ -61,7 +66,7 @@ async function onSubmit(values: SignInData) {
     <Button
         href="/auth"
         intent="link"
-        icon="tabler:arrow-back"
+        icon="back"
         icon-position="end"
     >
         Change Email

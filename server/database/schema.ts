@@ -10,9 +10,7 @@ import {
 import { currentDate } from '~~/server/database/db-utils'
 
 export const users = pgTable('users', {
-    id: text()
-        .primaryKey()
-        .$default(() => crypto.randomUUID()),
+    id: text().primaryKey().$default(crypto.randomUUID),
     email: text().notNull().unique(),
     githubId: integer().unique(),
     googleId: text().unique(),
@@ -46,10 +44,7 @@ export const priorityEnum = pgEnum('priority', [
 ])
 
 export const tasks = pgTable('tasks', {
-    id: text()
-        .primaryKey()
-        .notNull()
-        .$default(() => crypto.randomUUID()),
+    id: text().primaryKey().notNull().$default(crypto.randomUUID),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),

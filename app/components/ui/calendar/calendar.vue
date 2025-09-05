@@ -117,7 +117,7 @@ const { root, bodyGridRow, itemOuter, itemInner } = calendarVariants({
             class="flex flex-col gap-2"
         >
             <Calendar.GridHead
-                class="flex flex-col gap-0.5 rounded border-2 bg-white shadow-brutal shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
+                class="shadow-brutal flex flex-col gap-0.5 rounded border-2 bg-white shadow-gray-800 dark:bg-gray-700 dark:shadow-gray-50"
             >
                 <p
                     v-if="props.calendarLabel"
