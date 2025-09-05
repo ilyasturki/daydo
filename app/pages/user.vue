@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
+import { DevOnly } from '#components'
 import AppLogo from '~/components/app-logo.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Button from '~/components/ui/button/button.vue'
@@ -51,7 +52,7 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
             <AppLogo class="scale-150" />
         </div>
 
-        <main class="sm:w-sm w-full space-y-6 self-start p-6">
+        <main class="w-full space-y-6 self-start p-6 sm:w-sm">
             <header class="space-y-2 text-center">
                 <h1 class="text-3xl font-semibold">Preferences</h1>
                 <p
@@ -88,6 +89,15 @@ const tasksUrl = `/tasks/${currentDate.toString()}`
                 >
                     Go to Tasks
                 </Button>
+
+                <DevOnly>
+                    <Button
+                        class="w-full"
+                        href="/ui/button"
+                    >
+                        UI Showcase
+                    </Button>
+                </DevOnly>
             </div>
         </main>
     </div>
