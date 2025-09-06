@@ -14,7 +14,7 @@ export const dialogVariants = tv({
             'fixed',
             'flex justify-center',
             'bg-background',
-            'shadow-brutal shadow-foreground focus:outline-none',
+            'focus:outline-none',
             'border-foreground/20',
             'motion-duration-200',
         ],
@@ -37,6 +37,8 @@ export const dialogVariants = tv({
         position: {
             center: {
                 content: [
+                    'rounded border-2 border-gray-800 dark:border-gray-400',
+                    'shadow-brutal shadow-gray-800 dark:shadow-gray-300',
                     'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
                     'max-h-[85vh] w-[90vw] max-w-[450px]',
                 ],

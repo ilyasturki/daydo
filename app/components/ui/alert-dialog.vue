@@ -29,7 +29,7 @@ defineEmits<AlertDialogEmits>()
 
 defineSlots<{ default: void; trigger: void }>()
 
-const { overlay, content } = dialogVariants({ type: 'alert' })
+const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
 </script>
 
 <template>
@@ -43,7 +43,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
         <AlertDialog.Portal>
             <AlertDialog.Overlay :class="overlay()" />
             <AlertDialog.Content
-                :class="content()"
+                :class="content({ class: innerContent() })"
                 @interact-outside="() => close()"
             >
                 <header class="space-y-2 text-center sm:text-left">
@@ -51,7 +51,7 @@ const { overlay, content } = dialogVariants({ type: 'alert' })
                         {{ props.title }}
                     </AlertDialog.Title>
                     <AlertDialog.Description
-                        class="text-foreground/70 text-sm font-semibold"
+                        class="text-sm font-semibold text-foreground/70"
                     >
                         {{ props.description }}
                     </AlertDialog.Description>
