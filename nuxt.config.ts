@@ -76,7 +76,7 @@ export default defineNuxtConfig({
         aliases: iconAliases,
         customCollections: [
             {
-                prefix: 'base-icons',
+                prefix: 'daydo',
                 dir: './app/assets/icons',
             },
         ],
