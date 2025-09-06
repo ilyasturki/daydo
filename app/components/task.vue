@@ -38,21 +38,10 @@ const emit = defineEmits<{
 const { isShrinked } = injectTasksRootContext()
 
 const showDeleteDialog = ref(false)
-
-function changeDate(newDate: Temporal.PlainDate) {
-    emit('changeDate', newDate)
-}
-function changeDateToTomorrow() {
-    const temporalDate = Temporal.PlainDate.from(props.task.date)
-    const newDate = temporalDate.add({ days: 1 })
-    changeDate(newDate)
-}
-
 function handleDeleteConfirm() {
     emit('remove')
     showDeleteDialog.value = false
 }
-
 function handleDeleteCancel() {
     showDeleteDialog.value = false
 }
@@ -70,7 +59,11 @@ const taskMenuItems: DropdownMenuItem[] = [
         value: 'moveToTomorrow',
         label: 'To Tomorrow',
         icon: 'clock',
-        select: changeDateToTomorrow,
+        select: () => {
+            const temporalDate = Temporal.PlainDate.from(props.task.date)
+            const newDate = temporalDate.add({ days: 1 })
+            emit('changeDate', newDate)
+        },
     },
     {
         value: 'changeDate',
@@ -93,7 +86,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <!-- <p>#{{ task.sortKey }}</p> -->
+        <p>#{{ task.sortKey }}</p>
         <!-- <p>created: {{ props.task.createdAt }}</p> -->
         <!-- <p>updated: {{ props.task.updatedAt }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
@@ -167,7 +160,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                 }"
                 :items="taskMenuItems"
                 :intent="props.intent"
-                :menu-class="isShrinked ? 'scale-80 origin-top' : ''"
+                :menu-class="isShrinked ? 'origin-top scale-80' : ''"
             />
         </div>
         <div class="group flex">

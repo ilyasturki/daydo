@@ -27,8 +27,8 @@ function moveUp(id: string) {
         return
     }
 
-    const above = list.at(pos - 1)?.sortKey ?? undefined
-    const aboveEven = list.at(pos - 2)?.sortKey ?? undefined
+    const above = list[pos - 1]?.sortKey
+    const aboveEven = list[pos - 2]?.sortKey
 
     emit('update', id, {
         sortKey: generateKeyBetween(aboveEven, above),
@@ -44,8 +44,8 @@ function moveDown(id: string) {
         return
     }
 
-    const below = list.at(pos + 1)?.sortKey ?? undefined
-    const belowEven = list.at(pos + 2)?.sortKey ?? undefined
+    const below = list[pos + 1]?.sortKey ?? undefined
+    const belowEven = list[pos + 2]?.sortKey ?? undefined
 
     emit('update', id, {
         sortKey: generateKeyBetween(below, belowEven),
