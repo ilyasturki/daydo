@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Temporal } from 'temporal-polyfill'
+import { useNow } from '@vueuse/core'
 
 import { DevOnly } from '#components'
 import AppLogo from '~/components/app-logo.vue'
@@ -42,8 +42,11 @@ async function removeAccount() {
     await navigateTo(AUTH_URL)
 }
 
-const currentDate = Temporal.Now.plainDateISO()
-const tasksUrl = `/tasks/${currentDate.toString()}`
+const now = useNow()
+const currentDate = useDateFormat(now, 'YYYY-MM-DD')
+const tasksUrl = computed(() => {
+    return `${TASKS_URL}/${currentDate.value}`
+})
 </script>
 
 <template>

@@ -15,5 +15,5 @@ onMounted(() => {
 </script>
 
 <template>
-    <div></div>
+    <div>ERROR</div>
 </template>
