@@ -42,10 +42,11 @@ function cancel() {
         v-model:open="isOpen"
         title="Change date"
         :description="`Current date: ${date}`"
-        :show-description="false"
+        position="bottom"
+        :is-description-hidden="true"
         :disable-trigger="true"
         :disable-close-button="true"
-        position="bottom"
+        inner-class="max-w-2xl"
         @close="() => emit('close')"
     >
         <template #title>

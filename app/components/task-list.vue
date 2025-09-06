@@ -58,10 +58,6 @@ const firstTask = computed(() => {
 const lastTask = computed(() => {
     return props.tasks.at(-1)
 })
-
-function onChangeDate(id: string, date: Temporal.PlainDate) {
-    emit('changeDate', id, date)
-}
 </script>
 
 <template>
@@ -80,7 +76,7 @@ function onChangeDate(id: string, date: Temporal.PlainDate) {
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             :intent="props.intent"
             @update="(t) => emit('update', task.id, t)"
-            @change-date="(d) => onChangeDate(task.id, d)"
+            @change-date="(d) => emit('changeDate', task.id, d)"
             @move-down="() => moveDown(task.id)"
             @move-up="() => moveUp(task.id)"
             @remove="() => emit('remove', task.id)"

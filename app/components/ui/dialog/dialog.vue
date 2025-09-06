@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
-import { VisuallyHidden } from 'reka-ui'
 import { Dialog } from 'reka-ui/namespaced'
 
 import type { ButtonProps } from '~/components/ui/button/button.vue'
@@ -13,7 +12,7 @@ import { dialogVariants } from './dialog-variants'
 export interface DialogProps {
     title: string
     description?: string
-    isHeaderHidden?: boolean
+    isDescriptionHidden?: boolean
 
     triggerLabel?: string
     trigger?: ButtonProps & HTMLAttributes
@@ -23,6 +22,7 @@ export interface DialogProps {
 
     position?: DialogVariantProps['position']
     class?: HTMLAttributes['class']
+    innerClass?: HTMLAttributes['class']
 }
 
 const isOpen = defineModel<boolean>('open')
@@ -34,7 +34,8 @@ const emit = defineEmits<{
 defineSlots<{
     default: (props: { close: () => void }) => void
     trigger: void
-    label: void
+    title: void
+    description: void
 }>()
 
 whenever(
@@ -53,7 +54,7 @@ const contentPropsBinded = computed(() =>
     props.description ? { 'aria-describedby': undefined } : {},
 )
 
-const { overlay, content } = dialogVariants({
+const { overlay, content, innerContent } = dialogVariants({
     type: 'dialog',
     position: props.position,
 })
@@ -86,19 +87,28 @@ const { overlay, content } = dialogVariants({
                 @keydown="(e: KeyboardEvent) => emit('keydown', e)"
                 @close-auto-focus="(e) => onCloseAutoFocus(e)"
             >
-                <VisuallyHidden v-if="props.isHeaderHidden">
+                <div
+                    :class="
+                        innerContent({
+                            class: props.innerClass,
+                        })
+                    "
+                >
                     <DialogHeader
                         :title="props.title"
                         :description="props.description"
-                    />
-                </VisuallyHidden>
-                <DialogHeader
-                    v-else
-                    :title="props.title"
-                    :description="props.description"
-                />
+                        :is-description-hidden="props.isDescriptionHidden"
+                    >
+                        <template #title>
+                            <slot name="title" />
+                        </template>
+                        <template #description>
+                            <slot name="description" />
+                        </template>
+                    </DialogHeader>
 
-                <slot :close="close" />
+                    <slot :close="close" />
+                </div>
 
                 <DialogClose
                     v-if="!props.disableCloseButton"
@@ -107,7 +117,7 @@ const { overlay, content } = dialogVariants({
                     intent="ghost"
                     size="xs"
                     :is-squared="true"
-                    class="absolute right-2 top-2"
+                    class="absolute top-2 right-2"
                 />
             </Dialog.Content>
         </Dialog.Portal>

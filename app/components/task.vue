@@ -2,17 +2,17 @@
 import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
-import type { ButtonVariantProps } from './ui/button/button-variants'
-import type { DropdownMenuItem } from './ui/dropdown-menu.vue'
-import type { InputVariantProps } from './ui/input/input-variants'
+import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
+import type { DropdownMenuItem } from '~/components/ui/dropdown-menu.vue'
+import type { InputVariantProps } from '~/components/ui/input/input-variants'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Button from '~/components/ui/button/button.vue'
 import Checkbox from '~/components/ui/checkbox.vue'
+import DropdownMenu from '~/components/ui/dropdown-menu.vue'
 import InputText from '~/components/ui/input/input-text.vue'
 import Textarea from '~/components/ui/textarea.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
-import DropdownMenu from './ui/dropdown-menu.vue'
 
 export type TaskIntent = ButtonVariantProps['intent']
     & InputVariantProps['intent']
@@ -86,7 +86,7 @@ const taskMenuItems: DropdownMenuItem[] = [
 
 <template>
     <li>
-        <p>#{{ task.sortKey }}</p>
+        <!-- <p>#{{ task.sortKey }}</p> -->
         <!-- <p>created: {{ props.task.createdAt }}</p> -->
         <!-- <p>updated: {{ props.task.updatedAt }}</p> -->
         <!-- <p>Is First ? {{ props.isFirst }}</p> -->
