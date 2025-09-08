@@ -5,7 +5,6 @@ import { logger } from '~~/shared/utils/logger'
 interface IconProps {
     name: string
     size?: string
-    animateOnHover?: boolean
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
@@ -15,14 +14,14 @@ const props = withDefaults(defineProps<IconProps>(), {
 function animate(event: MouseEvent | FocusEvent) {
     const target = event.target as HTMLElement | null
     if (!target) {
-        logger.warn('restartAnimation: target not found')
+        logger.warn('animate: target not found')
         return
     }
 
     // Find the SVG element within the NuxtIcon component
     const svgElement = target.querySelector('svg')
     if (!svgElement) {
-        logger.warn('restartAnimation: SVG element not found')
+        logger.warn('animate: SVG element not found')
         return
     }
 
@@ -30,12 +29,6 @@ function animate(event: MouseEvent | FocusEvent) {
     svgElement.pauseAnimations()
     svgElement.setCurrentTime(0)
     svgElement.unpauseAnimations()
-}
-
-function onIconHover(event: MouseEvent | FocusEvent) {
-    if (props.animateOnHover) {
-        animate(event)
-    }
 }
 
 defineExpose({ animate })
@@ -46,7 +39,5 @@ defineExpose({ animate })
         :name="props.name"
         :size="props.size"
         mode="svg"
-        @mouseenter="(e: MouseEvent) => onIconHover(e)"
-        @focusin="(e: FocusEvent) => onIconHover(e)"
     />
 </template>
