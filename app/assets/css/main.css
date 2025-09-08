@@ -10,6 +10,8 @@
 @import './text-rel.css';
 @import './fixed-size.css';
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @theme {
     --shadow-brutal: 3px 3px 0px 0px var(--tw-shadow-color);
     --shadow-brutal-md: 6px 6px 0px 0px var(--tw-shadow-color);

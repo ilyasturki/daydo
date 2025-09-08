@@ -39,4 +39,5 @@ export default {
     start: 'daydo:start',
     sun: 'line-md:sunny',
     moon: 'line-md:moon-simple',
+    system: 'line-md:computer',
 }

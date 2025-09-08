@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ConfigProvider, TooltipProvider } from 'reka-ui'
 
-import { NuxtLayout, NuxtPage, NuxtRouteAnnouncer } from '#components'
+import { DevOnly, NuxtLayout, NuxtPage, NuxtRouteAnnouncer } from '#components'
+import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'
 import ToastGlobal from '~/components/ui/toast/toast-global.vue'
 import { appName, description, keywords } from '~/utils/app-info'
 
@@ -52,8 +53,13 @@ useSeoMeta({
             <NuxtLayout>
                 <TooltipProvider>
                     <NuxtPage />
+                    <DevOnly>
+                        <ColorSchemeToggle
+                            class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
+                        />
+                    </DevOnly>
+                    <ToastGlobal />
                 </TooltipProvider>
-                <ToastGlobal />
             </NuxtLayout>
         </div>
     </ConfigProvider>
