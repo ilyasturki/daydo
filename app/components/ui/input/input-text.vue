@@ -6,7 +6,7 @@ import { inputVariants } from './input-variants'
 
 export interface InputProps {
     name: string | undefined
-    type?: 'text' | 'password' | 'email'
+    type?: 'text' | 'search' | 'password' | 'email' | 'url'
     placeholder?: string
     autocomplete?: string
     required?: boolean
@@ -28,6 +28,10 @@ const props = withDefaults(defineProps<InputProps>(), {
     autocomplete: 'off',
 })
 
+const inputMode = computed(() => {
+    return props.type === 'password' ? 'text' : props.type
+})
+
 const input = useTemplateRef('input')
 defineExpose({
     focus: () => {
@@ -46,6 +50,7 @@ defineExpose({
         v-model="model"
         :name="props.name"
         :type="props.type"
+        :inputmode="inputMode"
         :placeholder="props.placeholder"
         :required="props.required"
         :autocomplete="props.autocomplete"
