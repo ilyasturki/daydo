@@ -18,7 +18,7 @@ const props = defineProps<{
     innerClass?: HTMLAttributes['class']
 }>()
 
-defineSlots<{ default: [state: State] }>()
+defineSlots<{ default: [] }>()
 </script>
 
 <template>

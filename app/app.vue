@@ -55,6 +55,7 @@ useSeoMeta({
                     <NuxtPage />
                     <DevOnly>
                         <ColorSchemeToggle
+                            :disable-auto="true"
                             class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
                         />
                     </DevOnly>
