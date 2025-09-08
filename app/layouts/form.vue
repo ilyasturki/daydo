@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { version } from '~~/package.json'
-import AppLogo from '~/components/app-logo.vue'
+import AppLogo from '~/components/app/app-logo.vue'
 import Pattern from '~/components/visual-ui/background-pattern.vue'
 
 defineSlots<{ default: void }>()

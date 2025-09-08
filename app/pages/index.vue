@@ -2,8 +2,8 @@
 import { Temporal } from 'temporal-polyfill'
 
 import { AuthState } from '#components'
-import AppFooter from '~/components/app-footer.vue'
-import AppHeader from '~/components/app-header.vue'
+import AppFooter from '~/components/app/app-footer.vue'
+import AppHeader from '~/components/app/app-header.vue'
 import DayTaskView from '~/components/day-task-view.vue'
 import Button from '~/components/ui/button/button.vue'
 import BackgroundPattern from '~/components/visual-ui/background-pattern.vue'

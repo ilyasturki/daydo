@@ -2,7 +2,7 @@
 import { useNow } from '@vueuse/core'
 
 import { DevOnly } from '#components'
-import AppLogo from '~/components/app-logo.vue'
+import AppLogo from '~/components/app/app-logo.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Button from '~/components/ui/button/button.vue'
 import { version } from '~/utils/app-info'

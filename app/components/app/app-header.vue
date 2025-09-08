@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 
 import { AuthState } from '#components'
-import AppLogo from '~/components/app-logo.vue'
+import AppLogo from '~/components/app/app-logo.vue'
 import Button from '~/components/ui/button/button.vue'
 
 const props = defineProps<{

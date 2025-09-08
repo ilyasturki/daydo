@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
 
-import AppLogo from '~/components/app-logo.vue'
+import AppLogo from '~/components/app/app-logo.vue'
 import Button from '~/components/ui/button/button.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 
