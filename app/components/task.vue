@@ -9,7 +9,7 @@ import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Button from '~/components/ui/button/button.vue'
 import Checkbox from '~/components/ui/checkbox.vue'
 import DropdownMenu from '~/components/ui/dropdown-menu.vue'
-import InputText from '~/components/ui/input/input-text.vue'
+import Input from '~/components/ui/input/input.vue'
 import Textarea from '~/components/ui/textarea.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
@@ -109,7 +109,7 @@ const taskMenuItems: DropdownMenuItem[] = [
                     "
                 />
             </Tooltip>
-            <InputText
+            <Input
                 :model-value="props.task.title ?? undefined"
                 name="task-title"
                 placeholder="What needs to be done?"

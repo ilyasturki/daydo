@@ -18,7 +18,7 @@ import { flatten, safeParse } from 'valibot'
 import { logger } from '~~/shared/utils/logger'
 import Button from '~/components/ui/button/button.vue'
 import Icon from '~/components/ui/icon.vue'
-import InputTextField from '~/components/ui/input/input-text-field.vue'
+import InputField from '~/components/ui/input/input-field.vue'
 
 type FormSchemaData = InferInput<Schema>
 
@@ -135,7 +135,7 @@ function onUpdateInput(fieldName: string) {
 <template>
     <form
         novalidate
-        class="gap-15 flex flex-col items-center"
+        class="flex flex-col items-center gap-15"
         @submit.prevent="() => handleSubmit()"
     >
         <div class="flex w-full flex-col gap-4">
@@ -146,7 +146,7 @@ function onUpdateInput(fieldName: string) {
                 v-for="[fieldName, fieldSchema] in schemaEntries"
                 :key="fieldName"
             >
-                <InputTextField
+                <InputField
                     v-if="typeof formData[fieldName] === 'string'"
                     v-model="formData[fieldName]"
                     :name="fieldName"
@@ -160,7 +160,7 @@ function onUpdateInput(fieldName: string) {
                             :name="`${fieldName as keyof Schema['entries'] & string}-action`"
                         />
                     </template>
-                </InputTextField>
+                </InputField>
                 <input
                     v-else
                     v-model="formData[fieldName]"

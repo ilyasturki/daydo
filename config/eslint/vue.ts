@@ -90,7 +90,13 @@ export default <TypedFlatConfigItem>{
             'error',
             {
                 labelComponents: ['Label'],
-                controlComponents: ['InputText', 'Textarea', 'Select'],
+                controlComponents: [
+                    'Input',
+                    'InputField',
+                    'NumberField',
+                    'Textarea',
+                    'Select',
+                ],
             },
         ],
         // false positive

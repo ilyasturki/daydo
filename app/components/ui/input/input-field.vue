@@ -7,11 +7,11 @@
 import type { BaseIssue, BaseSchema } from 'valibot'
 import { useChangeCase } from '@vueuse/integrations/useChangeCase'
 
-import type { InputProps } from './input-text.vue'
+import type { InputProps } from './input.vue'
 import Button from '~/components/ui/button/button.vue'
 import Icon from '~/components/ui/icon.vue'
 import Text from '~/components/ui/text/text.vue'
-import InputText from './input-text.vue'
+import Input from './input.vue'
 
 const model = defineModel<string>({ required: true })
 const props = defineProps<{
@@ -93,7 +93,7 @@ function togglePasswordVisibility() {
 <template>
     <div class="flex flex-col gap-3">
         <div class="relative">
-            <InputText
+            <Input
                 :id="id"
                 v-model="model"
                 :name="props.name"
@@ -112,7 +112,7 @@ function togglePasswordVisibility() {
             <Text
                 :as-child="true"
                 intent="muted"
-                class="scale-70 peer-focus:scale-70 absolute start-1 top-2 origin-[0] -translate-y-2 select-none px-3 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2"
+                class="absolute start-1 top-2 origin-[0] -translate-y-2 scale-70 px-3 transition-all select-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-2 peer-focus:scale-70"
             >
                 <label :for="id">{{ capitalName }}</label>
             </Text>
@@ -120,7 +120,7 @@ function togglePasswordVisibility() {
             <Button
                 v-if="isPasswordField"
                 intent="ghost"
-                class="absolute right-3 top-1/2 -translate-y-1/2"
+                class="absolute top-1/2 right-3 -translate-y-1/2"
                 :aria-label="showPassword ? 'Hide password' : 'Show password'"
                 @click="() => togglePasswordVisibility()"
             >

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { capitalCase, constantCase } from 'change-case'
 
-import InputText from '~/components/ui/input/input-text.vue'
 import { inputVariants } from '~/components/ui/input/input-variants'
+import Input from '~/components/ui/input/input.vue'
 import Label from '~/components/ui/label.vue'
 import PinInput from '~/components/ui/pin-input.vue'
 import Switch from '~/components/ui/switch/switch.vue'
@@ -30,21 +30,21 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="default">
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Enter text here"
             aria-label="Base Text Input"
         />
 
-        <InputText
+        <Input
             v-model="undefinedDefaultValue"
             :name="undefined"
             placeholder="Undefined default value"
             aria-label="Undefined Default Value"
         />
 
-        <InputText
+        <Input
             v-model="email"
             name="test-email"
             type="email"
@@ -54,7 +54,7 @@ const isTextareaAutoResized = ref(false)
         />
 
         <!-- 
-        <InputText
+        <Input
             v-model="password"
             name=""
             type="password"
@@ -65,27 +65,27 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="attributes">
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Required input"
             :required="true"
             aria-label="Required Input"
         />
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Readonly input"
             :readonly="true"
             aria-label="Read only Input"
         />
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Disabled input"
             :disabled="true"
         />
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Invalid input"
@@ -94,7 +94,7 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="intent">
-        <InputText
+        <Input
             v-for="intent in typedObjectKeys(inputVariants.variants.intent)"
             :key="intent"
             v-model="value"
@@ -132,7 +132,7 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="sizes">
-        <InputText
+        <Input
             v-for="size in typedObjectKeys(inputVariants.variants.size)"
             :key="size"
             v-model="value"
@@ -143,7 +143,7 @@ const isTextareaAutoResized = ref(false)
     </ExampleSection>
 
     <ExampleSection name="width">
-        <InputText
+        <Input
             v-model="value"
             :name="undefined"
             placeholder="Full width input"
