@@ -87,8 +87,8 @@ const variants = computed(() =>
             :class="
                 variants.inner({
                     class: cn(
-                        props.innerClass,
                         props.iconPosition === 'end' ? 'flex-row-reverse' : '',
+                        props.innerClass,
                     ),
                 })
             "

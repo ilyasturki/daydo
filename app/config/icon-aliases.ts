@@ -37,4 +37,6 @@ export default {
     loading: 'daydo:loading',
     clock: 'daydo:clock',
     start: 'daydo:start',
+    sun: 'line-md:sunny',
+    moon: 'line-md:moon-simple',
 }

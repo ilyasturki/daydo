@@ -156,6 +156,14 @@ const examples: ExampleDef[] = [
         ),
     },
     {
+        value: 'toggle',
+        label: 'Toggle',
+        link: '/ui/toggle',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/toggle.vue'),
+        ),
+    },
+    {
         value: 'colors',
         label: 'Colors',
         link: '/ui/colors',

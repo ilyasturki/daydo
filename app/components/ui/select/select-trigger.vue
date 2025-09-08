@@ -33,7 +33,8 @@ const { label, placeholder, intent, size } = injectSelectContext()
             :size="size"
             :is-squared="props.isSquared"
             :is-grouped="props.isGrouped"
-            :class="cn('justify-between', props.class)"
+            :class="props.class"
+            inner-class="justify-between"
         >
             <Select.Value
                 :placeholder="placeholder"
