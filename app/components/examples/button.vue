@@ -58,6 +58,8 @@ import WithIndicator from './components/with-indicator.vue'
         >
             Custom Icon Size
         </Button>
+
+        <Button :loading="true">Loading</Button>
     </ExampleSection>
 
     <ExampleSection name="links">

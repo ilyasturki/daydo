@@ -21,6 +21,7 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@nuxtjs/seo',
+        '@nuxt/test-utils/module',
         '@formkit/auto-animate/nuxt',
     ],
 
@@ -31,6 +32,10 @@ export default defineNuxtConfig({
 
     typescript: {
         typeCheck: true,
+        // Enable type checking for test files
+        tsConfig: {
+            include: ['../tests/**/*'],
+        },
     },
 
     // Tailwind CSS
