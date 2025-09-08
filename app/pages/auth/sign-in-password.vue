@@ -55,7 +55,7 @@ function onUpdateForm(values: AuthData) {
                 <Button
                     href="/auth/forgot-password"
                     intent="link"
-                    class="min-h-auto h-auto"
+                    class="h-auto min-h-auto"
                 >
                     Forgot Password?
                 </Button>

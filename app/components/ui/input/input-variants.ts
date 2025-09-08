@@ -11,7 +11,7 @@ export const inputVariants = tv({
         'disabled:cursor-not-allowed',
         'focus-visible:outline-none',
 
-        'duration-50 transition',
+        'transition duration-50',
 
         'rounded-sm font-medium',
 

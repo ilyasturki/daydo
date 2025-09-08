@@ -25,7 +25,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
             class="-translate-y-[1px]"
             aria-label="Interactive app icon"
         />
-        <div class="text-foreground text-xl font-bold">
+        <div class="text-xl font-bold text-foreground">
             Day<span class="text-primary-foreground">Do</span>
         </div>
     </div>
@@ -45,7 +45,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
             aria-label="Interactive app icon"
             @click.prevent
         />
-        <div class="text-foreground text-xl font-bold">
+        <div class="text-xl font-bold text-foreground">
             Day<span class="text-primary-foreground">Do</span>
         </div>
     </Button>
