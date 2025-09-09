@@ -10,10 +10,10 @@ export const menuVariants = tv({
         content: 'z-50 min-w-[calc(var(--reka-select-trigger-width)+32px)]',
         group: 'mx-4 mb-4',
         itemOuter: [
-            buttonVariants.slots.outer,
+            'flex rounded-sm focus-visible:outline-none',
+            'disabled:pointer-events-none disabled:opacity-70',
             buttonVariants.variants.isGrouped.vertical.outer,
-            'flex',
-            'data-highlighted:[&>span]:brightness-150 data-highlighted:[&>span]:saturate-150',
+            'data-highlighted:[&>span]:brightness-85 data-highlighted:[&>span]:saturate-150 data-highlighted:[&>span]:dark:brightness-150',
         ],
         itemInner: [buttonVariants.slots.inner, 'justify-between'],
         itemText: 'overflow-hidden text-ellipsis',

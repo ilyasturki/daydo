@@ -11,7 +11,6 @@ export const buttonVariants = tv({
             'disabled:pointer-events-none disabled:opacity-70',
 
             'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-
             // 'ring-1 ring-red-600', // Uncomment for debugging
         ],
         inner: [
@@ -38,26 +37,26 @@ export const buttonVariants = tv({
             unset: undefined,
 
             solid: {
-                inner: 'btn-solid',
+                inner: 'action-solid',
             },
             primary: {
                 inner: 'border-primary-border bg-primary-background text-primary-text shadow-primary-shadow hover:bg-primary-hover',
             },
 
             secondary: {
-                inner: 'btn-secondary',
+                inner: 'action-secondary',
             },
 
             completed: {
-                inner: 'btn-completed',
+                inner: 'action-completed',
             },
 
             pending: {
-                inner: 'btn-pending',
+                inner: 'action-pending',
             },
 
             destructive: {
-                inner: 'btn-destructive',
+                inner: 'action-destructive',
             },
 
             ghost: {

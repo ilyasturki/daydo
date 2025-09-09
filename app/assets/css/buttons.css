@@ -3,22 +3,41 @@
         @apply border-2 shadow-brutal;
     }
 
-    .btn-solid {
+    .surface-solid {
+        @apply border-solid-border bg-solid-background text-solid-text shadow-solid-shadow;
+    }
+    .surface-primary {
+        @apply border-primary-border bg-primary-background text-primary-text shadow-primary-shadow;
+    }
+    .surface-secondary {
+        @apply border-secondary-border bg-secondary-background text-secondary-text shadow-secondary-shadow;
+    }
+    .surface-completed {
+        @apply border-completed-border bg-completed-background text-completed-text shadow-completed-shadow;
+    }
+    .surface-pending {
+        @apply border-pending-border bg-pending-background text-pending-text shadow-pending-shadow;
+    }
+    .surface-destructive {
+        @apply border-destructive-border bg-destructive-background text-destructive-text shadow-destructive-shadow;
+    }
+
+    .action-solid {
         @apply border-solid-border bg-solid-background text-solid-text shadow-solid-shadow hover:bg-solid-hover;
     }
-    .btn-primary {
+    .action-primary {
         @apply border-primary-border bg-primary-background text-primary-text shadow-primary-shadow hover:bg-primary-hover;
     }
-    .btn-secondary {
+    .action-secondary {
         @apply border-secondary-border bg-secondary-background text-secondary-text shadow-secondary-shadow hover:bg-secondary-hover;
     }
-    .btn-completed {
+    .action-completed {
         @apply border-completed-border bg-completed-background text-completed-text shadow-completed-shadow hover:bg-completed-hover;
     }
-    .btn-pending {
+    .action-pending {
         @apply border-pending-border bg-pending-background text-pending-text shadow-pending-shadow hover:bg-pending-hover;
     }
-    .btn-destructive {
+    .action-destructive {
         @apply border-destructive-border bg-destructive-background text-destructive-text shadow-destructive-shadow hover:bg-destructive-hover;
     }
 }

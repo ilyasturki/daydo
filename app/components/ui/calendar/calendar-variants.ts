@@ -8,6 +8,7 @@ export type CalendarVariantProps = VariantProps<typeof calendarVariants>
 export const calendarVariants = tv({
     slots: {
         root: 'flex w-full flex-col gap-2',
+        gridHead: 'flex flex-col gap-0.5 rounded border-2 shadow-brutal',
         bodyGridRow: 'group grid grid-cols-7',
         itemOuter: [
             buttonVariants.slots.outer,
@@ -27,6 +28,7 @@ export const calendarVariants = tv({
     variants: {
         intent: {
             solid: {
+                gridHead: 'surface-solid',
                 itemOuter: [
                     'data-selected:[&>span]:bg-solid-selected data-selected:[&>span]:text-solid-background',
                     'data-selected:[&>span]:before:bg-solid-background',
@@ -37,6 +39,7 @@ export const calendarVariants = tv({
                 ],
             },
             primary: {
+                gridHead: 'surface-primary',
                 itemOuter: [
                     'data-selected:[&>span]:bg-primary-selected data-selected:[&>span]:text-primary-background',
                     'data-selected:[&>span]:before:bg-primary-background',
@@ -47,6 +50,7 @@ export const calendarVariants = tv({
                 ],
             },
             secondary: {
+                gridHead: 'surface-secondary',
                 itemOuter: [
                     'data-selected:[&>span]:bg-secondary-selected data-selected:[&>span]:text-secondary-background',
                     'data-selected:[&>span]:before:bg-secondary-background',
@@ -57,6 +61,7 @@ export const calendarVariants = tv({
                 ],
             },
             completed: {
+                gridHead: 'surface-completed',
                 itemOuter: [
                     'data-selected:[&>span]:bg-completed-selected data-selected:[&>span]:text-completed-background',
                     'data-selected:[&>span]:before:bg-completed-background',
@@ -67,6 +72,7 @@ export const calendarVariants = tv({
                 ],
             },
             pending: {
+                gridHead: 'surface-pending',
                 itemOuter: [
                     'data-selected:[&>span]:bg-pending-selected data-selected:[&>span]:text-pending-background',
                     'data-selected:[&>span]:before:bg-pending-background',

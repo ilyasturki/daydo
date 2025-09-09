@@ -35,11 +35,11 @@ export const inputVariants = tv({
     },
     variants: {
         intent: {
-            solid: 'btn btn-solid',
-            secondary: 'btn btn-secondary',
-            primary: 'btn btn-primary',
-            completed: 'btn btn-completed',
-            pending: 'btn btn-pending',
+            solid: 'btn action-solid',
+            secondary: 'btn action-secondary',
+            primary: 'btn action-primary',
+            completed: 'btn action-completed',
+            pending: 'btn action-pending',
         },
         size: {
             xs: 'h-6 px-1.5 text-sm',
