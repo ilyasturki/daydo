@@ -3,7 +3,6 @@ import { pick } from 'valibot'
 
 import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Icon from '~/components/ui/icon.vue'
 import InputField from '~/components/ui/input/input-field.vue'

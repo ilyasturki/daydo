@@ -3,7 +3,6 @@ import type { HTMLAttributes } from 'vue'
 
 import AppLogo from '~/components/app/app-logo.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import Button from '~/components/ui/button/button.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 
 const props = defineProps<{
