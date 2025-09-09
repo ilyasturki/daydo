@@ -88,6 +88,34 @@
         --destructive-border: var(--color-red-800);
         --destructive-shadow: var(--color-red-700);
     }
+
+    /* https://brand.github.com/foundations/color */
+    --github-background: #24292e;
+    --github-hover: #232925;
+    --github-text: #ffffff;
+    --github-border: #909692;
+    --github-shadow: #b6bfb8;
+    @variant dark {
+        --github-background: #ffffff;
+        --github-hover: #e4ebe6;
+        --github-text: #24292e;
+        --github-border: #b6bfb8;
+        --github-shadow: #909692;
+    }
+
+    /* https://developers.google.com/identity/branding-guidelines */
+    --google-background: #ffffff;
+    --google-hover: #efefef;
+    --google-text: #1f1f1f;
+    --google-border: #747775;
+    --google-shadow: #666866;
+    @variant dark {
+        --google-background: #131314;
+        --google-hover: #262626;
+        --google-text: #e3e3e3;
+        --google-border: #8e918f;
+        --google-shadow: #808481;
+    }
 }
 
 @theme {
@@ -143,6 +171,18 @@
     --color-destructive-text: var(--destructive-text);
     --color-destructive-border: var(--destructive-border);
     --color-destructive-shadow: var(--destructive-shadow);
+
+    --color-github-background: var(--github-background);
+    --color-github-hover: var(--github-hover);
+    --color-github-text: var(--github-text);
+    --color-github-border: var(--github-border);
+    --color-github-shadow: var(--github-shadow);
+
+    --color-google-background: var(--google-background);
+    --color-google-hover: var(--google-hover);
+    --color-google-text: var(--google-text);
+    --color-google-border: var(--google-border);
+    --color-google-shadow: var(--google-shadow);
 
     /* CYAN */
     --color-primary-50: oklch(0.984 0.019 200.873);
