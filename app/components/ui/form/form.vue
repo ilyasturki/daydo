@@ -175,10 +175,13 @@ function onUpdateInput(fieldName: string) {
         <div class="flex flex-col items-center gap-3">
             <p
                 v-if="errors?.global"
-                class="inline-flex items-center gap-1 text-sm text-destructive-foreground"
+                class="text-sm text-destructive-foreground"
             >
-                <Icon name="alert" />
-                <span>{{ errors.global }}</span>
+                <Icon
+                    name="alert"
+                    class="mr-1 inline-block size-5"
+                />
+                {{ errors.global }}
             </p>
 
             <Button
