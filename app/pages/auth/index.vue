@@ -2,7 +2,6 @@
 import { safeParse } from 'valibot'
 
 import type { AuthData } from '~~/shared/types/database/user'
-import { logger } from '~~/shared/utils/logger'
 import {
     OAUTH_ERROR_CODES,
     OAUTH_ERROR_MESSAGES,
@@ -65,12 +64,25 @@ const { email } = useFormSession()
 const googleLoading = ref(false)
 const githubLoading = ref(false)
 
-function handleGoogleClick() {
-    googleLoading.value = true
+async function handleGoogleClick() {
+    try {
+        googleLoading.value = true
+        await navigateTo('/auth/google', {
+            external: true,
+        })
+    } catch {
+        googleLoading.value = false
+    }
 }
-function handleGithubClick() {
-    logger.debug('GitHub button clicked')
-    githubLoading.value = true
+async function handleGithubClick() {
+    try {
+        githubLoading.value = true
+        await navigateTo('/auth/github', {
+            external: true,
+        })
+    } catch {
+        githubLoading.value = false
+    }
 }
 
 async function onSubmit(values: AuthData) {
@@ -139,8 +151,6 @@ function onUpdateForm(values: AuthData) {
                 intent="secondary"
                 icon="google"
                 class="w-full"
-                href="/auth/google"
-                :external="true"
                 :loading="googleLoading"
                 @click="() => handleGoogleClick()"
             >
@@ -150,8 +160,6 @@ function onUpdateForm(values: AuthData) {
                 intent="secondary"
                 icon="github"
                 class="w-full"
-                href="/auth/github"
-                :external="true"
                 :loading="githubLoading"
                 @click="() => handleGithubClick()"
             >
