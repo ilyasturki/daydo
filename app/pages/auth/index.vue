@@ -143,7 +143,7 @@ function onUpdateForm(values: AuthData) {
 
         <Separator
             label="or"
-            label-class="bg-transparent backdrop-blur-3xl"
+            label-class="bg-[#e6f0fd]"
         />
 
         <div class="space-y-3">

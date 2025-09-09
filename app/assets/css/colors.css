@@ -10,10 +10,11 @@
         --primary-foreground: var(--color-primary-200);
     }
 
-    --primary-foreground: var(--color-primary-700);
+    --primary-foreground: var(--color-cyan-700);
     --destructive-foreground: var(--color-red-700);
+    --muted-foreground: --alpha(var(--foreground) / 65%);
     @variant dark {
-        --primary-foreground: var(--color-primary-200);
+        --primary-foreground: var(--color-cyan-200);
         --destructive-foreground: var(--color-red-300);
     }
 
@@ -155,6 +156,7 @@
 
     --color-primary-foreground: var(--primary-foreground);
     --color-destructive-foreground: var(--destructive-foreground);
+    --color-muted-foreground: var(--muted-foreground);
 
     --color-solid-background: var(--solid-background);
     --color-solid-hover: var(--solid-hover);
