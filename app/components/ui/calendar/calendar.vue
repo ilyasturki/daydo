@@ -8,7 +8,6 @@ import { Temporal } from 'temporal-polyfill'
 
 import type { CalendarVariantProps } from './calendar-variants'
 import Button from '~/components/ui/button/button.vue'
-import Text from '~/components/ui/text/text.vue'
 import { toCalendarDate, toTemporal } from './calendar-utils'
 import { calendarVariants } from './calendar-variants'
 
