@@ -13,12 +13,14 @@
 
     --solid-background: var(--color-gray-50);
     --solid-hover: var(--color-gray-200);
+    --solid-selected: var(--color-gray-800);
     --solid-text: var(--color-gray-950);
     --solid-border: var(--color-gray-800);
     --solid-shadow: var(--color-gray-800);
     @variant dark {
         --solid-background: var(--color-gray-800);
         --solid-hover: oklch(30.481% 0.00873 285.863);
+        --solid-selected: var(--color-gray-50);
         --solid-text: var(--color-gray-200);
         --solid-border: var(--color-gray-600);
         --solid-shadow: var(--color-gray-500);
@@ -26,12 +28,14 @@
 
     --primary-background: var(--color-cyan-50);
     --primary-hover: var(--color-cyan-100);
+    --primary-selected: var(--color-cyan-800);
     --primary-text: var(--color-cyan-900);
     --primary-border: var(--color-cyan-800);
     --primary-shadow: var(--color-cyan-900);
     @variant dark {
         --primary-background: oklch(23% 0.07 227.392);
         --primary-hover: var(--color-cyan-950);
+        --primary-selected: var(--color-cyan-100);
         --primary-text: oklch(88.42% 0.03272 196.746);
         --primary-border: var(--color-cyan-800);
         --primary-shadow: var(--color-cyan-700);
@@ -39,12 +43,14 @@
 
     --secondary-background: var(--color-indigo-50);
     --secondary-hover: var(--color-indigo-100);
+    --secondary-selected: var(--color-indigo-800);
     --secondary-text: var(--color-indigo-900);
     --secondary-border: var(--color-indigo-800);
     --secondary-shadow: var(--color-indigo-900);
     @variant dark {
         --secondary-background: oklch(23.062% 0.05508 281.192);
         --secondary-hover: var(--color-indigo-950);
+        --secondary-selected: var(--color-indigo-100);
         --secondary-text: oklch(87.074% 0.0185 272.287);
         --secondary-border: oklch(38.022% 0.17041 279.037);
         --secondary-shadow: oklch(43.97% 0.18519 281.923);
@@ -52,12 +58,14 @@
 
     --completed-background: var(--color-orange-50);
     --completed-hover: var(--color-orange-100);
+    --completed-selected: var(--color-orange-800);
     --completed-text: var(--color-orange-900);
     --completed-border: var(--color-orange-800);
     --completed-shadow: var(--color-orange-900);
     @variant dark {
         --completed-background: oklch(23.221% 0.06 38.402);
         --completed-hover: var(--color-orange-950);
+        --completed-selected: var(--color-orange-100);
         --completed-text: oklch(86.206% 0.01683 70.397);
         --completed-border: oklch(45% 0.095 37.304);
         --completed-shadow: oklch(52% 0.125 38.402);
@@ -65,12 +73,14 @@
 
     --pending-background: var(--color-fuchsia-50);
     --pending-hover: var(--color-fuchsia-100);
+    --pending-selected: var(--color-fuchsia-800);
     --pending-text: var(--color-fuchsia-900);
     --pending-border: var(--color-fuchsia-800);
     --pending-shadow: var(--color-fuchsia-900);
     @variant dark {
         --pending-background: oklch(23.176% 0.05195 323.869);
         --pending-hover: oklch(26.351% 0.11195 325.821);
+        --pending-selected: var(--color-fuchsia-100);
         --pending-text: oklch(97.7% 0.017 320.058);
         --pending-border: oklch(43% 0.11 324.591);
         --pending-shadow: oklch(50.809% 0.13961 323.851);
@@ -78,12 +88,14 @@
 
     --destructive-background: var(--color-red-50);
     --destructive-hover: var(--color-red-200);
+    --destructive-selected: var(--color-red-800);
     --destructive-text: var(--color-red-950);
     --destructive-border: var(--color-red-800);
     --destructive-shadow: var(--color-red-900);
     @variant dark {
         --destructive-background: var(--color-red-950);
         --destructive-hover: var(--color-red-900);
+        --destructive-selected: var(--color-red-50);
         --destructive-text: var(--color-red-50);
         --destructive-border: var(--color-red-800);
         --destructive-shadow: var(--color-red-700);
@@ -138,36 +150,42 @@
 
     --color-solid-background: var(--solid-background);
     --color-solid-hover: var(--solid-hover);
+    --color-solid-selected: var(--solid-selected);
     --color-solid-text: var(--solid-text);
     --color-solid-border: var(--solid-border);
     --color-solid-shadow: var(--solid-shadow);
 
     --color-primary-background: var(--primary-background);
     --color-primary-hover: var(--primary-hover);
+    --color-primary-selected: var(--primary-selected);
     --color-primary-text: var(--primary-text);
     --color-primary-border: var(--primary-border);
     --color-primary-shadow: var(--primary-shadow);
 
     --color-secondary-background: var(--secondary-background);
     --color-secondary-hover: var(--secondary-hover);
+    --color-secondary-selected: var(--secondary-selected);
     --color-secondary-text: var(--secondary-text);
     --color-secondary-border: var(--secondary-border);
     --color-secondary-shadow: var(--secondary-shadow);
 
     --color-completed-background: var(--completed-background);
     --color-completed-hover: var(--completed-hover);
+    --color-completed-selected: var(--completed-selected);
     --color-completed-text: var(--completed-text);
     --color-completed-border: var(--completed-border);
     --color-completed-shadow: var(--completed-shadow);
 
     --color-pending-background: var(--pending-background);
     --color-pending-hover: var(--pending-hover);
+    --color-pending-selected: var(--pending-selected);
     --color-pending-text: var(--pending-text);
     --color-pending-border: var(--pending-border);
     --color-pending-shadow: var(--pending-shadow);
 
     --color-destructive-background: var(--destructive-background);
     --color-destructive-hover: var(--destructive-hover);
+    --color-destructive-selected: var(--destructive-selected);
     --color-destructive-text: var(--destructive-text);
     --color-destructive-border: var(--destructive-border);
     --color-destructive-shadow: var(--destructive-shadow);
