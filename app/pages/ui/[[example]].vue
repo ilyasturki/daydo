@@ -28,6 +28,14 @@ const examples: ExampleDef[] = [
         ),
     },
     {
+        value: 'nav-link',
+        label: 'NavLink',
+        link: '/ui/nav-link',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/nav-link.vue'),
+        ),
+    },
+    {
         value: 'select',
         label: 'Select',
         link: '/ui/select',
