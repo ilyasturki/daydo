@@ -38,7 +38,7 @@ export interface SelectProps {
 export interface SelectItem {
     value: string
     label?: string
-    link?: Link
+    link?: Href
 }
 
 type SelectModel = string | undefined

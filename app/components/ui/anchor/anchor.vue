@@ -1,29 +1,27 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
 
-import type { NavLinkVariantProps } from './nav-link-variants'
+import type { AnchorVariantProps } from './anchor-variants'
 import { NuxtLink } from '#components'
 import Icon from '~/components/ui/icon.vue'
-import { navLinkVariants } from './nav-link-variants'
+import { anchorVariants } from './anchor-variants'
 
-export interface LinkProps {
-    href: Link
+export interface AnchorProps {
+    href: Href
     external?: boolean
-
-    loading?: boolean
 
     icon?: string
     iconSize?: string
     iconPosition?: 'start' | 'end'
     iconClass?: HTMLAttributes['class']
 
-    intent?: NavLinkVariantProps['intent']
-    size?: NavLinkVariantProps['size']
+    intent?: AnchorVariantProps['intent']
+    size?: AnchorVariantProps['size']
 
     class?: HTMLAttributes['class']
 }
 
-const props = withDefaults(defineProps<LinkProps>(), {
+const props = withDefaults(defineProps<AnchorProps>(), {
     iconPosition: 'start',
 })
 defineSlots<{ default: [] }>()
@@ -37,10 +35,9 @@ function animateIcon(event: MouseEvent | FocusEvent) {
 <template>
     <NuxtLink
         :to="props.href"
-        :disabled="props.loading"
         :external="props.external"
         :class="
-            navLinkVariants({
+            anchorVariants({
                 intent: props.intent,
                 size: props.size,
                 class: cn(
@@ -53,13 +50,7 @@ function animateIcon(event: MouseEvent | FocusEvent) {
         @focusin="(e: FocusEvent) => animateIcon(e)"
     >
         <Icon
-            v-if="props.loading"
-            name="loading"
-            :size="props.iconSize"
-            :class="props.iconClass"
-        />
-        <Icon
-            v-else-if="props.icon"
+            v-if="props.icon"
             ref="icon"
             :name="props.icon"
             :size="props.iconSize"

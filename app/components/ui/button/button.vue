@@ -9,7 +9,7 @@ import Icon from '~/components/ui/icon.vue'
 import { buttonVariants } from './button-variants'
 
 export type ButtonProps = PrimitiveProps & {
-    href?: Link
+    href?: Href
     external?: boolean
 
     type?: 'button' | 'submit' | 'reset'

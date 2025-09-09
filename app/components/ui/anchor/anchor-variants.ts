@@ -2,9 +2,9 @@ import type { VariantProps } from 'tailwind-variants'
 
 import { tv } from '~/utils/tailwind'
 
-export type NavLinkVariantProps = VariantProps<typeof navLinkVariants>
+export type AnchorVariantProps = VariantProps<typeof anchorVariants>
 
-export const navLinkVariants = tv({
+export const anchorVariants = tv({
     base: [
         'inline-flex items-center justify-center',
         'whitespace-nowrap select-none',

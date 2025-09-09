@@ -22,8 +22,8 @@ export default {
     // Auth Page icons
     skip: 'daydo:skip',
     back: 'ph:arrow-u-up-left-bold',
-    google: 'daydo:google',
-    github: 'daydo:github',
+    google: 'flat-color-icons:google',
+    github: 'mingcute:github-line',
 
     plus: 'daydo:plus',
     account: 'daydo:account',

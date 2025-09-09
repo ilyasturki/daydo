@@ -2,11 +2,11 @@
 import { pick } from 'valibot'
 
 import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
+import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Icon from '~/components/ui/icon.vue'
 import InputField from '~/components/ui/input/input-field.vue'
-import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import PinInput from '~/components/ui/pin-input.vue'
 import Text from '~/components/ui/text/text.vue'
 import { useForm } from '~/composables/auth/use-form'
@@ -100,11 +100,11 @@ const isTokenInvalid = computed(() => {
         </div>
     </FormCard>
 
-    <NavLink
+    <Anchor
         href="/auth"
         icon="tabler:arrow-back"
         icon-position="end"
     >
         Change Email
-    </NavLink>
+    </Anchor>
 </template>

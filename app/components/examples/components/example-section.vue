@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { capitalCase, snakeCase } from 'change-case'
 
+import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
-import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 
 const props = defineProps<{
@@ -25,7 +25,7 @@ const sectionLabel = computed(() => {
         class="flex w-full flex-col items-center justify-center gap-5"
     >
         <h2 class="w-full">
-            <NavLink
+            <Anchor
                 :href="`#${sectionId}`"
                 intent="vibrant"
                 class="w-full"
@@ -37,7 +37,7 @@ const sectionLabel = computed(() => {
                     color="none"
                     class="bg-current"
                 />
-            </NavLink>
+            </Anchor>
         </h2>
 
         <slot />

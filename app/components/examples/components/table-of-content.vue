@@ -1,10 +1,10 @@
 <script lang="ts" setup>
+import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
-import NavLink from '~/components/ui/nav-link/nav-link.vue'
 
 export interface TableOfContentItem {
     label: string
-    link: Link
+    link: Href
 }
 
 const props = defineProps<{
@@ -35,7 +35,7 @@ const emit = defineEmits<{
                 v-for="item in props.items"
                 :key="item.label"
             >
-                <NavLink
+                <Anchor
                     :href="item.link"
                     intent="vibrant"
                     size="sm"
@@ -43,7 +43,7 @@ const emit = defineEmits<{
                     @click="() => emit('itemClicked', item)"
                 >
                     {{ item.label }}
-                </NavLink>
+                </Anchor>
             </li>
         </ul>
     </nav>

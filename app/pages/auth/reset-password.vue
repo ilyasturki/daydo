@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import type { CreatePasswordData } from '~~/shared/types/database/user'
 import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
-import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
 
@@ -44,12 +44,12 @@ async function onSubmit(values: CreatePasswordData) {
         />
     </FormCard>
 
-    <NavLink
+    <Anchor
         :href="TASKS_URL"
         icon="skip"
         icon-position="end"
         inner-class="font-medium"
     >
         Skip password change
-    </NavLink>
+    </Anchor>
 </template>

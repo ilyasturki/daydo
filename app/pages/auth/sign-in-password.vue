@@ -2,10 +2,10 @@
 import type { AuthData, SignInData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
+import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
-import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredFormSession } from '~/composables/auth/use-form-session'
 
@@ -53,21 +53,21 @@ function onUpdateForm(values: AuthData) {
             @submit="(data) => handleSubmit(data)"
         >
             <template #password-action>
-                <NavLink
+                <Anchor
                     href="/auth/forgot-password"
                     class="h-auto min-h-auto"
                 >
                     Forgot Password?
-                </NavLink>
+                </Anchor>
             </template>
         </Form>
     </FormCard>
 
-    <NavLink
+    <Anchor
         href="/auth"
         icon="back"
         icon-position="end"
     >
         Change Email
-    </NavLink>
+    </Anchor>
 </template>

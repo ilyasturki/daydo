@@ -27,11 +27,11 @@ const examples: ExampleDef[] = [
         ),
     },
     {
-        value: 'nav-link',
-        label: 'NavLink',
-        link: '/ui/nav-link',
+        value: 'anchor',
+        label: 'Anchor',
+        link: '/ui/anchor',
         component: defineAsyncComponent(
-            () => import('~/components/examples/nav-link.vue'),
+            () => import('~/components/examples/anchor.vue'),
         ),
     },
     {
