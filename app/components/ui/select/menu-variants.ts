@@ -13,6 +13,7 @@ export const menuVariants = tv({
             buttonVariants.slots.outer,
             buttonVariants.variants.isGrouped.vertical.outer,
             'flex',
+            'data-highlighted:[&>span]:brightness-150 data-highlighted:[&>span]:saturate-150',
         ],
         itemInner: [buttonVariants.slots.inner, 'justify-between'],
         itemText: 'overflow-hidden text-ellipsis',
@@ -24,49 +25,19 @@ export const menuVariants = tv({
     variants: {
         intent: {
             solid: {
-                itemOuter:
-                    // HIGHLIGHTED
-                    'data-highlighted:[&>span]:bg-gray-200 data-highlighted:[&>span]:dark:bg-gray-700',
-                itemInner: [
-                    buttonVariants.variants.intent.solid.inner,
-                    'hover:bg-gray-50 hover:dark:bg-gray-600',
-                ],
+                itemInner: buttonVariants.variants.intent.solid.inner,
             },
             primary: {
-                itemOuter:
-                    // HIGHLIGHTED
-                    'data-highlighted:[&>span]:bg-primary-200 data-highlighted:[&>span]:dark:bg-primary-700',
-                itemInner: [
-                    buttonVariants.variants.intent.primary.inner,
-                    'hover:bg-primary-50 hover:dark:bg-primary-600',
-                ],
+                itemInner: buttonVariants.variants.intent.primary.inner,
             },
             secondary: {
-                itemOuter:
-                    // HIGHLIGHTED
-                    'data-highlighted:[&>span]:bg-secondary-200 data-highlighted:[&>span]:dark:bg-secondary-700',
-                itemInner: [
-                    buttonVariants.variants.intent.secondary.inner,
-                    'hover:bg-secondary-50 hover:dark:bg-secondary-600',
-                ],
+                itemInner: buttonVariants.variants.intent.secondary.inner,
             },
             completed: {
-                itemOuter:
-                    // HIGHLIGHTED
-                    'data-highlighted:[&>span]:bg-completed-200 data-highlighted:[&>span]:dark:bg-completed-700',
-                itemInner: [
-                    buttonVariants.variants.intent.completed.inner,
-                    'hover:bg-completed-50 hover:dark:bg-completed-600',
-                ],
+                itemInner: buttonVariants.variants.intent.completed.inner,
             },
             pending: {
-                itemOuter:
-                    // HIGHLIGHTED
-                    'data-highlighted:[&>span]:bg-pending-200 data-highlighted:[&>span]:dark:bg-pending-700',
-                itemInner: [
-                    buttonVariants.variants.intent.pending.inner,
-                    'hover:bg-pending-50 hover:dark:bg-pending-600',
-                ],
+                itemInner: buttonVariants.variants.intent.pending.inner,
             },
         },
         size: {

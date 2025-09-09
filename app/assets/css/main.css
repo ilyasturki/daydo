@@ -27,11 +27,7 @@
     body {
         @apply bg-background text-foreground;
     }
-
     ::selection {
-        @apply bg-primary-800 text-primary-50;
-        @variant dark {
-            @apply bg-primary-50 text-primary-950;
-        }
+        @apply bg-primary-selected text-primary-background;
     }
 }
