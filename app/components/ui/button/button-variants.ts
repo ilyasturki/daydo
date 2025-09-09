@@ -60,31 +60,8 @@ export const buttonVariants = tv({
                 inner: 'btn-destructive',
             },
 
-            link: {
-                inner: [
-                    'px-0 hover:underline focus-visible:px-2 focus-visible:outline-1',
-
-                    'text-gray-900 focus-visible:outline-gray-500',
-
-                    'dark:text-gray-200 dark:hover:text-white dark:focus-visible:text-gray-50',
-                ],
-                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
-            },
-
-            lighted: {
-                inner: [
-                    'text-gray-400 hover:text-gray-950',
-                    'dark:text-gray-500 dark:hover:text-gray-50',
-
-                    'focus-visible:underline focus-visible:outline-none',
-                    'focus-visible:text-gray-950',
-                    'dark:focus-visible:text-gray-50',
-                ],
-                outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
-            },
-
             ghost: {
-                inner: ['hover:bg-gray-200', 'dark:hover:bg-gray-700'],
+                inner: 'border-0 shadow-none hover:bg-solid-selected/10 active:translate-none active:bg-solid-selected/5',
                 outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 
