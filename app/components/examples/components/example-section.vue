@@ -2,6 +2,7 @@
 import { capitalCase, snakeCase } from 'change-case'
 
 import Button from '~/components/ui/button/button.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 
 const props = defineProps<{
@@ -24,9 +25,9 @@ const sectionLabel = computed(() => {
         class="flex w-full flex-col items-center justify-center gap-5"
     >
         <h2 class="w-full">
-            <Button
+            <NavLink
                 :href="`#${sectionId}`"
-                intent="lighted"
+                intent="vibrant"
                 class="w-full"
             >
                 <Separator
@@ -36,7 +37,7 @@ const sectionLabel = computed(() => {
                     color="none"
                     class="bg-current"
                 />
-            </Button>
+            </NavLink>
         </h2>
 
         <slot />

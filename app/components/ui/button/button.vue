@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     type: 'button',
     iconPosition: 'start',
 })
-defineSlots<{ default: unknown }>()
+defineSlots<{ default: [] }>()
 
 const primitiveProps = reactivePick(
     props,

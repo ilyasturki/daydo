@@ -5,7 +5,6 @@ import { breakpointsTailwind } from '@vueuse/core'
 import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
 import TableOfContent from '~/components/examples/components/table-of-content.vue'
 import Button from '~/components/ui/button/button.vue'
-import DialogClose from '~/components/ui/dialog/dialog-close.vue'
 import Dialog from '~/components/ui/dialog/dialog.vue'
 import Select from '~/components/ui/select/select.vue'
 
@@ -292,6 +291,7 @@ const isHomeButtonSquared = computed(() => {
             </h1>
 
             <Dialog
+                v-slot="{ close }"
                 title="Table of Content"
                 :show-title="false"
                 :description="`Table of Content for the page ${currentExample}`"
@@ -308,7 +308,7 @@ const isHomeButtonSquared = computed(() => {
                 <TableOfContent
                     :title="selectedTableOfContent"
                     :items="links"
-                    :button-component="DialogClose"
+                    @item-clicked="() => close()"
                 />
             </Dialog>
         </header>

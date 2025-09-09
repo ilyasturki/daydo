@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'vue'
 
 import AppLogo from '~/components/app/app-logo.vue'
 import Button from '~/components/ui/button/button.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 
 const props = defineProps<{
@@ -19,34 +20,34 @@ const props = defineProps<{
 
             <ul class="flex items-center gap-8">
                 <li>
-                    <Button
+                    <NavLink
                         href="/privacy-policy"
                         size="sm"
-                        intent="lighted"
+                        intent="vibrant"
                         inner-class="font-normal"
                     >
                         Privacy
-                    </Button>
+                    </NavLink>
                 </li>
                 <li>
-                    <Button
+                    <NavLink
                         href="/terms-of-service"
                         size="sm"
-                        intent="lighted"
+                        intent="vibrant"
                         inner-class="font-normal"
                     >
                         Terms
-                    </Button>
+                    </NavLink>
                 </li>
                 <li>
-                    <Button
+                    <NavLink
                         href="/support"
                         size="sm"
-                        intent="lighted"
+                        intent="vibrant"
                         inner-class="font-normal"
                     >
                         Support
-                    </Button>
+                    </NavLink>
                 </li>
             </ul>
         </div>

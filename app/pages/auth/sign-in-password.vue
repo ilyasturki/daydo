@@ -5,6 +5,7 @@ import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredFormSession } from '~/composables/auth/use-form-session'
 
@@ -52,23 +53,21 @@ function onUpdateForm(values: AuthData) {
             @submit="(data) => handleSubmit(data)"
         >
             <template #password-action>
-                <Button
+                <NavLink
                     href="/auth/forgot-password"
-                    intent="link"
                     class="h-auto min-h-auto"
                 >
                     Forgot Password?
-                </Button>
+                </NavLink>
             </template>
         </Form>
     </FormCard>
 
-    <Button
+    <NavLink
         href="/auth"
-        intent="link"
         icon="back"
         icon-position="end"
     >
         Change Email
-    </Button>
+    </NavLink>
 </template>

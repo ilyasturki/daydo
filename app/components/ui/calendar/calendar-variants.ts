@@ -28,7 +28,6 @@ export const calendarVariants = tv({
         intent: {
             solid: {
                 itemOuter: [
-                    buttonVariants.variants.intent.solid.outer,
                     'data-selected:[&>span]:bg-solid-selected data-selected:[&>span]:text-solid-background',
                     'data-selected:[&>span]:before:bg-solid-background',
                 ],
@@ -39,7 +38,6 @@ export const calendarVariants = tv({
             },
             primary: {
                 itemOuter: [
-                    buttonVariants.variants.intent.primary.outer,
                     'data-selected:[&>span]:bg-primary-selected data-selected:[&>span]:text-primary-background',
                     'data-selected:[&>span]:before:bg-primary-background',
                 ],
@@ -50,7 +48,6 @@ export const calendarVariants = tv({
             },
             secondary: {
                 itemOuter: [
-                    buttonVariants.variants.intent.secondary.outer,
                     'data-selected:[&>span]:bg-secondary-selected data-selected:[&>span]:text-secondary-background',
                     'data-selected:[&>span]:before:bg-secondary-background',
                 ],
@@ -61,7 +58,6 @@ export const calendarVariants = tv({
             },
             completed: {
                 itemOuter: [
-                    buttonVariants.variants.intent.completed.outer,
                     'data-selected:[&>span]:bg-completed-selected data-selected:[&>span]:text-completed-background',
                     'data-selected:[&>span]:before:bg-completed-background',
                 ],
@@ -72,7 +68,6 @@ export const calendarVariants = tv({
             },
             pending: {
                 itemOuter: [
-                    buttonVariants.variants.intent.pending.outer,
                     'data-selected:[&>span]:bg-pending-selected data-selected:[&>span]:text-pending-background',
                     'data-selected:[&>span]:before:bg-pending-background',
                 ],

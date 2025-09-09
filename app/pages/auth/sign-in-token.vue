@@ -6,6 +6,7 @@ import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Icon from '~/components/ui/icon.vue'
 import InputField from '~/components/ui/input/input-field.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import PinInput from '~/components/ui/pin-input.vue'
 import Text from '~/components/ui/text/text.vue'
 import { useForm } from '~/composables/auth/use-form'
@@ -99,12 +100,11 @@ const isTokenInvalid = computed(() => {
         </div>
     </FormCard>
 
-    <Button
+    <NavLink
         href="/auth"
-        intent="link"
         icon="tabler:arrow-back"
         icon-position="end"
     >
         Change Email
-    </Button>
+    </NavLink>
 </template>

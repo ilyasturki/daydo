@@ -5,6 +5,7 @@ import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredUser } from '~/composables/auth/use-required-user'
 
@@ -48,13 +49,12 @@ async function onSubmit(values: CreatePasswordData) {
         />
     </FormCard>
 
-    <Button
+    <NavLink
         :href="TASKS_URL"
-        intent="link"
         icon="skip"
         icon-position="end"
         inner-class="font-medium"
     >
         Skip password creation
-    </Button>
+    </NavLink>
 </template>

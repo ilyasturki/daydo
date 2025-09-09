@@ -4,6 +4,7 @@ import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
 
@@ -50,12 +51,11 @@ function onUpdateForm(values: AuthData) {
         />
     </FormCard>
 
-    <Button
+    <NavLink
         href="/auth/sign-in-password"
-        intent="link"
         icon="back"
         icon-position="end"
     >
         Back to Sign In
-    </Button>
+    </NavLink>
 </template>

@@ -1,20 +1,19 @@
 <script lang="ts" setup>
 import Button from '~/components/ui/button/button.vue'
+import NavLink from '~/components/ui/nav-link/nav-link.vue'
 
 export interface TableOfContentItem {
     label: string
     link: Link
 }
 
-export interface TableOfContentProps {
+const props = defineProps<{
     title: TableOfContentItem
     items: TableOfContentItem[]
-    buttonComponent?: Component
-}
-
-const props = withDefaults(defineProps<TableOfContentProps>(), {
-    buttonComponent: Button,
-})
+}>()
+const emit = defineEmits<{
+    itemClicked: [item: TableOfContentItem]
+}>()
 </script>
 
 <template>
@@ -22,29 +21,29 @@ const props = withDefaults(defineProps<TableOfContentProps>(), {
         <ul class="flex flex-col justify-start gap-1 text-sm">
             <li>
                 <h3>
-                    <component
-                        :is="props.buttonComponent"
+                    <Button
                         :href="props.title.link"
                         size="sm"
                         class="inline-flex justify-start"
+                        @click="() => emit('itemClicked', props.title)"
                     >
                         {{ props.title.label }}
-                    </component>
+                    </Button>
                 </h3>
             </li>
             <li
                 v-for="item in props.items"
                 :key="item.label"
             >
-                <component
-                    :is="props.buttonComponent"
+                <NavLink
                     :href="item.link"
-                    intent="lighted"
+                    intent="vibrant"
                     size="sm"
                     class="inline-flex justify-start"
+                    @click="() => emit('itemClicked', item)"
                 >
                     {{ item.label }}
-                </component>
+                </NavLink>
             </li>
         </ul>
     </nav>

@@ -9,6 +9,9 @@ export const buttonVariants = tv({
         outer: [
             'inline-flex rounded-sm focus-visible:outline-none',
             'disabled:pointer-events-none disabled:opacity-70',
+
+            'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
+
             // 'ring-1 ring-red-600', // Uncomment for debugging
         ],
         inner: [
@@ -19,6 +22,9 @@ export const buttonVariants = tv({
             'h-full w-full',
 
             'rounded-sm font-semibold',
+
+            'border-2 shadow-brutal',
+            'active:translate-[3px] active:shadow-none',
         ],
     },
     defaultVariants: {
@@ -32,76 +38,26 @@ export const buttonVariants = tv({
             unset: undefined,
 
             solid: {
-                inner: [
-                    'btn btn-solid',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'btn-solid',
             },
-
             primary: {
-                inner: [
-                    'border-2 shadow-brutal',
-                    'border-primary-border bg-primary-background text-primary-text shadow-primary-shadow hover:bg-primary-hover',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none active:brightness-85',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'border-primary-border bg-primary-background text-primary-text shadow-primary-shadow hover:bg-primary-hover',
             },
 
             secondary: {
-                inner: [
-                    'btn btn-secondary',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'btn-secondary',
             },
 
             completed: {
-                inner: [
-                    'btn btn-completed',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'btn-completed',
             },
 
             pending: {
-                inner: [
-                    'btn btn-pending',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'btn-pending',
             },
 
             destructive: {
-                inner: [
-                    'btn btn-destructive',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'btn-destructive',
             },
 
             link: {
@@ -133,29 +89,11 @@ export const buttonVariants = tv({
             },
 
             github: {
-                inner: [
-                    'border-2 shadow-brutal',
-                    'border-github-border bg-github-background text-github-text shadow-github-shadow hover:bg-github-hover',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'border-github-border bg-github-background text-github-text shadow-github-shadow hover:bg-github-hover',
             },
 
             google: {
-                inner: [
-                    'border-2 shadow-brutal',
-                    'border-google-border bg-google-background text-google-text shadow-google-shadow hover:bg-google-hover',
-                    // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
-                ],
-                outer: [
-                    // FOCUS VISIBLE
-                    'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
-                ],
+                inner: 'border-google-border bg-google-background text-google-text shadow-google-shadow hover:bg-google-hover',
             },
         },
         size: {
