@@ -33,6 +33,7 @@ const icon = computed(() => iconMap[store.value])
 <template>
     <ToggleState
         :state="store"
+        size="sm"
         @click="() => next()"
     >
         <Icon

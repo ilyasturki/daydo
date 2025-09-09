@@ -45,9 +45,10 @@ export const buttonVariants = tv({
 
             primary: {
                 inner: [
-                    'btn btn-primary',
+                    'border-2 shadow-brutal',
+                    'border-primary-border bg-primary-background text-primary-text shadow-primary-shadow hover:bg-primary-hover',
                     // ACTIVE
-                    'active:translate-[3px] active:shadow-none',
+                    'active:translate-[3px] active:shadow-none active:brightness-85',
                 ],
                 outer: [
                     // FOCUS VISIBLE

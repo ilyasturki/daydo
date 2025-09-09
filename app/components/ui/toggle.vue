@@ -22,7 +22,7 @@ const props = defineProps<{
     innerClass?: HTMLAttributes['class']
 }>()
 const emit = defineEmits<{
-    change: [boolean]
+    change: [value: boolean]
     toggleOn: []
     toggleOff: []
 }>()
