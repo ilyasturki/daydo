@@ -13,7 +13,7 @@ export const dialogVariants = tv({
         content: [
             'fixed',
             'flex justify-center',
-            'border-foreground/20 bg-background',
+            'border-foreground bg-background',
             'focus:outline-none',
             'motion-duration-200',
         ],
@@ -44,28 +44,28 @@ export const dialogVariants = tv({
             },
             top: {
                 content: [
-                    'border-b-1',
+                    'border-b-2',
                     'inset-x-0 top-0 left-0 h-fit max-h-2/3 min-h-1/3 w-full',
                     'data-[state=closed]:-motion-translate-y-out-100 data-[state=open]:-motion-translate-y-in-100',
                 ],
             },
             bottom: {
                 content: [
-                    'border-t-1',
+                    'border-t-2',
                     'inset-x-0 bottom-0 left-0 h-fit max-h-2/3 min-h-1/3 w-full',
                     'data-[state=closed]:motion-translate-y-out-100 data-[state=open]:motion-translate-y-in-100',
                 ],
             },
             right: {
                 content: [
-                    'border-l-1',
+                    'border-l-2',
                     'inset-y-0 top-0 right-0 h-full w-4/5 sm:max-w-sm',
                     'data-[state=closed]:motion-translate-x-out-100 data-[state=open]:motion-translate-x-in-100',
                 ],
             },
             left: {
                 content: [
-                    'border-r-1',
+                    'border-r-2',
                     'inset-y-0 top-0 left-0 h-full w-4/5 sm:max-w-sm',
                     'data-[state=closed]:-motion-translate-x-out-100 data-[state=open]:-motion-translate-x-in-100',
                 ],

@@ -135,7 +135,7 @@ function togglePasswordVisibility() {
             <p
                 v-show="props.errorMessage"
                 :id="errorId"
-                class="text-red inline-flex items-center gap-1 text-sm"
+                class="inline-flex items-center gap-1 text-sm text-destructive-foreground"
             >
                 <Icon name="alert" />
                 {{ props.errorMessage }}

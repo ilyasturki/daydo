@@ -11,8 +11,10 @@
     }
 
     --primary-foreground: var(--color-primary-700);
+    --destructive-foreground: var(--color-red-700);
     @variant dark {
         --primary-foreground: var(--color-primary-200);
+        --destructive-foreground: var(--color-red-300);
     }
 
     --solid-background: var(--color-gray-50);
@@ -150,7 +152,9 @@
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
+
     --color-primary-foreground: var(--primary-foreground);
+    --color-destructive-foreground: var(--destructive-foreground);
 
     --color-solid-background: var(--solid-background);
     --color-solid-hover: var(--solid-hover);
