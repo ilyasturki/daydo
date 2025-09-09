@@ -4,6 +4,7 @@ import { useNow } from '@vueuse/core'
 import { DevOnly } from '#components'
 import AppLogo from '~/components/app/app-logo.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Button from '~/components/ui/button/button.vue'
 import { version } from '~/utils/app-info'
 
@@ -85,21 +86,21 @@ const tasksUrl = computed(() => {
                     Remove Account
                 </Button>
 
-                <Button
+                <ButtonAnchor
                     class="w-full"
                     :href="tasksUrl"
                     icon="tasks"
                 >
                     Go to Tasks
-                </Button>
+                </ButtonAnchor>
 
                 <DevOnly>
-                    <Button
+                    <ButtonAnchor
                         class="w-full"
                         href="/ui/button"
                     >
                         UI Showcase
-                    </Button>
+                    </ButtonAnchor>
                 </DevOnly>
             </div>
         </main>

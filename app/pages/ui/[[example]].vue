@@ -4,7 +4,7 @@ import { breakpointsTailwind } from '@vueuse/core'
 
 import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
 import TableOfContent from '~/components/examples/components/table-of-content.vue'
-import Button from '~/components/ui/button/button.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Dialog from '~/components/ui/dialog/dialog.vue'
 import Select from '~/components/ui/select/select.vue'
 
@@ -269,7 +269,7 @@ const isHomeButtonSquared = computed(() => {
 <template>
     <div class="flex flex-col gap-5 p-5">
         <header class="grid w-full grid-cols-3 justify-items-center">
-            <Button
+            <ButtonAnchor
                 aria-label="Return to Home"
                 icon="undo"
                 :href="HOME_URL"
@@ -277,7 +277,7 @@ const isHomeButtonSquared = computed(() => {
                 class="gap-2 justify-self-start"
             >
                 <span class="hidden sm:inline">Return to Home</span>
-            </Button>
+            </ButtonAnchor>
 
             <h1>
                 <Select

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import { buttonVariants } from '~/components/ui/button/button-variants'
 import Button from '~/components/ui/button/button.vue'
 import { typedObjectKeys } from '~/utils/utils'
@@ -62,15 +63,15 @@ import WithIndicator from './components/with-indicator.vue'
         <Button :loading="true">Loading</Button>
     </ExampleSection>
 
-    <ExampleSection name="links">
-        <Button href="/ui/button"> Go To Overview </Button>
+    <ExampleSection name="anchors">
+        <ButtonAnchor href="/ui/button"> Go To Overview </ButtonAnchor>
 
-        <Button
+        <ButtonAnchor
             href="/ui/button"
             icon="check"
         >
             Link with Icon
-        </Button>
+        </ButtonAnchor>
     </ExampleSection>
 
     <ExampleSection name="groups">

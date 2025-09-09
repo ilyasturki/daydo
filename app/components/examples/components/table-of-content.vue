@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import Button from '~/components/ui/button/button.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 
 export interface TableOfContentItem {
     label: string
@@ -21,14 +21,14 @@ const emit = defineEmits<{
         <ul class="flex flex-col justify-start gap-1 text-sm">
             <li>
                 <h3>
-                    <Button
+                    <ButtonAnchor
                         :href="props.title.link"
                         size="sm"
                         class="inline-flex justify-start"
                         @click="() => emit('itemClicked', props.title)"
                     >
                         {{ props.title.label }}
-                    </Button>
+                    </ButtonAnchor>
                 </h3>
             </li>
             <li

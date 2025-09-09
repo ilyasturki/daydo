@@ -1,19 +1,12 @@
 <script lang="ts" setup>
-import type { PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
-import { Primitive, useForwardProps } from 'reka-ui'
 
 import type { ButtonVariantProps } from './button-variants'
-import { NuxtLink } from '#components'
 import Icon from '~/components/ui/icon.vue'
 import { buttonVariants } from './button-variants'
 
-export type ButtonProps = PrimitiveProps & {
-    href?: Href
-    external?: boolean
-
+export interface ButtonProps {
     type?: 'button' | 'submit' | 'reset'
-
     loading?: boolean
 
     icon?: string
@@ -36,26 +29,6 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 })
 defineSlots<{ default: [] }>()
 
-const primitiveProps = reactivePick(
-    props,
-    'asChild',
-    'as',
-) satisfies PrimitiveProps
-const forwardedProps = useForwardProps(primitiveProps)
-
-const defaultComponent = computed(() => {
-    return props.href ? NuxtLink : 'button'
-})
-const component = computed(() => {
-    if (!(forwardedProps.value.as && forwardedProps.value.asChild)) {
-        return defaultComponent.value
-    }
-    // If primitive passed, then the props will be used as the component
-    return
-})
-
-const type = computed(() => (props.href ? undefined : props.type))
-
 const iconRef = useTemplateRef('icon')
 function animateIcon(event: MouseEvent | FocusEvent) {
     iconRef.value?.animate(event)
@@ -72,13 +45,9 @@ const variants = computed(() =>
 </script>
 
 <template>
-    <Primitive
-        v-bind="forwardedProps"
-        :as="component"
-        :type="type"
-        :to="props.href"
+    <button
+        :type="props.type"
         :disabled="props.loading"
-        :external="props.external"
         :class="variants.outer({ class: props.class })"
         @mouseenter="(e: MouseEvent) => animateIcon(e)"
         @focusin="(e: FocusEvent) => animateIcon(e)"
@@ -108,5 +77,5 @@ const variants = computed(() =>
             />
             <slot />
         </span>
-    </Primitive>
+    </button>
 </template>

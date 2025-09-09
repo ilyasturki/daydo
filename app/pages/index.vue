@@ -5,6 +5,7 @@ import { AuthState } from '#components'
 import AppFooter from '~/components/app/app-footer.vue'
 import AppHeader from '~/components/app/app-header.vue'
 import DayTaskView from '~/components/day-task-view.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Button from '~/components/ui/button/button.vue'
 import BackgroundPattern from '~/components/visual-ui/background-pattern.vue'
 import BoxReveal from '~/components/visual-ui/box-reveal.vue'
@@ -63,7 +64,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                     </BoxReveal>
 
                     <AuthState v-slot="{ loggedIn }">
-                        <Button
+                        <ButtonAnchor
                             :href="loggedIn ? TASKS_URL : AUTH_URL"
                             intent="primary"
                             size="lg"
@@ -72,7 +73,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                             class="self-center"
                         >
                             Get Started
-                        </Button>
+                        </ButtonAnchor>
                     </AuthState>
                 </div>
 

@@ -2,7 +2,7 @@
 import { Temporal } from 'temporal-polyfill'
 
 import DayTaskView from '~/components/day-task-view.vue'
-import Button from '~/components/ui/button/button.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { useTasks } from '~/composables/data/use-tasks'
 
@@ -45,13 +45,13 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
 
 <template>
     <Tooltip content="Preferences">
-        <Button
+        <ButtonAnchor
             class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
             href="/user"
             size="sm"
             icon="account"
             :is-squared="true"
-            aria-label="Go to user preferences"
+            aria-label="User preferences"
         />
     </Tooltip>
 
