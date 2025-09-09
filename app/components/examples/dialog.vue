@@ -90,12 +90,12 @@ import ExampleSection from './components/example-section.vue'
                 >
                     <div class="flex items-center gap-2">
                         <Icon
-                            name="ph:folder"
+                            name="chevron-down"
                             class="text-blue-500"
                         />
                         <div>
                             <h4 class="font-medium">Click to open dialog</h4>
-                            <p class="text-muted-foreground text-sm">
+                            <p class="text-sm text-muted-foreground">
                                 This entire card is a trigger
                             </p>
                         </div>

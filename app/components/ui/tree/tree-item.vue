@@ -44,7 +44,7 @@ function handleExpand() {
     >
         <Icon
             v-if="item.hasChildren"
-            :name="isExpanded ? 'caret-down' : 'caret-right'"
+            :name="isExpanded ? 'chevron-down' : 'chevron-right'"
             class="size-5"
         />
         <span

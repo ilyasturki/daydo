@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
-import Button from '~/components/ui/button/button.vue'
+import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Checkbox from '~/components/ui/checkbox.vue'
 
 const props = defineProps<{
@@ -29,7 +29,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
             Day<span class="text-primary-foreground">Do</span>
         </div>
     </div>
-    <Button
+    <ButtonAnchor
         v-else
         :href="HOME_URL"
         intent="ghost"
@@ -48,5 +48,5 @@ const isHomePage = computed(() => route.path === HOME_URL)
         <div class="text-xl font-bold text-foreground">
             Day<span class="text-primary-foreground">Do</span>
         </div>
-    </Button>
+    </ButtonAnchor>
 </template>

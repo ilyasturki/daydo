@@ -14,12 +14,12 @@ import ExampleSection from './components/example-section.vue'
 const basicItems: ContextMenuItem[] = [
     {
         label: 'Copy',
-        icon: 'ph:copy',
+        icon: 'check',
         select: () => logger.log('Copied to clipboard!'),
     },
     {
         label: 'Paste',
-        icon: 'ph:clipboard',
+        icon: 'envelope',
         select: () => logger.log('Pasted from clipboard!'),
     },
     {
@@ -27,7 +27,7 @@ const basicItems: ContextMenuItem[] = [
     },
     {
         label: 'Delete',
-        icon: 'ph:trash',
+        icon: 'trash',
         select: () => logger.log('Item deleted!'),
     },
 ]
@@ -39,13 +39,13 @@ const itemTypesItems = ref<ContextMenuItem[]>([
     },
     {
         label: 'Edit',
-        icon: 'ph:pencil',
+        icon: 'check',
         select: () => logger.log('Edit action'),
     },
     {
-        label: 'Duplicate',
-        icon: 'ph:copy',
-        select: () => logger.log('Duplicate action'),
+        label: 'Menu',
+        icon: 'menu',
+        select: () => logger.log('Menu action'),
     },
     {
         type: 'separator',
@@ -82,12 +82,12 @@ function handleCheckboxToggle(
 const disabledItems: ContextMenuItem[] = [
     {
         label: 'Available Action',
-        icon: 'ph:check',
+        icon: 'check',
         select: () => logger.log('Available action executed'),
     },
     {
         label: 'Disabled Action',
-        icon: 'ph:x',
+        icon: 'close',
         disabled: true,
         select: () => logger.log('This should not show'),
     },

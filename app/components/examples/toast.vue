@@ -45,9 +45,9 @@ function customStyledToast() {
 }
 
 function multipleToasts() {
-    toastInfo({ title: 'First Toast', icon: 'ph:number-circle-one' })
-    toastInfo({ title: 'Second Toast', icon: 'ph:number-circle-two' })
-    toastError({ title: 'Third Toast (Error)', icon: 'ph:number-circle-three' })
+    toastInfo({ title: 'First Toast', icon: 'chevron-up' })
+    toastInfo({ title: 'Second Toast', icon: 'chevron-down' })
+    toastError({ title: 'Third Toast (Error)', icon: 'chevron-left' })
 }
 
 function longContentToast() {
@@ -89,7 +89,7 @@ const numberOfToasts = computed(() => toasts.value.length)
 
     <ExampleSection name="composable_methods">
         <Button
-            @click="() => toastInfo({ title: 'Info Toast', icon: 'ph:info' })"
+            @click="() => toastInfo({ title: 'Info Toast', icon: 'alert' })"
         >
             toastInfo()
         </Button>

@@ -4,8 +4,6 @@ export default {
     'chevron-left': 'daydo:chevron-left',
     'chevron-right': 'daydo:chevron-right',
     'chevron-down': 'daydo:chevron-down',
-    'caret-down': 'ph:caret-down',
-    'caret-right': 'ph:caret-right',
     check: 'daydo:check',
     close: 'daydo:close',
     alert: 'daydo:alert',
@@ -14,14 +12,14 @@ export default {
     'arrow-right': 'daydo:arrow-right',
     eye: 'ph:eye',
     'eye-slash': 'ph:eye-slash',
-    envelope: 'ph:envelope-bold',
-    database: 'ph:database',
+    envelope: 'line-md:briefcase',
+    database: 'line-md:cloud-up',
     // UI Page icons
     menu: 'daydo:menu',
     undo: 'daydo:undo',
     // Auth Page icons
     skip: 'daydo:skip',
-    back: 'ph:arrow-u-up-left-bold',
+    back: 'line-md:rotate-270',
     google: 'flat-color-icons:google',
     github: 'mingcute:github-line',
 

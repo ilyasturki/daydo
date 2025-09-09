@@ -101,7 +101,7 @@ const isTokenInvalid = computed(() => {
 
     <Anchor
         href="/auth"
-        icon="tabler:arrow-back"
+        icon="line-md:arrow-small-left"
         icon-position="end"
     >
         Change Email

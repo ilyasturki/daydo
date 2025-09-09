@@ -9,7 +9,7 @@ import Text from '~/components/ui/text/text.vue'
     >
         <div>
             <Icon
-                name="tabler:box-off"
+                name="line-md:close-circle"
                 class="size-16"
             />
         </div>
