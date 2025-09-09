@@ -17,7 +17,7 @@
         "dev": "nuxt dev",
         "build": "nuxt build",
         "preview": "nuxt preview",
-        "start": "node .output/server/index.mjs",
+        "start": "node  --env-file=.env .output/server/index.mjs",
         "typecheck": "nuxt prepare && vue-tsc -b --noEmit",
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json,md,yml}'",
         "format:check": "prettier --check '**/*.{js,ts,vue,css,scss,html,json,md,yml}'",
@@ -25,12 +25,12 @@
         "lint:fix": "eslint --fix",
         "lint:inspector": "npx @eslint/config-inspector --open false",
         "clear": "rm -rf .nuxt/ .output/ node_modules/ dist/",
+        "clear:icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "test": "vitest",
         "verify:code": "bun run typecheck; bun run lint; bun run format:check",
         "drizzle": "drizzle-kit --config ./server/database/drizzle.config.ts",
         "db:generate": "bun run drizzle generate",
         "db:migrate": "bun run drizzle migrate",
-        "clear-icons": "rm -rf .nuxt/cache/nuxt/icon/",
         "db:start": "docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:16"
     },
     "dependencies": {

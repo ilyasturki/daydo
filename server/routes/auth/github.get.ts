@@ -11,7 +11,7 @@ export default defineOAuthGitHubEventHandler({
         emailRequired: true,
     },
     async onSuccess(event, { user }) {
-        if (user.email === null || user.email_verified === undefined) {
+        if (user.email === null) {
             logger.error('GitHub OAuth user does not have an email')
             return sendRedirect(
                 event,

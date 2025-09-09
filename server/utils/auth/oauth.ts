@@ -29,13 +29,14 @@ export async function updateOrInsertUser({
         const [updatedUser] = await database
             .update(users)
             .set({
+                email,
                 [providerIdKey]: providerId,
             })
             .where(eq(users.id, existingUser.id))
             .returning()
 
         if (updatedUser !== undefined) {
-            logger.error('Failed to update user with provider ID')
+            logger.error(`Failed to update user with provider ${providerIdKey}`)
             return
         }
 
