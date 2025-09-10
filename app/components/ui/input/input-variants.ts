@@ -14,6 +14,7 @@ export const inputVariants = tv({
         'transition duration-50',
 
         'rounded-sm font-medium',
+        'border-2 shadow-brutal',
 
         // FOCUS
         'focus:shadow-brutal-md',
@@ -35,11 +36,11 @@ export const inputVariants = tv({
     },
     variants: {
         intent: {
-            solid: 'btn action-solid',
-            secondary: 'btn action-secondary',
-            primary: 'btn action-primary',
-            completed: 'btn action-completed',
-            pending: 'btn action-pending',
+            solid: 'action-solid',
+            secondary: 'action-secondary selection:bg-secondary-selected',
+            primary: 'action-primary selection:bg-primary-selected',
+            completed: 'action-completed selection:bg-completed-selected',
+            pending: 'action-pending selection:bg-pending-selected',
         },
         size: {
             xs: 'h-6 px-1.5 text-sm',
