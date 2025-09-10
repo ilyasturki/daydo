@@ -31,7 +31,8 @@
         "drizzle": "drizzle-kit --config ./server/database/drizzle.config.ts",
         "db:generate": "bun run drizzle generate",
         "db:migrate": "bun run drizzle migrate",
-        "db:start": "docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:16"
+        "db:start": "docker run --rm --name pg -e POSTGRES_USER=yasso -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=daydo -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:16",
+        "db:stop": "docker stop pg"
     },
     "dependencies": {
         "@formkit/auto-animate": "^0.8.4",

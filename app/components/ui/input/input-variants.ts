@@ -20,7 +20,7 @@ export const inputVariants = tv({
         'focus:shadow-brutal-md',
 
         // INVALID
-        'aria-invalid:border-red-700 aria-invalid:shadow-red-900 dark:aria-invalid:border-red-300 dark:aria-invalid:shadow-red-200',
+        'aria-invalid:border-destructive-border aria-invalid:bg-destructive-background aria-invalid:text-destructive-text aria-invalid:shadow-destructive-shadow aria-invalid:hover:bg-destructive-hover/50',
         // READ-ONLY
         'read-only:text-gray-500',
         'dark:read-only:text-gray-500',
