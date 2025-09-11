@@ -1,6 +1,6 @@
 @theme {
-    --font-sans: 'DM Sans', 'sans-serif';
-    --font-serif: 'DM Sans', 'sans-serif';
+    --font-sans: 'Space Grotesk', 'sans-serif';
+    --font-serif: 'Space Grotesk', 'serif';
     --font-mono: 'Iosevka', 'monospace';
 
     --default-font-family: var(--font-sans);
