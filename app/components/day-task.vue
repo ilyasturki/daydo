@@ -8,10 +8,12 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
+import type { FocusedTaskContext } from '~/utils/inject'
 import TaskListContainer from '~/components/task-list-container.vue'
 import TaskListHeader from '~/components/task-list-header.vue'
 import Button from '~/components/ui/button/button.vue'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
+import { focusedTask } from '~/utils/inject'
 
 interface DayTaskProps {
     tasks: TaskSelect[] | readonly TaskSelect[]
@@ -47,6 +49,14 @@ function isEmpty(task: TaskSelect) {
     )
 }
 
+const focusedTaskId = ref<string | undefined>(undefined)
+provide<FocusedTaskContext>(focusedTask, {
+    taskId: readonly(focusedTaskId),
+    clearFocus: () => {
+        focusedTaskId.value = undefined
+    },
+})
+
 function addPendingTask() {
     const firstPendingTask = pendingTasksSorted.value.at(0)
     // The new task will be added before the first pending task
@@ -55,8 +65,9 @@ function addPendingTask() {
         firstPendingTask?.sortKey ?? undefined,
     )
 
+    const taskId = crypto.randomUUID()
     const newTask: TaskInsertClient = {
-        id: crypto.randomUUID(),
+        id: taskId,
         sortKey,
         date: props.date.toString(),
         status: 'pending',
@@ -67,6 +78,7 @@ function addPendingTask() {
         removedTaskId = firstPendingTask.id
     }
 
+    focusedTaskId.value = taskId
     emit('addTask', newTask)
     // To not have duplicate empty tasks
     if (removedTaskId !== undefined) {
