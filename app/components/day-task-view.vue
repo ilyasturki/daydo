@@ -31,7 +31,7 @@ interface Props {
     daytaskClass?: HTMLAttributes['class']
 }
 
-const currentDate = defineModel<Temporal.PlainDate>('date', { required: true })
+const activeDate = defineModel<Temporal.PlainDate>('date', { required: true })
 
 const props = defineProps<Props>()
 
@@ -49,19 +49,19 @@ provideTasksRootContext({
 const transitionDirection = ref<SlideDirection | undefined>(undefined)
 
 function goToDay(date: Temporal.PlainDate) {
-    if (Temporal.PlainDate.compare(date, currentDate.value) < 0) {
+    if (Temporal.PlainDate.compare(date, activeDate.value) < 0) {
         transitionDirection.value = SlideDirection.left
-    } else if (Temporal.PlainDate.compare(date, currentDate.value) > 0) {
+    } else if (Temporal.PlainDate.compare(date, activeDate.value) > 0) {
         transitionDirection.value = SlideDirection.right
     }
 
-    currentDate.value = date
+    activeDate.value = date
 }
 
 const currentTasks = computed(() => {
     return props.tasks.filter((task) => {
         const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(currentDate.value)
+        return taskDate.equals(activeDate.value)
     })
 })
 
@@ -72,7 +72,10 @@ const overdueTasks = computed(() => {
         }
 
         const taskDate = Temporal.PlainDate.from(task.date)
-        const result = Temporal.PlainDate.compare(taskDate, currentDate.value)
+        const result = Temporal.PlainDate.compare(
+            taskDate,
+            Temporal.Now.plainDateISO(),
+        )
         const isOverdue = result < 0
         return isOverdue
     })
@@ -140,8 +143,8 @@ function updateDialogDate(date: Temporal.PlainDate) {
     >
         <DayTaskTransition v-model:direction="transitionDirection">
             <DayTask
-                :key="currentDate.toString()"
-                :date="currentDate"
+                :key="activeDate.toString()"
+                :date="activeDate"
                 :tasks="currentTasks"
                 :overdue-tasks="overdueTasks"
                 :class="cn('absolute', props.daytaskClass)"
