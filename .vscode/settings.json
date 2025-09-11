@@ -9,15 +9,7 @@
     "nuxtr.defaultPackageManager": "Bun",
 
     // TAILWIND CSS
-    "tailwindCSS.experimental.classRegex": [
-        // tw helper support
-        "tw`(.*?)`",
-        "tw\\('(.*?)'\\)",
-        "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)",
-        // tailwind-variants support
-        // https://www.tailwind-variants.org/docs/getting-started#headlessui-tabs-tab-:r6:
-        ["([\"'`][^\"'`]*.*?[\"'`])", "[\"'`]([^\"'`]*).*?[\"'`]"]
-    ],
+    "tailwindCSS.classFunctions": ["tw", "tv", "cn"],
     // tailwindcss intellisense on css files
     "files.associations": {
         "*.css": "tailwindcss"
