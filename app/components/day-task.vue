@@ -9,19 +9,19 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import type { FocusedTaskContext } from '~/utils/inject'
+import OverdueTaskBanner from '~/components/overdue-task-banner.vue'
 import TaskListContainer from '~/components/task-list-container.vue'
 import TaskListHeader from '~/components/task-list-header.vue'
 import Button from '~/components/ui/button/button.vue'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 import { focusedTask } from '~/utils/inject'
 
-interface DayTaskProps {
+const props = defineProps<{
     tasks: TaskSelect[] | readonly TaskSelect[]
+    overdueTasks: TaskSelect[]
     date: Temporal.PlainDate
     class?: HTMLAttributes['class']
-}
-
-const props = defineProps<DayTaskProps>()
+}>()
 const emit = defineEmits<{
     toDay: [date: Temporal.PlainDate]
     addTask: [task: TaskInsertClient]
@@ -93,6 +93,13 @@ function addPendingTask() {
             :date="props.date"
             intent="primary"
             @update:date="(e) => emit('toDay', e)"
+        />
+
+        <OverdueTaskBanner
+            v-if="props.overdueTasks.length > 0"
+            :overdue-tasks="props.overdueTasks"
+            @update="(...args) => emit('updateTask', ...args)"
+            @remove="(id) => emit('removeTask', id)"
         />
 
         <Button

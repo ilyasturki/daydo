@@ -65,6 +65,19 @@ const currentTasks = computed(() => {
     })
 })
 
+const overdueTasks = computed(() => {
+    return props.tasks.filter((task) => {
+        if (task.status !== 'pending') {
+            return false
+        }
+
+        const taskDate = Temporal.PlainDate.from(task.date)
+        const result = Temporal.PlainDate.compare(taskDate, currentDate.value)
+        const isOverdue = result < 0
+        return isOverdue
+    })
+})
+
 function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     const task = props.tasks.find((t) => t.id === id)
     if (!task) {
@@ -116,7 +129,6 @@ function updateDialogDate(date: Temporal.PlainDate) {
 </script>
 
 <template>
-    <!-- min-h-screen -->
     <main
         :class="
             cn(
@@ -131,6 +143,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 :key="currentDate.toString()"
                 :date="currentDate"
                 :tasks="currentTasks"
+                :overdue-tasks="overdueTasks"
                 :class="cn('absolute', props.daytaskClass)"
                 @to-day="(date) => goToDay(date)"
                 @add-task="(e) => emit('addTask', e)"

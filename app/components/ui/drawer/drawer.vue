@@ -18,6 +18,7 @@ import { drawerVariants } from '~/components/ui/drawer/drawer-variants'
 export interface DrawerProps {
     title: string
     description?: string
+    isTitleHidden?: boolean
     isDescriptionHidden?: boolean
 
     triggerLabel?: string
@@ -70,7 +71,20 @@ const { overlay, content, body, handle, header, title, description } =
                     "
                 >
                     <header :class="header()">
-                        <DrawerTitle :class="title()">
+                        <VisuallyHidden
+                            v-if="props.isTitleHidden"
+                            :as-child="true"
+                        >
+                            <DrawerTitle :class="title()">
+                                <slot name="title">
+                                    {{ props.title }}
+                                </slot>
+                            </DrawerTitle>
+                        </VisuallyHidden>
+                        <DrawerTitle
+                            v-else
+                            :class="title()"
+                        >
                             <slot name="title">
                                 {{ props.title }}
                             </slot>
