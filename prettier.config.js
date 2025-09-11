@@ -25,6 +25,7 @@ const config = {
         'bg-class',
         'class',
         'inner-class',
+        'body-class',
         'daytask-class',
     ],
     tailwindFunctions: ['tw', 'cn', 'tv'],

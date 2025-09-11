@@ -83,6 +83,14 @@ const examples: ExampleDef[] = [
         ),
     },
     {
+        value: 'drawer',
+        label: 'Drawer',
+        link: '/ui/drawer',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/drawer.vue'),
+        ),
+    },
+    {
         value: 'combobox',
         label: 'Combobox',
         link: '/ui/combobox',
