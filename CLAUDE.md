@@ -4,6 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 DayDo is a simple, elegant task management application designed to help users organize their daily tasks efficiently. The application focuses on day-by-day task organization, similar to Google Tasks but with a cleaner, more modern interface in the neo-brutalism style.
 
+# Design Philosophy
+
+- **Mobile-first**: All interactions must work seamlessly on mobile devices with touch-friendly interfaces
+- **Neo-brutalism aesthetic**: Bold, direct, functional design with clear boundaries and strong visual hierarchy
+- **Single-task focus**: Minimize context switching and modal fatigue to maintain user flow
+- **Spatial consistency**: New features should feel like natural extensions of existing workflows
+- **Daily workflow preservation**: Users should never lose their place in daily task management context
+- **Scalable interactions**: Features must work with both 1 task and 100+ tasks efficiently
+
 # Quick Reference
 
 ## Tech Stack
