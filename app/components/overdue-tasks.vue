@@ -59,6 +59,8 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                     class="w-full sm:w-lg"
                     @update="(t) => emit('update', task.id, t)"
                     @remove="() => emit('remove', task.id)"
+                    @change-date="(date) => emit('changeDate', task.id, date)"
+                    @open-change-date-dialog="() => (taskToReport = task)"
                 >
                     <template #extra>
                         <div class="group flex">
@@ -119,7 +121,14 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
         :open="taskToReport !== undefined"
         :task="taskToReport"
         :nested-drawer="true"
-        @report-date="(...args) => emit('changeDate', ...args)"
+        @report-date="
+            (id, date) => {
+                if (taskToReport !== undefined) {
+                    taskToReport.date = date.toString()
+                }
+                emit('changeDate', id, date)
+            }
+        "
         @close="() => (taskToReport = undefined)"
     >
     </ReportTaskDateDrawer>

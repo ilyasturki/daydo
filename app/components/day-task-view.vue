@@ -11,7 +11,6 @@ import type {
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
 import { logger } from '~~/shared/utils/logger'
-import DayTaskTransition from '~/components/day-task-transition.vue'
 import DayTask from '~/components/day-task.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import { SlideDirection } from '~/types/slide-direction'
@@ -158,25 +157,22 @@ function updateDialogDate(date: Temporal.PlainDate) {
             )
         "
     >
-        <DayTaskTransition v-model:direction="transitionDirection">
-            <DayTask
-                :key="activeDate.toString()"
-                :date="activeDate"
-                :tasks="activeTasks"
-                :date-status-map="dateStatusMap"
-                :overdue-tasks="props.overdueTasks"
-                :class="cn('absolute', props.daytaskClass)"
-                @to-day="(date) => goToDay(date)"
-                @add-task="(e) => emit('addTask', e)"
-                @remove-task="(e) => emit('removeTask', e)"
-                @update-task="(...args) => emit('updateTask', ...args)"
-                @change-task-date="(...args) => changeTaskDate(...args)"
-                @open-change-date-dialog="
-                    (...args) => onOpenChangeDateDialog(...args)
-                "
-                @dismiss-overdue-task="(id) => emit('dismissOverdueTask', id)"
-            />
-        </DayTaskTransition>
+        <DayTask
+            :date="activeDate"
+            :tasks="activeTasks"
+            :date-status-map="dateStatusMap"
+            :overdue-tasks="props.overdueTasks"
+            :class="cn(props.daytaskClass)"
+            @to-day="(date) => goToDay(date)"
+            @add-task="(e) => emit('addTask', e)"
+            @remove-task="(e) => emit('removeTask', e)"
+            @update-task="(...args) => emit('updateTask', ...args)"
+            @change-task-date="(...args) => changeTaskDate(...args)"
+            @open-change-date-dialog="
+                (...args) => onOpenChangeDateDialog(...args)
+            "
+            @dismiss-overdue-task="(id) => emit('dismissOverdueTask', id)"
+        />
     </main>
 
     <ReportTaskDateDrawer

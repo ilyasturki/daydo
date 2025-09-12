@@ -61,7 +61,6 @@ const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
         v-model:date="currentDate"
         :tasks="tasks"
         :overdue-tasks="overdueTasks"
-        class="min-h-screen overflow-x-hidden"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="(e) => addTask(e)"
         @remove-task="(e) => removeTask(e)"

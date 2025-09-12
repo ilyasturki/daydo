@@ -10,7 +10,6 @@ import Drawer from '~/components/ui/drawer/drawer.vue'
 const isOpen = defineModel<boolean>('open')
 const props = defineProps<{
     task: TaskSelect
-
     nestedDrawer?: boolean
 }>()
 const emit = defineEmits<{
@@ -49,8 +48,8 @@ function cancel() {
         :remove-trigger="true"
         :nested="props.nestedDrawer"
         body-class="max-w-2xl"
-        class="z-100"
-        overlay-class="z-80"
+        :class="{ 'z-100': props.nestedDrawer }"
+        :overlay-class="{ 'z-80': props.nestedDrawer }"
         @close="() => emit('close')"
     >
         <template #title>
