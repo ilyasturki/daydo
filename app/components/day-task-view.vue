@@ -13,6 +13,7 @@ import type { DateStatus } from '~/components/task-list-header.vue'
 import { logger } from '~~/shared/utils/logger'
 import DayTask from '~/components/day-task.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
+import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { SlideDirection } from '~/types/slide-direction'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
@@ -25,7 +26,6 @@ export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
 <script lang="ts" setup>
 interface Props {
     tasks: TaskSelect[] | readonly TaskSelect[]
-    overdueTasks: TaskSelect[]
     isShrinked?: boolean
     class?: HTMLAttributes['class']
     bgClass?: HTMLAttributes['class']
@@ -40,7 +40,6 @@ const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
     updateTask: [id: string, fields: TaskUpdate]
-    dismissOverdueTask: [id: string]
 }>()
 
 provideTasksRootContext({
@@ -59,6 +58,9 @@ function goToDay(date: Temporal.PlainDate) {
 
     activeDate.value = date
 }
+
+const { tasks } = toRefs(props)
+const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
 
 const activeTasks = computed(() => {
     return props.tasks.filter((task) => {
@@ -161,7 +163,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
             :date="activeDate"
             :tasks="activeTasks"
             :date-status-map="dateStatusMap"
-            :overdue-tasks="props.overdueTasks"
+            :overdue-tasks="overdueTasks"
             :class="cn(props.daytaskClass)"
             @to-day="(date) => goToDay(date)"
             @add-task="(e) => emit('addTask', e)"
@@ -171,7 +173,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
             @open-change-date-dialog="
                 (...args) => onOpenChangeDateDialog(...args)
             "
-            @dismiss-overdue-task="(id) => emit('dismissOverdueTask', id)"
+            @dismiss-overdue-task="(id) => dismissOverdueTask(id)"
         />
     </main>
 

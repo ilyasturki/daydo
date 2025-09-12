@@ -20,18 +20,20 @@ export function useOverdueTasks(tasks: Ref<readonly TaskSelect[]>) {
                 return false
             }
 
-            const taskDate = Temporal.PlainDate.from(task.date)
             const result = Temporal.PlainDate.compare(
-                taskDate,
+                task.date,
                 Temporal.Now.plainDateISO(),
             )
             const isOverdue = result < 0
             return isOverdue
         })
     })
+    const overdueTasksSorted = useSorted(overdueTasks, (a, b) => {
+        return Temporal.PlainDate.compare(a.date, b.date)
+    })
 
     return {
-        overdueTasks,
+        overdueTasks: overdueTasksSorted,
         dismissOverdueTask,
     }
 }

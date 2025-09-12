@@ -17,11 +17,9 @@ const emit = defineEmits<{
 }>()
 
 const groupedTasks = computed(() => {
-    const dates = props.overdueTasks
-        .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
-        .map((task) => {
-            return task.date
-        })
+    const dates = props.overdueTasks.map((task) => {
+        return task.date
+    })
     const uniqueDates = [...new Set(dates)]
 
     const map = new Map<Temporal.PlainDate, TaskSelect[]>()
