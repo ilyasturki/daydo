@@ -22,12 +22,19 @@ export interface DrawerProps {
     isDescriptionHidden?: boolean
 
     triggerLabel?: string
-    disableTrigger?: boolean
+    removeTrigger?: boolean
+
+    nested?: boolean
 
     class?: HTMLAttributes['class']
+    overlayClass?: HTMLAttributes['class']
     bodyClass?: HTMLAttributes['class']
 }
+const isOpen = defineModel<boolean>('open')
 const props = defineProps<DrawerProps>()
+const emit = defineEmits<{
+    close: []
+}>()
 defineSlots<{
     default: void
     trigger: void
@@ -40,9 +47,14 @@ const { overlay, content, body, handle, header, title, description } =
 </script>
 
 <template>
-    <DrawerRoot :should-scale-background="true">
+    <DrawerRoot
+        v-model:open="isOpen"
+        :should-scale-background="false"
+        :nested="props.nested"
+        @close="() => emit('close')"
+    >
         <DrawerTrigger
-            v-if="props.disableTrigger !== true"
+            v-if="props.removeTrigger !== true"
             :as-child="true"
         >
             <slot name="trigger">
@@ -53,7 +65,13 @@ const { overlay, content, body, handle, header, title, description } =
         </DrawerTrigger>
 
         <DrawerPortal>
-            <DrawerOverlay :class="overlay()" />
+            <DrawerOverlay
+                :class="
+                    overlay({
+                        class: props.overlayClass,
+                    })
+                "
+            />
             <DrawerContent
                 :class="
                     content({

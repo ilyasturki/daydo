@@ -22,6 +22,7 @@ const config = {
         'menu-class',
         'slot-class',
         'content-class',
+        'overlay-class',
         'bg-class',
         'class',
         'inner-class',

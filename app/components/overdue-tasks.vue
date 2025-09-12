@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'vue'
 import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
+import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import Task from '~/components/task.vue'
 import Button from '~/components/ui/button/button.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
@@ -15,7 +16,6 @@ const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
     changeDate: [id: string, date: Temporal.PlainDate]
-    openChangeDateDialog: [id: string, currentDate: string]
     dismiss: [id: string]
 }>()
 
@@ -24,6 +24,8 @@ const currentDate = useDateFormat(now, 'YYYY-MM-DD')
 const currentTemporalDate = computed(() =>
     Temporal.PlainDate.from(currentDate.value),
 )
+
+const taskToReport = ref<TaskSelect | undefined>(undefined)
 </script>
 
 <template>
@@ -88,14 +90,7 @@ const currentTemporalDate = computed(() =>
                                     size="sm"
                                     :is-grouped="true"
                                     class="w-full"
-                                    @click="
-                                        () =>
-                                            emit(
-                                                'openChangeDateDialog',
-                                                task.id,
-                                                task.date,
-                                            )
-                                    "
+                                    @click="() => (taskToReport = task)"
                                 >
                                     Report to ...
                                 </Button>
@@ -118,4 +113,14 @@ const currentTemporalDate = computed(() =>
             </ul>
         </li>
     </ul>
+
+    <ReportTaskDateDrawer
+        v-if="taskToReport !== undefined"
+        :open="taskToReport !== undefined"
+        :task="taskToReport"
+        :nested-drawer="true"
+        @report-date="(...args) => emit('changeDate', ...args)"
+        @close="() => (taskToReport = undefined)"
+    >
+    </ReportTaskDateDrawer>
 </template>

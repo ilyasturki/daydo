@@ -13,7 +13,6 @@ const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
     changeDate: [id: string, date: Temporal.PlainDate]
-    openChangeDateDialog: [id: string, currentDate: string]
     dismiss: [id: string]
 }>()
 
@@ -65,9 +64,6 @@ const totalDueDates = computed(() => groupedTasks.value.size)
             @remove="(e) => emit('remove', e)"
             @update="(...args) => emit('update', ...args)"
             @change-date="(...args) => emit('changeDate', ...args)"
-            @open-change-date-dialog="
-                (...args) => emit('openChangeDateDialog', ...args)
-            "
             @dismiss="(e) => emit('dismiss', e)"
         />
     </Drawer>

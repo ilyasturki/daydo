@@ -11,9 +11,9 @@ import type {
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
 import { logger } from '~~/shared/utils/logger'
-import ChangeDateDialog from '~/components/change-date-dialog.vue'
 import DayTaskTransition from '~/components/day-task-transition.vue'
 import DayTask from '~/components/day-task.vue'
+import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import { SlideDirection } from '~/types/slide-direction'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
@@ -127,28 +127,24 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     goToDay(newDate)
 }
 
-interface ChangeDate {
-    id: string
-    date: string
-    taskTitle: string
-}
-
-const changeDateDialog = ref<ChangeDate | undefined>(undefined)
+const taskToReport = ref<TaskSelect | undefined>(undefined)
 function onOpenChangeDateDialog(id: string, currentDate: string) {
-    changeDateDialog.value = {
-        id,
-        date: currentDate,
-        taskTitle: props.tasks.find((task) => task.id === id)?.title ?? '',
-    }
-}
-function updateDialogDate(date: Temporal.PlainDate) {
-    if (changeDateDialog.value === undefined) {
-        logger.error('Change date dialog is not open')
+    const task = props.tasks.find((task) => task.id === id)
+    if (task === undefined) {
+        logger.warn('Task not found for change date dialog')
         return
     }
 
-    changeDateDialog.value.date = date.toString()
-    changeTaskDate(changeDateDialog.value.id, date)
+    taskToReport.value = { ...task, date: currentDate }
+}
+function updateDialogDate(date: Temporal.PlainDate) {
+    if (taskToReport.value === undefined) {
+        logger.error('Report task date drawer is not open')
+        return
+    }
+
+    taskToReport.value.date = date.toString()
+    changeTaskDate(taskToReport.value.id, date)
 }
 </script>
 
@@ -183,13 +179,13 @@ function updateDialogDate(date: Temporal.PlainDate) {
         </DayTaskTransition>
     </main>
 
-    <ChangeDateDialog
-        v-if="changeDateDialog !== undefined"
-        :open="changeDateDialog !== undefined"
-        :date="changeDateDialog.date"
-        :task-title="changeDateDialog.taskTitle"
-        @update-date="(date) => updateDialogDate(date)"
-        @close="() => (changeDateDialog = undefined)"
+    <ReportTaskDateDrawer
+        v-if="taskToReport !== undefined"
+        :open="taskToReport !== undefined"
+        :task="taskToReport"
+        :nested-drawer="true"
+        @report-date="(_id, date) => updateDialogDate(date)"
+        @close="() => (taskToReport = undefined)"
     >
-    </ChangeDateDialog>
+    </ReportTaskDateDrawer>
 </template>

@@ -113,9 +113,6 @@ const hasOverdueTask = computed(() => {
             @update="(...args) => emit('updateTask', ...args)"
             @remove="(id) => emit('removeTask', id)"
             @change-date="(...args) => emit('changeTaskDate', ...args)"
-            @open-change-date-dialog="
-                (...args) => emit('openChangeDateDialog', ...args)
-            "
             @dismiss="(id) => emit('dismissOverdueTask', id)"
         />
 
