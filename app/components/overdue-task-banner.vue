@@ -76,6 +76,7 @@ const tasksByDate = computed(() => {
                         v-for="task in tasks.tasks"
                         :key="task.id"
                         :task="task"
+                        :disable-move="true"
                         intent="pending"
                         class="w-full sm:w-lg"
                         @update="(t) => emit('update', task.id, t)"

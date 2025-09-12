@@ -22,6 +22,7 @@ interface TaskProps {
     task: TaskSelect
     isFirst?: boolean
     isLast?: boolean
+    disableMove?: boolean
     intent?: TaskIntent
 }
 
@@ -56,7 +57,7 @@ const isChecked = computed({
     },
 })
 
-const taskMenuItems: DropdownMenuItem[] = [
+const taskMoveMenuItems: DropdownMenuItem[] = [
     {
         value: 'moveToTomorrow',
         label: 'To Tomorrow',
@@ -75,6 +76,8 @@ const taskMenuItems: DropdownMenuItem[] = [
             emit('openChangeDateDialog')
         },
     },
+]
+const baseTaskMenuItems: DropdownMenuItem[] = [
     {
         value: 'delete',
         label: 'Delete',
@@ -84,6 +87,12 @@ const taskMenuItems: DropdownMenuItem[] = [
         },
     },
 ]
+
+const taskMenuItems = computed<DropdownMenuItem[]>(() =>
+    props.disableMove ?
+        [...baseTaskMenuItems]
+    :   [...taskMoveMenuItems, ...baseTaskMenuItems],
+)
 
 const titleInput = useTemplateRef('title-input')
 
@@ -140,7 +149,10 @@ watchEffect(() => {
                 class="w-full"
                 @update:model-value="(title) => emit('update', { title })"
             />
-            <Tooltip content="Move Up">
+            <Tooltip
+                v-if="!props.disableMove"
+                content="Move Up"
+            >
                 <Button
                     v-if="!props.isFirst"
                     :intent="props.intent"
@@ -154,7 +166,10 @@ watchEffect(() => {
                     @click="() => emit('moveUp')"
                 />
             </Tooltip>
-            <Tooltip content="Move Down">
+            <Tooltip
+                v-if="!props.disableMove"
+                content="Move Down"
+            >
                 <Button
                     v-if="!props.isLast"
                     :intent="props.intent"
