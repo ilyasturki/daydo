@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Temporal } from 'temporal-polyfill'
+
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import Task from '~/components/task.vue'
 import Button from '~/components/ui/button/button.vue'
@@ -12,6 +14,20 @@ const emit = defineEmits<{
     update: [id: string, task: TaskUpdate]
 }>()
 const totalTasks = computed(() => props.overdueTasks.length)
+
+const tasksByDate = computed(() => {
+    const dates = props.overdueTasks.map((task) => {
+        return task.date
+    })
+    const uniqueDates = [...new Set(dates)]
+
+    return uniqueDates.map((date) => {
+        return {
+            date: Temporal.PlainDate.from(date),
+            tasks: props.overdueTasks.filter((task) => task.date === date),
+        }
+    })
+})
 </script>
 
 <template>
@@ -34,18 +50,39 @@ const totalTasks = computed(() => props.overdueTasks.length)
         </template>
 
         <ul
-            v-auto-animate="{ duration: 100, easing: 'ease-out' }"
-            class="flex max-h-[70vh] flex-col items-center gap-5 overflow-y-scroll px-[6px] pb-[9px]"
+            class="flex max-h-[70vh] flex-col items-center gap-5 overflow-y-scroll pb-4"
         >
-            <Task
-                v-for="task in props.overdueTasks"
-                :key="task.id"
-                :task="task"
-                intent="pending"
-                class="w-full sm:w-lg"
-                @update="(t) => emit('update', task.id, t)"
-                @remove="() => emit('remove', task.id)"
-            />
+            <li
+                v-for="tasks in tasksByDate"
+                :key="tasks.date.toString()"
+                class="flex flex-col items-center gap-2"
+            >
+                <h2 class="text-lg font-semibold">
+                    {{
+                        tasks.date.toLocaleString(undefined, {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                        })
+                    }}
+                </h2>
+
+                <ul
+                    v-auto-animate="{ duration: 100, easing: 'ease-out' }"
+                    class="flex flex-col gap-5"
+                >
+                    <Task
+                        v-for="task in tasks.tasks"
+                        :key="task.id"
+                        :task="task"
+                        intent="pending"
+                        class="w-full sm:w-lg"
+                        @update="(t) => emit('update', task.id, t)"
+                        @remove="() => emit('remove', task.id)"
+                    />
+                </ul>
+            </li>
         </ul>
     </Drawer>
 </template>
