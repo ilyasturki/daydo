@@ -8,7 +8,7 @@ import Button from '~/components/ui/button/button.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 
 const props = defineProps<{
-    overdueTasks: TaskSelect[]
+    groupedTasks: Map<Temporal.PlainDate, TaskSelect[]>
     class?: HTMLAttributes['class']
 }>()
 const emit = defineEmits<{
@@ -18,23 +18,6 @@ const emit = defineEmits<{
     openChangeDateDialog: [id: string, currentDate: string]
     dismiss: [id: string]
 }>()
-
-const tasksByDate = computed(() => {
-    const dates = props.overdueTasks
-        .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
-        .map((task) => {
-            return task.date
-        })
-    const uniqueDates = [...new Set(dates)]
-
-    // TODO use a Map<>
-    return uniqueDates.map((date) => {
-        return {
-            date: Temporal.PlainDate.from(date),
-            tasks: props.overdueTasks.filter((task) => task.date === date),
-        }
-    })
-})
 
 const now = useNow()
 const currentDate = useDateFormat(now, 'YYYY-MM-DD')
@@ -46,13 +29,13 @@ const currentTemporalDate = computed(() =>
 <template>
     <ul :class="cn('flex flex-col items-center gap-5', props.class)">
         <li
-            v-for="tasks in tasksByDate"
-            :key="tasks.date.toString()"
+            v-for="[date, tasks] in props.groupedTasks"
+            :key="date.toString()"
             class="flex flex-col items-center gap-2"
         >
             <h2 class="text-lg font-semibold">
                 {{
-                    tasks.date.toLocaleString(undefined, {
+                    date.toLocaleString(undefined, {
                         weekday: 'long',
                         year: 'numeric',
                         month: 'long',
@@ -66,7 +49,7 @@ const currentTemporalDate = computed(() =>
                 class="flex flex-col gap-5"
             >
                 <Task
-                    v-for="task in tasks.tasks"
+                    v-for="task in tasks"
                     :key="task.id"
                     :task="task"
                     :disable-move="true"

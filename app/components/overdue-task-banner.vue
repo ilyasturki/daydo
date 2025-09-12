@@ -17,7 +17,7 @@ const emit = defineEmits<{
     dismiss: [id: string]
 }>()
 
-const tasksByDate = computed(() => {
+const groupedTasks = computed(() => {
     const dates = props.overdueTasks
         .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
         .map((task) => {
@@ -25,17 +25,18 @@ const tasksByDate = computed(() => {
         })
     const uniqueDates = [...new Set(dates)]
 
-    // TODO use a Map<>
-    return uniqueDates.map((date) => {
-        return {
-            date: Temporal.PlainDate.from(date),
-            tasks: props.overdueTasks.filter((task) => task.date === date),
-        }
-    })
+    const map = new Map<Temporal.PlainDate, TaskSelect[]>()
+    for (const date of uniqueDates) {
+        map.set(
+            Temporal.PlainDate.from(date),
+            props.overdueTasks.filter((task) => task.date === date),
+        )
+    }
+    return map
 })
 
 const totalTasks = computed(() => props.overdueTasks.length)
-const totalDueDates = computed(() => tasksByDate.value.length)
+const totalDueDates = computed(() => groupedTasks.value.size)
 </script>
 
 <template>
@@ -59,7 +60,7 @@ const totalDueDates = computed(() => tasksByDate.value.length)
         </template>
 
         <OverdueTasks
-            :overdue-tasks="props.overdueTasks"
+            :grouped-tasks="groupedTasks"
             class="max-h-[70vh] overflow-y-scroll pb-4"
             @remove="(e) => emit('remove', e)"
             @update="(...args) => emit('update', ...args)"
