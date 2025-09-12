@@ -100,6 +100,10 @@ function addPendingTask() {
             :overdue-tasks="props.overdueTasks"
             @update="(...args) => emit('updateTask', ...args)"
             @remove="(id) => emit('removeTask', id)"
+            @change-date="(...args) => emit('changeTaskDate', ...args)"
+            @open-change-date-dialog="
+                (...args) => emit('openChangeDateDialog', ...args)
+            "
         />
 
         <Button
@@ -116,8 +120,8 @@ function addPendingTask() {
             :completed-tasks="completedTasksSorted"
             :date="props.date"
             @update="(...args) => emit('updateTask', ...args)"
-            @change-date="(...args) => emit('changeTaskDate', ...args)"
             @remove="(id) => emit('removeTask', id)"
+            @change-date="(...args) => emit('changeTaskDate', ...args)"
             @open-change-date-dialog="
                 (...args) => emit('openChangeDateDialog', ...args)
             "

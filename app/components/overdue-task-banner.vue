@@ -5,6 +5,7 @@ import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import Task from '~/components/task.vue'
 import Button from '~/components/ui/button/button.vue'
 import Drawer from '~/components/ui/drawer/drawer.vue'
+import Tooltip from '~/components/ui/tooltip.vue'
 
 const props = defineProps<{
     overdueTasks: TaskSelect[]
@@ -12,6 +13,8 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
+    changeDate: [id: string, date: Temporal.PlainDate]
+    openChangeDateDialog: [id: string, currentDate: string]
 }>()
 const totalTasks = computed(() => props.overdueTasks.length)
 
@@ -28,6 +31,12 @@ const tasksByDate = computed(() => {
         }
     })
 })
+
+const now = useNow()
+const currentDate = useDateFormat(now, 'YYYY-MM-DD')
+const currentTemporalDate = computed(() =>
+    Temporal.PlainDate.from(currentDate.value),
+)
 </script>
 
 <template>
@@ -81,7 +90,52 @@ const tasksByDate = computed(() => {
                         class="w-full sm:w-lg"
                         @update="(t) => emit('update', task.id, t)"
                         @remove="() => emit('remove', task.id)"
-                    />
+                    >
+                        <template #extra>
+                            <div class="group flex">
+                                <Tooltip
+                                    :content="`Report to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+                                >
+                                    <Button
+                                        icon="calendar"
+                                        intent="pending"
+                                        size="sm"
+                                        :is-grouped="true"
+                                        class="w-full"
+                                        @click="
+                                            () =>
+                                                emit(
+                                                    'changeDate',
+                                                    task.id,
+                                                    currentTemporalDate,
+                                                )
+                                        "
+                                    >
+                                        Report to Today
+                                    </Button>
+                                </Tooltip>
+                                <Tooltip content="Open date picker">
+                                    <Button
+                                        icon="line-md:my-location"
+                                        intent="pending"
+                                        size="sm"
+                                        :is-grouped="true"
+                                        class="w-full"
+                                        @click="
+                                            () =>
+                                                emit(
+                                                    'openChangeDateDialog',
+                                                    task.id,
+                                                    task.date,
+                                                )
+                                        "
+                                    >
+                                        Report to ...
+                                    </Button>
+                                </Tooltip>
+                            </div>
+                        </template>
+                    </Task>
                 </ul>
             </li>
         </ul>

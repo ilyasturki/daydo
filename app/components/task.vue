@@ -37,6 +37,7 @@ const emit = defineEmits<{
     moveUp: []
     openChangeDateDialog: []
 }>()
+defineSlots<{ extra: [] }>()
 
 const { isShrinked } = injectTasksRootContext()
 
@@ -221,6 +222,8 @@ watchEffect(() => {
                 "
             />
         </div>
+
+        <slot name="extra" />
 
         <AlertDialog
             v-model:open="showDeleteDialog"
