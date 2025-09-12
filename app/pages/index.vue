@@ -6,7 +6,6 @@ import AppFooter from '~/components/app/app-footer.vue'
 import AppHeader from '~/components/app/app-header.vue'
 import DayTaskView from '~/components/day-task-view.vue'
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
-import Button from '~/components/ui/button/button.vue'
 import BackgroundPattern from '~/components/visual-ui/background-pattern.vue'
 import BoxReveal from '~/components/visual-ui/box-reveal.vue'
 import { useLocalTasks } from '~/composables/data/use-local-tasks'
@@ -87,6 +86,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                     <DayTaskView
                         v-model:date="currentDate"
                         :tasks="tasks"
+                        :overdue-tasks="[]"
                         :is-shrinked="true"
                         class="grow overflow-x-hidden overflow-y-scroll"
                         bg-class="bg-transparent backdrop-blur-3xl"

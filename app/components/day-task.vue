@@ -31,6 +31,7 @@ const emit = defineEmits<{
     updateTask: [id: string, task: TaskUpdate]
     changeTaskDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
+    dismissOverdueTask: [id: string]
 }>()
 
 const sortedTasks = computed(() =>
@@ -115,6 +116,7 @@ const hasOverdueTask = computed(() => {
             @open-change-date-dialog="
                 (...args) => emit('openChangeDateDialog', ...args)
             "
+            @dismiss="(id) => emit('dismissOverdueTask', id)"
         />
 
         <Button

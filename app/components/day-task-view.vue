@@ -26,6 +26,7 @@ export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
 <script lang="ts" setup>
 interface Props {
     tasks: TaskSelect[] | readonly TaskSelect[]
+    overdueTasks: TaskSelect[]
     isShrinked?: boolean
     class?: HTMLAttributes['class']
     bgClass?: HTMLAttributes['class']
@@ -40,6 +41,7 @@ const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
     updateTask: [id: string, fields: TaskUpdate]
+    dismissOverdueTask: [id: string]
 }>()
 
 provideTasksRootContext({
@@ -59,26 +61,10 @@ function goToDay(date: Temporal.PlainDate) {
     activeDate.value = date
 }
 
-const currentTasks = computed(() => {
+const activeTasks = computed(() => {
     return props.tasks.filter((task) => {
         const taskDate = Temporal.PlainDate.from(task.date)
         return taskDate.equals(activeDate.value)
-    })
-})
-
-const overdueTasks = computed(() => {
-    return props.tasks.filter((task) => {
-        if (task.status !== 'pending') {
-            return false
-        }
-
-        const taskDate = Temporal.PlainDate.from(task.date)
-        const result = Temporal.PlainDate.compare(
-            taskDate,
-            Temporal.Now.plainDateISO(),
-        )
-        const isOverdue = result < 0
-        return isOverdue
     })
 })
 
@@ -130,7 +116,7 @@ function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
         .filter((t) => t.status === task.status)
         .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey))
 
-    const firstTask = tasksNewDate.at(0)
+    const [firstTask] = tasksNewDate
     const sortKeyBelow = firstTask?.sortKey ?? undefined
     const sortKey = generateKeyBetween(undefined, sortKeyBelow)
     const fields: TaskUpdate = {
@@ -180,9 +166,9 @@ function updateDialogDate(date: Temporal.PlainDate) {
             <DayTask
                 :key="activeDate.toString()"
                 :date="activeDate"
-                :tasks="currentTasks"
+                :tasks="activeTasks"
                 :date-status-map="dateStatusMap"
-                :overdue-tasks="overdueTasks"
+                :overdue-tasks="props.overdueTasks"
                 :class="cn('absolute', props.daytaskClass)"
                 @to-day="(date) => goToDay(date)"
                 @add-task="(e) => emit('addTask', e)"
@@ -192,6 +178,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 @open-change-date-dialog="
                     (...args) => onOpenChangeDateDialog(...args)
                 "
+                @dismiss-overdue-task="(id) => emit('dismissOverdueTask', id)"
             />
         </DayTaskTransition>
     </main>

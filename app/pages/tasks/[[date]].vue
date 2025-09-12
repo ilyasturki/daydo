@@ -4,6 +4,7 @@ import { Temporal } from 'temporal-polyfill'
 import DayTaskView from '~/components/day-task-view.vue'
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
+import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { useTasks } from '~/composables/data/use-tasks'
 
 definePageMeta({
@@ -41,6 +42,7 @@ watch(
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
 const { tasks, addTask, removeTask, updateTask } = useTasks()
+const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
 </script>
 
 <template>
@@ -58,10 +60,12 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
+        :overdue-tasks="overdueTasks"
         class="min-h-screen overflow-x-hidden"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="(e) => addTask(e)"
         @remove-task="(e) => removeTask(e)"
         @update-task="(...args) => updateTask(...args)"
+        @dismiss-overdue-task="(e) => dismissOverdueTask(e)"
     />
 </template>

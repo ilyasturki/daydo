@@ -3,6 +3,7 @@ import { Temporal } from 'temporal-polyfill'
 
 import DayTaskView from '~/components/day-task-view.vue'
 import { useLocalTasks } from '~/composables/data/use-local-tasks'
+import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 
 function safeParseDate(str: string) {
     try {
@@ -35,16 +36,19 @@ watch(
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
 const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
+const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
 </script>
 
 <template>
     <DayTaskView
         v-model:date="currentDate"
         :tasks="tasks"
+        :overdue-tasks="overdueTasks"
         class="min-h-screen overflow-x-hidden"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="(...args) => addTask(...args)"
         @remove-task="(...args) => removeTask(...args)"
         @update-task="(...args) => updateTask(...args)"
+        @dismiss-overdue-task="(e) => dismissOverdueTask(e)"
     />
 </template>

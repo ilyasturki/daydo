@@ -15,12 +15,13 @@ import {
 import { useTable } from '~/composables/data/use-table'
 
 export function useTasks() {
-    const { elements, isPending, add, remove, update } = useTable<
-        TaskSelect,
-        TaskInsert,
-        TaskInsertOutput,
-        TaskUpdate
-    >(
+    const {
+        elements: tasks,
+        isPending,
+        add,
+        remove,
+        update,
+    } = useTable<TaskSelect, TaskInsert, TaskInsertOutput, TaskUpdate>(
         'tasks',
         TaskInsertSchema,
         TaskUpdateSchema,
@@ -29,8 +30,9 @@ export function useTasks() {
     )
 
     return {
-        tasks: elements,
         isPending,
+
+        tasks,
         addTask: add,
         updateTask: update,
         removeTask: remove,
