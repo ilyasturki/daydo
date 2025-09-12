@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import type { Temporal } from 'temporal-polyfill'
 import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
+import { Temporal } from 'temporal-polyfill'
 
 import type {
     TaskInsertClient,
@@ -85,12 +85,20 @@ function addPendingTask() {
         emit('removeTask', removedTaskId)
     }
 }
+
+const hasOverdueTask = computed(() => {
+    return (
+        Temporal.PlainDate.compare(props.date, Temporal.Now.plainDateISO()) <
+            0 && pendingTasksSorted.value.length > 0
+    )
+})
 </script>
 
 <template>
     <div :class="cn('flex flex-col gap-5', props.class)">
         <TaskListHeader
             :date="props.date"
+            :has-overdue-tasks="hasOverdueTask"
             intent="primary"
             @update:date="(e) => emit('toDay', e)"
         />

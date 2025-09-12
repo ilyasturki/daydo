@@ -8,18 +8,18 @@ import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
 
+interface Props {
+    hasOverdueTasks?: boolean
+    intent?: TaskIntent
+}
+
 const date = defineModel<Temporal.PlainDate>('date', {
     required: true,
 })
 
-const props = withDefaults(
-    defineProps<{
-        intent?: TaskIntent
-    }>(),
-    {
-        intent: 'solid',
-    },
-)
+const props = withDefaults(defineProps<Props>(), {
+    intent: 'solid',
+})
 const { isShrinked } = injectTasksRootContext()
 
 const { language } = useNavigatorLanguage()
@@ -90,16 +90,6 @@ const { width: headerWidth } = useElementSize(headerRef)
             />
         </Tooltip>
         <Popover
-            :trigger="{
-                intent: props.intent,
-                icon: 'calendar',
-                isGrouped: true,
-                class: tw`w-full disabled:opacity-100`,
-                innerClass: tw`gap-3 text-lg`,
-                iconClass: tw`hidden mt-[1px] sm:block`,
-                disabled: isTransitioning,
-            }"
-            :trigger-label="formatedDate"
             :content-class="
                 isShrinked ?
                     'scale-80 data-[side=bottom]:origin-top data-[side=left]:origin-right data-[side=right]:origin-left data-[side=top]:origin-bottom'
@@ -109,6 +99,24 @@ const { width: headerWidth } = useElementSize(headerRef)
                 width: `${headerWidth}px`,
             }"
         >
+            <template #trigger>
+                <Button
+                    :intent="props.intent"
+                    icon="calendar"
+                    :is-grouped="true"
+                    class="relative w-full disabled:opacity-100"
+                    inner-class="gap-3 text-lg"
+                    icon-class="hidden mt-[1px] sm:block"
+                    :disabled="isTransitioning"
+                >
+                    {{ formatedDate }}
+                    <div
+                        v-if="props.hasOverdueTasks"
+                        class="size-2 rounded-full bg-destructive-shadow"
+                    />
+                </Button>
+            </template>
+
             <Calendar
                 v-model="date"
                 calendar-label="Select date"

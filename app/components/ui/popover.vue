@@ -15,16 +15,19 @@ export interface PopoverProps {
 
 const props = defineProps<PopoverProps>()
 defineSlots<{
-    default: void
+    default: []
+    trigger: []
 }>()
 </script>
 
 <template>
     <Popover.Root>
         <Popover.Trigger :as-child="true">
-            <Button v-bind="props.trigger">
-                {{ triggerLabel }}
-            </Button>
+            <slot name="trigger">
+                <Button v-bind="props.trigger">
+                    {{ triggerLabel }}
+                </Button>
+            </slot>
         </Popover.Trigger>
         <Popover.Portal>
             <Popover.Content
