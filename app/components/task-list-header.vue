@@ -2,13 +2,21 @@
 import type { Temporal } from 'temporal-polyfill'
 
 import type { TaskIntent } from './task.vue'
+import CalendarStatusIndicator from '~/components/calendar-status-indicator.vue'
 import Button from '~/components/ui/button/button.vue'
 import Calendar from '~/components/ui/calendar/calendar.vue'
 import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { injectTasksRootContext } from './day-task-view.vue'
 
+export type DateStatus =
+    | 'pending'
+    | 'completed'
+    | 'pending-completed'
+    | 'overdue'
+
 interface Props {
+    dateStatusMap: Map<string, DateStatus>
     hasOverdueTasks?: boolean
     intent?: TaskIntent
 }
@@ -63,7 +71,7 @@ function withPopoverProtection(callback: () => void) {
     }, transitionDuration)
 }
 
-const headerRef = useTemplateRef('headerRef')
+const headerRef = useTemplateRef('header')
 // const previousButtonRef = useTemplateRef('previousButtonRef')
 const { width: headerWidth } = useElementSize(headerRef)
 // const { width: previousButtonWidth } = useElementSize(previousButtonRef)
@@ -76,7 +84,7 @@ const { width: headerWidth } = useElementSize(headerRef)
 
 <template>
     <header
-        ref="headerRef"
+        ref="header"
         class="flex"
     >
         <Tooltip content="Previous day">
@@ -123,8 +131,14 @@ const { width: headerWidth } = useElementSize(headerRef)
                 :prevent-deselect="true"
                 :intent="props.intent"
                 :reverse-header="true"
-                class="backdrop-blur-xs"
-            />
+            >
+                <template #cell="{ plainDateStr }">
+                    <CalendarStatusIndicator
+                        :date-status-map="dateStatusMap"
+                        :plain-date-str="plainDateStr"
+                    />
+                </template>
+            </Calendar>
         </Popover>
         <Tooltip content="Next day">
             <Button

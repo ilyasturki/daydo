@@ -22,6 +22,9 @@ export interface CalendarProps {
 
 const date = defineModel<Temporal.PlainDate>()
 const props = defineProps<CalendarProps>()
+defineSlots<{
+    cell: [plainDateStr: string]
+}>()
 
 const rootProps = reactivePick(
     props,
@@ -152,7 +155,13 @@ const { root, gridHead, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                             :month="month.value"
                             :class="itemOuter()"
                         >
-                            <span :class="itemInner()">{{ dayValue }}</span>
+                            <span :class="itemInner()">
+                                {{ dayValue }}
+                                <slot
+                                    name="cell"
+                                    :plain-date-str="weekDate.toString()"
+                                />
+                            </span>
                         </Calendar.CellTrigger>
                     </Calendar.Cell>
                 </Calendar.GridRow>

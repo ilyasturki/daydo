@@ -9,6 +9,7 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
+import type { DateStatus } from '~/components/task-list-header.vue'
 import { logger } from '~~/shared/utils/logger'
 import ChangeDateDialog from '~/components/change-date-dialog.vue'
 import DayTaskTransition from '~/components/day-task-transition.vue'
@@ -81,6 +82,40 @@ const overdueTasks = computed(() => {
     })
 })
 
+const dateStatusMap = computed(() => {
+    const dates = props.tasks
+        .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
+        .map((task) => {
+            return task.date
+        })
+    const uniqueDates = new Set(dates)
+
+    const map = new Map<string, DateStatus>()
+    for (const date of uniqueDates) {
+        const tasksForDate = props.tasks.filter((task) => task.date === date)
+        const totalPending =
+            tasksForDate?.filter((task) => task.status === 'pending').length
+            ?? 0
+        const totalCompleted =
+            tasksForDate?.filter((task) => task.status === 'completed').length
+            ?? 0
+        if (
+            totalPending > 0
+            && Temporal.PlainDate.compare(date, Temporal.Now.plainDateISO()) < 0
+        ) {
+            map.set(date, 'overdue')
+        } else if (totalPending > 0 && totalCompleted > 0) {
+            map.set(date, 'pending-completed')
+        } else if (totalPending > 0) {
+            map.set(date, 'pending')
+        } else if (totalCompleted > 0) {
+            map.set(date, 'completed')
+        }
+    }
+
+    return map
+})
+
 function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
     const task = props.tasks.find((t) => t.id === id)
     if (!task) {
@@ -146,6 +181,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
                 :key="activeDate.toString()"
                 :date="activeDate"
                 :tasks="currentTasks"
+                :date-status-map="dateStatusMap"
                 :overdue-tasks="overdueTasks"
                 :class="cn('absolute', props.daytaskClass)"
                 @to-day="(date) => goToDay(date)"

@@ -8,6 +8,7 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
+import type { DateStatus } from '~/components/task-list-header.vue'
 import type { FocusedTaskContext } from '~/utils/inject'
 import OverdueTaskBanner from '~/components/overdue-task-banner.vue'
 import TaskListContainer from '~/components/task-list-container.vue'
@@ -18,6 +19,7 @@ import { focusedTask } from '~/utils/inject'
 
 const props = defineProps<{
     tasks: TaskSelect[] | readonly TaskSelect[]
+    dateStatusMap: Map<string, DateStatus>
     overdueTasks: TaskSelect[]
     date: Temporal.PlainDate
     class?: HTMLAttributes['class']
@@ -88,8 +90,8 @@ function addPendingTask() {
 
 const hasOverdueTask = computed(() => {
     return (
-        Temporal.PlainDate.compare(props.date, Temporal.Now.plainDateISO()) <
-            0 && pendingTasksSorted.value.length > 0
+        Temporal.PlainDate.compare(props.date, Temporal.Now.plainDateISO()) < 0
+        && pendingTasksSorted.value.length > 0
     )
 })
 </script>
@@ -97,6 +99,7 @@ const hasOverdueTask = computed(() => {
 <template>
     <div :class="cn('flex flex-col gap-5', props.class)">
         <TaskListHeader
+            :date-status-map="props.dateStatusMap"
             :date="props.date"
             :has-overdue-tasks="hasOverdueTask"
             intent="primary"
