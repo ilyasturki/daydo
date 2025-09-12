@@ -17,23 +17,42 @@ const emit = defineEmits<{
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
+const dismissedTaskIds = useLocalStorage<string[]>(
+    'daydo-dismissed-overdue-tasks',
+    [],
+)
+
+function dismissTask(taskId: string) {
+    if (!dismissedTaskIds.value.includes(taskId)) {
+        dismissedTaskIds.value.push(taskId)
+    }
+}
+const visibleOverdueTasks = computed(() => {
+    return props.overdueTasks.filter(
+        (task) => !dismissedTaskIds.value.includes(task.id),
+    )
+})
+
 const tasksByDate = computed(() => {
-    const dates = props.overdueTasks
+    const dates = visibleOverdueTasks.value
         .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
         .map((task) => {
             return task.date
         })
     const uniqueDates = [...new Set(dates)]
 
+    // TODO use a Map<>
     return uniqueDates.map((date) => {
         return {
             date: Temporal.PlainDate.from(date),
-            tasks: props.overdueTasks.filter((task) => task.date === date),
+            tasks: visibleOverdueTasks.value.filter(
+                (task) => task.date === date,
+            ),
         }
     })
 })
 
-const totalTasks = computed(() => props.overdueTasks.length)
+const totalTasks = computed(() => visibleOverdueTasks.value.length)
 const totalDueDates = computed(() => tasksByDate.value.length)
 
 const now = useNow()
@@ -136,6 +155,18 @@ const currentTemporalDate = computed(() =>
                                         "
                                     >
                                         Report to ...
+                                    </Button>
+                                </Tooltip>
+                                <Tooltip content="Dismiss task">
+                                    <Button
+                                        icon="close"
+                                        intent="pending"
+                                        size="sm"
+                                        :is-grouped="true"
+                                        class="w-full"
+                                        @click="() => dismissTask(task.id)"
+                                    >
+                                        Dismiss
                                     </Button>
                                 </Tooltip>
                             </div>

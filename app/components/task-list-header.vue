@@ -55,9 +55,6 @@ function toNextDate() {
         date.value = nextDate
     })
 }
-// function toToday() {
-//     date.value = Temporal.Now.plainDateISO()
-// }
 
 const transitionDuration = 300
 function withPopoverProtection(callback: () => void) {
@@ -72,14 +69,7 @@ function withPopoverProtection(callback: () => void) {
 }
 
 const headerRef = useTemplateRef('header')
-// const previousButtonRef = useTemplateRef('previousButtonRef')
 const { width: headerWidth } = useElementSize(headerRef)
-// const { width: previousButtonWidth } = useElementSize(previousButtonRef)
-// const previousButtonWidthScaled = computed(() => {
-//     return isShrinked ?
-//             previousButtonWidth.value * 0.8
-//         :   previousButtonWidth.value
-// })
 </script>
 
 <template>
