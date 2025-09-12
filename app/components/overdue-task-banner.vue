@@ -16,12 +16,13 @@ const emit = defineEmits<{
     changeDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
-const totalTasks = computed(() => props.overdueTasks.length)
 
 const tasksByDate = computed(() => {
-    const dates = props.overdueTasks.map((task) => {
-        return task.date
-    })
+    const dates = props.overdueTasks
+        .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
+        .map((task) => {
+            return task.date
+        })
     const uniqueDates = [...new Set(dates)]
 
     return uniqueDates.map((date) => {
@@ -32,6 +33,9 @@ const tasksByDate = computed(() => {
     })
 })
 
+const totalTasks = computed(() => props.overdueTasks.length)
+const totalDueDates = computed(() => tasksByDate.value.length)
+
 const now = useNow()
 const currentDate = useDateFormat(now, 'YYYY-MM-DD')
 const currentTemporalDate = computed(() =>
@@ -41,7 +45,7 @@ const currentTemporalDate = computed(() =>
 
 <template>
     <Drawer
-        :title="`${totalTasks} overdue tasks`"
+        title="Overdue tasks list"
         description="Tasks that are past their due date"
         :is-title-hidden="true"
         :is-description-hidden="true"
@@ -54,7 +58,8 @@ const currentTemporalDate = computed(() =>
                 intent="destructive"
                 class="w-full"
             >
-                {{ totalTasks }} overdue tasks
+                {{ totalTasks }} overdue tasks from {{ totalDueDates }} previous
+                days
             </Button>
         </template>
 

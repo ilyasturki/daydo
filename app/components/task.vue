@@ -58,11 +58,11 @@ const isChecked = computed({
     },
 })
 
-const taskMoveMenuItems: DropdownMenuItem[] = [
+const taskMenuItems = computed<DropdownMenuItem[]>(() => [
     {
         value: 'moveToTomorrow',
-        label: 'To Tomorrow',
-        icon: 'clock',
+        label: 'Report To Next Day',
+        icon: 'calendar',
         select: () => {
             const temporalDate = Temporal.PlainDate.from(props.task.date)
             const newDate = temporalDate.add({ days: 1 })
@@ -71,14 +71,12 @@ const taskMoveMenuItems: DropdownMenuItem[] = [
     },
     {
         value: 'changeDate',
-        label: 'Move To...',
-        icon: 'calendar',
+        label: 'Report to ...',
+        icon: 'line-md:my-location',
         select: () => {
             emit('openChangeDateDialog')
         },
     },
-]
-const baseTaskMenuItems: DropdownMenuItem[] = [
     {
         value: 'delete',
         label: 'Delete',
@@ -87,13 +85,7 @@ const baseTaskMenuItems: DropdownMenuItem[] = [
             showDeleteDialog.value = true
         },
     },
-]
-
-const taskMenuItems = computed<DropdownMenuItem[]>(() =>
-    props.disableMove ?
-        [...baseTaskMenuItems]
-    :   [...taskMoveMenuItems, ...baseTaskMenuItems],
-)
+])
 
 const titleInput = useTemplateRef('title-input')
 
