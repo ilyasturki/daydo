@@ -18,8 +18,8 @@ import {
 } from '~~/shared/utils/valibot/task-schema'
 
 export function useLocalTasks() {
-    const tasks = useLocalStorage<TaskSelect[]>('tasks', [])
-    const userId = useLocalStorage<string>('localUserId', crypto.randomUUID())
+    const tasks = useSessionStorage<TaskSelect[]>('tasks', [])
+    const userId = useSessionStorage<string>('localUserId', crypto.randomUUID())
 
     // Add example tasks if no tasks exist for today
     onMounted(() => {

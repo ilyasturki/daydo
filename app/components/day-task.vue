@@ -79,19 +79,8 @@ function focusDate(date: Temporal.PlainDate) {
 }
 
 const { tasks } = toRefs(props)
-const { overdueTasks, overdueTasksAll, dismissTask } = useOverdueTasks(tasks)
+const { overdueTasks, isDismissed } = useOverdueTasks(tasks)
 const isOverdueVisible = ref(false)
-const isOverdueAll = ref(false)
-const overdueTaskList = computed(() => {
-    if (isOverdueAll.value) {
-        return overdueTasksAll.value
-    }
-    return overdueTasks.value
-})
-function showAllOverdueTasks() {
-    isOverdueAll.value = true
-    isOverdueVisible.value = true
-}
 
 const dateStatusMap = computed(() => {
     const today = Temporal.Now.plainDateISO()
@@ -227,12 +216,11 @@ const hasOverdueTask = computed(() => {
 
             <OverdueTaskDrawer
                 v-model:open="isOverdueVisible"
-                :remove-trigger="overdueTasks.length <= 0"
-                :overdue-tasks="overdueTaskList"
+                :remove-trigger="overdueTasks.length <= 0 || isDismissed"
+                :overdue-tasks="overdueTasks"
                 @update="(...args) => emit('updateTask', ...args)"
                 @remove="emit('removeTask', $event)"
-                @dismiss="dismissTask"
-                @close="isOverdueAll = false"
+                @dismiss-all="isDismissed = true"
             />
 
             <div class="flex w-full gap-2">
@@ -246,15 +234,12 @@ const hasOverdueTask = computed(() => {
                     Add Task
                 </Button>
                 <Button
-                    v-if="
-                        overdueTasks.length !== overdueTasksAll.length
-                        && overdueTasksAll.length > 0
-                    "
+                    v-if="overdueTasks.length > 0 && isDismissed"
                     intent="destructive"
                     size="sm"
-                    @click="showAllOverdueTasks"
+                    @click="isOverdueVisible = true"
                 >
-                    {{ overdueTasksAll.length }} Overdue
+                    {{ overdueTasks.length }} Overdue
                 </Button>
             </div>
 

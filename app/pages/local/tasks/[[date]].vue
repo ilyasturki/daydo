@@ -36,7 +36,7 @@ watch(
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
 const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
-const { overdueTasks, dismissTask: dismissOverdueTask } = useOverdueTasks(tasks)
+const { overdueTasks } = useOverdueTasks(tasks)
 </script>
 
 <template>
@@ -46,9 +46,8 @@ const { overdueTasks, dismissTask: dismissOverdueTask } = useOverdueTasks(tasks)
         :overdue-tasks="overdueTasks"
         class="min-h-screen overflow-x-hidden"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
-        @add-task="(...args) => addTask(...args)"
-        @remove-task="(...args) => removeTask(...args)"
-        @update-task="(...args) => updateTask(...args)"
-        @dismiss-overdue-task="dismissOverdueTask"
+        @add-task="addTask"
+        @remove-task="removeTask"
+        @update-task="updateTask"
     />
 </template>

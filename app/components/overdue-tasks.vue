@@ -15,7 +15,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
-    dismiss: [id: string]
+    dismissAll: []
 }>()
 
 const now = useNow()
@@ -35,44 +35,35 @@ function reportAllToToday() {
         }
     }
 }
-function dismissAll() {
-    for (const tasks of props.groupedTasks.values()) {
-        for (const task of tasks) {
-            emit('dismiss', task.id)
-        }
-    }
-}
 </script>
 
 <template>
     <ul :class="cn('flex flex-col items-center gap-5', props.class)">
-        <li>
-            <div class="group flex w-full sm:w-lg">
-                <Tooltip
-                    :content="`Report all tasks to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+        <li class="group flex w-full sm:w-lg">
+            <Tooltip
+                :content="`Report all tasks to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+            >
+                <Button
+                    icon="calendar"
+                    intent="primary"
+                    :is-grouped="true"
+                    class="w-full"
+                    @click="reportAllToToday"
                 >
-                    <Button
-                        icon="calendar"
-                        intent="primary"
-                        :is-grouped="true"
-                        class="w-full"
-                        @click="reportAllToToday"
-                    >
-                        Report All to Today
-                    </Button>
-                </Tooltip>
-                <Tooltip content="Dismiss all tasks">
-                    <Button
-                        icon="close"
-                        intent="primary"
-                        :is-grouped="true"
-                        class="w-full"
-                        @click="dismissAll"
-                    >
-                        Dismiss All
-                    </Button>
-                </Tooltip>
-            </div>
+                    Report All to Today
+                </Button>
+            </Tooltip>
+            <Tooltip content="Dismiss All Tasks">
+                <Button
+                    icon="close"
+                    intent="primary"
+                    :is-grouped="true"
+                    class="w-full"
+                    @click="emit('dismissAll')"
+                >
+                    Dismiss
+                </Button>
+            </Tooltip>
         </li>
 
         <li
@@ -136,18 +127,6 @@ function dismissAll() {
                                     @click="taskToReport = task"
                                 >
                                     Report to ...
-                                </Button>
-                            </Tooltip>
-                            <Tooltip content="Dismiss task">
-                                <Button
-                                    icon="close"
-                                    intent="pending"
-                                    size="sm"
-                                    :is-grouped="true"
-                                    class="w-full"
-                                    @click="emit('dismiss', task.id)"
-                                >
-                                    Dismiss
                                 </Button>
                             </Tooltip>
                         </div>
