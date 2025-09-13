@@ -36,6 +36,13 @@ const groupedTasks = computed(() => {
 
 const totalTasks = computed(() => props.overdueTasks.length)
 const totalDueDates = computed(() => groupedTasks.value.size)
+
+whenever(
+    () => totalTasks.value <= 0,
+    () => {
+        isOpen.value = false
+    },
+)
 </script>
 
 <template>

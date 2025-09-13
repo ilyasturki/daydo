@@ -28,11 +28,14 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
 
 function reportAllToToday() {
     for (const tasks of props.groupedTasks.values()) {
-        for (const task of tasks) {
-            emit('update', task.id, {
-                date: currentTemporalDate.value.toString(),
-            })
-        }
+        reportToToday(tasks)
+    }
+}
+function reportToToday(tasks: TaskSelect[]) {
+    for (const task of tasks) {
+        emit('update', task.id, {
+            date: currentTemporalDate.value.toString(),
+        })
     }
 }
 </script>
@@ -69,17 +72,44 @@ function reportAllToToday() {
         <li
             v-for="[date, tasks] in props.groupedTasks"
             :key="date.toString()"
-            class="flex flex-col items-center gap-2"
+            class="flex flex-col items-center gap-5"
         >
-            <h2 class="text-lg font-semibold">
-                {{
-                    date.toLocaleString(undefined, {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                    })
-                }}
+            <h2 class="flex w-full flex-col">
+                <div class="group">
+                    <Button
+                        intent="secondary"
+                        :is-grouped="true"
+                        class="w-full"
+                    >
+                        {{
+                            date.toLocaleString(undefined, {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                            })
+                        }}
+                    </Button>
+                </div>
+                <div class="group flex">
+                    <Button
+                        icon="calendar"
+                        intent="secondary"
+                        :is-grouped="true"
+                        class="w-full"
+                        @click="reportToToday(tasks)"
+                    >
+                        Report All to Today
+                    </Button>
+                    <Button
+                        icon="line-md:my-location"
+                        intent="secondary"
+                        :is-grouped="true"
+                        class="w-full"
+                    >
+                        Report All to ...
+                    </Button>
+                </div>
             </h2>
 
             <ul
