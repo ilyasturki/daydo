@@ -12,7 +12,7 @@ import type {
 import type { DateStatus } from '~/components/task-list-header.vue'
 import type { FocusedTaskContext } from '~/utils/inject'
 import { logger } from '~~/shared/utils/logger'
-import OverdueTaskBanner from '~/components/overdue-task-banner.vue'
+import OverdueTaskDrawer from '~/components/overdue-task-drawer.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import TaskListContainer from '~/components/task-list-container.vue'
 import TaskListHeader from '~/components/task-list-header.vue'
@@ -79,7 +79,19 @@ function focusDate(date: Temporal.PlainDate) {
 }
 
 const { tasks } = toRefs(props)
-const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
+const { overdueTasks, overdueTasksAll, dismissTask } = useOverdueTasks(tasks)
+const isOverdueVisible = ref(false)
+const isOverdueAll = ref(false)
+const overdueTaskList = computed(() => {
+    if (isOverdueAll.value) {
+        return overdueTasksAll.value
+    }
+    return overdueTasks.value
+})
+function showAllOverdueTasks() {
+    isOverdueAll.value = true
+    isOverdueVisible.value = true
+}
 
 const dateStatusMap = computed(() => {
     const today = Temporal.Now.plainDateISO()
@@ -213,22 +225,38 @@ const hasOverdueTask = computed(() => {
                 intent="primary"
             />
 
-            <OverdueTaskBanner
-                v-if="overdueTasks.length > 0"
-                :overdue-tasks="overdueTasks"
+            <OverdueTaskDrawer
+                v-model:open="isOverdueVisible"
+                :remove-trigger="overdueTasks.length <= 0"
+                :overdue-tasks="overdueTaskList"
                 @update="(...args) => emit('updateTask', ...args)"
                 @remove="emit('removeTask', $event)"
-                @dismiss="dismissOverdueTask"
+                @dismiss="dismissTask"
+                @close="isOverdueAll = false"
             />
 
-            <Button
-                icon="plus"
-                intent="secondary"
-                size="sm"
-                @click="addPendingTask"
-            >
-                Add Task
-            </Button>
+            <div class="flex w-full gap-2">
+                <Button
+                    icon="plus"
+                    intent="secondary"
+                    size="sm"
+                    class="grow"
+                    @click="addPendingTask"
+                >
+                    Add Task
+                </Button>
+                <Button
+                    v-if="
+                        overdueTasks.length !== overdueTasksAll.length
+                        && overdueTasksAll.length > 0
+                    "
+                    intent="destructive"
+                    size="sm"
+                    @click="showAllOverdueTasks"
+                >
+                    {{ overdueTasksAll.length }} Overdue
+                </Button>
+            </div>
 
             <TaskListContainer
                 :pending-tasks="pendingTasks"

@@ -14,7 +14,7 @@ import Input from '~/components/ui/input/input.vue'
 import Textarea from '~/components/ui/textarea.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { focusedTask } from '~/utils/inject'
-import { injectTasksRootContext } from './day-task-view.vue'
+import { injectTasksRootContext } from './day-task.vue'
 
 export type TaskIntent = ButtonVariantProps['intent']
     & InputVariantProps['intent']

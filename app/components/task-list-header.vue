@@ -7,7 +7,7 @@ import Button from '~/components/ui/button/button.vue'
 import Calendar from '~/components/ui/calendar/calendar.vue'
 import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
-import { injectTasksRootContext } from './day-task-view.vue'
+import { injectTasksRootContext } from './day-task.vue'
 
 export type DateStatus =
     | 'pending'

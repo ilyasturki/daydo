@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
-import DayTaskView from '~/components/day-task-view.vue'
+import DayTaskView from '~/components/day-task.vue'
 import { useLocalTasks } from '~/composables/data/use-local-tasks'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 
@@ -36,7 +36,7 @@ watch(
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
 const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
-const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
+const { overdueTasks, dismissTask: dismissOverdueTask } = useOverdueTasks(tasks)
 </script>
 
 <template>

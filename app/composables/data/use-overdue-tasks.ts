@@ -1,6 +1,7 @@
 import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect } from '~~/shared/types/database/task'
+import { logger } from '~~/shared/utils/logger'
 
 export function useOverdueTasks(tasks: Ref<readonly TaskSelect[]>) {
     const dismissedOverdueTaskIds = useLocalStorage<string[]>(
@@ -8,32 +9,45 @@ export function useOverdueTasks(tasks: Ref<readonly TaskSelect[]>) {
         [],
     )
 
-    function dismissOverdueTask(taskId: string) {
-        if (!dismissedOverdueTaskIds.value.includes(taskId)) {
-            dismissedOverdueTaskIds.value.push(taskId)
+    function dismissTask(taskId: string) {
+        const isDismissed = dismissedOverdueTaskIds.value.includes(taskId)
+        if (isDismissed) {
+            logger.warn(`Task is already dismissed`)
+            return
         }
+        dismissedOverdueTaskIds.value.push(taskId)
+    }
+    function retainTask(taskId: string) {
+        const isDismissed = dismissedOverdueTaskIds.value.includes(taskId)
+        if (!isDismissed) {
+            logger.warn(`Task is not dismissed`)
+            return
+        }
+        dismissedOverdueTaskIds.value = dismissedOverdueTaskIds.value.filter(
+            (id) => id !== taskId,
+        )
     }
 
-    const overdueTasks = computed(() => {
+    const overdueTasksAll = computed(() => {
+        const today = Temporal.Now.plainDateISO()
         return tasks.value.filter((task) => {
-            if (task.status !== 'pending') {
-                return false
-            }
-
-            const result = Temporal.PlainDate.compare(
-                task.date,
-                Temporal.Now.plainDateISO(),
-            )
-            const isOverdue = result < 0
-            return isOverdue
+            const isPending = task.status === 'pending'
+            const isPassed = Temporal.PlainDate.compare(task.date, today) < 0
+            return isPending && isPassed
         })
     })
-    const overdueTasksSorted = useSorted(overdueTasks, (a, b) => {
+    const overdueTasksAllSorted = useSorted(overdueTasksAll, (a, b) => {
         return Temporal.PlainDate.compare(a.date, b.date)
+    })
+    const overdueTasks = useArrayFilter(overdueTasksAllSorted, (task) => {
+        const isDismissed = dismissedOverdueTaskIds.value.includes(task.id)
+        return !isDismissed
     })
 
     return {
-        overdueTasks: overdueTasksSorted,
-        dismissOverdueTask,
+        overdueTasks,
+        overdueTasksAll: overdueTasksAllSorted,
+        dismissTask,
+        retainTask,
     }
 }

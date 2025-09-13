@@ -10,7 +10,7 @@ import type {
 import EmptyTaskList from '~/components/empty-task-list.vue'
 import TaskList from '~/components/task-list.vue'
 import Separator from '~/components/ui/separator/separator.vue'
-import { injectTasksRootContext } from './day-task-view.vue'
+import { injectTasksRootContext } from './day-task.vue'
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]

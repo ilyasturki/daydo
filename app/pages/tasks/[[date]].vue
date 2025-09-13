@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Temporal } from 'temporal-polyfill'
 
-import DayTaskView from '~/components/day-task-view.vue'
+import DayTask from '~/components/day-task.vue'
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { useTasks } from '~/composables/data/use-tasks'
@@ -55,7 +55,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
         />
     </Tooltip>
 
-    <DayTaskView
+    <DayTask
         v-model:date="currentDate"
         :tasks="tasks"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"

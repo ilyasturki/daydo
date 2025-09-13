@@ -6,13 +6,16 @@ import OverdueTasks from '~/components/overdue-tasks.vue'
 import Button from '~/components/ui/button/button.vue'
 import Drawer from '~/components/ui/drawer/drawer.vue'
 
+const isOpen = defineModel<boolean>('open')
 const props = defineProps<{
     overdueTasks: TaskSelect[]
+    removeTrigger: boolean
 }>()
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
     dismiss: [id: string]
+    close: []
 }>()
 
 const groupedTasks = computed(() => {
@@ -37,11 +40,14 @@ const totalDueDates = computed(() => groupedTasks.value.size)
 
 <template>
     <Drawer
+        v-model:open="isOpen"
         title="Overdue tasks list"
         description="Tasks that are past their due date"
         :is-title-hidden="true"
         :is-description-hidden="true"
+        :remove-trigger="props.removeTrigger"
         body-class="p-0"
+        @close="emit('close')"
     >
         <template #trigger>
             <Button
@@ -50,17 +56,18 @@ const totalDueDates = computed(() => groupedTasks.value.size)
                 intent="destructive"
                 class="w-full"
             >
-                {{ totalTasks }} overdue tasks from {{ totalDueDates }} previous
-                days
+                {{ totalTasks }} overdue tasks from
+                {{ totalDueDates === 1 ? 'one' : totalDueDates }} previous
+                {{ totalDueDates === 1 ? 'day' : 'days' }}
             </Button>
         </template>
 
         <OverdueTasks
             :grouped-tasks="groupedTasks"
             class="max-h-[70vh] overflow-y-scroll pb-4"
-            @remove="(e) => emit('remove', e)"
+            @remove="emit('remove', $event)"
             @update="(...args) => emit('update', ...args)"
-            @dismiss="(e) => emit('dismiss', e)"
+            @dismiss="emit('dismiss', $event)"
         />
     </Drawer>
 </template>
