@@ -50,7 +50,7 @@ function cancel() {
         body-class="max-w-2xl"
         :class="{ 'z-100': props.nestedDrawer }"
         :overlay-class="{ 'z-80': props.nestedDrawer }"
-        @close="() => emit('close')"
+        @close="emit('close')"
     >
         <template #title>
             <span class="truncate">
@@ -70,7 +70,7 @@ function cancel() {
             :model-value="temporalDate"
             :prevent-deselect="true"
             class="self-center"
-            @update:model-value="(date) => applyNewDate(date)"
+            @update:model-value="applyNewDate($event)"
         />
 
         <div class="flex justify-end gap-2">
@@ -78,7 +78,7 @@ function cancel() {
                 icon="cancel"
                 icon-position="end"
                 size="sm"
-                @click="() => cancel()"
+                @click="cancel"
             >
                 Cancel
             </DrawerClose>

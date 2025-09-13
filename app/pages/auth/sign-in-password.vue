@@ -48,8 +48,8 @@ function onUpdateForm(values: AuthData) {
             submit-label="Here we go !"
             :initial-values="{ email }"
             :loading="isLoading"
-            @update="(data) => onUpdateForm(data)"
-            @submit="(data) => handleSubmit(data)"
+            @update="onUpdateForm"
+            @submit="handleSubmit"
         >
             <template #password-action>
                 <Anchor

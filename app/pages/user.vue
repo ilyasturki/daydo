@@ -72,7 +72,7 @@ const tasksUrl = computed(() => {
                     class="w-full"
                     intent="destructive"
                     icon="sign-out"
-                    @click="() => signOut()"
+                    @click="signOut"
                 >
                     Sign Out
                 </Button>
@@ -81,7 +81,7 @@ const tasksUrl = computed(() => {
                     class="w-full"
                     intent="destructive"
                     icon="account-delete"
-                    @click="() => (showRemoveAccountDialog = true)"
+                    @click="showRemoveAccountDialog = true"
                 >
                     Remove Account
                 </Button>
@@ -112,8 +112,8 @@ const tasksUrl = computed(() => {
         description="Are you sure you want to permanently remove your account? This action cannot be undone and all your data will be lost."
         confirm-text="Remove Account"
         cancel-text="Cancel"
-        @confirm="() => handleRemoveAccountConfirm()"
-        @cancel="() => handleRemoveAccountCancel()"
+        @confirm="handleRemoveAccountConfirm"
+        @cancel="handleRemoveAccountCancel"
     />
 
     <p class="fixed bottom-1.5 left-1.5 text-xs text-gray-500">

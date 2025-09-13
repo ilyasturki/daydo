@@ -119,9 +119,7 @@ const disabledItems: ContextMenuItem[] = [
     <ExampleSection name="types">
         <ContextMenu
             :items="itemTypesItems"
-            @checkbox-toggle="
-                (item, isChecked) => handleCheckboxToggle(item, isChecked)
-            "
+            @checkbox-toggle="handleCheckboxToggle"
         >
             <template #trigger>
                 <div

@@ -84,7 +84,7 @@ const { width: headerWidth } = useElementSize(headerRef)
                 icon-size="1.8em"
                 :is-grouped="true"
                 aria-label="Previous day"
-                @click="() => toPreviousDate()"
+                @click="toPreviousDate"
             />
         </Tooltip>
         <Popover
@@ -137,7 +137,7 @@ const { width: headerWidth } = useElementSize(headerRef)
                 icon="chevron-right"
                 icon-size="1.8em"
                 aria-label="Next day"
-                @click="() => toNextDate()"
+                @click="toNextDate"
             />
         </Tooltip>
     </header>

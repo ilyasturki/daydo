@@ -165,15 +165,15 @@ function updateDialogDate(date: Temporal.PlainDate) {
             :date-status-map="dateStatusMap"
             :overdue-tasks="overdueTasks"
             :class="cn(props.daytaskClass)"
-            @to-day="(date) => goToDay(date)"
-            @add-task="(e) => emit('addTask', e)"
-            @remove-task="(e) => emit('removeTask', e)"
+            @to-day="goToDay($event)"
+            @add-task="emit('addTask', $event)"
+            @remove-task="emit('removeTask', $event)"
             @update-task="(...args) => emit('updateTask', ...args)"
             @change-task-date="(...args) => changeTaskDate(...args)"
             @open-change-date-dialog="
                 (...args) => onOpenChangeDateDialog(...args)
             "
-            @dismiss-overdue-task="(id) => dismissOverdueTask(id)"
+            @dismiss-overdue-task="dismissOverdueTask($event)"
         />
     </main>
 
@@ -183,7 +183,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
         :task="taskToReport"
         :nested-drawer="true"
         @report-date="(_id, date) => updateDialogDate(date)"
-        @close="() => (taskToReport = undefined)"
+        @close="taskToReport = undefined"
     >
     </ReportTaskDateDrawer>
 </template>

@@ -33,8 +33,8 @@ function handleUpdate(values: number[]) {
         type="number"
         placeholder="○"
         class="flex"
-        @complete="(e) => handleComplete(e)"
-        @update:model-value="(e) => handleUpdate(e)"
+        @complete="handleComplete"
+        @update:model-value="handleUpdate"
     >
         <PinInput.Input
             v-for="(id, index) in 6"

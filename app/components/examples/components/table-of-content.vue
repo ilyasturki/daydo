@@ -25,7 +25,7 @@ const emit = defineEmits<{
                         :href="props.title.link"
                         size="sm"
                         class="inline-flex justify-start"
-                        @click="() => emit('itemClicked', props.title)"
+                        @click="emit('itemClicked', props.title)"
                     >
                         {{ props.title.label }}
                     </ButtonAnchor>
@@ -40,7 +40,7 @@ const emit = defineEmits<{
                     intent="vibrant"
                     size="sm"
                     class="inline-flex justify-start"
-                    @click="() => emit('itemClicked', item)"
+                    @click="emit('itemClicked', item)"
                 >
                     {{ item.label }}
                 </Anchor>

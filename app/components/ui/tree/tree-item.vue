@@ -38,9 +38,9 @@ function handleExpand() {
             'padding-left': `${20 * (item.level - 1) + 2}px`,
         }"
         :class="itemVariant({ class: props.class })"
-        @select="() => emit('select', item.value)"
-        @keydown.enter.prevent="() => handleExpand()"
-        @keydown.space.prevent="() => handleExpand()"
+        @select="emit('select', item.value)"
+        @keydown.enter.prevent="handleExpand"
+        @keydown.space.prevent="handleExpand"
     >
         <Icon
             v-if="item.hasChildren"

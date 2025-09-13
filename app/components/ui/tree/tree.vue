@@ -59,7 +59,7 @@ const { root } = treeVariants()
             :item="item"
             :class="props.itemClass"
             @select="(item) => emit('select', item)"
-            @manual-expand="(item) => expandItem(item)"
+            @manual-expand="expandItem"
         />
     </Tree.Root>
 </template>

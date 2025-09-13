@@ -27,7 +27,7 @@ const { root, title, description, icon, closeButton } = toastVariants({
 <template>
     <Toast.Root
         :class="root({ class: props.class })"
-        @dismiss="() => emit('dismiss')"
+        @dismiss="emit('dismiss')"
     >
         <Toast.Title :class="title()">
             <Icon

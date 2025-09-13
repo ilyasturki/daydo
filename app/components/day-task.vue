@@ -104,23 +104,23 @@ const hasOverdueTask = computed(() => {
             :date="props.date"
             :has-overdue-tasks="hasOverdueTask"
             intent="primary"
-            @update:date="(e) => emit('toDay', e)"
+            @update:date="emit('toDay', $event)"
         />
 
         <OverdueTaskBanner
             v-if="props.overdueTasks.length > 0"
             :overdue-tasks="props.overdueTasks"
             @update="(...args) => emit('updateTask', ...args)"
-            @remove="(id) => emit('removeTask', id)"
+            @remove="emit('removeTask', $event)"
             @change-date="(...args) => emit('changeTaskDate', ...args)"
-            @dismiss="(id) => emit('dismissOverdueTask', id)"
+            @dismiss="emit('dismissOverdueTask', $event)"
         />
 
         <Button
             icon="plus"
             intent="secondary"
             size="sm"
-            @click="() => addPendingTask()"
+            @click="addPendingTask"
         >
             Add Task
         </Button>
@@ -128,9 +128,8 @@ const hasOverdueTask = computed(() => {
         <TaskListContainer
             :pending-tasks="pendingTasksSorted"
             :completed-tasks="completedTasksSorted"
-            :date="props.date"
             @update="(...args) => emit('updateTask', ...args)"
-            @remove="(id) => emit('removeTask', id)"
+            @remove="emit('removeTask', $event)"
             @change-date="(...args) => emit('changeTaskDate', ...args)"
             @open-change-date-dialog="
                 (...args) => emit('openChangeDateDialog', ...args)

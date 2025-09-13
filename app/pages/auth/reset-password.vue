@@ -39,7 +39,7 @@ async function onSubmit(values: CreatePasswordData) {
             :schema="CreatePasswordSchema"
             submit-label="Reset Password"
             :loading="isLoading"
-            @submit="(data) => handleSubmit(data)"
+            @submit="handleSubmit"
         />
     </FormCard>
 

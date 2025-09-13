@@ -128,8 +128,8 @@ function onUpdateForm(values: AuthData) {
             submit-label="Continue"
             :initial-values="{ email }"
             :loading="isLoading"
-            @update="(data) => onUpdateForm(data)"
-            @submit="(data) => handleSubmit(data)"
+            @update="onUpdateForm"
+            @submit="handleSubmit"
         >
             <!-- For email autocompletion -->
             <template #hidden-fields>
@@ -152,7 +152,7 @@ function onUpdateForm(values: AuthData) {
                 icon="google"
                 class="w-full"
                 :loading="googleLoading"
-                @click="() => handleGoogleClick()"
+                @click="handleGoogleClick"
             >
                 Continue with Google
             </Button>
@@ -161,7 +161,7 @@ function onUpdateForm(values: AuthData) {
                 icon="github"
                 class="w-full"
                 :loading="githubLoading"
-                @click="() => handleGithubClick()"
+                @click="handleGithubClick"
             >
                 Continue with GitHub
             </Button>

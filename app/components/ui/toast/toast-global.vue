@@ -21,7 +21,7 @@ const { toasts, removeToast } = useToast()
             :icon="toast.icon"
             :intent="toast.intent"
             :class="toast.class"
-            @dismiss="() => removeToast(toast.id)"
+            @dismiss="removeToast(toast.id)"
         />
     </RekaToast.Provider>
 </template>

@@ -16,7 +16,6 @@ import { injectTasksRootContext } from './day-task-view.vue'
 const props = defineProps<{
     pendingTasks: TaskSelect[]
     completedTasks: TaskSelect[]
-    date: Temporal.PlainDate
 }>()
 const emit = defineEmits<{
     remove: [id: string]

@@ -45,8 +45,8 @@ function onUpdateForm(values: AuthData) {
             submit-label="Send Verification Token"
             :initial-values="{ email }"
             :loading="isLoading"
-            @update="(data) => onUpdateForm(data)"
-            @submit="(data) => handleSubmit(data)"
+            @update="onUpdateForm"
+            @submit="handleSubmit"
         />
     </FormCard>
 

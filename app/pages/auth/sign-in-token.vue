@@ -84,8 +84,8 @@ const isTokenInvalid = computed(() => {
                     <PinInput
                         id="token"
                         :aria-invalid="isTokenInvalid"
-                        @update="() => resetErrors()"
-                        @complete="(data) => handleSubmit(data)"
+                        @update="resetErrors"
+                        @complete="handleSubmit"
                     />
                 </div>
                 <Text

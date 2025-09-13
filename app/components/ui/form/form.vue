@@ -136,7 +136,7 @@ function onUpdateInput(fieldName: string) {
     <form
         novalidate
         class="flex flex-col items-center gap-15"
-        @submit.prevent="() => handleSubmit()"
+        @submit.prevent="handleSubmit"
     >
         <div class="flex w-full flex-col gap-4">
             <div class="hidden">
@@ -153,7 +153,7 @@ function onUpdateInput(fieldName: string) {
                     :schema-entry="fieldSchema"
                     :error-message="errorField(fieldName)"
                     class="w-full"
-                    @update:model-value="() => onUpdateInput(fieldName)"
+                    @update:model-value="onUpdateInput(fieldName)"
                 >
                     <template #action>
                         <slot
@@ -164,7 +164,7 @@ function onUpdateInput(fieldName: string) {
                 <input
                     v-else
                     v-model="formData[fieldName]"
-                    @update:model-value="() => onUpdateInput(fieldName)"
+                    @update:model-value="onUpdateInput(fieldName)"
                 />
             </template>
             <div class="hidden">

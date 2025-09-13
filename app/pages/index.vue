@@ -91,8 +91,8 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                         class="grow overflow-x-hidden overflow-y-scroll"
                         bg-class="bg-transparent backdrop-blur-3xl"
                         daytask-class="w-full p-1"
-                        @add-task="(e) => addTask(e)"
-                        @remove-task="(e) => removeTask(e)"
+                        @add-task="addTask"
+                        @remove-task="removeTask"
                         @update-task="(...args) => updateTask(...args)"
                     />
                 </div>

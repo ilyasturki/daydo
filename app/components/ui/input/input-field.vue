@@ -122,7 +122,7 @@ function togglePasswordVisibility() {
                 intent="ghost"
                 class="absolute top-1/2 right-3 -translate-y-1/2"
                 :aria-label="showPassword ? 'Hide password' : 'Show password'"
-                @click="() => togglePasswordVisibility()"
+                @click="togglePasswordVisibility"
             >
                 <Icon
                     :name="showPassword ? 'eye-slash' : 'eye'"

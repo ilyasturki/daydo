@@ -49,8 +49,8 @@ const variants = computed(() =>
         :to="props.href"
         :external="props.external"
         :class="variants.outer({ class: props.class })"
-        @mouseenter="(e: MouseEvent) => animateIcon(e)"
-        @focusin="(e: FocusEvent) => animateIcon(e)"
+        @mouseenter="animateIcon"
+        @focusin="animateIcon"
     >
         <span
             :class="

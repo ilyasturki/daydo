@@ -57,10 +57,10 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                     :disable-move="true"
                     intent="pending"
                     class="w-full sm:w-lg"
-                    @update="(t) => emit('update', task.id, t)"
-                    @remove="() => emit('remove', task.id)"
-                    @change-date="(date) => emit('changeDate', task.id, date)"
-                    @open-change-date-dialog="() => (taskToReport = task)"
+                    @update="emit('update', task.id, $event)"
+                    @remove="emit('remove', task.id)"
+                    @change-date="emit('changeDate', task.id, $event)"
+                    @open-change-date-dialog="taskToReport = task"
                 >
                     <template #extra>
                         <div class="group flex">
@@ -74,12 +74,11 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                                     :is-grouped="true"
                                     class="w-full"
                                     @click="
-                                        () =>
-                                            emit(
-                                                'changeDate',
-                                                task.id,
-                                                currentTemporalDate,
-                                            )
+                                        emit(
+                                            'changeDate',
+                                            task.id,
+                                            currentTemporalDate,
+                                        )
                                     "
                                 >
                                     Report to Today
@@ -92,7 +91,7 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                                     size="sm"
                                     :is-grouped="true"
                                     class="w-full"
-                                    @click="() => (taskToReport = task)"
+                                    @click="taskToReport = task"
                                 >
                                     Report to ...
                                 </Button>
@@ -104,7 +103,7 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                                     size="sm"
                                     :is-grouped="true"
                                     class="w-full"
-                                    @click="() => emit('dismiss', task.id)"
+                                    @click="emit('dismiss', task.id)"
                                 >
                                     Dismiss
                                 </Button>
@@ -129,7 +128,7 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                 emit('changeDate', id, date)
             }
         "
-        @close="() => (taskToReport = undefined)"
+        @close="taskToReport = undefined"
     >
     </ReportTaskDateDrawer>
 </template>

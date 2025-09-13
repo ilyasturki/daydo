@@ -48,7 +48,7 @@ export default <TypedFlatConfigItem>{
             { ignores: [String.raw`/^\$/`, ...autoImportedVariable] },
         ],
         'vue/no-unused-emit-declarations': 'warn',
-        // 'vue/no-unused-properties': 'warn', // false positive
+        'vue/no-unused-properties': 'warn',
         'vue/no-use-v-else-with-v-for': 'warn',
         'vue/no-useless-concat': 'warn',
         'vue/no-useless-mustaches': 'warn',
@@ -62,7 +62,7 @@ export default <TypedFlatConfigItem>{
         'vue/require-typed-ref': 'warn',
         'vue/slot-name-casing': ['warn', 'kebab-case'],
         'vue/v-for-delimiter-style': 'warn',
-        'vue/v-on-handler-style': ['warn', 'inline-function'],
+        // 'vue/v-on-handler-style': ['warn', ['method', 'inline']],
 
         // overrides
         'vue/define-macros-order': [

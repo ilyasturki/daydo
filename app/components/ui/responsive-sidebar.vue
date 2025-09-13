@@ -52,7 +52,7 @@ function toContent() {
                 intent="ghost"
                 size="sm"
                 icon="back"
-                @click="() => toSidebar()"
+                @click="toSidebar"
             />
 
             <slot name="content" />

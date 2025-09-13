@@ -80,7 +80,7 @@ const { root, gridHead, bodyGridRow, itemOuter, itemInner } = calendarVariants({
         weekday-format="short"
         :fixed-weeks="true"
         v-bind="forwarded"
-        @update:model-value="(e) => parseCalendarDate(e)"
+        @update:model-value="parseCalendarDate"
         @update:placeholder="(value) => (placeholder = value)"
     >
         <Calendar.Header
@@ -100,7 +100,7 @@ const { root, gridHead, bodyGridRow, itemOuter, itemInner } = calendarVariants({
                 size="sm"
                 :is-grouped="true"
                 class="col-span-5 grow"
-                @click="() => toCurrentMonth()"
+                @click="toCurrentMonth"
             >
                 <Calendar.Heading />
             </Button>

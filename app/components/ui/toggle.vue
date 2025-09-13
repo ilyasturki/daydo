@@ -56,7 +56,7 @@ const variants = computed(() =>
         :required="props.required"
         :disabled="props.disabled"
         :class="variants.outer({ class: props.class })"
-        @update:model-value="(value) => update(value)"
+        @update:model-value="update"
     >
         <span :class="variants.inner({ class: props.innerClass })">
             <slot

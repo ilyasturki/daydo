@@ -46,8 +46,8 @@ function animateIcon(event: MouseEvent | FocusEvent) {
                 ),
             })
         "
-        @mouseenter="(e: MouseEvent) => animateIcon(e)"
-        @focusin="(e: FocusEvent) => animateIcon(e)"
+        @mouseenter="animateIcon"
+        @focusin="animateIcon"
     >
         <Icon
             v-if="props.icon"

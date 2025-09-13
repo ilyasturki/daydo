@@ -44,7 +44,7 @@ async function onSubmit(values: CreatePasswordData) {
             :schema="CreatePasswordSchema"
             submit-label="Create"
             :loading="isLoading"
-            @submit="(data) => handleSubmit(data)"
+            @submit="handleSubmit"
         />
     </FormCard>
 

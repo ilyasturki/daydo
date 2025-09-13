@@ -85,7 +85,7 @@ const { overlay, content, innerContent } = dialogVariants({
                     })
                 "
                 @keydown="(e: KeyboardEvent) => emit('keydown', e)"
-                @close-auto-focus="(e) => onCloseAutoFocus(e)"
+                @close-auto-focus="onCloseAutoFocus"
             >
                 <div
                     :class="

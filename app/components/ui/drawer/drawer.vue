@@ -51,7 +51,7 @@ const { overlay, content, body, handle, header, title, description } =
         v-model:open="isOpen"
         :should-scale-background="false"
         :nested="props.nested"
-        @close="() => emit('close')"
+        @close="emit('close')"
     >
         <DrawerTrigger
             v-if="props.removeTrigger !== true"

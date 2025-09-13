@@ -78,46 +78,40 @@ const numberOfToasts = computed(() => toasts.value.length)
 
 <template>
     <ExampleSection name="basic_usage">
-        <Button @click="() => basicToast()"> Basic Toast </Button>
+        <Button @click="basicToast"> Basic Toast </Button>
 
-        <Button @click="() => toastWithDescription()">
-            Toast with Description
-        </Button>
+        <Button @click="toastWithDescription"> Toast with Description </Button>
 
-        <Button @click="() => toastWithIcon()"> Toast with Icon </Button>
+        <Button @click="toastWithIcon"> Toast with Icon </Button>
     </ExampleSection>
 
     <ExampleSection name="composable_methods">
-        <Button
-            @click="() => toastInfo({ title: 'Info Toast', icon: 'alert' })"
-        >
+        <Button @click="toastInfo({ title: 'Info Toast', icon: 'alert' })">
             toastInfo()
         </Button>
 
-        <Button @click="() => errorToast()"> toastError() </Button>
+        <Button @click="errorToast"> toastError() </Button>
     </ExampleSection>
 
     <ExampleSection name="advanced_features">
-        <Button @click="() => customStyledToast()">
-            Custom Styled Toast
-        </Button>
+        <Button @click="customStyledToast"> Custom Styled Toast </Button>
 
-        <Button @click="() => multipleToasts()"> Multiple Toasts </Button>
+        <Button @click="multipleToasts"> Multiple Toasts </Button>
 
-        <Button @click="() => longContentToast()"> Long Content Toast </Button>
+        <Button @click="longContentToast"> Long Content Toast </Button>
     </ExampleSection>
 
     <ExampleSection name="toast_management">
         <Button
             intent="secondary"
-            @click="() => removeLatestToast()"
+            @click="removeLatestToast"
         >
             Remove Latest Toast
         </Button>
 
         <Button
             intent="destructive"
-            @click="() => removeAllToasts()"
+            @click="removeAllToasts"
         >
             Remove All Toasts
         </Button>

@@ -156,7 +156,7 @@ watchEffect(() => {
                     :is-squared="true"
                     :is-grouped="true"
                     :class="props.isLast ? 'min-w-16' : undefined"
-                    @click="() => emit('moveUp')"
+                    @click="emit('moveUp')"
                 />
             </Tooltip>
             <Tooltip
@@ -173,7 +173,7 @@ watchEffect(() => {
                     :is-squared="true"
                     :is-grouped="true"
                     :class="props.isFirst ? 'min-w-16' : undefined"
-                    @click="() => emit('moveDown')"
+                    @click="emit('moveDown')"
                 />
             </Tooltip>
             <DropdownMenu
@@ -224,8 +224,8 @@ watchEffect(() => {
             confirm-text="Delete"
             cancel-text="Cancel"
             variant="destructive"
-            @confirm="() => handleDeleteConfirm()"
-            @cancel="() => handleDeleteCancel()"
+            @confirm="handleDeleteConfirm"
+            @cancel="handleDeleteCancel"
         />
     </li>
 </template>

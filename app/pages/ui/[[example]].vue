@@ -316,7 +316,7 @@ const isHomeButtonSquared = computed(() => {
                 <TableOfContent
                     :title="selectedTableOfContent"
                     :items="links"
-                    @item-clicked="() => close()"
+                    @item-clicked="close"
                 />
             </Dialog>
         </header>

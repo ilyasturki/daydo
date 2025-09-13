@@ -44,7 +44,7 @@ const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
             <AlertDialog.Overlay :class="overlay()" />
             <AlertDialog.Content
                 :class="content({ class: innerContent() })"
-                @interact-outside="() => close()"
+                @interact-outside="close"
             >
                 <header class="space-y-2 text-center sm:text-left">
                     <AlertDialog.Title class="text-lg font-semibold">
@@ -62,7 +62,7 @@ const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
                 >
                     <AlertDialog.Cancel
                         :as-child="true"
-                        @click="() => $emit('cancel')"
+                        @click="$emit('cancel')"
                     >
                         <Button
                             icon="cancel"
@@ -73,7 +73,7 @@ const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
                     </AlertDialog.Cancel>
                     <AlertDialog.Action
                         :as-child="true"
-                        @click="() => $emit('confirm')"
+                        @click="$emit('confirm')"
                     >
                         <Button
                             icon="trash"

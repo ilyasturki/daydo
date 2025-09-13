@@ -47,7 +47,7 @@ function cancel() {
         :disable-trigger="true"
         :disable-close-button="true"
         inner-class="max-w-2xl"
-        @close="() => emit('close')"
+        @close="emit('close')"
     >
         <template #title>
             <span class="truncate">
@@ -67,7 +67,7 @@ function cancel() {
             :model-value="temporalDate"
             :prevent-deselect="true"
             class="self-center"
-            @update:model-value="(date) => onUpdateDate(date)"
+            @update:model-value="onUpdateDate($event)"
         />
 
         <div class="flex justify-end gap-2">
@@ -75,7 +75,7 @@ function cancel() {
                 icon="cancel"
                 icon-position="end"
                 size="sm"
-                @click="() => cancel()"
+                @click="cancel"
             >
                 Cancel
             </DialogClose>

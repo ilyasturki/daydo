@@ -77,11 +77,11 @@ const lastTask = computed(() => {
             :intent="props.intent"
             @update="(t) => emit('update', task.id, t)"
             @change-date="(d) => emit('changeDate', task.id, d)"
-            @move-down="() => moveDown(task.id)"
-            @move-up="() => moveUp(task.id)"
-            @remove="() => emit('remove', task.id)"
+            @move-down="moveDown(task.id)"
+            @move-up="moveUp(task.id)"
+            @remove="emit('remove', task.id)"
             @open-change-date-dialog="
-                () => emit('openChangeDateDialog', task.id, task.date)
+                emit('openChangeDateDialog', task.id, task.date)
             "
         />
     </ul>

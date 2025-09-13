@@ -49,6 +49,6 @@ const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
         @add-task="(...args) => addTask(...args)"
         @remove-task="(...args) => removeTask(...args)"
         @update-task="(...args) => updateTask(...args)"
-        @dismiss-overdue-task="(e) => dismissOverdueTask(e)"
+        @dismiss-overdue-task="dismissOverdueTask"
     />
 </template>
