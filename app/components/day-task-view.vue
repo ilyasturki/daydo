@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
+import { generateKeyBetween } from 'fractional-indexing'
 import { createContext } from 'reka-ui'
 import { Temporal } from 'temporal-polyfill'
 
@@ -9,11 +10,17 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
+import type { FocusedTaskContext } from '~/utils/inject'
 import { logger } from '~~/shared/utils/logger'
-import DayTask from '~/components/day-task.vue'
+import OverdueTaskBanner from '~/components/overdue-task-banner.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
+import TaskListContainer from '~/components/task-list-container.vue'
+import TaskListHeader from '~/components/task-list-header.vue'
+import Button from '~/components/ui/button/button.vue'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { SlideDirection } from '~/types/slide-direction'
+import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
+import { focusedTask } from '~/utils/inject'
 
 export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
     isShrinked: boolean
@@ -31,9 +38,7 @@ interface Props {
 }
 
 const activeDate = defineModel<Temporal.PlainDate>('date', { required: true })
-
 const props = defineProps<Props>()
-
 const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
@@ -45,9 +50,25 @@ provideTasksRootContext({
     bgClass: props.bgClass,
 })
 
+const activeTasks = computed(() => {
+    return props.tasks
+        .filter((task) => {
+            const taskDate = Temporal.PlainDate.from(task.date)
+            return taskDate.equals(activeDate.value)
+        })
+        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey))
+})
+
+const pendingTasks = computed(() =>
+    activeTasks.value.filter((task) => task.status === 'pending'),
+)
+const completedTasks = computed(() =>
+    activeTasks.value.filter((task) => task.status === 'completed'),
+)
+
 const transitionDirection = ref<SlideDirection | undefined>(undefined)
 
-function goToDay(date: Temporal.PlainDate) {
+function focusDate(date: Temporal.PlainDate) {
     if (Temporal.PlainDate.compare(date, activeDate.value) < 0) {
         transitionDirection.value = SlideDirection.left
     } else if (Temporal.PlainDate.compare(date, activeDate.value) > 0) {
@@ -59,13 +80,6 @@ function goToDay(date: Temporal.PlainDate) {
 
 const { tasks } = toRefs(props)
 const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
-
-const activeTasks = computed(() => {
-    return props.tasks.filter((task) => {
-        const taskDate = Temporal.PlainDate.from(task.date)
-        return taskDate.equals(activeDate.value)
-    })
-})
 
 const dateStatusMap = computed(() => {
     const dates = props.tasks
@@ -101,9 +115,53 @@ const dateStatusMap = computed(() => {
     return map
 })
 
+function isTaskEmpty(task: TaskSelect) {
+    return (
+        (task.title === null || task.title === '')
+        && (task.description === null || task.description === '')
+    )
+}
+
+const focusedTaskId = ref<string | undefined>(undefined)
+provide<FocusedTaskContext>(focusedTask, {
+    taskId: readonly(focusedTaskId),
+    clearFocus: () => {
+        focusedTaskId.value = undefined
+    },
+})
+
+function addPendingTask() {
+    const firstPendingTask = pendingTasks.value.at(0)
+    // The new task will be added before the first pending task
+    const sortKey = generateKeyBetween(
+        undefined,
+        firstPendingTask?.sortKey ?? undefined,
+    )
+
+    const taskId = crypto.randomUUID()
+    const newTask: TaskInsertClient = {
+        id: taskId,
+        sortKey,
+        date: activeDate.value.toString(),
+        status: 'pending',
+    }
+
+    let removedTaskId
+    if (firstPendingTask !== undefined && isTaskEmpty(firstPendingTask)) {
+        removedTaskId = firstPendingTask.id
+    }
+
+    focusedTaskId.value = taskId
+    emit('addTask', newTask)
+    // To not have duplicate empty tasks
+    if (removedTaskId !== undefined) {
+        emit('removeTask', removedTaskId)
+    }
+}
+
 function updateTask(id: string, fields: TaskUpdate) {
     if (fields.date !== undefined) {
-        goToDay(Temporal.PlainDate.from(fields.date))
+        focusDate(Temporal.PlainDate.from(fields.date))
     }
     emit('updateTask', id, fields)
 }
@@ -127,31 +185,60 @@ function updateDialogDate(date: Temporal.PlainDate) {
     taskToReport.value.date = date.toString()
     updateTask(taskToReport.value.id, { date: taskToReport.value.date })
 }
+
+const hasOverdueTask = computed(() => {
+    const isDatePassed =
+        Temporal.PlainDate.compare(
+            activeDate.value,
+            Temporal.Now.plainDateISO(),
+        ) < 0
+    return isDatePassed && pendingTasks.value.length > 0
+})
 </script>
 
 <template>
     <main
         :class="
             cn(
-                'relative flex w-full justify-center',
+                'flex w-full justify-center',
                 props.isShrinked ? 'scale-80' : '',
                 props.class,
             )
         "
     >
-        <DayTask
-            :date="activeDate"
-            :tasks="activeTasks"
-            :date-status-map="dateStatusMap"
-            :overdue-tasks="overdueTasks"
-            :class="cn(props.daytaskClass)"
-            @to-day="goToDay"
-            @add-task="emit('addTask', $event)"
-            @remove-task="emit('removeTask', $event)"
-            @update-task="updateTask"
-            @open-change-date-dialog="onOpenChangeDateDialog"
-            @dismiss-overdue-task="dismissOverdueTask"
-        />
+        <div :class="cn('flex flex-col gap-5', props.daytaskClass)">
+            <TaskListHeader
+                v-model:date="activeDate"
+                :date-status-map="dateStatusMap"
+                :has-overdue-tasks="hasOverdueTask"
+                intent="primary"
+            />
+
+            <OverdueTaskBanner
+                v-if="overdueTasks.length > 0"
+                :overdue-tasks="overdueTasks"
+                @update="(...args) => emit('updateTask', ...args)"
+                @remove="emit('removeTask', $event)"
+                @dismiss="dismissOverdueTask"
+            />
+
+            <Button
+                icon="plus"
+                intent="secondary"
+                size="sm"
+                @click="addPendingTask"
+            >
+                Add Task
+            </Button>
+
+            <TaskListContainer
+                :pending-tasks="pendingTasks"
+                :completed-tasks="completedTasks"
+                @update="(...args) => emit('updateTask', ...args)"
+                @remove="emit('removeTask', $event)"
+                @open-change-date-dialog="onOpenChangeDateDialog"
+            />
+        </div>
     </main>
 
     <ReportTaskDateDrawer

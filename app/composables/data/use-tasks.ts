@@ -11,6 +11,7 @@ import {
     insertOutputToSelect,
     updateToPartialSelect,
 } from '~~/shared/types/database/task'
+import { logger } from '~~/shared/utils/logger'
 import {
     TaskInsertSchema,
     TaskUpdateSchema,
@@ -41,7 +42,8 @@ export function useTasks() {
         }
 
         const task = tasks.value.find((t) => t.id === id)
-        if (!task) {
+        if (task === undefined) {
+            logger.error('updateTask: Task not found')
             return
         }
 
