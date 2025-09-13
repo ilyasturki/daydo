@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
 import { isEmpty } from 'lodash'
 
@@ -20,7 +19,6 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
-    changeDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
@@ -65,9 +63,6 @@ function onUpdate(id: string, task: TaskUpdate) {
     }
     emit('update', id, restTask)
 }
-function onChangeDate(id: string, date: Temporal.PlainDate) {
-    emit('changeDate', id, date)
-}
 function onOpenChangeDateDialog(id: string, currentDate: string) {
     emit('openChangeDateDialog', id, currentDate)
 }
@@ -89,7 +84,6 @@ function onOpenChangeDateDialog(id: string, currentDate: string) {
             :tasks="section.tasks"
             :intent="section.label ? 'completed' : 'pending'"
             @update="(...arg) => onUpdate(...arg)"
-            @change-date="(...arg) => onChangeDate(...arg)"
             @remove="(...arg) => onRemove(...arg)"
             @open-change-date-dialog="
                 (...arg) => onOpenChangeDateDialog(...arg)

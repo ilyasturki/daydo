@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { Temporal } from 'temporal-polyfill'
 import { generateKeyBetween } from 'fractional-indexing'
 
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
@@ -14,7 +13,6 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
-    changeDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
 
@@ -76,7 +74,6 @@ const lastTask = computed(() => {
             :is-last="lastTask === undefined ? true : task.id === lastTask.id"
             :intent="props.intent"
             @update="(t) => emit('update', task.id, t)"
-            @change-date="(d) => emit('changeDate', task.id, d)"
             @move-down="moveDown(task.id)"
             @move-up="moveUp(task.id)"
             @remove="emit('remove', task.id)"

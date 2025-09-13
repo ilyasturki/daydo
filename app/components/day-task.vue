@@ -29,7 +29,6 @@ const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
     updateTask: [id: string, task: TaskUpdate]
-    changeTaskDate: [id: string, date: Temporal.PlainDate]
     openChangeDateDialog: [id: string, currentDate: string]
     dismissOverdueTask: [id: string]
 }>()
@@ -112,7 +111,6 @@ const hasOverdueTask = computed(() => {
             :overdue-tasks="props.overdueTasks"
             @update="(...args) => emit('updateTask', ...args)"
             @remove="emit('removeTask', $event)"
-            @change-date="(...args) => emit('changeTaskDate', ...args)"
             @dismiss="emit('dismissOverdueTask', $event)"
         />
 
@@ -130,7 +128,6 @@ const hasOverdueTask = computed(() => {
             :completed-tasks="completedTasksSorted"
             @update="(...args) => emit('updateTask', ...args)"
             @remove="emit('removeTask', $event)"
-            @change-date="(...args) => emit('changeTaskDate', ...args)"
             @open-change-date-dialog="
                 (...args) => emit('openChangeDateDialog', ...args)
             "

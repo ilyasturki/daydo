@@ -1,6 +1,5 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
-import { generateKeyBetween } from 'fractional-indexing'
 import { createContext } from 'reka-ui'
 import { Temporal } from 'temporal-polyfill'
 
@@ -15,7 +14,6 @@ import DayTask from '~/components/day-task.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { SlideDirection } from '~/types/slide-direction'
-import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
 export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
     isShrinked: boolean
@@ -103,29 +101,11 @@ const dateStatusMap = computed(() => {
     return map
 })
 
-function changeTaskDate(id: string, newDate: Temporal.PlainDate) {
-    const task = props.tasks.find((t) => t.id === id)
-    if (!task) {
-        return
-    }
-
-    const tasksNewDate = props.tasks
-        .filter((t) => {
-            const taskDate = Temporal.PlainDate.from(t.date)
-            return taskDate.equals(newDate)
-        })
-        .filter((t) => t.status === task.status)
-        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey))
-
-    const [firstTask] = tasksNewDate
-    const sortKeyBelow = firstTask?.sortKey ?? undefined
-    const sortKey = generateKeyBetween(undefined, sortKeyBelow)
-    const fields: TaskUpdate = {
-        date: newDate.toString(),
-        sortKey,
+function updateTask(id: string, fields: TaskUpdate) {
+    if (fields.date !== undefined) {
+        goToDay(Temporal.PlainDate.from(fields.date))
     }
     emit('updateTask', id, fields)
-    goToDay(newDate)
 }
 
 const taskToReport = ref<TaskSelect | undefined>(undefined)
@@ -145,7 +125,7 @@ function updateDialogDate(date: Temporal.PlainDate) {
     }
 
     taskToReport.value.date = date.toString()
-    changeTaskDate(taskToReport.value.id, date)
+    updateTask(taskToReport.value.id, { date: taskToReport.value.date })
 }
 </script>
 
@@ -165,15 +145,12 @@ function updateDialogDate(date: Temporal.PlainDate) {
             :date-status-map="dateStatusMap"
             :overdue-tasks="overdueTasks"
             :class="cn(props.daytaskClass)"
-            @to-day="goToDay($event)"
+            @to-day="goToDay"
             @add-task="emit('addTask', $event)"
             @remove-task="emit('removeTask', $event)"
-            @update-task="(...args) => emit('updateTask', ...args)"
-            @change-task-date="(...args) => changeTaskDate(...args)"
-            @open-change-date-dialog="
-                (...args) => onOpenChangeDateDialog(...args)
-            "
-            @dismiss-overdue-task="dismissOverdueTask($event)"
+            @update-task="updateTask"
+            @open-change-date-dialog="onOpenChangeDateDialog"
+            @dismiss-overdue-task="dismissOverdueTask"
         />
     </main>
 

@@ -32,7 +32,6 @@ const props = withDefaults(defineProps<TaskProps>(), {
 const emit = defineEmits<{
     remove: []
     update: [task: TaskUpdate]
-    changeDate: [date: Temporal.PlainDate]
     moveDown: []
     moveUp: []
     openChangeDateDialog: []
@@ -66,7 +65,7 @@ const taskMenuItems = computed<DropdownMenuItem[]>(() => [
         select: () => {
             const temporalDate = Temporal.PlainDate.from(props.task.date)
             const newDate = temporalDate.add({ days: 1 })
-            emit('changeDate', newDate)
+            emit('update', { date: newDate.toString() })
         },
     },
     {

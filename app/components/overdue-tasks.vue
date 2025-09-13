@@ -15,7 +15,6 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
-    changeDate: [id: string, date: Temporal.PlainDate]
     dismiss: [id: string]
 }>()
 
@@ -59,7 +58,6 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                     class="w-full sm:w-lg"
                     @update="emit('update', task.id, $event)"
                     @remove="emit('remove', task.id)"
-                    @change-date="emit('changeDate', task.id, $event)"
                     @open-change-date-dialog="taskToReport = task"
                 >
                     <template #extra>
@@ -74,11 +72,9 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                                     :is-grouped="true"
                                     class="w-full"
                                     @click="
-                                        emit(
-                                            'changeDate',
-                                            task.id,
-                                            currentTemporalDate,
-                                        )
+                                        emit('update', task.id, {
+                                            date: currentTemporalDate.toString(),
+                                        })
                                     "
                                 >
                                     Report to Today
@@ -125,7 +121,7 @@ const taskToReport = ref<TaskSelect | undefined>(undefined)
                 if (taskToReport !== undefined) {
                     taskToReport.date = date.toString()
                 }
-                emit('changeDate', id, date)
+                emit('update', id, { date: date.toString() })
             }
         "
         @close="taskToReport = undefined"

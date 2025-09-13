@@ -12,7 +12,6 @@ const props = defineProps<{
 const emit = defineEmits<{
     remove: [id: string]
     update: [id: string, task: TaskUpdate]
-    changeDate: [id: string, date: Temporal.PlainDate]
     dismiss: [id: string]
 }>()
 
@@ -61,7 +60,6 @@ const totalDueDates = computed(() => groupedTasks.value.size)
             class="max-h-[70vh] overflow-y-scroll pb-4"
             @remove="(e) => emit('remove', e)"
             @update="(...args) => emit('update', ...args)"
-            @change-date="(...args) => emit('changeDate', ...args)"
             @dismiss="(e) => emit('dismiss', e)"
         />
     </Drawer>
