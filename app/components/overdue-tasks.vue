@@ -25,10 +25,56 @@ const currentTemporalDate = computed(() =>
 )
 
 const taskToReport = ref<TaskSelect | undefined>(undefined)
+
+function reportAllToToday() {
+    for (const tasks of props.groupedTasks.values()) {
+        for (const task of tasks) {
+            emit('update', task.id, {
+                date: currentTemporalDate.value.toString(),
+            })
+        }
+    }
+}
+function dismissAll() {
+    for (const tasks of props.groupedTasks.values()) {
+        for (const task of tasks) {
+            emit('dismiss', task.id)
+        }
+    }
+}
 </script>
 
 <template>
     <ul :class="cn('flex flex-col items-center gap-5', props.class)">
+        <li>
+            <div class="group flex w-full sm:w-lg">
+                <Tooltip
+                    :content="`Report all tasks to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+                >
+                    <Button
+                        icon="calendar"
+                        intent="primary"
+                        :is-grouped="true"
+                        class="w-full"
+                        @click="reportAllToToday"
+                    >
+                        Report All to Today
+                    </Button>
+                </Tooltip>
+                <Tooltip content="Dismiss all tasks">
+                    <Button
+                        icon="close"
+                        intent="primary"
+                        :is-grouped="true"
+                        class="w-full"
+                        @click="dismissAll"
+                    >
+                        Dismiss All
+                    </Button>
+                </Tooltip>
+            </div>
+        </li>
+
         <li
             v-for="[date, tasks] in props.groupedTasks"
             :key="date.toString()"
