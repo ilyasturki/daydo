@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'vue'
 import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
+import type { DateStatus } from '~/components/task-list-header.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import Task from '~/components/task.vue'
 import Button from '~/components/ui/button/button.vue'
@@ -10,6 +11,7 @@ import Tooltip from '~/components/ui/tooltip.vue'
 
 const props = defineProps<{
     groupedTasks: Map<Temporal.PlainDate, TaskSelect[]>
+    dateStatusMap: Map<string, DateStatus>
     class?: HTMLAttributes['class']
 }>()
 const emit = defineEmits<{
@@ -170,6 +172,7 @@ function reportToToday(tasks: TaskSelect[]) {
         v-if="taskToReport !== undefined"
         :open="taskToReport !== undefined"
         :task="taskToReport"
+        :date-status-map="dateStatusMap"
         :nested-drawer="true"
         @report-date="
             (id, date) => {

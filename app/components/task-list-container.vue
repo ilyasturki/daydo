@@ -30,7 +30,10 @@ const sections = computed(() => {
         out.push({ tasks: props.pendingTasks })
     }
     if (props.completedTasks.length > 0) {
-        out.push({ label: 'COMPLETED', tasks: props.completedTasks })
+        out.push({
+            label: `${props.completedTasks.length} COMPLETED`,
+            tasks: props.completedTasks,
+        })
     }
     return out
 })

@@ -2,7 +2,9 @@
 import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect } from '~~/shared/types/database/task'
+import type { DateStatus } from '~/components/task-list-header.vue'
 import { logger } from '~~/shared/utils/logger'
+import CalendarStatusIndicator from '~/components/calendar-status-indicator.vue'
 import Calendar from '~/components/ui/calendar/calendar.vue'
 import DrawerClose from '~/components/ui/drawer/drawer-close.vue'
 import Drawer from '~/components/ui/drawer/drawer.vue'
@@ -10,6 +12,7 @@ import Drawer from '~/components/ui/drawer/drawer.vue'
 const isOpen = defineModel<boolean>('open')
 const props = defineProps<{
     task: TaskSelect
+    dateStatusMap: Map<string, DateStatus>
     nestedDrawer?: boolean
 }>()
 const emit = defineEmits<{
@@ -70,8 +73,15 @@ function cancel() {
             :model-value="temporalDate"
             :prevent-deselect="true"
             class="self-center"
-            @update:model-value="applyNewDate($event)"
-        />
+            @update:model-value="applyNewDate"
+        >
+            <template #cell="{ plainDateStr }">
+                <CalendarStatusIndicator
+                    :date-status-map="dateStatusMap"
+                    :plain-date-str="plainDateStr"
+                />
+            </template>
+        </Calendar>
 
         <div class="flex justify-end gap-2">
             <DrawerClose
