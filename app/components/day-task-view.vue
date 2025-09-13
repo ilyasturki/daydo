@@ -82,37 +82,36 @@ const { tasks } = toRefs(props)
 const { overdueTasks, dismissOverdueTask } = useOverdueTasks(tasks)
 
 const dateStatusMap = computed(() => {
-    const dates = props.tasks
-        .toSorted((a, b) => Temporal.PlainDate.compare(a.date, b.date))
-        .map((task) => {
-            return task.date
-        })
-    const uniqueDates = new Set(dates)
+    const today = Temporal.Now.plainDateISO()
+    const statusMap = new Map<string, DateStatus>()
+    const dateCounts = new Map<string, { pending: number; completed: number }>()
 
-    const map = new Map<string, DateStatus>()
-    for (const date of uniqueDates) {
-        const tasksForDate = props.tasks.filter((task) => task.date === date)
-        const totalPending =
-            tasksForDate?.filter((task) => task.status === 'pending').length
-            ?? 0
-        const totalCompleted =
-            tasksForDate?.filter((task) => task.status === 'completed').length
-            ?? 0
-        if (
-            totalPending > 0
-            && Temporal.PlainDate.compare(date, Temporal.Now.plainDateISO()) < 0
-        ) {
-            map.set(date, 'overdue')
-        } else if (totalPending > 0 && totalCompleted > 0) {
-            map.set(date, 'pending-completed')
-        } else if (totalPending > 0) {
-            map.set(date, 'pending')
-        } else if (totalCompleted > 0) {
-            map.set(date, 'completed')
+    for (const task of props.tasks) {
+        const existing = dateCounts.get(task.date) || {
+            pending: 0,
+            completed: 0,
+        }
+        if (task.status === 'pending') {
+            existing.pending++
+        } else if (task.status === 'completed') {
+            existing.completed++
+        }
+        dateCounts.set(task.date, existing)
+    }
+
+    for (const [date, { pending, completed }] of dateCounts) {
+        if (pending > 0 && Temporal.PlainDate.compare(date, today) < 0) {
+            statusMap.set(date, 'overdue')
+        } else if (pending > 0 && completed > 0) {
+            statusMap.set(date, 'pending-completed')
+        } else if (pending > 0) {
+            statusMap.set(date, 'pending')
+        } else if (completed > 0) {
+            statusMap.set(date, 'completed')
         }
     }
 
-    return map
+    return statusMap
 })
 
 function isTaskEmpty(task: TaskSelect) {
