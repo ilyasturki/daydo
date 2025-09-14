@@ -19,7 +19,7 @@ const basicItems: ContextMenuItem[] = [
     },
     {
         label: 'Paste',
-        icon: 'envelope',
+        icon: 'clipboard',
         select: () => logger.log('Pasted from clipboard!'),
     },
     {

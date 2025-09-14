@@ -81,5 +81,10 @@ const lastTask = computed(() => {
                 emit('openChangeDateDialog', task.id, task.date)
             "
         />
+        <!-- <TestTask
+            v-for="task in props.tasks"
+            :key="task.id"
+            :task="task"
+        ></TestTask> -->
     </ul>
 </template>

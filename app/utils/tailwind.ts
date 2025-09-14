@@ -18,9 +18,3 @@ export const tv = createTV({ twMergeConfig })
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
 }
-
-export function tw<T extends TemplateStringsArray | string>(
-    tailwindClasses: T,
-) {
-    return tailwindClasses
-}

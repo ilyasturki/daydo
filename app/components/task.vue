@@ -106,13 +106,7 @@ watchEffect(() => {
 </script>
 
 <template>
-    <li>
-        <!-- <p>#{{ task.sortKey }}</p> -->
-        <!-- <p>created: {{ props.task.createdAt }}</p> -->
-        <!-- <p>updated: {{ props.task.updatedAt }}</p> -->
-        <!-- <p>Is First ? {{ props.isFirst }}</p> -->
-        <!-- <p>Is Last ? {{ props.isLast }}</p> -->
-        <!-- <p>{{ props.task.date }}</p> -->
+    <li v-bind="$attrs">
         <div class="group flex">
             <Tooltip
                 :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
@@ -143,11 +137,10 @@ watchEffect(() => {
             />
 
             <Tooltip
-                v-if="!props.disableMove"
+                v-if="!props.disableMove && !props.isFirst"
                 content="Move Up"
             >
                 <Button
-                    v-if="!props.isFirst"
                     :intent="props.intent"
                     icon="chevron-up"
                     icon-size="1.8em"
@@ -160,11 +153,10 @@ watchEffect(() => {
                 />
             </Tooltip>
             <Tooltip
-                v-if="!props.disableMove"
+                v-if="!props.disableMove && !props.isLast"
                 content="Move Down"
             >
                 <Button
-                    v-if="!props.isLast"
                     :intent="props.intent"
                     icon="chevron-down"
                     icon-size="1.8em"
@@ -216,16 +208,17 @@ watchEffect(() => {
         </div>
 
         <slot name="extra" />
-
-        <AlertDialog
-            v-model:open="showDeleteDialog"
-            title="Delete Task"
-            description="Are you sure you want to delete this task? This action cannot be undone."
-            confirm-text="Delete"
-            cancel-text="Cancel"
-            variant="destructive"
-            @confirm="handleDeleteConfirm"
-            @cancel="handleDeleteCancel"
-        />
     </li>
+
+    <AlertDialog
+        v-model:open="showDeleteDialog"
+        title="Delete Task"
+        description="Are you sure you want to delete this task? This action cannot be undone."
+        confirm-text="Delete"
+        cancel-text="Cancel"
+        :remove-trigger="true"
+        variant="destructive"
+        @confirm="handleDeleteConfirm"
+        @cancel="handleDeleteCancel"
+    />
 </template>

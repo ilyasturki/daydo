@@ -3,10 +3,13 @@ import type { Temporal } from 'temporal-polyfill'
 
 import type { TaskIntent } from './task.vue'
 import CalendarStatusIndicator from '~/components/calendar-status-indicator.vue'
+import SlideTransition from '~/components/slide-transition.vue'
 import Button from '~/components/ui/button/button.vue'
 import Calendar from '~/components/ui/calendar/calendar.vue'
+import Icon from '~/components/ui/icon.vue'
 import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
+import { SlideDirection } from '~/types/slide-direction'
 import { injectTasksRootContext } from './day-task.vue'
 
 export type DateStatus =
@@ -40,11 +43,15 @@ const formatedDate = computed(() => {
     })
 })
 
+const slideDirection = ref<SlideDirection>(SlideDirection.right)
+
 function toPreviousDate() {
+    slideDirection.value = SlideDirection.right
     const previousDate = date.value.subtract({ days: 1 })
     date.value = previousDate
 }
 function toNextDate() {
+    slideDirection.value = SlideDirection.left
     const nextDate = date.value.add({ days: 1 })
     date.value = nextDate
 }
@@ -81,17 +88,24 @@ const { width: headerWidth } = useElementSize(headerRef)
             <template #trigger>
                 <Button
                     :intent="props.intent"
-                    icon="calendar"
                     :is-grouped="true"
-                    class="relative w-full disabled:opacity-100"
-                    inner-class="gap-3 text-lg"
+                    class="w-full disabled:opacity-100"
+                    inner-class="relative min-w-0 flex-1 overflow-hidden text-lg"
                     icon-class="hidden mt-[1px] sm:block"
                 >
-                    {{ formatedDate }}
-                    <div
-                        v-if="props.hasOverdueTasks"
-                        class="size-2 rounded-full bg-destructive-shadow"
-                    />
+                    <SlideTransition :direction="slideDirection">
+                        <span
+                            :key="formatedDate"
+                            class="absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap"
+                        >
+                            <Icon name="calendar" />
+                            {{ formatedDate }}
+                            <span
+                                v-if="props.hasOverdueTasks"
+                                class="size-2 rounded-full bg-destructive-shadow"
+                            />
+                        </span>
+                    </SlideTransition>
                 </Button>
             </template>
 

@@ -64,7 +64,7 @@ function onUpdateForm(values: AuthData) {
 
     <Anchor
         href="/auth"
-        icon="back"
+        icon="undo"
         icon-position="end"
     >
         Change Email

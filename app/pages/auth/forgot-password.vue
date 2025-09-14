@@ -52,7 +52,7 @@ function onUpdateForm(values: AuthData) {
 
     <Anchor
         href="/auth/sign-in-password"
-        icon="back"
+        icon="undo"
         icon-position="end"
     >
         Back to Sign In

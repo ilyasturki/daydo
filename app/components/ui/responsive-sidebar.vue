@@ -51,7 +51,7 @@ function toContent() {
                 v-if="isMobile"
                 intent="ghost"
                 size="sm"
-                icon="back"
+                icon="undo"
                 @click="toSidebar"
             />
 

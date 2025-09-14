@@ -9,6 +9,7 @@ export interface AlertDialogProps {
     description?: string
     confirmText?: string
     cancelText?: string
+    removeTrigger?: boolean
 }
 
 export interface AlertDialogEmits {
@@ -37,7 +38,10 @@ const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
         v-slot="{ close }"
         v-model:open="isOpen"
     >
-        <AlertDialog.Trigger :as-child="true">
+        <AlertDialog.Trigger
+            v-if="!props.removeTrigger"
+            :as-child="true"
+        >
             <slot name="trigger" />
         </AlertDialog.Trigger>
         <AlertDialog.Portal>

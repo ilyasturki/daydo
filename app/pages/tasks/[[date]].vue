@@ -46,7 +46,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
 <template>
     <Tooltip content="Preferences">
         <ButtonAnchor
-            class="fixed bottom-2 left-2 z-10 drop-shadow-lg"
+            class="fixed bottom-2 left-2 z-5 drop-shadow-lg"
             href="/user"
             size="sm"
             icon="account"
