@@ -186,6 +186,14 @@ const examples: ExampleDef[] = [
             () => import('~/components/examples/colors.vue'),
         ),
     },
+    {
+        value: 'icon',
+        label: 'Icon',
+        link: '/ui/icon',
+        component: defineAsyncComponent(
+            () => import('~/components/examples/icon.vue'),
+        ),
+    },
 ]
 
 const examplesRouteParameters = examples.map((item) => item.value)
