@@ -67,6 +67,7 @@ const lastTask = computed(() => {
         <Task
             v-for="task in props.tasks"
             :key="task.id"
+            as="li"
             :task="task"
             :is-first="
                 firstTask === undefined ? true : task.id === firstTask.id

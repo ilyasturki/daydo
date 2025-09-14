@@ -124,6 +124,7 @@ function reportToToday(tasks: TaskSelect[]) {
                 <Task
                     v-for="task in tasks"
                     :key="task.id"
+                    as="li"
                     :task="task"
                     :disable-move="true"
                     intent="pending"

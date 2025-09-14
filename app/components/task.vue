@@ -18,6 +18,7 @@ import { injectTasksRootContext } from './day-task.vue'
 export type TaskIntent = ButtonVariantProps['intent']
     & InputVariantProps['intent']
 interface TaskProps {
+    as: string
     task: TaskSelect
     isFirst?: boolean
     isLast?: boolean
@@ -106,7 +107,10 @@ watchEffect(() => {
 </script>
 
 <template>
-    <li v-bind="$attrs">
+    <component
+        v-bind="$attrs"
+        :is="props.as"
+    >
         <div class="group flex">
             <Tooltip
                 :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
@@ -208,7 +212,7 @@ watchEffect(() => {
         </div>
 
         <slot name="extra" />
-    </li>
+    </component>
 
     <AlertDialog
         v-model:open="showDeleteDialog"
