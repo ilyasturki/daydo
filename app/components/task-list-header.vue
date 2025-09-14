@@ -40,32 +40,13 @@ const formatedDate = computed(() => {
     })
 })
 
-const isTransitioning = useState('isHeaderTransitioning', () => false)
-let currentTimeout: undefined | NodeJS.Timeout
-
 function toPreviousDate() {
-    withPopoverProtection(() => {
-        const previousDate = date.value.subtract({ days: 1 })
-        date.value = previousDate
-    })
+    const previousDate = date.value.subtract({ days: 1 })
+    date.value = previousDate
 }
 function toNextDate() {
-    withPopoverProtection(() => {
-        const nextDate = date.value.add({ days: 1 })
-        date.value = nextDate
-    })
-}
-
-const transitionDuration = 300
-function withPopoverProtection(callback: () => void) {
-    isTransitioning.value = true
-    clearTimeout(currentTimeout)
-
-    callback()
-
-    currentTimeout = setTimeout(() => {
-        isTransitioning.value = false
-    }, transitionDuration)
+    const nextDate = date.value.add({ days: 1 })
+    date.value = nextDate
 }
 
 const headerRef = useTemplateRef('header')
@@ -105,7 +86,6 @@ const { width: headerWidth } = useElementSize(headerRef)
                     class="relative w-full disabled:opacity-100"
                     inner-class="gap-3 text-lg"
                     icon-class="hidden mt-[1px] sm:block"
-                    :disabled="isTransitioning"
                 >
                     {{ formatedDate }}
                     <div

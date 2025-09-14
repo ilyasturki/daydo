@@ -10,7 +10,7 @@ import Button from '~/components/ui/button/button.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 
 const props = defineProps<{
-    groupedTasks: Map<Temporal.PlainDate, TaskSelect[]>
+    groupedTasks: Map<string, TaskSelect[]>
     dateStatusMap: Map<string, DateStatus>
     class?: HTMLAttributes['class']
 }>()
@@ -73,7 +73,7 @@ function reportToToday(tasks: TaskSelect[]) {
 
         <li
             v-for="[date, tasks] in props.groupedTasks"
-            :key="date.toString()"
+            :key="date"
             class="flex flex-col items-center gap-5"
         >
             <h2 class="flex w-full flex-col">
@@ -84,12 +84,15 @@ function reportToToday(tasks: TaskSelect[]) {
                         class="w-full"
                     >
                         {{
-                            date.toLocaleString(undefined, {
-                                weekday: 'long',
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric',
-                            })
+                            Temporal.PlainDate.from(date).toLocaleString(
+                                undefined,
+                                {
+                                    weekday: 'long',
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                },
+                            )
                         }}
                     </Button>
                 </div>

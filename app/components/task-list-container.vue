@@ -7,7 +7,6 @@ import type {
     TaskStatus,
     TaskUpdate,
 } from '~~/shared/types/database/task'
-import EmptyTaskList from '~/components/empty-task-list.vue'
 import TaskList from '~/components/task-list.vue'
 import Separator from '~/components/ui/separator/separator.vue'
 import { injectTasksRootContext } from './day-task.vue'
@@ -24,20 +23,6 @@ const emit = defineEmits<{
 
 const { bgClass } = injectTasksRootContext()
 
-const sections = computed(() => {
-    const out: { label?: string; tasks: TaskSelect[] }[] = []
-    if (props.pendingTasks.length > 0) {
-        out.push({ tasks: props.pendingTasks })
-    }
-    if (props.completedTasks.length > 0) {
-        out.push({
-            label: `${props.completedTasks.length} COMPLETED`,
-            tasks: props.completedTasks,
-        })
-    }
-    return out
-})
-
 function onTaskChangeStatus(id: string, status: TaskStatus) {
     const list =
         status === 'pending' ? props.pendingTasks : props.completedTasks
@@ -52,9 +37,6 @@ function onTaskChangeStatus(id: string, status: TaskStatus) {
     })
 }
 
-function onRemove(id: string) {
-    emit('remove', id)
-}
 function onUpdate(id: string, task: TaskUpdate) {
     const { status, ...restTask } = task
     if (status !== undefined) {
@@ -66,33 +48,33 @@ function onUpdate(id: string, task: TaskUpdate) {
     }
     emit('update', id, restTask)
 }
-function onOpenChangeDateDialog(id: string, currentDate: string) {
-    emit('openChangeDateDialog', id, currentDate)
-}
 </script>
 
 <template>
-    <template
-        v-for="(section, idx) in sections"
-        :key="idx"
-    >
-        <Separator
-            v-if="section.label"
-            :label="section.label"
-            class="my-4"
-            :label-class="bgClass"
-        />
+    <TaskList
+        :tasks="props.pendingTasks"
+        intent="pending"
+        @update="onUpdate"
+        @remove="emit('remove', $event)"
+        @open-change-date-dialog="
+            (...arg) => emit('openChangeDateDialog', ...arg)
+        "
+    />
 
-        <TaskList
-            :tasks="section.tasks"
-            :intent="section.label ? 'completed' : 'pending'"
-            @update="(...arg) => onUpdate(...arg)"
-            @remove="(...arg) => onRemove(...arg)"
-            @open-change-date-dialog="
-                (...arg) => onOpenChangeDateDialog(...arg)
-            "
-        />
-    </template>
+    <Separator
+        v-if="props.completedTasks.length > 0"
+        :label="`${props.completedTasks.length} COMPLETED`"
+        class="my-4"
+        :label-class="bgClass"
+    />
 
-    <EmptyTaskList v-if="sections.length === 0" />
+    <TaskList
+        :tasks="props.completedTasks"
+        intent="completed"
+        @update="onUpdate"
+        @remove="emit('remove', $event)"
+        @open-change-date-dialog="
+            (...arg) => emit('openChangeDateDialog', ...arg)
+        "
+    />
 </template>

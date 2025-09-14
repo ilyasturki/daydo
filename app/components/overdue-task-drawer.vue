@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Temporal } from 'temporal-polyfill'
-
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
 import OverdueTasks from '~/components/overdue-tasks.vue'
@@ -21,19 +19,15 @@ const emit = defineEmits<{
 }>()
 
 const groupedTasks = computed(() => {
-    const dates = props.overdueTasks.map((task) => {
-        return task.date
-    })
-    const uniqueDates = [...new Set(dates)]
+    const tasksMap = new Map<string, TaskSelect[]>()
 
-    const map = new Map<Temporal.PlainDate, TaskSelect[]>()
-    for (const date of uniqueDates) {
-        map.set(
-            Temporal.PlainDate.from(date),
-            props.overdueTasks.filter((task) => task.date === date),
-        )
+    for (const task of props.overdueTasks) {
+        const existing = tasksMap.get(task.date) || []
+        existing.push(task)
+        tasksMap.set(task.date, existing)
     }
-    return map
+
+    return tasksMap
 })
 
 const totalTasks = computed(() => props.overdueTasks.length)

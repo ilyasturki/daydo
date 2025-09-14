@@ -3,7 +3,6 @@ import { Temporal } from 'temporal-polyfill'
 
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
-import type { DropdownMenuItem } from '~/components/ui/dropdown-menu.vue'
 import type { InputVariantProps } from '~/components/ui/input/input-variants'
 import type { FocusedTaskContext } from '~/utils/inject'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
@@ -57,16 +56,18 @@ const isChecked = computed({
     },
 })
 
-const taskMenuItems = computed<DropdownMenuItem[]>(() => [
+function reportToNextDate() {
+    const temporalDate = Temporal.PlainDate.from(props.task.date)
+    const newDate = temporalDate.add({ days: 1 })
+    emit('update', { date: newDate.toString() })
+}
+
+const taskMenuItems = [
     {
         value: 'moveToTomorrow',
         label: 'Report To Next Day',
         icon: 'calendar',
-        select: () => {
-            const temporalDate = Temporal.PlainDate.from(props.task.date)
-            const newDate = temporalDate.add({ days: 1 })
-            emit('update', { date: newDate.toString() })
-        },
+        select: reportToNextDate,
     },
     {
         value: 'changeDate',
@@ -84,7 +85,7 @@ const taskMenuItems = computed<DropdownMenuItem[]>(() => [
             showDeleteDialog.value = true
         },
     },
-])
+]
 
 const titleInput = useTemplateRef('title-input')
 
@@ -95,13 +96,12 @@ const { taskId, clearFocus } = inject<FocusedTaskContext>(focusedTask, {
 })
 
 watchEffect(() => {
-    if (taskId.value !== props.task.id) {
-        return
+    if (taskId.value === props.task.id) {
+        nextTick(() => {
+            titleInput.value?.focus()
+            clearFocus()
+        })
     }
-    nextTick(() => {
-        titleInput.value?.focus()
-        clearFocus()
-    })
 })
 </script>
 
@@ -141,6 +141,7 @@ watchEffect(() => {
                 class="w-full"
                 @update:model-value="(title) => emit('update', { title })"
             />
+
             <Tooltip
                 v-if="!props.disableMove"
                 content="Move Up"

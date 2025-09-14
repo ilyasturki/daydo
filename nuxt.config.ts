@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2024-09-19',
     ssr: false,
     devtools: {
-        enabled: false,
+        enabled: true,
         telemetry: false,
         timeline: {
             enabled: true,

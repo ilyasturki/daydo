@@ -12,6 +12,7 @@ import type {
 import type { DateStatus } from '~/components/task-list-header.vue'
 import type { FocusedTaskContext } from '~/utils/inject'
 import { logger } from '~~/shared/utils/logger'
+import EmptyTaskList from '~/components/empty-task-list.vue'
 import OverdueTaskDrawer from '~/components/overdue-task-drawer.vue'
 import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import TaskListContainer from '~/components/task-list-container.vue'
@@ -50,20 +51,26 @@ provideTasksRootContext({
     bgClass: props.bgClass,
 })
 
-const activeTasks = computed(() => {
-    return props.tasks
-        .filter((task) => {
-            const taskDate = Temporal.PlainDate.from(task.date)
-            return taskDate.equals(activeDate.value)
-        })
-        .toSorted((a, b) => fractionalIndexSort(a.sortKey, b.sortKey))
-})
-
-const pendingTasks = computed(() =>
-    activeTasks.value.filter((task) => task.status === 'pending'),
+const allPendingTasks = computed(() =>
+    props.tasks
+        .filter((task) => task.status === 'pending')
+        .sort((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
 )
+const allCompletedTasks = computed(() =>
+    props.tasks
+        .filter((task) => task.status === 'completed')
+        .sort((a, b) => fractionalIndexSort(a.sortKey, b.sortKey)),
+)
+
+const pendingTasks = computed(() => {
+    return allPendingTasks.value.filter((task) =>
+        activeDate.value.equals(task.date),
+    )
+})
 const completedTasks = computed(() =>
-    activeTasks.value.filter((task) => task.status === 'completed'),
+    allCompletedTasks.value.filter((task) =>
+        activeDate.value.equals(task.date),
+    ),
 )
 
 const transitionDirection = ref<SlideDirection | undefined>(undefined)
@@ -245,12 +252,14 @@ const hasOverdueTask = computed(() => {
             </div>
 
             <TaskListContainer
+                v-if="pendingTasks.length > 0 || completedTasks.length > 0"
                 :pending-tasks="pendingTasks"
                 :completed-tasks="completedTasks"
                 @update="(...args) => emit('updateTask', ...args)"
                 @remove="emit('removeTask', $event)"
                 @open-change-date-dialog="onOpenChangeDateDialog"
             />
+            <EmptyTaskList v-else />
         </div>
     </main>
 
