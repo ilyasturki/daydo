@@ -1,33 +1,30 @@
 <script lang="ts" setup>
 import type { SeparatorProps as RekaSeparatorProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
-import { Separator, useForwardProps } from 'reka-ui'
-import { reactiveOmit } from '@vueuse/core'
+import { Separator } from 'reka-ui'
 
 import type { SeparatorVariantProps } from './separator-variants'
-import { labelSeparatorVariants, separatorVariants } from './separator-variants'
+import { separatorVariants } from './separator-variants'
 
-export type SeparatorProps = RekaSeparatorProps & {
-    label?: string
-    size?: SeparatorVariantProps['size']
+export interface SeparatorProps {
+    decorative?: RekaSeparatorProps['decorative']
+    orientation?: RekaSeparatorProps['orientation']
+
     color?: SeparatorVariantProps['color']
+    size?: SeparatorVariantProps['size']
     class?: HTMLAttributes['class']
-    labelClass?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<SeparatorProps>(), {
     orientation: 'horizontal',
     decorative: false,
 })
-
-const forwardedProps = useForwardProps(
-    reactiveOmit(props, 'label', 'size', 'class'),
-)
 </script>
 
 <template>
     <Separator
-        v-bind="forwardedProps"
+        :decorative="props.decorative"
+        :orientation="props.orientation"
         :class="
             separatorVariants({
                 size: props.size,
@@ -35,17 +32,5 @@ const forwardedProps = useForwardProps(
                 class: props.class,
             })
         "
-    >
-        <p
-            v-if="props.label"
-            :class="
-                labelSeparatorVariants({
-                    orientation: props.orientation,
-                    class: props.labelClass,
-                })
-            "
-        >
-            {{ props.label }}
-        </p>
-    </Separator>
+    />
 </template>

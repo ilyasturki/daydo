@@ -8,7 +8,7 @@ import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
 import Button from '~/components/ui/button/button.vue'
-import Separator from '~/components/ui/separator/separator.vue'
+import LabeledSeparator from '~/components/ui/separator/labeled-separator.vue'
 
 definePageMeta({
     layout: 'form',
@@ -73,10 +73,7 @@ const tasksUrl = computed(() => {
                 />
             </div>
 
-            <Separator
-                label="User"
-                class="data-[orientation=horizontal]:my-8"
-            />
+            <LabeledSeparator class="my-8"> User </LabeledSeparator>
 
             <Button
                 class="w-full"

@@ -7,7 +7,7 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import TaskList from '~/components/task-list.vue'
-import Separator from '~/components/ui/separator/separator.vue'
+import LabeledSeparator from '~/components/ui/separator/labeled-separator.vue'
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]
@@ -67,11 +67,12 @@ defineExpose({
         "
     />
 
-    <Separator
+    <LabeledSeparator
         v-if="props.completedTasks.length > 0"
-        :label="`${props.completedTasks.length} COMPLETED`"
-        class="my-4"
-    />
+        class="my-1"
+    >
+        {{ props.completedTasks.length }} COMPLETED
+    </LabeledSeparator>
 
     <TaskList
         :tasks="props.completedTasks"

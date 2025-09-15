@@ -2,7 +2,7 @@
 import { capitalCase, snakeCase } from 'change-case'
 
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import Separator from '~/components/ui/separator/separator.vue'
+import LabeledSeparator from '~/components/ui/separator/labeled-separator.vue'
 
 const props = defineProps<{
     name: string
@@ -29,13 +29,9 @@ const sectionLabel = computed(() => {
                 intent="vibrant"
                 class="w-full"
             >
-                <Separator
-                    :label="sectionLabel"
-                    :label-props="{ intent: 'none' }"
-                    :decorative="true"
-                    color="none"
-                    class="bg-current"
-                />
+                <LabeledSeparator :decorative="true">
+                    {{ sectionLabel }}
+                </LabeledSeparator>
             </Anchor>
         </h2>
 

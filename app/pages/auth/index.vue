@@ -12,7 +12,7 @@ import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
 import Button from '~/components/ui/button/button.vue'
 import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
-import Separator from '~/components/ui/separator/separator.vue'
+import LabeledSeparator from '~/components/ui/separator/labeled-separator.vue'
 import { useToast } from '~/components/ui/toast/use-toast'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
@@ -142,10 +142,7 @@ function onUpdateForm(values: AuthData) {
             </template>
         </Form>
 
-        <Separator
-            label="or"
-            label-class="bg-[#e6f0fd]"
-        />
+        <LabeledSeparator>or</LabeledSeparator>
 
         <div class="space-y-3">
             <Button
