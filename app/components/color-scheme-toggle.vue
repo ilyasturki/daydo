@@ -38,13 +38,12 @@ const icon = computed(() => iconMap[store.value])
     <ToggleState
         :state="store"
         size="sm"
-        @click="next"
+        @click="next()"
     >
         <Icon
             :name="icon"
             class="size-6"
         />
         {{ capitalCase(store) }}
-        {{ state }}
     </ToggleState>
 </template>
