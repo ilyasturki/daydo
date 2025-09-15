@@ -136,12 +136,12 @@ defineExpose({
                 <Button
                     :intent="props.intent"
                     icon="chevron-up"
-                    icon-size="1.8em"
                     aria-label="Move up"
                     size="sm"
+                    icon-size="1.8em"
                     :is-squared="true"
                     :is-grouped="true"
-                    :class="props.isLast ? 'min-w-16' : undefined"
+                    :class="props.isLast ? 'fixed-w-16' : undefined"
                     @click="emit('moveUp')"
                 />
             </Tooltip>
@@ -152,12 +152,12 @@ defineExpose({
                 <Button
                     :intent="props.intent"
                     icon="chevron-down"
-                    icon-size="1.8em"
                     aria-label="Move down"
                     size="sm"
+                    icon-size="1.8em"
                     :is-squared="true"
                     :is-grouped="true"
-                    :class="props.isFirst ? 'min-w-16' : undefined"
+                    :class="props.isFirst ? 'fixed-w-16' : undefined"
                     @click="emit('moveDown')"
                 />
             </Tooltip>

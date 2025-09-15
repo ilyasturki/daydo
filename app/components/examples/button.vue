@@ -48,7 +48,7 @@ import WithIndicator from './components/with-indicator.vue'
         </Button>
 
         <Button
-            aria-label="Copy"
+            aria-label="Menu"
             icon="menu"
             :is-squared="true"
         />
