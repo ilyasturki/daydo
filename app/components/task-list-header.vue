@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { Temporal } from 'temporal-polyfill'
+import { useElementSize, useNavigatorLanguage } from '@vueuse/core'
 
 import type { TaskIntent } from './task.vue'
 import CalendarStatusIndicator from '~/components/calendar-status-indicator.vue'

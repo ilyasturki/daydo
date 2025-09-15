@@ -51,6 +51,9 @@ export default defineNuxtConfig({
     reka: {
         components: false,
     },
+    vueuse: {
+        autoImports: false,
+    },
 
     nitro: {
         imports: {

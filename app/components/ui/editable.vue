@@ -2,6 +2,7 @@
 import type { EditableRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { Editable } from 'reka-ui/namespaced'
+import { reactiveOmit } from '@vueuse/core'
 
 type RootProps = Omit<EditableRootProps, 'modelValue'>
 export type EditableProps = RootProps & {

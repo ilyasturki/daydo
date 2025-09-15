@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { capitalCase } from 'change-case'
-import { breakpointsTailwind } from '@vueuse/core'
+import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
 
 import type { TableOfContentItem } from '~/components/examples/components/table-of-content.vue'
 import TableOfContent from '~/components/examples/components/table-of-content.vue'

@@ -2,6 +2,7 @@
 import type { SeparatorProps as RekaSeparatorProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { Separator, useForwardProps } from 'reka-ui'
+import { reactiveOmit } from '@vueuse/core'
 
 import type { TextProps } from '~/components/ui/text/text.vue'
 import type { SeparatorVariantProps } from './separator-variants'

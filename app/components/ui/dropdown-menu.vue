@@ -4,6 +4,7 @@ import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
 import { useForwardPropsEmits } from 'reka-ui'
 import { DropdownMenu } from 'reka-ui/namespaced'
+import { reactivePick } from '@vueuse/core'
 
 import type { ButtonProps } from './button/button.vue'
 import type { MenuVariantProps } from './select/menu-variants'

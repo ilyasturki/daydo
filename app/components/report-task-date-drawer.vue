@@ -50,7 +50,7 @@ function cancel() {
         :is-description-hidden="true"
         :remove-trigger="true"
         :nested="props.nestedDrawer"
-        body-class="max-w-2xl"
+        body-class="max-w-2xl px-3 py-5"
         :class="{ 'z-100': props.nestedDrawer }"
         :overlay-class="{ 'z-80': props.nestedDrawer }"
         @close="emit('close')"

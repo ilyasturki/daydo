@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { Dialog } from 'reka-ui/namespaced'
+import { whenever } from '@vueuse/core'
 
 import type { ButtonProps } from '~/components/ui/button/button.vue'
 import type { DialogVariantProps } from './dialog-variants'

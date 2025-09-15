@@ -3,6 +3,7 @@ import type { SwitchRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { Switch } from 'reka-ui/namespaced'
+import { reactiveOmit } from '@vueuse/core'
 
 import { switchVariants } from './switch-variants'
 
@@ -15,7 +16,7 @@ export type SwitchProps = SwitchRootProps & {
 const switchStateModel = defineModel<SwitchModel>({ required: true })
 const props = defineProps<SwitchProps>()
 const forwardedProps = useForwardProps(
-    reactiveOmit(props, 'class', 'modelValue'),
+    reactiveOmit(props, 'class', 'thumbClass', 'modelValue'),
 )
 
 const { root, thumb } = switchVariants()

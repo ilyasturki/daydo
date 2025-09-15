@@ -1,3 +1,5 @@
+import { useEventListener, useEventSource } from '@vueuse/core'
+
 const logger = createLogger({ level: LogLevels.warn })
 
 export function useSSE<T>(

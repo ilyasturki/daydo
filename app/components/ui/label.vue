@@ -2,6 +2,7 @@
 import type { LabelProps as RekaLabelProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { Label, useForwardProps } from 'reka-ui'
+import { reactiveOmit } from '@vueuse/core'
 
 import type { TextVariantProps } from '~/components/ui/text/text-variants'
 import { textVariants } from '~/components/ui/text/text-variants'

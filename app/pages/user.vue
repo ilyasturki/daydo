@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useNow } from '@vueuse/core'
+import { useDateFormat, useNow } from '@vueuse/core'
 
 import { DevOnly } from '#components'
 import AppLogo from '~/components/app/app-logo.vue'

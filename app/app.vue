@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ConfigProvider, TooltipProvider } from 'reka-ui'
+import { useNavigatorLanguage } from '@vueuse/core'
 
 import { DevOnly, NuxtLayout, NuxtPage, NuxtRouteAnnouncer } from '#components'
 import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'

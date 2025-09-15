@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { safeParse } from 'valibot'
+import { useRouteQuery } from '@vueuse/router'
 
 import type { AuthData } from '~~/shared/types/database/user'
 import {

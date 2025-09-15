@@ -1,3 +1,5 @@
+import { useSessionStorage } from '@vueuse/core'
+
 import { logger } from '~~/shared/utils/logger'
 
 export function useFormSession() {
