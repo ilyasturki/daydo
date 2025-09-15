@@ -7,7 +7,7 @@ export type PatternBackgroundVariants = VariantProps<
 >
 
 export const patternBackgroundVariants = tv({
-    base: 'relative text-clip',
+    base: 'absolute inset-0 -z-10 text-clip',
     defaultVariants: {
         intent: 'grid',
         size: 'md',
@@ -34,7 +34,7 @@ export type PatternBackgroundMaskVariants = VariantProps<
 >
 
 export const patternBackgroundMaskVariants = tv({
-    base: 'bg-background',
+    base: 'pointer-events-none absolute inset-0 flex items-center justify-center bg-background',
     defaultVariants: {
         mask: 'ellipse',
     },

@@ -60,7 +60,7 @@ export const buttonVariants = tv({
             },
 
             ghost: {
-                inner: 'border-0 shadow-none hover:bg-solid-selected/10 active:translate-none active:bg-solid-selected/5',
+                inner: '!border-0 shadow-none hover:bg-solid-selected/10 active:translate-none active:bg-solid-selected/5',
                 outer: 'focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-offset-3',
             },
 

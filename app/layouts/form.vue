@@ -1,16 +1,15 @@
 <script lang="ts" setup>
 import { version } from '~~/package.json'
 import AppLogo from '~/components/app/app-logo.vue'
-import Pattern from '~/components/visual-ui/background-pattern.vue'
+import BackgroundPattern from '~/components/visual-ui/background-pattern.vue'
 
 defineSlots<{ default: void }>()
 </script>
 
 <template>
-    <Pattern
+    <BackgroundPattern
         speed="slow"
         animation-direction="top-right"
-        class="absolute inset-0 -z-10"
     />
     <p class="fixed bottom-1.5 left-1.5 text-xs text-gray-500">
         v{{ version }}

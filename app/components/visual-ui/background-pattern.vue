@@ -60,8 +60,7 @@ const durationFormSpeed = computed(
         <div
             :class="
                 patternBackgroundMaskVariants({
-                    mask,
-                    class: 'pointer-events-none absolute inset-0 flex items-center justify-center',
+                    mask: props.mask,
                 })
             "
         ></div>

@@ -24,7 +24,6 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
     <BackgroundPattern
         speed="slow"
         animation-direction="top-right"
-        class="absolute inset-0 -z-10"
     />
     <div
         class="mx-auto flex max-w-xl flex-col gap-20 px-5 py-7 lg:max-w-4xl xl:max-w-5xl"
