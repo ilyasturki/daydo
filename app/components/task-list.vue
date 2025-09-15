@@ -56,6 +56,14 @@ const firstTask = computed(() => {
 const lastTask = computed(() => {
     return props.tasks.at(-1)
 })
+
+const tasksEl = useTemplateRef('tasks')
+function focusFirstTask() {
+    tasksEl.value?.at(-1)?.focusTitle()
+}
+defineExpose({
+    focusFirstTask,
+})
 </script>
 
 <template>
@@ -63,9 +71,9 @@ const lastTask = computed(() => {
         v-auto-animate="{ duration: 100, easing: 'ease-out' }"
         class="flex flex-col gap-5"
     >
-        <!-- TODO Task should be a primitive so I can put as="li" -->
         <Task
             v-for="task in props.tasks"
+            ref="tasks"
             :key="task.id"
             as="li"
             :task="task"

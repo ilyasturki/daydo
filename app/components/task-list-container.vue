@@ -48,10 +48,19 @@ function onUpdate(id: string, task: TaskUpdate) {
     }
     emit('update', id, restTask)
 }
+
+const pendingTasksEl = useTemplateRef('pending-tasks')
+function focusFirstTask() {
+    pendingTasksEl.value?.focusFirstTask()
+}
+defineExpose({
+    focusFirstTask,
+})
 </script>
 
 <template>
     <TaskList
+        ref="pending-tasks"
         :tasks="props.pendingTasks"
         intent="pending"
         @update="onUpdate"

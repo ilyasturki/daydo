@@ -4,7 +4,6 @@ import { Temporal } from 'temporal-polyfill'
 import type { TaskSelect, TaskUpdate } from '~~/shared/types/database/task'
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import type { InputVariantProps } from '~/components/ui/input/input-variants'
-import type { FocusedTaskContext } from '~/utils/inject'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import Button from '~/components/ui/button/button.vue'
 import Checkbox from '~/components/ui/checkbox.vue'
@@ -12,7 +11,6 @@ import DropdownMenu from '~/components/ui/dropdown-menu.vue'
 import Input from '~/components/ui/input/input.vue'
 import Textarea from '~/components/ui/textarea.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
-import { focusedTask } from '~/utils/inject'
 import { injectTasksRootContext } from './day-task.vue'
 
 export type TaskIntent = ButtonVariantProps['intent']
@@ -90,19 +88,12 @@ const taskMenuItems = [
 
 const titleInput = useTemplateRef('title-input')
 
-const { taskId, clearFocus } = inject<FocusedTaskContext>(focusedTask, {
-    taskId: ref<string | undefined>(undefined),
-    // eslint-disable-next-line ts/no-empty-function
-    clearFocus: () => {},
-})
+function focusTitleInput() {
+    titleInput.value?.focus()
+}
 
-watchEffect(() => {
-    if (taskId.value === props.task.id) {
-        nextTick(() => {
-            titleInput.value?.focus()
-            clearFocus()
-        })
-    }
+defineExpose({
+    focusTitle: focusTitleInput,
 })
 </script>
 

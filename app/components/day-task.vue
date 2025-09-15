@@ -10,7 +10,6 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
-import type { FocusedTaskContext } from '~/utils/inject'
 import { logger } from '~~/shared/utils/logger'
 import EmptyTaskList from '~/components/empty-task-list.vue'
 import OverdueTaskDrawer from '~/components/overdue-task-drawer.vue'
@@ -21,7 +20,6 @@ import Button from '~/components/ui/button/button.vue'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { SlideDirection } from '~/types/slide-direction'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
-import { focusedTask } from '~/utils/inject'
 
 export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
     isShrinked: boolean
@@ -129,13 +127,7 @@ function isTaskEmpty(task: TaskSelect) {
     )
 }
 
-const focusedTaskId = ref<string | undefined>(undefined)
-provide<FocusedTaskContext>(focusedTask, {
-    taskId: readonly(focusedTaskId),
-    clearFocus: () => {
-        focusedTaskId.value = undefined
-    },
-})
+const taskListContainer = useTemplateRef('task-list-container')
 
 function addPendingTask() {
     const firstPendingTask = pendingTasks.value.at(0)
@@ -158,12 +150,15 @@ function addPendingTask() {
         removedTaskId = firstPendingTask.id
     }
 
-    focusedTaskId.value = taskId
     emit('addTask', newTask)
     // To not have duplicate empty tasks
     if (removedTaskId !== undefined) {
         emit('removeTask', removedTaskId)
     }
+
+    nextTick(() => {
+        taskListContainer.value?.focusFirstTask()
+    })
 }
 
 function updateTask(id: string, fields: TaskUpdate) {
@@ -253,6 +248,7 @@ const hasOverdueTask = computed(() => {
 
             <TaskListContainer
                 v-if="pendingTasks.length > 0 || completedTasks.length > 0"
+                ref="task-list-container"
                 :pending-tasks="pendingTasks"
                 :completed-tasks="completedTasks"
                 @update="(...args) => emit('updateTask', ...args)"
