@@ -1,11 +1,14 @@
 <script lang="ts" setup>
+import { Label } from 'reka-ui'
 import { useDateFormat, useNow } from '@vueuse/core'
 
 import { DevOnly } from '#components'
 import AppLogo from '~/components/app/app-logo.vue'
+import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Button from '~/components/ui/button/button.vue'
+import Separator from '~/components/ui/separator/separator.vue'
 import { version } from '~/utils/app-info'
 
 definePageMeta({
@@ -68,6 +71,18 @@ const tasksUrl = computed(() => {
             </header>
 
             <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <Label class="font-semibold text-nowrap italic">
+                        Color Scheme
+                    </Label>
+                    <ColorSchemeToggle />
+                </div>
+
+                <Separator
+                    label="User"
+                    class="data-[orientation=horizontal]:my-8"
+                />
+
                 <Button
                     class="w-full"
                     intent="destructive"
@@ -85,6 +100,8 @@ const tasksUrl = computed(() => {
                 >
                     Remove Account
                 </Button>
+
+                <Separator class="data-[orientation=horizontal]:my-8" />
 
                 <ButtonAnchor
                     class="w-full"

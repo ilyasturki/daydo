@@ -2,11 +2,13 @@
 import { capitalCase } from 'change-case'
 import { useColorMode, useCycleList } from '@vueuse/core'
 
+import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import Icon from '~/components/ui/icon.vue'
 import ToggleState from '~/components/ui/toggle-state.vue'
 
 const props = defineProps<{
     disableAuto?: boolean
+    size?: ButtonVariantProps['size']
 }>()
 
 const { store } = useColorMode({
@@ -37,7 +39,7 @@ const icon = computed(() => iconMap[store.value])
 <template>
     <ToggleState
         :state="store"
-        size="sm"
+        :size="props.size"
         @click="next()"
     >
         <Icon
