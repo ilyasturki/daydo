@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { AuthData } from '~~/shared/types/database/user'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
@@ -35,9 +35,12 @@ function onUpdateForm(values: AuthData) {
 </script>
 
 <template>
-    <FormCard
-        title="Forgot Password"
-        subtitle="Enter your email to receive a password reset token"
+    <Card
+        as="main"
+        title="Forgot Password,"
+        description="Enter your email to receive a password reset token"
+        intent="blur"
+        class="w-full max-w-md"
     >
         <Form
             v-model:errors="errors"
@@ -48,12 +51,13 @@ function onUpdateForm(values: AuthData) {
             @update="onUpdateForm"
             @submit="handleSubmit"
         />
-    </FormCard>
+    </Card>
 
     <Anchor
         href="/auth/sign-in-password"
         icon="undo"
         icon-position="end"
+        class="mt-4 self-start"
     >
         Back to Sign In
     </Anchor>

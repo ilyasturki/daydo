@@ -9,8 +9,8 @@ import {
     OAuthErrorSchema,
 } from '~~/shared/utils/valibot/oauth-schema'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Button from '~/components/ui/button/button.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import LabeledSeparator from '~/components/ui/separator/labeled-separator.vue'
 import { useToast } from '~/components/ui/toast/use-toast'
@@ -118,51 +118,55 @@ function onUpdateForm(values: AuthData) {
 </script>
 
 <template>
-    <FormCard
+    <Card
+        as="main"
         title="Welcome"
-        subtitle="Enter your email"
-        slot-class="flex flex-col gap-5"
+        description="Enter your email"
+        intent="blur"
+        class="w-full max-w-md"
     >
-        <Form
-            v-model:errors="errors"
-            :schema="AuthSchema"
-            submit-label="Continue"
-            :initial-values="{ email }"
-            :loading="isLoading"
-            @update="onUpdateForm"
-            @submit="handleSubmit"
-        >
-            <!-- For email autocompletion -->
-            <template #hidden-fields>
-                <input
-                    type="password"
-                    autocomplete="current-password"
-                    aria-label="Password"
-                />
-            </template>
-        </Form>
-
-        <LabeledSeparator>or</LabeledSeparator>
-
-        <div class="space-y-3">
-            <Button
-                intent="secondary"
-                icon="google"
-                class="w-full"
-                :loading="googleLoading"
-                @click="handleGoogleClick"
+        <div class="flex flex-col gap-5">
+            <Form
+                v-model:errors="errors"
+                :schema="AuthSchema"
+                submit-label="Continue"
+                :initial-values="{ email }"
+                :loading="isLoading"
+                @update="onUpdateForm"
+                @submit="handleSubmit"
             >
-                Continue with Google
-            </Button>
-            <Button
-                intent="secondary"
-                icon="github"
-                class="w-full"
-                :loading="githubLoading"
-                @click="handleGithubClick"
-            >
-                Continue with GitHub
-            </Button>
+                <!-- For email autocompletion -->
+                <template #hidden-fields>
+                    <input
+                        type="password"
+                        autocomplete="current-password"
+                        aria-label="Password"
+                    />
+                </template>
+            </Form>
+
+            <LabeledSeparator>or</LabeledSeparator>
+
+            <div class="space-y-3">
+                <Button
+                    intent="secondary"
+                    icon="google"
+                    class="w-full"
+                    :loading="googleLoading"
+                    @click="handleGoogleClick"
+                >
+                    Continue with Google
+                </Button>
+                <Button
+                    intent="secondary"
+                    icon="github"
+                    class="w-full"
+                    :loading="githubLoading"
+                    @click="handleGithubClick"
+                >
+                    Continue with GitHub
+                </Button>
+            </div>
         </div>
-    </FormCard>
+    </Card>
 </template>

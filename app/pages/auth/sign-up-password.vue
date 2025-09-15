@@ -2,8 +2,8 @@
 import type { CreatePasswordData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredUser } from '~/composables/auth/use-required-user'
@@ -35,9 +35,12 @@ async function onSubmit(values: CreatePasswordData) {
 </script>
 
 <template>
-    <FormCard
+    <Card
+        as="main"
         title="Create Password"
-        subtitle="You don't have a password yet. Create one now so you can sign in faster."
+        description="You don't have a password yet. Create one now so you can sign in faster."
+        intent="blur"
+        class="w-full max-w-md"
     >
         <Form
             v-model:errors="errors"
@@ -46,13 +49,13 @@ async function onSubmit(values: CreatePasswordData) {
             :loading="isLoading"
             @submit="handleSubmit"
         />
-    </FormCard>
+    </Card>
 
     <Anchor
         :href="TASKS_URL"
         icon="skip"
         icon-position="end"
-        inner-class="font-medium"
+        class="mt-4 self-start"
     >
         Skip password creation
     </Anchor>

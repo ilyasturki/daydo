@@ -2,8 +2,8 @@
 import type { AuthData, SignInData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useRequiredFormSession } from '~/composables/auth/use-form-session'
@@ -38,9 +38,12 @@ function onUpdateForm(values: AuthData) {
 </script>
 
 <template>
-    <FormCard
+    <Card
+        as="main"
         title="Sign In"
-        subtitle="Use your password to Sign In"
+        description="Use your password to Sign In"
+        intent="blur"
+        class="w-full max-w-md"
     >
         <Form
             v-model:errors="errors"
@@ -60,12 +63,13 @@ function onUpdateForm(values: AuthData) {
                 </Anchor>
             </template>
         </Form>
-    </FormCard>
+    </Card>
 
     <Anchor
         href="/auth"
         icon="undo"
         icon-position="end"
+        class="mt-4 self-start"
     >
         Change Email
     </Anchor>

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { CreatePasswordData } from '~~/shared/types/database/user'
 import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Form from '~/components/ui/form/form.vue'
 import { useForm } from '~/composables/auth/use-form'
 import { useFormSession } from '~/composables/auth/use-form-session'
@@ -30,9 +30,12 @@ async function onSubmit(values: CreatePasswordData) {
 </script>
 
 <template>
-    <FormCard
+    <Card
+        as="main"
         title="Reset Password"
-        subtitle="You have requested to reset your password. Please create a new one."
+        description="You have requested to reset your password. Please create a new one."
+        intent="blur"
+        class="w-full max-w-md"
     >
         <Form
             v-model:errors="errors"
@@ -41,13 +44,13 @@ async function onSubmit(values: CreatePasswordData) {
             :loading="isLoading"
             @submit="handleSubmit"
         />
-    </FormCard>
+    </Card>
 
     <Anchor
         :href="TASKS_URL"
         icon="skip"
         icon-position="end"
-        inner-class="font-medium"
+        class="mt-4 self-start"
     >
         Skip password change
     </Anchor>

@@ -2,8 +2,8 @@
 import { pick } from 'valibot'
 
 import { VerificationSchema } from '~~/shared/utils/valibot/user-schema'
+import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
-import FormCard from '~/components/ui/form/form-card.vue'
 import Icon from '~/components/ui/icon.vue'
 import InputField from '~/components/ui/input/input-field.vue'
 import PinInput from '~/components/ui/pin-input.vue'
@@ -59,10 +59,12 @@ const isTokenInvalid = computed(() => {
 </script>
 
 <template>
-    <FormCard
-        title="Email Verification"
-        subtitle="Enter the verification code sent to your email address"
-        class="pb-20"
+    <Card
+        as="main"
+        title="Email Verification,"
+        description="Enter the verification code sent to your email address"
+        intent="blur"
+        class="w-full max-w-md pb-20"
     >
         <div class="flex w-full flex-col gap-4">
             <InputField
@@ -97,12 +99,13 @@ const isTokenInvalid = computed(() => {
                 </Text>
             </div>
         </div>
-    </FormCard>
+    </Card>
 
     <Anchor
         href="/auth"
         icon="line-md:arrow-small-left"
         icon-position="end"
+        class="mt-4 self-start"
     >
         Change Email
     </Anchor>
