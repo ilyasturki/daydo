@@ -8,7 +8,6 @@ import type {
 } from '~~/shared/types/database/task'
 import TaskList from '~/components/task-list.vue'
 import Separator from '~/components/ui/separator/separator.vue'
-import { injectTasksRootContext } from './day-task.vue'
 
 const props = defineProps<{
     pendingTasks: TaskSelect[]
@@ -19,8 +18,6 @@ const emit = defineEmits<{
     update: [id: string, task: TaskUpdate]
     openChangeDateDialog: [id: string, currentDate: string]
 }>()
-
-const { bgClass } = injectTasksRootContext()
 
 function onTaskChangeStatus(id: string, status: TaskStatus) {
     const list =
@@ -74,7 +71,6 @@ defineExpose({
         v-if="props.completedTasks.length > 0"
         :label="`${props.completedTasks.length} COMPLETED`"
         class="my-4"
-        :label-class="bgClass"
     />
 
     <TaskList

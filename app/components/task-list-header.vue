@@ -11,7 +11,6 @@ import Icon from '~/components/ui/icon.vue'
 import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
 import { SlideDirection } from '~/types/slide-direction'
-import { injectTasksRootContext } from './day-task.vue'
 
 export type DateStatus =
     | 'pending'
@@ -32,7 +31,6 @@ const date = defineModel<Temporal.PlainDate>('date', {
 const props = withDefaults(defineProps<Props>(), {
     intent: 'solid',
 })
-const { isShrinked } = injectTasksRootContext()
 
 const { language } = useNavigatorLanguage()
 const formatedDate = computed(() => {
@@ -77,11 +75,6 @@ const { width: headerWidth } = useElementSize(headerRef)
             />
         </Tooltip>
         <Popover
-            :content-class="
-                isShrinked ?
-                    'scale-80 data-[side=bottom]:origin-top data-[side=left]:origin-right data-[side=right]:origin-left data-[side=top]:origin-bottom'
-                :   ''
-            "
             :content-style="{
                 width: `${headerWidth}px`,
             }"

@@ -11,7 +11,6 @@ import DropdownMenu from '~/components/ui/dropdown-menu.vue'
 import Input from '~/components/ui/input/input.vue'
 import Textarea from '~/components/ui/textarea.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
-import { injectTasksRootContext } from './day-task.vue'
 
 export type TaskIntent = ButtonVariantProps['intent']
     & InputVariantProps['intent']
@@ -35,8 +34,6 @@ const emit = defineEmits<{
     openChangeDateDialog: []
 }>()
 defineSlots<{ extra: [] }>()
-
-const { isShrinked } = injectTasksRootContext()
 
 const showDeleteDialog = ref(false)
 function handleDeleteConfirm() {
@@ -165,7 +162,6 @@ defineExpose({
                 size="sm"
                 :trigger="{
                     intent: props.intent,
-                    // icon: 'menu',
                     icon: 'dots-vertical',
                     iconSize: '1.7em',
                     isSquared: true,
@@ -174,7 +170,6 @@ defineExpose({
                 }"
                 :items="taskMenuItems"
                 :intent="props.intent"
-                :menu-class="isShrinked ? 'origin-top scale-80' : ''"
             />
         </div>
         <div class="group flex">

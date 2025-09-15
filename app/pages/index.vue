@@ -85,9 +85,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                     <DayTask
                         v-model:date="currentDate"
                         :tasks="tasks"
-                        :is-shrinked="true"
                         class="grow overflow-x-hidden overflow-y-scroll"
-                        bg-class="bg-transparent backdrop-blur-3xl"
                         daytask-class="w-full p-1"
                         @add-task="addTask"
                         @remove-task="removeTask"

@@ -1,7 +1,6 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
-import { createContext } from 'reka-ui'
 import { Temporal } from 'temporal-polyfill'
 
 import type {
@@ -20,19 +19,12 @@ import Button from '~/components/ui/button/button.vue'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
 import { SlideDirection } from '~/types/slide-direction'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
-
-export const [injectTasksRootContext, provideTasksRootContext] = createContext<{
-    isShrinked: boolean
-    bgClass: string
-}>('TasksRoot')
 </script>
 
 <script lang="ts" setup>
 interface Props {
     tasks: TaskSelect[] | readonly TaskSelect[]
-    isShrinked?: boolean
     class?: HTMLAttributes['class']
-    bgClass?: HTMLAttributes['class']
     daytaskClass?: HTMLAttributes['class']
 }
 
@@ -43,11 +35,6 @@ const emit = defineEmits<{
     removeTask: [id: string]
     updateTask: [id: string, fields: TaskUpdate]
 }>()
-
-provideTasksRootContext({
-    isShrinked: props.isShrinked,
-    bgClass: props.bgClass,
-})
 
 const allPendingTasks = computed(() =>
     props.tasks
@@ -199,15 +186,7 @@ const hasOverdueTask = computed(() => {
 </script>
 
 <template>
-    <main
-        :class="
-            cn(
-                'flex w-full justify-center',
-                props.isShrinked ? 'scale-80' : '',
-                props.class,
-            )
-        "
-    >
+    <main :class="cn('flex w-full justify-center', props.class)">
         <div :class="cn('flex flex-col gap-5', props.daytaskClass)">
             <TaskListHeader
                 v-model:date="activeDate"
