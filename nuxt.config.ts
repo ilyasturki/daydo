@@ -131,7 +131,13 @@ export default defineNuxtConfig({
             {
                 userAgent: ['*'],
                 allow: ['/'],
-                disallow: ['/auth/', '/ui/', '/user', '/local/', '/tasks/'],
+                disallow: [
+                    '/auth/',
+                    '/ui/',
+                    '/preferences',
+                    '/local/',
+                    '/tasks/',
+                ],
             },
         ],
     },

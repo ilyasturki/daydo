@@ -47,7 +47,7 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
     <Tooltip content="Preferences">
         <ButtonAnchor
             class="fixed bottom-2 left-2 z-5 drop-shadow-lg"
-            href="/user"
+            href="/preferences"
             size="sm"
             icon="account"
             :is-squared="true"

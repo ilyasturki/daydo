@@ -3,11 +3,11 @@ import { capitalCase } from 'change-case'
 import { useColorMode, useCycleList } from '@vueuse/core'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
-import Icon from '~/components/ui/icon.vue'
 import ToggleState from '~/components/ui/toggle-state.vue'
 
 const props = defineProps<{
     disableAuto?: boolean
+    intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
 }>()
 
@@ -39,13 +39,11 @@ const icon = computed(() => iconMap[store.value])
 <template>
     <ToggleState
         :state="store"
+        :icon="icon"
+        :intent="props.intent"
         :size="props.size"
         @click="next()"
     >
-        <Icon
-            :name="icon"
-            class="size-6"
-        />
         {{ capitalCase(store) }}
     </ToggleState>
 </template>

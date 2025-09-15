@@ -15,11 +15,11 @@ defineSlots<{ default: void }>()
         v{{ version }}
     </p>
 
-    <div class="mx-7 grid h-screen grid-rows-[1fr_auto_1fr] place-items-center">
+    <div
+        class="grid h-screen w-full grid-rows-[1fr_auto_1fr] place-items-center px-5"
+    >
         <AppLogo class="scale-200" />
 
-        <div class="flex flex-col gap-2">
-            <slot />
-        </div>
+        <slot />
     </div>
 </template>

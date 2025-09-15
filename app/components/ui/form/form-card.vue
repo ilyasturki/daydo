@@ -8,7 +8,7 @@ const props = defineProps<{
     slotClass?: HTMLAttributes['class']
 }>()
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: [] }>()
 </script>
 
 <template>

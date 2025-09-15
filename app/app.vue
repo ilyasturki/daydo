@@ -50,20 +50,20 @@ useSeoMeta({
 <template>
     <ConfigProvider :locale="defaultLocale">
         <NuxtRouteAnnouncer />
-        <NuxtLayout>
-            <TooltipProvider>
-                <div :vaul-drawer-wrapper="true">
+        <TooltipProvider>
+            <div :vaul-drawer-wrapper="true">
+                <NuxtLayout>
                     <NuxtPage />
-                </div>
-                <DevOnly>
-                    <ColorSchemeToggle
-                        :disable-auto="true"
-                        size="sm"
-                        class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
-                    />
-                </DevOnly>
-                <ToastGlobal />
-            </TooltipProvider>
-        </NuxtLayout>
+                </NuxtLayout>
+            </div>
+            <DevOnly>
+                <ColorSchemeToggle
+                    :disable-auto="true"
+                    size="sm"
+                    class="fixed right-2 bottom-2 z-10 drop-shadow-lg"
+                />
+            </DevOnly>
+            <ToastGlobal />
+        </TooltipProvider>
     </ConfigProvider>
 </template>
