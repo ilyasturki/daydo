@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { generateKeyBetween } from 'fractional-indexing'
-import { isEmpty } from 'lodash'
 
 import type {
     TaskSelect,
@@ -43,7 +42,8 @@ function onUpdate(id: string, task: TaskUpdate) {
         onTaskChangeStatus(id, status)
     }
 
-    if (isEmpty(restTask)) {
+    const isEmpty = Object.keys(restTask).length === 0
+    if (isEmpty) {
         return
     }
     emit('update', id, restTask)

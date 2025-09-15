@@ -87,11 +87,9 @@ const taskMenuItems = [
 ]
 
 const titleInput = useTemplateRef('title-input')
-
 function focusTitleInput() {
     titleInput.value?.focus()
 }
-
 defineExpose({
     focusTitle: focusTitleInput,
 })

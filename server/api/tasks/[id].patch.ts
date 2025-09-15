@@ -1,5 +1,4 @@
 import { and, eq } from 'drizzle-orm'
-import { isEmpty } from 'lodash-es'
 import { parse } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
@@ -37,7 +36,8 @@ export default defineEventHandler(async (event) => {
             statusMessage: 'Not Authorized.',
         })
     }
-    if (isEmpty(fields)) {
+    const isEmpty = Object.keys(fields).length === 0
+    if (isEmpty) {
         throw createError({
             statusCode: 400,
             statusMessage: 'No fields to update',

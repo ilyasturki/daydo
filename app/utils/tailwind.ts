@@ -1,20 +1,12 @@
-import type { ClassValue } from 'clsx'
-import { clsx } from 'clsx'
-import { extendTailwindMerge } from 'tailwind-merge'
-import { createTV } from 'tailwind-variants'
+// import { createTV } from 'tailwind-variants'
+// import { cn, cnBase, createTV, tv } from 'tailwind-variants/lite'
 
-const twMergeConfig = {
-    theme: {
-        color: ['gray', 'primary', 'secondary', 'pending', 'completed'],
-        shadow: ['brutal', 'brutal-md', 'brutal-lg'],
-    },
-}
-const twMerge = extendTailwindMerge({
-    extend: twMergeConfig,
-})
+// const twMergeConfig = {
+//     theme: {
+//         color: ['gray', 'primary', 'secondary', 'pending', 'completed'],
+//         shadow: ['brutal', 'brutal-md', 'brutal-lg'],
+//     },
+// }
+// export const tv = createTV({ twMergeConfig })
 
-export const tv = createTV({ twMergeConfig })
-
-export function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs))
-}
+export { cn, tv } from 'tailwind-variants/lite'

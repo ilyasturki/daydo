@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { capitalCase } from 'change-case'
-import { useColorMode } from '@vueuse/core'
+import { useColorMode, useCycleList } from '@vueuse/core'
 
 import Icon from '~/components/ui/icon.vue'
 import ToggleState from '~/components/ui/toggle-state.vue'
@@ -16,8 +16,12 @@ const { store } = useColorMode({
 const themeList = computed<('light' | 'dark' | 'auto')[]>(() => {
     return props.disableAuto ? ['light', 'dark'] : ['light', 'dark', 'auto']
 })
+
+if (store.value === 'auto' && props.disableAuto) {
+    store.value = 'light'
+}
 const { state, next } = useCycleList(themeList, {
-    initialValue: store,
+    initialValue: store.value,
 })
 
 watchEffect(() => (store.value = state.value))
@@ -41,5 +45,6 @@ const icon = computed(() => iconMap[store.value])
             class="size-6"
         />
         {{ capitalCase(store) }}
+        {{ state }}
     </ToggleState>
 </template>
