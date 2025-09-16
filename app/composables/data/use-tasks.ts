@@ -19,6 +19,8 @@ import {
 import { useTable } from '~/composables/data/use-table'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
+const MAX_UNDO_HISTORY = 25
+
 interface Command {
     // eslint-disable-next-line ts/no-invalid-void-type
     execute: () => Promise<TaskSelect | void>
@@ -162,6 +164,11 @@ export function useTasks() {
     async function executeCommand(command: Command) {
         const result = await command.execute()
         undoStack.value.push(command)
+
+        if (undoStack.value.length > MAX_UNDO_HISTORY) {
+            undoStack.value.shift()
+        }
+
         redoStack.value = []
         return result
     }
@@ -186,6 +193,10 @@ export function useTasks() {
         if (command) {
             await command.undo()
             redoStack.value.push(command)
+
+            if (redoStack.value.length > MAX_UNDO_HISTORY) {
+                redoStack.value.shift()
+            }
         }
     }
 
@@ -194,6 +205,10 @@ export function useTasks() {
         if (command) {
             await command.execute()
             undoStack.value.push(command)
+
+            if (undoStack.value.length > MAX_UNDO_HISTORY) {
+                undoStack.value.shift()
+            }
         }
     }
 
