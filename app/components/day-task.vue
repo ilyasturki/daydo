@@ -9,6 +9,7 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
+import { DevOnly } from '#components'
 import { logger } from '~~/shared/utils/logger'
 import EmptyTaskList from '~/components/empty-task-list.vue'
 import OverdueTaskDrawer from '~/components/overdue-task-drawer.vue'
@@ -26,6 +27,8 @@ interface Props {
     tasks: TaskSelect[] | readonly TaskSelect[]
     class?: HTMLAttributes['class']
     daytaskClass?: HTMLAttributes['class']
+    canUndo?: boolean
+    canRedo?: boolean
 }
 
 const activeDate = defineModel<Temporal.PlainDate>('date', { required: true })
@@ -34,6 +37,8 @@ const emit = defineEmits<{
     addTask: [task: TaskInsertClient]
     removeTask: [id: string]
     updateTask: [id: string, fields: TaskUpdate]
+    undo: []
+    redo: []
 }>()
 
 const allPendingTasks = computed(() =>
@@ -215,6 +220,26 @@ const hasOverdueTask = computed(() => {
                 >
                     Add Task
                 </Button>
+                <DevOnly>
+                    <Button
+                        v-if="props.canUndo"
+                        icon="line-md:u-turn-left"
+                        aria-label="Undo"
+                        intent="secondary"
+                        size="sm"
+                        @click="emit('undo')"
+                    >
+                    </Button>
+                    <Button
+                        v-if="props.canRedo"
+                        icon="line-md:u-turn-right"
+                        aria-label="Redo"
+                        intent="secondary"
+                        size="sm"
+                        @click="emit('redo')"
+                    >
+                    </Button>
+                </DevOnly>
                 <Button
                     v-if="overdueTasks.length > 0 && isDismissed"
                     intent="destructive"

@@ -40,7 +40,7 @@ watch(
 // Reactive title
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
-const { tasks, addTask, removeTask, updateTask } = useTasks()
+const { tasks, addTask, removeTask, updateTask, undo, redo, canUndo, canRedo } = useTasks()
 </script>
 
 <template>
@@ -58,9 +58,13 @@ const { tasks, addTask, removeTask, updateTask } = useTasks()
     <DayTask
         v-model:date="currentDate"
         :tasks="tasks"
+        :can-undo="canUndo"
+        :can-redo="canRedo"
         daytask-class="w-full p-3 sm:w-lg sm:p-5"
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"
+        @undo="undo"
+        @redo="redo"
     />
 </template>
