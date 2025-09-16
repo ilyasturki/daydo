@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
+import { whenever } from '@vueuse/core'
 
 import type {
     TaskInsertClient,
@@ -9,7 +10,6 @@ import type {
     TaskUpdate,
 } from '~~/shared/types/database/task'
 import type { DateStatus } from '~/components/task-list-header.vue'
-import { DevOnly } from '#components'
 import { logger } from '~~/shared/utils/logger'
 import EmptyTaskList from '~/components/empty-task-list.vue'
 import OverdueTaskDrawer from '~/components/overdue-task-drawer.vue'
@@ -18,6 +18,7 @@ import TaskListContainer from '~/components/task-list-container.vue'
 import TaskListHeader from '~/components/task-list-header.vue'
 import Button from '~/components/ui/button/button.vue'
 import { useOverdueTasks } from '~/composables/data/use-overdue-tasks'
+import { useKeyboardShortcuts } from '~/composables/use-keyboard-shortcuts'
 import { SlideDirection } from '~/types/slide-direction'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 </script>
@@ -188,6 +189,16 @@ const hasOverdueTask = computed(() => {
         ) < 0
     return isDatePassed && pendingTasks.value.length > 0
 })
+
+const { undo, redo } = useKeyboardShortcuts()
+whenever(undo, () => {
+    if (!props.canUndo) return
+    emit('undo')
+})
+whenever(redo, () => {
+    if (!props.canRedo) return
+    emit('redo')
+})
 </script>
 
 <template>
@@ -220,26 +231,6 @@ const hasOverdueTask = computed(() => {
                 >
                     Add Task
                 </Button>
-                <DevOnly>
-                    <Button
-                        v-if="props.canUndo"
-                        icon="line-md:u-turn-left"
-                        aria-label="Undo"
-                        intent="secondary"
-                        size="sm"
-                        @click="emit('undo')"
-                    >
-                    </Button>
-                    <Button
-                        v-if="props.canRedo"
-                        icon="line-md:u-turn-right"
-                        aria-label="Redo"
-                        intent="secondary"
-                        size="sm"
-                        @click="emit('redo')"
-                    >
-                    </Button>
-                </DevOnly>
                 <Button
                     v-if="overdueTasks.length > 0 && isDismissed"
                     intent="destructive"
