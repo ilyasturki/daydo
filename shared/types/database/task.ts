@@ -32,8 +32,3 @@ export function insertOutputToSelect(output: TaskInsertOutput): TaskSelect {
         priority: output.priority ?? 'medium',
     }
 }
-export function updateToPartialSelect(
-    output: TaskUpdateOutput,
-): Partial<TaskSelect> {
-    return output
-}

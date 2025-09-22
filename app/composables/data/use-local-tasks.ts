@@ -8,10 +8,7 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
-import {
-    insertOutputToSelect,
-    updateToPartialSelect,
-} from '~~/shared/types/database/task'
+import { insertOutputToSelect } from '~~/shared/types/database/task'
 import { logger } from '~~/shared/utils/logger'
 import {
     TaskInsertSchema,
@@ -66,10 +63,9 @@ export function useLocalTasks() {
         }
 
         const validatedFields = parse(TaskUpdateSchema, fields)
-        const taskFields = updateToPartialSelect(validatedFields)
         tasks.value = tasks.value.with(taskIndex, {
             ...task,
-            ...taskFields,
+            ...validatedFields,
             updatedAt: Temporal.Now.instant().toString(),
         })
     }

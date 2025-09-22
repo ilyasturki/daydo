@@ -2,10 +2,10 @@ import type { GenericSchema } from 'valibot'
 import { parse } from 'valibot'
 
 import type { SSEType } from '~~/shared/types/sse'
+import { useToast } from '~/components/ui/toast/use-toast'
 import { useRequiredUser } from '~/composables/auth/use-required-user'
 import { useCrud } from '~/composables/data/use-crud'
 import { useClientId } from './use-client-id'
-import { useOptimisticPattern } from './use-optimistic-pattern'
 import { useSSE } from './use-sse'
 
 export interface SelectBase {
@@ -37,7 +37,6 @@ export function useTable<
     insertSchema: GenericSchema<TInsert, TInsertOutput>,
     updateSchema: GenericSchema<TUpdate>,
     insertOutputToSelect: (output: TInsertOutput) => TSelect,
-    updateToPartialSelect: (output: TUpdate) => Partial<TSelect>,
 ) {
     type TSSE = SSEType<TSelect, TUpdate>
 
@@ -114,65 +113,156 @@ export function useTable<
         TInsertOutput,
         TUpdate
     >(apiUrl, clientId.value)
-    const { optimisticPush, optimisticRemove, optimisticUpdate } =
-        useOptimisticPattern<TSelect>(records)
+    const { toastError } = useToast()
 
-    async function add(record: Omit<TInsert, 'userId'>) {
+    function addClient(record: Omit<TInsert, 'userId'>) {
         const recordToSend = parse(insertSchema, {
             ...record,
             userId: user.value.id,
         })
         const recordSelect = insertOutputToSelect(recordToSend)
-
-        return await optimisticPush(recordSelect, () =>
-            postResource(recordToSend),
-        )
+        const index = records.value.push(recordSelect) - 1
+        const rollback = () => {
+            records.value.splice(index, 1)
+        }
+        return { record: recordToSend, rollback }
+    }
+    async function addServer(record: TInsertOutput) {
+        return await postResource(record)
     }
 
-    function addSynchronous(record: Omit<TInsert, 'userId'>) {
-        const recordToSend = parse(insertSchema, {
-            ...record,
-            userId: user.value.id,
+    async function add(newRecord: Omit<TInsert, 'userId'>) {
+        const { record, rollback } = addClient(newRecord)
+        return await addServer(record).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
         })
-        const recordSelect = insertOutputToSelect(recordToSend)
-
-        optimisticPush(recordSelect, () => postResource(recordToSend)).then(
-            (dbRecord) => {
-                if (dbRecord !== recordSelect) {
-                    logger.error('Optimistic push failed. Rollback initiated', {
-                        expected: recordSelect,
-                        received: dbRecord,
-                    })
-                }
-            },
-        )
-
-        return recordSelect
     }
 
-    async function remove(id: string) {
+    function addSynchronous(newRecord: Omit<TInsert, 'userId'>) {
+        const { record, rollback } = addClient(newRecord)
+        addServer(record).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
+        return record
+    }
+
+    function removeClient(id: string) {
         const index = records.value.findIndex((t) => t.id === id)
-        if (index === -1) {
-            logger.error(`Cannot remove ${tableName}. Element not found`, id)
-            return
+        const [removedItem] = records.value.splice(index, 1)
+
+        if (removedItem === undefined) {
+            logger.error(
+                'Failed to remove item. Item not found at index',
+                index,
+            )
+            return () => {
+                logger.warn('No-op rollback for failed remove operation')
+            }
         }
 
-        return await optimisticRemove<TSelect>(index, () => deleteResource(id))
+        return () => {
+            records.value.splice(index, 0, removedItem)
+        }
+    }
+    async function removeServer(id: string) {
+        return await deleteResource(id)
+    }
+    async function remove(id: string) {
+        const rollback = removeClient(id)
+        return await removeServer(id).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
+    }
+    function removeSynchronous(id: string) {
+        const rollback = removeClient(id)
+        removeServer(id).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
     }
 
-    async function update(id: string, fields: TUpdate) {
-        const tableIndex = records.value.findIndex((t) => t.id === id)
-        if (tableIndex === -1) {
-            logger.error('Cannot update record, not found :', id)
-            return
+    function updateClient(id: string, fields: TUpdate) {
+        const index = records.value.findIndex((t) => t.id === id)
+        const item = records.value[index]
+        if (item === undefined) {
+            logger.error(
+                'Failed to update item. Item not found at index',
+                index,
+            )
+            return () => {
+                logger.warn('No-op rollback for failed update operation')
+            }
         }
-
+        const itemBeforeUpdate = { ...item }
+        records.value[index] = {
+            ...itemBeforeUpdate,
+            ...fields,
+        }
+        return () => {
+            records.value[index] = itemBeforeUpdate
+        }
+    }
+    async function updateServer(id: string, fields: TUpdate) {
+        return await patchResource(id, fields)
+    }
+    async function update(id: string, fields: TUpdate) {
         const validatedFields = parse(updateSchema, fields)
-        const partialSelect = updateToPartialSelect(validatedFields)
 
-        return await optimisticUpdate<TSelect>(tableIndex, partialSelect, () =>
-            patchResource(id, fields),
-        )
+        const rollback = updateClient(id, validatedFields)
+        return await updateServer(id, validatedFields).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
+    }
+    function updateSynchronous(id: string, fields: TUpdate) {
+        const validatedFields = parse(updateSchema, fields)
+
+        const rollback = updateClient(id, validatedFields)
+        updateServer(id, validatedFields).catch((error) => {
+            logger.error('Failed to execute async operation. Rollback', error)
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
+
+        return validatedFields
     }
 
     return {
@@ -180,9 +270,19 @@ export function useTable<
         mutableElements: records,
         isPending: readonly(isPending),
 
+        addClient,
+        addServer,
         add,
         addSynchronous,
+
+        removeClient,
+        removeServer,
         remove,
+        removeSynchronous,
+
+        updateClient,
+        updateServer,
         update,
+        updateSynchronous,
     }
 }
