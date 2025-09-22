@@ -4,13 +4,13 @@ import { useToast } from '~/components/ui/toast/use-toast'
 export function useOptimisticPattern<T>(list: Ref<T[]>) {
     const { toastError } = useToast()
 
-    function pushWithRollback(item: T) {
+    function localAdd(item: T) {
         const index = list.value.push(item) - 1
         return () => {
             list.value.splice(index, 1)
         }
     }
-    function removeWithRollback(index: number) {
+    function localRemove(index: number) {
         const [removedItem] = list.value.splice(index, 1)
         if (removedItem === undefined) {
             logger.error(
@@ -25,7 +25,7 @@ export function useOptimisticPattern<T>(list: Ref<T[]>) {
             list.value.splice(index, 0, removedItem)
         }
     }
-    function updateWithRollback(index: number, fields: Partial<T>) {
+    function localUpdate(index: number, fields: Partial<T>) {
         const item = list.value[index]
         if (item === undefined) {
             logger.error(
@@ -46,63 +46,28 @@ export function useOptimisticPattern<T>(list: Ref<T[]>) {
         }
     }
 
-    async function optimisticPush<R>(item: T, asyncOp: () => Promise<R>) {
-        return await executeOptimisticTransaction(
-            () => pushWithRollback(item),
-            asyncOp,
-        )
+    async function optimisticPush<R>(item: T, apiCallFn: () => Promise<R>) {
+        const rollback = localAdd(item)
+        return await apiCallFn().catch((error) => {
+            handleRollback(error, rollback)
+        })
     }
     async function optimisticRemove<R>(
         index: number,
-        asyncOp: () => Promise<R>,
+        apiCallFn: () => Promise<R>,
     ) {
-        return await executeOptimisticTransaction(
-            () => removeWithRollback(index),
-            asyncOp,
-        )
+        const rollback = localRemove(index)
+        return await apiCallFn().catch((error) => {
+            handleRollback(error, rollback)
+        })
     }
     async function optimisticUpdate<R>(
         index: number,
         fields: Partial<T>,
-        asyncOp: () => Promise<R>,
+        apiCallFn: () => Promise<R>,
     ) {
-        return await executeOptimisticTransaction(
-            () => updateWithRollback(index, fields),
-            asyncOp,
-        )
-    }
-
-    function optimisticUpdateWithManualRollback(
-        index: number,
-        fields: Partial<T>,
-    ) {
-        const rollback = updateWithRollback(index, fields)
-        return {
-            rollback,
-            triggerRollback: (error: unknown) => {
-                handleRollback(error, rollback)
-            },
-        }
-    }
-
-    /**
-     * A helper for optimistic updates.
-     * @param updateFn A function that performs an optimistic update and returns a rollback function.
-     * @param asyncOp A function that returns a promise representing the async operation.
-     */
-    async function executeOptimisticTransaction<R>(
-        updateFn: () => () => void,
-        asyncOp: () => Promise<R>,
-    ) {
-        const rollback = updateFn()
-        return await executeTransaction(asyncOp, rollback)
-    }
-
-    async function executeTransaction<R>(
-        asyncOp: () => Promise<R>,
-        rollback: () => void,
-    ) {
-        return await asyncOp().catch((error: unknown) => {
+        const rollback = localUpdate(index, fields)
+        return await apiCallFn().catch((error) => {
             handleRollback(error, rollback)
         })
     }
@@ -119,11 +84,12 @@ export function useOptimisticPattern<T>(list: Ref<T[]>) {
     }
 
     return {
+        localAdd,
+        localRemove,
+        localUpdate,
+
         optimisticPush,
         optimisticRemove,
         optimisticUpdate,
-        optimisticUpdateWithManualRollback,
-
-        executeTransaction,
     }
 }

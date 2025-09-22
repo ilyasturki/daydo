@@ -3,6 +3,7 @@ import { parse } from 'valibot'
 
 import type { SSEType } from '~~/shared/types/sse'
 import { useRequiredUser } from '~/composables/auth/use-required-user'
+import { useCrud } from '~/composables/data/use-crud'
 import { useClientId } from './use-client-id'
 import { useOptimisticPattern } from './use-optimistic-pattern'
 import { useSSE } from './use-sse'
@@ -108,7 +109,11 @@ export function useTable<
     })
 
     const user = useRequiredUser()
-
+    const { postResource, deleteResource, patchResource } = useCrud<
+        TSelect,
+        TInsertOutput,
+        TUpdate
+    >(apiUrl, clientId.value)
     const { optimisticPush, optimisticRemove, optimisticUpdate } =
         useOptimisticPattern<TSelect>(records)
 
@@ -120,13 +125,7 @@ export function useTable<
         const recordSelect = insertOutputToSelect(recordToSend)
 
         return await optimisticPush(recordSelect, () =>
-            $fetch<TSelect>(apiUrl, {
-                method: 'POST',
-                body: recordToSend,
-                query: {
-                    clientUUID: clientId.value,
-                },
-            }),
+            postResource(recordToSend),
         )
     }
 
@@ -137,24 +136,16 @@ export function useTable<
         })
         const recordSelect = insertOutputToSelect(recordToSend)
 
-        optimisticPush(
-            recordSelect,
-            () =>
-                $fetch<TSelect>(apiUrl, {
-                    method: 'POST',
-                    body: recordToSend,
-                    query: {
-                        clientUUID: clientId.value,
-                    },
-                }) as Promise<TSelect>,
-        ).then((dbRecord) => {
-            if (dbRecord !== recordSelect) {
-                logger.error('Optimistic push failed. Rollback initiated', {
-                    expected: recordSelect,
-                    received: dbRecord,
-                })
-            }
-        })
+        optimisticPush(recordSelect, () => postResource(recordToSend)).then(
+            (dbRecord) => {
+                if (dbRecord !== recordSelect) {
+                    logger.error('Optimistic push failed. Rollback initiated', {
+                        expected: recordSelect,
+                        received: dbRecord,
+                    })
+                }
+            },
+        )
 
         return recordSelect
     }
@@ -166,16 +157,7 @@ export function useTable<
             return
         }
 
-        return await optimisticRemove<TSelect>(
-            index,
-            () =>
-                $fetch<TSelect>(`${apiUrl}/${id}`, {
-                    method: 'DELETE',
-                    query: {
-                        clientUUID: clientId.value,
-                    },
-                }) as Promise<TSelect>,
-        )
+        return await optimisticRemove<TSelect>(index, () => deleteResource(id))
     }
 
     async function update(id: string, fields: TUpdate) {
@@ -188,17 +170,8 @@ export function useTable<
         const validatedFields = parse(updateSchema, fields)
         const partialSelect = updateToPartialSelect(validatedFields)
 
-        return await optimisticUpdate<TSelect>(
-            tableIndex,
-            partialSelect,
-            () =>
-                $fetch<TSelect>(`${apiUrl}/${id}`, {
-                    method: 'PATCH',
-                    body: validatedFields,
-                    query: {
-                        clientUUID: clientId.value,
-                    },
-                }) as Promise<TSelect>,
+        return await optimisticUpdate<TSelect>(tableIndex, partialSelect, () =>
+            patchResource(id, fields),
         )
     }
 
