@@ -18,6 +18,24 @@
         --destructive-foreground: var(--color-red-300);
     }
 
+    /* Inspiration to create theme colors :
+
+    --completed-background: var(--color-emerald-50);
+    --completed-hover: var(--color-emerald-100);
+    --completed-selected: var(--color-emerald-800);
+    --completed-text: var(--color-emerald-900);
+    --completed-border: var(--color-emerald-800);
+    --completed-shadow: var(--color-emerald-900);
+    @variant dark {
+        --completed-background: var(--color-emerald-950);
+        --completed-hover: var(--color-emerald-950);
+        --completed-selected: var(--color-emerald-100);
+        --completed-text: var(--color-emerald-100);
+        --completed-border: var(--color-emerald-800);
+        --completed-shadow: var(--color-emerald-700);
+    } 
+    */
+
     --solid-background: var(--color-gray-50);
     --solid-hover: var(--color-gray-200);
     --solid-selected: var(--color-gray-800);
@@ -63,7 +81,7 @@
         --secondary-shadow: oklch(43.97% 0.18519 281.923);
     }
 
-    --completed-background: var(--color-orange-50);
+    /* --completed-background: var(--color-orange-50);
     --completed-hover: var(--color-orange-100);
     --completed-selected: var(--color-orange-800);
     --completed-text: var(--color-orange-900);
@@ -76,6 +94,20 @@
         --completed-text: oklch(86.206% 0.01683 70.397);
         --completed-border: oklch(45% 0.095 37.304);
         --completed-shadow: oklch(52% 0.125 38.402);
+    } */
+    --completed-background: var(--color-emerald-50);
+    --completed-hover: var(--color-emerald-100);
+    --completed-selected: var(--color-emerald-800);
+    --completed-text: var(--color-emerald-900);
+    --completed-border: var(--color-emerald-800);
+    --completed-shadow: var(--color-emerald-900);
+    @variant dark {
+        --completed-background: oklch(20% 0.051 172.552);
+        --completed-hover: var(--color-emerald-950);
+        --completed-selected: var(--color-emerald-100);
+        --completed-text: var(--color-emerald-100);
+        --completed-border: var(--color-emerald-800);
+        --completed-shadow: var(--color-emerald-700);
     }
 
     --pending-background: var(--color-fuchsia-50);
@@ -107,7 +139,6 @@
         --destructive-border: var(--color-red-800);
         --destructive-shadow: var(--color-red-700);
     }
-
     /* https://brand.github.com/foundations/color */
     --github-background: #24292e;
     --github-hover: #232925;
