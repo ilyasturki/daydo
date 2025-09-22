@@ -97,7 +97,7 @@ export default defineNuxtConfig({
                 'script-src': [
                     "'strict-dynamic'",
                     "'nonce-{{nonce}}'",
-                    // "'unsafe-eval'",
+                    "'unsafe-eval'",
                 ],
             },
         },

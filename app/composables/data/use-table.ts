@@ -5,22 +5,21 @@ import type { SSEType } from '~~/shared/types/sse'
 import { useRequiredUser } from '~/composables/auth/use-required-user'
 import { useClientId } from './use-client-id'
 import { useOptimisticPattern } from './use-optimistic-pattern'
-import { useQueue } from './use-queue'
 import { useSSE } from './use-sse'
 
-interface SelectBase {
+export interface SelectBase {
     id: string
     createdAt: string
     updatedAt: string
     userId: string
 }
-interface InsertBase {
+export interface InsertBase {
     id?: string
     createdAt?: string
     updatedAt?: string
     userId: string
 }
-interface UpdateBase {
+export interface UpdateBase {
     id?: string
     createdAt?: string
     updatedAt?: string
@@ -110,14 +109,8 @@ export function useTable<
 
     const user = useRequiredUser()
 
-    const {
-        optimisticPush,
-        optimisticRemove,
-        optimisticUpdateWithManualRollback,
-        executeTransaction,
-    } = useOptimisticPattern<TSelect>(records)
-
-    const { queueUpdate } = useQueue<TUpdate>()
+    const { optimisticPush, optimisticRemove, optimisticUpdate } =
+        useOptimisticPattern<TSelect>(records)
 
     async function add(record: Omit<TInsert, 'userId'>) {
         const recordToSend = parse(insertSchema, {
@@ -185,41 +178,28 @@ export function useTable<
         )
     }
 
-    async function update(
-        id: string,
-        payload: TUpdate,
-        { debounce = true } = {},
-    ) {
+    async function update(id: string, fields: TUpdate) {
         const tableIndex = records.value.findIndex((t) => t.id === id)
         if (tableIndex === -1) {
             logger.error('Cannot update record, not found :', id)
             return
         }
 
-        const validatedPayload = parse(updateSchema, payload)
-        const partialSelect = updateToPartialSelect(validatedPayload)
+        const validatedFields = parse(updateSchema, fields)
+        const partialSelect = updateToPartialSelect(validatedFields)
 
-        const patch = (updatePayload: { id: string; fields: TUpdate }) =>
-            $fetch<TSelect>(`${apiUrl}/${updatePayload.id}`, {
-                method: 'PATCH',
-                body: updatePayload.fields,
-                query: { clientUUID: clientId.value },
-            })
-
-        const { triggerRollback, rollback } =
-            optimisticUpdateWithManualRollback(tableIndex, partialSelect)
-        if (debounce) {
-            queueUpdate(
-                { id, fields: validatedPayload },
-                patch,
-                triggerRollback,
-            )
-        } else {
-            await executeTransaction(
-                () => patch({ id, fields: validatedPayload }),
-                rollback,
-            )
-        }
+        return await optimisticUpdate<TSelect>(
+            tableIndex,
+            partialSelect,
+            () =>
+                $fetch<TSelect>(`${apiUrl}/${id}`, {
+                    method: 'PATCH',
+                    body: validatedFields,
+                    query: {
+                        clientUUID: clientId.value,
+                    },
+                }) as Promise<TSelect>,
+        )
     }
 
     return {

@@ -61,10 +61,10 @@ export function useOptimisticPattern<T>(list: Ref<T[]>) {
             asyncOp,
         )
     }
-    async function optimisticUpdate(
+    async function optimisticUpdate<R>(
         index: number,
         fields: Partial<T>,
-        asyncOp: () => Promise<unknown>,
+        asyncOp: () => Promise<R>,
     ) {
         return await executeOptimisticTransaction(
             () => updateWithRollback(index, fields),

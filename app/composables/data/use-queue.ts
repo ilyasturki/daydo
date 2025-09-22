@@ -71,7 +71,7 @@ export function useQueue<TUpdate extends UpdateBase>() {
             currentErrorHandlers.add(onError)
         }
 
-        void flushUpdatesDebounced(patch)
+        flushUpdatesDebounced(patch)
     }
 
     return {

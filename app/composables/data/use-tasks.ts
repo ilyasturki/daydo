@@ -147,7 +147,7 @@ export function useTasks() {
             // Create a deep copy to preserve state
             this.previousTask = { ...this.previousTask }
 
-            // Use the existing updateTask logic (with date/sortKey handling)
+            // Use immediate update for commands (no debouncing)
             return await updateTaskInternal(this.taskId, this.fields)
         }
 
