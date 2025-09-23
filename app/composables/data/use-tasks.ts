@@ -1,5 +1,7 @@
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
+import { parse } from 'valibot'
+import { useDebounceFn } from '@vueuse/core'
 
 import type {
     TaskInsert,
@@ -13,16 +15,15 @@ import {
     TaskInsertSchema,
     TaskUpdateSchema,
 } from '~~/shared/utils/valibot/task-schema'
+import { useToast } from '~/components/ui/toast/use-toast'
 import { useTable } from '~/composables/data/use-table'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
 const MAX_UNDO_HISTORY = 25
 
 interface Command {
-    // eslint-disable-next-line ts/no-invalid-void-type
-    execute: () => Promise<TaskSelect | void>
-    // eslint-disable-next-line ts/no-invalid-void-type
-    undo: () => Promise<TaskSelect | void>
+    execute: () => Promise<unknown>
+    undo: () => Promise<unknown>
     description: string
 }
 
@@ -33,6 +34,8 @@ export function useTasks() {
         add,
         remove,
         update,
+        updateClient,
+        updateServer,
     } = useTable<TaskSelect, TaskInsert, TaskInsertOutput, TaskUpdate>(
         'tasks',
         TaskInsertSchema,
@@ -42,11 +45,59 @@ export function useTasks() {
 
     const undoStack = ref<Command[]>([])
     const redoStack = ref<Command[]>([])
+    const { toastError } = useToast()
+
+    const debouncedServerUpdates = new Map<
+        string,
+        ReturnType<typeof useDebounceFn>
+    >()
+
+    function updateDebounced(id: string, fields: TaskUpdate) {
+        const validatedFields = parse(TaskUpdateSchema, fields)
+        const rollback = updateClient(id, validatedFields)
+
+        if (!debouncedServerUpdates.has(id)) {
+            const delayMs = 500
+            debouncedServerUpdates.set(
+                id,
+                useDebounceFn(
+                    (taskId: string, taskFields: TaskUpdate) =>
+                        updateServer(taskId, taskFields),
+                    delayMs,
+                    {
+                        maxWait: 2000,
+                    },
+                ),
+            )
+        }
+
+        const debouncedUpdateFn = debouncedServerUpdates.get(id)
+        if (!debouncedUpdateFn) {
+            logger.error('Debounced function not found for task', { id })
+            return validatedFields
+        }
+
+        debouncedUpdateFn(id, validatedFields).catch((error) => {
+            logger.error(
+                'Failed to execute debounced server update. Rollback',
+                error,
+            )
+            rollback()
+            toastError({
+                icon: 'alert',
+                title: 'Operation failed',
+                description:
+                    'The operation could not be completed. Please try again.',
+            })
+        })
+
+        return validatedFields
+    }
 
     async function updateTaskInternal(id: string, fields: TaskUpdate) {
         const newDate = fields.date
         if (newDate === undefined) {
-            return await update(id, fields)
+            return updateDebounced(id, fields)
         }
 
         const task = tasks.value.find((t) => t.id === id)
@@ -143,7 +194,6 @@ export function useTasks() {
             // Create a deep copy to preserve state
             this.previousTask = { ...this.previousTask }
 
-            // Use immediate update for commands (no debouncing)
             return await updateTaskInternal(this.taskId, this.fields)
         }
 
@@ -171,17 +221,17 @@ export function useTasks() {
 
     async function addTask(taskData: Omit<TaskInsert, 'userId'>) {
         const command = new AddTaskCommand(taskData)
-        return await executeCommand(command)
+        await executeCommand(command)
     }
 
     async function removeTask(id: string) {
         const command = new RemoveTaskCommand(id)
-        return await executeCommand(command)
+        await executeCommand(command)
     }
 
     async function updateTask(id: string, fields: TaskUpdate) {
         const command = new UpdateTaskCommand(id, fields)
-        return await executeCommand(command)
+        await executeCommand(command)
     }
 
     async function undo() {

@@ -162,13 +162,18 @@ export function useTable<
 
     function removeClient(id: string) {
         const index = records.value.findIndex((t) => t.id === id)
+
+        if (index === -1) {
+            logger.error('Failed to remove item. Item not found', { id })
+            return () => {
+                logger.warn('No-op rollback for failed remove operation')
+            }
+        }
+
         const [removedItem] = records.value.splice(index, 1)
 
         if (removedItem === undefined) {
-            logger.error(
-                'Failed to remove item. Item not found at index',
-                index,
-            )
+            logger.error('Failed to remove item. Item undefined', { id, index })
             return () => {
                 logger.warn('No-op rollback for failed remove operation')
             }
