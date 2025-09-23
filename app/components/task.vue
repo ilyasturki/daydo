@@ -86,19 +86,36 @@ const taskMenuItems = [
 const titleInput = useTemplateRef('title-input')
 const descriptionTextarea = useTemplateRef('description-textarea')
 
+const isDescriptionVisible = ref<boolean>(
+    props.task.description !== null && props.task.description.trim() !== '',
+)
+async function toggleDescriptionVisibility() {
+    isDescriptionVisible.value = !isDescriptionVisible.value
+
+    if (isDescriptionVisible.value) {
+        await nextTick()
+        descriptionTextarea.value?.focus()
+    }
+}
+
 function focusTitleInput() {
     titleInput.value?.focus()
 }
 
-function focusDescriptionInput() {
+async function focusDescriptionInput() {
+    // If description is not visible, make it visible first
+    if (!isDescriptionVisible.value) {
+        isDescriptionVisible.value = true
+        await nextTick()
+    }
     descriptionTextarea.value?.focus()
 }
 
-function focusField(field: 'title' | 'description') {
+async function focusField(field: 'title' | 'description') {
     if (field === 'title') {
         focusTitleInput()
     } else if (field === 'description') {
-        focusDescriptionInput()
+        await focusDescriptionInput()
     }
 }
 
@@ -115,25 +132,21 @@ defineExpose({
         :is="props.as"
         class="flex items-center gap-2"
     >
+        <Tooltip :content="isChecked ? 'Mark as incomplete' : 'Mark as done'">
+            <Checkbox
+                v-model="isChecked"
+                :intent="props.intent"
+                name="task-is-done"
+                size="sm"
+                class="-translate-0.5"
+                :aria-label="
+                    isChecked ? 'Mark task as incomplete' : 'Mark task as done'
+                "
+            />
+        </Tooltip>
+
         <div class="w-full">
             <div class="group flex">
-                <Tooltip
-                    :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
-                >
-                    <Checkbox
-                        v-model="isChecked"
-                        :intent="props.intent"
-                        name="task-is-done"
-                        size="sm"
-                        class="-translate-0.5"
-                        :aria-label="
-                            isChecked ?
-                                'Mark task as incomplete'
-                            :   'Mark task as done'
-                        "
-                    />
-                </Tooltip>
-
                 <Input
                     ref="title-input"
                     :model-value="props.task.title ?? undefined"
@@ -147,6 +160,37 @@ defineExpose({
                 />
             </div>
             <div class="group flex">
+                <Tooltip
+                    :content="
+                        isDescriptionVisible ? 'Hide description' : (
+                            'Add description'
+                        )
+                    "
+                >
+                    <Button
+                        :intent="props.intent"
+                        :icon="
+                            isDescriptionVisible ? 'hide-description' : (
+                                'show-description'
+                            )
+                        "
+                        :aria-label="
+                            isDescriptionVisible ? 'Hide description' : (
+                                'Add description'
+                            )
+                        "
+                        size="sm"
+                        icon-size="1.8em"
+                        :is-squared="true"
+                        :is-grouped="true"
+                        :disabled="
+                            isDescriptionVisible
+                            && props.task.description !== ''
+                        "
+                        class="flex-1"
+                        @click="toggleDescriptionVisibility"
+                    />
+                </Tooltip>
                 <Tooltip
                     v-if="!props.disableMove && !props.isFirst"
                     content="Move Up"
@@ -194,7 +238,10 @@ defineExpose({
                     :intent="props.intent"
                 />
             </div>
-            <div class="group flex">
+            <div
+                v-if="isDescriptionVisible"
+                class="group flex"
+            >
                 <Textarea
                     ref="description-textarea"
                     :model-value="props.task.description ?? undefined"

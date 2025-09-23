@@ -73,4 +73,6 @@ export default {
     sun: 'line-md:sunny',
     moon: 'line-md:moon-simple',
     system: 'line-md:computer',
+    'show-description': 'line-md:menu-fold-right',
+    'hide-description': 'line-md:menu-fold-left',
 }

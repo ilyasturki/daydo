@@ -8,7 +8,7 @@ export const buttonVariants = tv({
     slots: {
         outer: [
             'inline-flex rounded-sm focus-visible:outline-none',
-            'disabled:pointer-events-none disabled:opacity-70',
+            'disabled:pointer-events-none disabled:contrast-80',
 
             'focus-visible:[&>span]:-translate-[3px] focus-visible:[&>span]:shadow-brutal-lg',
             // 'ring-1 ring-red-600', // Uncomment for debugging
