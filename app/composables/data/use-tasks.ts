@@ -1,6 +1,5 @@
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
-import { parse } from 'valibot'
 import { useDebounceFn } from '@vueuse/core'
 
 import type {
@@ -15,7 +14,6 @@ import {
     TaskInsertSchema,
     TaskUpdateSchema,
 } from '~~/shared/utils/valibot/task-schema'
-import { useToast } from '~/components/ui/toast/use-toast'
 import { useTable } from '~/composables/data/use-table'
 import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
@@ -34,8 +32,6 @@ export function useTasks() {
         add,
         remove,
         update,
-        updateClient,
-        updateServer,
     } = useTable<TaskSelect, TaskInsert, TaskInsertOutput, TaskUpdate>(
         'tasks',
         TaskInsertSchema,
@@ -45,59 +41,11 @@ export function useTasks() {
 
     const undoStack = ref<Command[]>([])
     const redoStack = ref<Command[]>([])
-    const { toastError } = useToast()
-
-    const debouncedServerUpdates = new Map<
-        string,
-        ReturnType<typeof useDebounceFn>
-    >()
-
-    function updateDebounced(id: string, fields: TaskUpdate) {
-        const validatedFields = parse(TaskUpdateSchema, fields)
-        const rollback = updateClient(id, validatedFields)
-
-        if (!debouncedServerUpdates.has(id)) {
-            const delayMs = 500
-            debouncedServerUpdates.set(
-                id,
-                useDebounceFn(
-                    (taskId: string, taskFields: TaskUpdate) =>
-                        updateServer(taskId, taskFields),
-                    delayMs,
-                    {
-                        maxWait: 2000,
-                    },
-                ),
-            )
-        }
-
-        const debouncedUpdateFn = debouncedServerUpdates.get(id)
-        if (!debouncedUpdateFn) {
-            logger.error('Debounced function not found for task', { id })
-            return validatedFields
-        }
-
-        debouncedUpdateFn(id, validatedFields).catch((error) => {
-            logger.error(
-                'Failed to execute debounced server update. Rollback',
-                error,
-            )
-            rollback()
-            toastError({
-                icon: 'alert',
-                title: 'Operation failed',
-                description:
-                    'The operation could not be completed. Please try again.',
-            })
-        })
-
-        return validatedFields
-    }
 
     async function updateTaskInternal(id: string, fields: TaskUpdate) {
         const newDate = fields.date
         if (newDate === undefined) {
-            return updateDebounced(id, fields)
+            return update(id, fields)
         }
 
         const task = tasks.value.find((t) => t.id === id)
@@ -229,9 +177,28 @@ export function useTasks() {
         await executeCommand(command)
     }
 
-    async function updateTask(id: string, fields: TaskUpdate) {
+    async function updateTaskImmediate(id: string, fields: TaskUpdate) {
         const command = new UpdateTaskCommand(id, fields)
         await executeCommand(command)
+    }
+
+    const delayMs = 500
+    const updateTaskDebounced = useDebounceFn(
+        (id: string, fields: TaskUpdate) => updateTaskImmediate(id, fields),
+        delayMs,
+        {
+            maxWait: 2000,
+        },
+    )
+
+    function updateTask(id: string, fields: TaskUpdate) {
+        const isTextUpdate = 'title' in fields || 'description' in fields
+        if (isTextUpdate) {
+            updateTaskDebounced(id, fields)
+            return
+        }
+
+        updateTaskImmediate(id, fields)
     }
 
     async function undo() {
