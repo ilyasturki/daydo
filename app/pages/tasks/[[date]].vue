@@ -43,17 +43,45 @@ useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 const { tasks, addTask, removeTask, updateTask, undo, redo, canUndo, canRedo } =
     useTasks()
 
+const dayTaskComponent = useTemplateRef('day-task')
+
 function handleUndo() {
-    const undoneTask = undo()
-    if (undoneTask) {
-        currentDate.value = Temporal.PlainDate.from(undoneTask.date)
+    const result = undo()
+    if (result === undefined) {
+        return
+    }
+    const { task, focusField } = result
+    if (task !== undefined) {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        if (!taskDate.equals(currentDate.value)) {
+            currentDate.value = taskDate
+        }
+
+        if (focusField) {
+            nextTick(() => {
+                dayTaskComponent.value?.focusTask(task.id, focusField)
+            })
+        }
     }
 }
 
 function handleRedo() {
-    const redoneTask = redo()
-    if (redoneTask) {
-        currentDate.value = Temporal.PlainDate.from(redoneTask.date)
+    const result = redo()
+    if (result === undefined) {
+        return
+    }
+    const { task, focusField } = result
+    if (task !== undefined) {
+        const taskDate = Temporal.PlainDate.from(task.date)
+        if (!taskDate.equals(currentDate.value)) {
+            currentDate.value = taskDate
+        }
+
+        if (focusField) {
+            nextTick(() => {
+                dayTaskComponent.value?.focusTask(task.id, focusField)
+            })
+        }
     }
 }
 </script>
@@ -71,6 +99,7 @@ function handleRedo() {
     </Tooltip>
 
     <DayTask
+        ref="day-task"
         v-model:date="currentDate"
         :tasks="tasks"
         :can-undo="canUndo"

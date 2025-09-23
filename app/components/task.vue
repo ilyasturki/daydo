@@ -84,11 +84,28 @@ const taskMenuItems = [
 ]
 
 const titleInput = useTemplateRef('title-input')
+const descriptionTextarea = useTemplateRef('description-textarea')
+
 function focusTitleInput() {
     titleInput.value?.focus()
 }
+
+function focusDescriptionInput() {
+    descriptionTextarea.value?.focus()
+}
+
+function focusField(field: 'title' | 'description') {
+    if (field === 'title') {
+        focusTitleInput()
+    } else if (field === 'description') {
+        focusDescriptionInput()
+    }
+}
+
 defineExpose({
     focusTitle: focusTitleInput,
+    focusDescription: focusDescriptionInput,
+    focusField,
 })
 </script>
 
@@ -174,6 +191,7 @@ defineExpose({
         </div>
         <div class="group flex">
             <Textarea
+                ref="description-textarea"
                 :model-value="props.task.description ?? undefined"
                 name="task-description"
                 placeholder="Add details, notes, or context..."

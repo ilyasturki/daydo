@@ -47,11 +47,33 @@ function onUpdate(id: string, task: TaskUpdate) {
 }
 
 const pendingTasksEl = useTemplateRef('pending-tasks')
+const completedTasksEl = useTemplateRef('completed-tasks')
+
 function focusFirstTask() {
     pendingTasksEl.value?.focusFirstTask()
 }
+
+function focusTask(taskId: string, field?: 'title' | 'description') {
+    const isPendingTask = props.pendingTasks.some((task) => task.id === taskId)
+    if (isPendingTask) {
+        pendingTasksEl.value?.focusTask(taskId, field)
+        return
+    }
+
+    const isCompletedTask = props.completedTasks.some(
+        (task) => task.id === taskId,
+    )
+    if (isCompletedTask) {
+        completedTasksEl.value?.focusTask(taskId, field)
+        return
+    }
+
+    console.warn('Task not found in pending or completed lists', taskId)
+}
+
 defineExpose({
     focusFirstTask,
+    focusTask,
 })
 </script>
 
@@ -75,6 +97,7 @@ defineExpose({
     </LabeledSeparator>
 
     <TaskList
+        ref="completed-tasks"
         :tasks="props.completedTasks"
         intent="completed"
         @update="onUpdate"

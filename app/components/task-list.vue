@@ -61,8 +61,30 @@ const tasksEl = useTemplateRef('tasks')
 function focusFirstTask() {
     tasksEl.value?.at(-1)?.focusTitle()
 }
+
+function focusTask(taskId: string, field?: 'title' | 'description') {
+    const taskIndex = props.tasks.findIndex(task => task.id === taskId)
+    if (taskIndex === -1) {
+        logger.warn('Task not found for focus', taskId)
+        return
+    }
+
+    const taskComponent = tasksEl.value?.[taskIndex]
+    if (!taskComponent) {
+        logger.warn('Task component not found for focus', taskId)
+        return
+    }
+
+    if (field) {
+        taskComponent.focusField(field)
+    } else {
+        taskComponent.focusTitle()
+    }
+}
+
 defineExpose({
     focusFirstTask,
+    focusTask,
 })
 </script>
 

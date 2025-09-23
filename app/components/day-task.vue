@@ -199,6 +199,16 @@ whenever(redo, () => {
     if (!props.canRedo) return
     emit('redo')
 })
+
+function focusTask(taskId: string, field?: 'title' | 'description') {
+    nextTick(() => {
+        taskListContainer.value?.focusTask(taskId, field)
+    })
+}
+
+defineExpose({
+    focusTask,
+})
 </script>
 
 <template>

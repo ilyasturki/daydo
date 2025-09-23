@@ -19,9 +19,14 @@ import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
 const MAX_UNDO_HISTORY = 25
 
+interface UndoRedoResult {
+    task: TaskSelect | undefined
+    focusField?: 'title' | 'description'
+}
+
 interface Command {
-    execute: () => TaskSelect | undefined
-    undo: () => TaskSelect | undefined
+    execute: () => UndoRedoResult
+    undo: () => UndoRedoResult
     description: string
 }
 
@@ -80,18 +85,19 @@ export function useTasks() {
 
         constructor(private taskData: Omit<TaskInsert, 'userId'>) {}
 
-        execute() {
+        execute(): UndoRedoResult {
             const result = add(this.taskData)
             this.addedTask = insertOutputToSelect(result)
-            return this.addedTask
+            return { task: this.addedTask }
         }
 
-        undo() {
+        undo(): UndoRedoResult {
             if (!this.addedTask) {
                 logger.error('Cannot undo add: task not found')
-                return
+                return { task: undefined }
             }
-            return remove(this.addedTask.id)
+            const removedTask = remove(this.addedTask.id)
+            return { task: removedTask }
         }
     }
 
@@ -101,49 +107,69 @@ export function useTasks() {
 
         constructor(private taskId: string) {}
 
-        execute() {
+        execute(): UndoRedoResult {
             const result = remove(this.taskId)
             this.removedTask = result
-            return result
+            return { task: result }
         }
 
-        undo() {
+        undo(): UndoRedoResult {
             if (!this.removedTask) {
                 logger.error('Cannot undo remove: task data not captured')
-                return
+                return { task: undefined }
             }
-            return insertOutputToSelect(add(this.removedTask))
+            const addedTask = insertOutputToSelect(add(this.removedTask))
+            return { task: addedTask }
         }
     }
 
     class UpdateTaskCommand implements Command {
         private previousTask: TaskSelect | undefined
+        private focusField?: 'title' | 'description'
         description = 'Update task'
 
         constructor(
             private taskId: string,
             private fields: TaskUpdate,
-        ) {}
+        ) {
+            // Determine which field should be focused based on what's being updated
+            if ('title' in fields && fields.title !== undefined) {
+                this.focusField = 'title'
+            } else if (
+                'description' in fields
+                && fields.description !== undefined
+            ) {
+                this.focusField = 'description'
+            }
+        }
 
-        execute() {
+        execute(): UndoRedoResult {
             this.previousTask = tasks.value.find((t) => t.id === this.taskId)
             if (!this.previousTask) {
                 logger.error('Cannot update: task not found')
-                return
+                return { task: undefined }
             }
             // Create a deep copy to preserve state
             this.previousTask = { ...this.previousTask }
 
-            return updateTaskInternal(this.taskId, this.fields)
+            const updatedTask = updateTaskInternal(this.taskId, this.fields)
+            return {
+                task: updatedTask,
+                focusField: this.focusField,
+            }
         }
 
-        undo() {
+        undo(): UndoRedoResult {
             if (!this.previousTask) {
                 logger.error('Cannot undo update: previous state not captured')
-                return
+                return { task: undefined }
             }
 
-            return update(this.taskId, this.previousTask)
+            const restoredTask = update(this.taskId, this.previousTask)
+            return {
+                task: restoredTask,
+                focusField: this.focusField,
+            }
         }
     }
 
