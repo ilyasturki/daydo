@@ -113,107 +113,112 @@ defineExpose({
     <component
         v-bind="$attrs"
         :is="props.as"
+        class="flex items-center gap-2"
     >
-        <div class="group flex">
-            <Tooltip
-                :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
-            >
-                <Checkbox
-                    v-model="isChecked"
+        <div class="w-full">
+            <div class="group flex">
+                <Tooltip
+                    :content="isChecked ? 'Mark as incomplete' : 'Mark as done'"
+                >
+                    <Checkbox
+                        v-model="isChecked"
+                        :intent="props.intent"
+                        name="task-is-done"
+                        size="sm"
+                        class="-translate-0.5"
+                        :aria-label="
+                            isChecked ?
+                                'Mark task as incomplete'
+                            :   'Mark task as done'
+                        "
+                    />
+                </Tooltip>
+
+                <Input
+                    ref="title-input"
+                    :model-value="props.task.title ?? undefined"
+                    name="task-title"
+                    placeholder="What needs to be done?"
                     :intent="props.intent"
-                    name="task-is-done"
                     size="sm"
                     :is-grouped="true"
-                    :aria-label="
-                        isChecked ?
-                            'Mark task as incomplete'
-                        :   'Mark task as done'
+                    class="w-full"
+                    @update:model-value="(title) => emit('update', { title })"
+                />
+            </div>
+            <div class="group flex">
+                <Tooltip
+                    v-if="!props.disableMove && !props.isFirst"
+                    content="Move Up"
+                >
+                    <Button
+                        :intent="props.intent"
+                        icon="chevron-up"
+                        aria-label="Move up"
+                        size="sm"
+                        icon-size="1.8em"
+                        :is-squared="true"
+                        :is-grouped="true"
+                        :class="props.isLast ? 'flex-2' : 'flex-1'"
+                        @click="emit('moveUp')"
+                    />
+                </Tooltip>
+                <Tooltip
+                    v-if="!props.disableMove && !props.isLast"
+                    content="Move Down"
+                >
+                    <Button
+                        :intent="props.intent"
+                        icon="chevron-down"
+                        aria-label="Move down"
+                        size="sm"
+                        icon-size="1.8em"
+                        :is-squared="true"
+                        :is-grouped="true"
+                        :class="props.isFirst ? 'flex-2' : 'flex-1'"
+                        @click="emit('moveDown')"
+                    />
+                </Tooltip>
+                <DropdownMenu
+                    size="sm"
+                    :trigger="{
+                        intent: props.intent,
+                        icon: 'dots-vertical',
+                        iconSize: '1.7em',
+                        isSquared: true,
+                        isGrouped: true,
+                        'aria-label': 'Task options menu',
+                        class: 'flex-1',
+                    }"
+                    :items="taskMenuItems"
+                    :intent="props.intent"
+                />
+            </div>
+            <div class="group flex">
+                <Textarea
+                    ref="description-textarea"
+                    :model-value="props.task.description ?? undefined"
+                    name="task-description"
+                    placeholder="Add details, notes, or context..."
+                    :rows="1"
+                    :max-rows="8"
+                    :spellcheck="false"
+                    :intent="props.intent"
+                    size="sm"
+                    :is-grouped="true"
+                    :auto-resize="true"
+                    aria-label="Task description"
+                    class="grow"
+                    @update:model-value="
+                        (description) =>
+                            emit('update', {
+                                description,
+                            })
                     "
                 />
-            </Tooltip>
-            <Input
-                ref="title-input"
-                :model-value="props.task.title ?? undefined"
-                name="task-title"
-                placeholder="What needs to be done?"
-                :intent="props.intent"
-                size="sm"
-                :is-grouped="true"
-                class="w-full"
-                @update:model-value="(title) => emit('update', { title })"
-            />
-
-            <Tooltip
-                v-if="!props.disableMove && !props.isFirst"
-                content="Move Up"
-            >
-                <Button
-                    :intent="props.intent"
-                    icon="chevron-up"
-                    aria-label="Move up"
-                    size="sm"
-                    icon-size="1.8em"
-                    :is-squared="true"
-                    :is-grouped="true"
-                    :class="props.isLast ? 'fixed-w-16' : undefined"
-                    @click="emit('moveUp')"
-                />
-            </Tooltip>
-            <Tooltip
-                v-if="!props.disableMove && !props.isLast"
-                content="Move Down"
-            >
-                <Button
-                    :intent="props.intent"
-                    icon="chevron-down"
-                    aria-label="Move down"
-                    size="sm"
-                    icon-size="1.8em"
-                    :is-squared="true"
-                    :is-grouped="true"
-                    :class="props.isFirst ? 'fixed-w-16' : undefined"
-                    @click="emit('moveDown')"
-                />
-            </Tooltip>
-            <DropdownMenu
-                size="sm"
-                :trigger="{
-                    intent: props.intent,
-                    icon: 'dots-vertical',
-                    iconSize: '1.7em',
-                    isSquared: true,
-                    isGrouped: true,
-                    'aria-label': 'Task options menu',
-                }"
-                :items="taskMenuItems"
-                :intent="props.intent"
-            />
+            </div>
+            <slot name="extra" />
         </div>
-        <div class="group flex">
-            <Textarea
-                ref="description-textarea"
-                :model-value="props.task.description ?? undefined"
-                name="task-description"
-                placeholder="Add details, notes, or context..."
-                :rows="1"
-                :max-rows="8"
-                :spellcheck="false"
-                :intent="props.intent"
-                size="sm"
-                :is-grouped="true"
-                :auto-resize="true"
-                aria-label="Task description"
-                class="grow"
-                @update:model-value="
-                    (description) =>
-                        emit('update', {
-                            description,
-                        })
-                "
-            />
-        </div>
-
-        <slot name="extra" />
     </component>
 
     <AlertDialog
