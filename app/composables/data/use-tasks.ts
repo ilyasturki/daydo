@@ -20,8 +20,8 @@ import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 const MAX_UNDO_HISTORY = 25
 
 interface Command {
-    execute: () => Promise<unknown>
-    undo: () => Promise<unknown>
+    execute: () => TaskSelect | undefined
+    undo: () => TaskSelect | undefined
     description: string
 }
 
@@ -29,9 +29,9 @@ export function useTasks() {
     const {
         elements: tasks,
         isPending,
-        add,
-        remove,
-        update,
+        addSynchronous: add,
+        removeSynchronous: remove,
+        updateSynchronous: update,
     } = useTable<TaskSelect, TaskInsert, TaskInsertOutput, TaskUpdate>(
         'tasks',
         TaskInsertSchema,
@@ -42,7 +42,7 @@ export function useTasks() {
     const undoStack = ref<Command[]>([])
     const redoStack = ref<Command[]>([])
 
-    async function updateTaskInternal(id: string, fields: TaskUpdate) {
+    function updateTaskInternal(id: string, fields: TaskUpdate) {
         const newDate = fields.date
         if (newDate === undefined) {
             return update(id, fields)
@@ -71,7 +71,7 @@ export function useTasks() {
             sortKey,
         }
 
-        return await update(id, newFields)
+        return update(id, newFields)
     }
 
     class AddTaskCommand implements Command {
@@ -80,20 +80,18 @@ export function useTasks() {
 
         constructor(private taskData: Omit<TaskInsert, 'userId'>) {}
 
-        async execute() {
-            const result = await add(this.taskData)
-            if (result) {
-                this.addedTask = result
-            }
-            return result
+        execute() {
+            const result = add(this.taskData)
+            this.addedTask = insertOutputToSelect(result)
+            return this.addedTask
         }
 
-        async undo() {
+        undo() {
             if (!this.addedTask) {
                 logger.error('Cannot undo add: task not found')
                 return
             }
-            return await remove(this.addedTask.id)
+            return remove(this.addedTask.id)
         }
     }
 
@@ -103,24 +101,18 @@ export function useTasks() {
 
         constructor(private taskId: string) {}
 
-        async execute() {
-            // Capture task before removal
-            this.removedTask = tasks.value.find((t) => t.id === this.taskId)
-            if (!this.removedTask) {
-                logger.error('Cannot remove: task not found')
-                return
-            }
-            // Create a deep copy to preserve state
-            this.removedTask = { ...this.removedTask }
-            return await remove(this.taskId)
+        execute() {
+            const result = remove(this.taskId)
+            this.removedTask = result
+            return result
         }
 
-        async undo() {
+        undo() {
             if (!this.removedTask) {
                 logger.error('Cannot undo remove: task data not captured')
                 return
             }
-            return await add(this.removedTask)
+            return insertOutputToSelect(add(this.removedTask))
         }
     }
 
@@ -133,7 +125,7 @@ export function useTasks() {
             private fields: TaskUpdate,
         ) {}
 
-        async execute() {
+        execute() {
             this.previousTask = tasks.value.find((t) => t.id === this.taskId)
             if (!this.previousTask) {
                 logger.error('Cannot update: task not found')
@@ -142,21 +134,21 @@ export function useTasks() {
             // Create a deep copy to preserve state
             this.previousTask = { ...this.previousTask }
 
-            return await updateTaskInternal(this.taskId, this.fields)
+            return updateTaskInternal(this.taskId, this.fields)
         }
 
-        async undo() {
+        undo() {
             if (!this.previousTask) {
                 logger.error('Cannot undo update: previous state not captured')
                 return
             }
 
-            return await update(this.taskId, this.previousTask)
+            return update(this.taskId, this.previousTask)
         }
     }
 
-    async function executeCommand(command: Command) {
-        const result = await command.execute()
+    function executeCommand(command: Command) {
+        const result = command.execute()
         undoStack.value.push(command)
 
         if (undoStack.value.length > MAX_UNDO_HISTORY) {
@@ -167,19 +159,19 @@ export function useTasks() {
         return result
     }
 
-    async function addTask(taskData: Omit<TaskInsert, 'userId'>) {
+    function addTask(taskData: Omit<TaskInsert, 'userId'>) {
         const command = new AddTaskCommand(taskData)
-        await executeCommand(command)
+        executeCommand(command)
     }
 
-    async function removeTask(id: string) {
+    function removeTask(id: string) {
         const command = new RemoveTaskCommand(id)
-        await executeCommand(command)
+        executeCommand(command)
     }
 
-    async function updateTaskImmediate(id: string, fields: TaskUpdate) {
+    function updateTaskImmediate(id: string, fields: TaskUpdate) {
         const command = new UpdateTaskCommand(id, fields)
-        await executeCommand(command)
+        executeCommand(command)
     }
 
     const delayMs = 500
@@ -201,27 +193,29 @@ export function useTasks() {
         updateTaskImmediate(id, fields)
     }
 
-    async function undo() {
+    function undo() {
         const command = undoStack.value.pop()
         if (command) {
-            await command.undo()
+            const result = command.undo()
             redoStack.value.push(command)
 
             if (redoStack.value.length > MAX_UNDO_HISTORY) {
                 redoStack.value.shift()
             }
+            return result
         }
     }
 
-    async function redo() {
+    function redo() {
         const command = redoStack.value.pop()
         if (command) {
-            await command.execute()
+            const result = command.execute()
             undoStack.value.push(command)
 
             if (undoStack.value.length > MAX_UNDO_HISTORY) {
                 undoStack.value.shift()
             }
+            return result
         }
     }
 

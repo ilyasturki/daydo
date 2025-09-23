@@ -40,7 +40,22 @@ watch(
 // Reactive title
 useHead({ title: () => `Tasks ${currentDate.value.toString()}` })
 
-const { tasks, addTask, removeTask, updateTask, undo, redo, canUndo, canRedo } = useTasks()
+const { tasks, addTask, removeTask, updateTask, undo, redo, canUndo, canRedo } =
+    useTasks()
+
+function handleUndo() {
+    const undoneTask = undo()
+    if (undoneTask) {
+        currentDate.value = Temporal.PlainDate.from(undoneTask.date)
+    }
+}
+
+function handleRedo() {
+    const redoneTask = redo()
+    if (redoneTask) {
+        currentDate.value = Temporal.PlainDate.from(redoneTask.date)
+    }
+}
 </script>
 
 <template>
@@ -64,7 +79,7 @@ const { tasks, addTask, removeTask, updateTask, undo, redo, canUndo, canRedo } =
         @add-task="addTask"
         @remove-task="removeTask"
         @update-task="updateTask"
-        @undo="undo"
-        @redo="redo"
+        @undo="handleUndo"
+        @redo="handleRedo"
     />
 </template>

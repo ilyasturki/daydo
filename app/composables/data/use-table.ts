@@ -165,8 +165,11 @@ export function useTable<
 
         if (index === -1) {
             logger.error('Failed to remove item. Item not found', { id })
-            return () => {
-                logger.warn('No-op rollback for failed remove operation')
+            return {
+                removedItem: undefined,
+                rollback: () => {
+                    logger.warn('No-op rollback for failed remove operation')
+                },
             }
         }
 
@@ -174,20 +177,26 @@ export function useTable<
 
         if (removedItem === undefined) {
             logger.error('Failed to remove item. Item undefined', { id, index })
-            return () => {
-                logger.warn('No-op rollback for failed remove operation')
+            return {
+                removedItem: undefined,
+                rollback: () => {
+                    logger.warn('No-op rollback for failed remove operation')
+                },
             }
         }
 
-        return () => {
-            records.value.splice(index, 0, removedItem)
+        return {
+            removedItem,
+            rollback: () => {
+                records.value.splice(index, 0, removedItem)
+            },
         }
     }
     async function removeServer(id: string) {
         return await deleteResource(id)
     }
     async function remove(id: string) {
-        const rollback = removeClient(id)
+        const { rollback } = removeClient(id)
         return await removeServer(id).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
@@ -200,7 +209,7 @@ export function useTable<
         })
     }
     function removeSynchronous(id: string) {
-        const rollback = removeClient(id)
+        const { removedItem, rollback } = removeClient(id)
         removeServer(id).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
@@ -211,6 +220,7 @@ export function useTable<
                     'The operation could not be completed. Please try again.',
             })
         })
+        return removedItem
     }
 
     function updateClient(id: string, fields: TUpdate) {
@@ -221,17 +231,24 @@ export function useTable<
                 'Failed to update item. Item not found at index',
                 index,
             )
-            return () => {
-                logger.warn('No-op rollback for failed update operation')
+            return {
+                updatedItem: undefined,
+                rollback: () => {
+                    logger.warn('No-op rollback for failed update operation')
+                },
             }
         }
         const itemBeforeUpdate = { ...item }
-        records.value[index] = {
+        const updatedItem = {
             ...itemBeforeUpdate,
             ...fields,
         }
-        return () => {
-            records.value[index] = itemBeforeUpdate
+        records.value[index] = updatedItem
+        return {
+            updatedItem,
+            rollback: () => {
+                records.value[index] = itemBeforeUpdate
+            },
         }
     }
     async function updateServer(id: string, fields: TUpdate) {
@@ -240,7 +257,7 @@ export function useTable<
     async function update(id: string, fields: TUpdate) {
         const validatedFields = parse(updateSchema, fields)
 
-        const rollback = updateClient(id, validatedFields)
+        const { rollback } = updateClient(id, validatedFields)
         return await updateServer(id, validatedFields).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
@@ -255,7 +272,7 @@ export function useTable<
     function updateSynchronous(id: string, fields: TUpdate) {
         const validatedFields = parse(updateSchema, fields)
 
-        const rollback = updateClient(id, validatedFields)
+        const { updatedItem, rollback } = updateClient(id, validatedFields)
         updateServer(id, validatedFields).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
             rollback()
@@ -267,7 +284,7 @@ export function useTable<
             })
         })
 
-        return validatedFields
+        return updatedItem
     }
 
     return {
