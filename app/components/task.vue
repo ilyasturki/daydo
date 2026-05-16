@@ -89,13 +89,12 @@ const descriptionTextarea = useTemplateRef('description-textarea')
 const isDescriptionVisible = ref<boolean>(
     props.task.description !== null && props.task.description.trim() !== '',
 )
-async function toggleDescriptionVisibility() {
-    isDescriptionVisible.value = !isDescriptionVisible.value
-
-    if (isDescriptionVisible.value) {
+async function showAndFocusDescription() {
+    if (!isDescriptionVisible.value) {
+        isDescriptionVisible.value = true
         await nextTick()
-        descriptionTextarea.value?.focus()
     }
+    descriptionTextarea.value?.focus()
 }
 
 function focusTitleInput() {
@@ -162,20 +161,16 @@ defineExpose({
             <div class="group flex">
                 <Tooltip
                     :content="
-                        isDescriptionVisible ? 'Hide description' : (
+                        isDescriptionVisible ? 'Focus description' : (
                             'Add description'
                         )
                     "
                 >
                     <Button
                         :intent="props.intent"
-                        :icon="
-                            isDescriptionVisible ? 'hide-description' : (
-                                'show-description'
-                            )
-                        "
+                        icon="description"
                         :aria-label="
-                            isDescriptionVisible ? 'Hide description' : (
+                            isDescriptionVisible ? 'Focus description' : (
                                 'Add description'
                             )
                         "
@@ -183,12 +178,8 @@ defineExpose({
                         icon-size="1.8em"
                         :is-squared="true"
                         :is-grouped="true"
-                        :disabled="
-                            isDescriptionVisible
-                            && props.task.description !== ''
-                        "
                         class="flex-1"
-                        @click="toggleDescriptionVisibility"
+                        @click="showAndFocusDescription"
                     />
                 </Tooltip>
                 <Tooltip
