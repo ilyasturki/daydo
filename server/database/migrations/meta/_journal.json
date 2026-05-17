@@ -1,26 +1,12 @@
 {
   "version": "7",
-  "dialect": "postgresql",
+  "dialect": "sqlite",
   "entries": [
     {
       "idx": 0,
-      "version": "7",
-      "when": 1750774909946,
-      "tag": "0000_neat_logan",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1751010972099,
-      "tag": "0001_bored_rage",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1751060752305,
-      "tag": "0002_unusual_amazoness",
+      "version": "6",
+      "when": 1779005781231,
+      "tag": "0000_soft_spectrum",
       "breakpoints": true
     }
   ]

@@ -1,12 +1,16 @@
 import { defineConfig } from 'drizzle-kit'
 
+const databaseUrl = process.env.NUXT_DATABASE_URL
+if (!databaseUrl) {
+    throw new Error('NUXT_DATABASE_URL environment variable is not set')
+}
+
 export default defineConfig({
-    dialect: 'postgresql',
+    dialect: 'sqlite',
     schema: './server/database/schema.ts',
     out: './server/database/migrations',
     strict: true,
     dbCredentials: {
-        // eslint-disable-next-line ts/no-non-null-assertion
-        url: process.env.DATABASE_URL!,
+        url: databaseUrl,
     },
 })

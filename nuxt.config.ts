@@ -27,7 +27,6 @@ export default defineNuxtConfig({
 
     runtimeConfig: {
         resendApiKey: process.env.RESEND_API_KEY,
-        databaseUrl: process.env.DATABASE_URL,
     },
 
     typescript: {

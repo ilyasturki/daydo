@@ -1,15 +1,9 @@
-import {
-    boolean,
-    integer,
-    pgEnum,
-    pgTable,
-    text,
-    timestamp,
-} from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 import { currentDate } from './db-utils'
 
-export const users = pgTable('users', {
+export const users = sqliteTable('users', {
     id: text()
         .primaryKey()
         .$default(() => crypto.randomUUID()),
@@ -17,35 +11,26 @@ export const users = pgTable('users', {
     githubId: integer().unique(),
     googleId: text().unique(),
     hashedPassword: text(),
-    isEmailVerified: boolean().notNull().default(false),
-    createdAt: timestamp({ mode: 'string', withTimezone: true })
+    isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
+    createdAt: text()
         .notNull()
-        .defaultNow(),
-    updatedAt: timestamp({ mode: 'string', withTimezone: true })
+        .default(sql`CURRENT_TIMESTAMP`),
+    updatedAt: text()
         .notNull()
-        .defaultNow()
+        .default(sql`CURRENT_TIMESTAMP`)
         .$onUpdate(currentDate),
 })
 
-export const verificationTokens = pgTable('verification_tokens', {
-    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+export const verificationTokens = sqliteTable('verification_tokens', {
+    id: integer().primaryKey({ autoIncrement: true }),
     userId: text()
         .notNull()
         .references(() => users.id, { onDelete: 'cascade' }),
     token: text().notNull().unique(),
-    expiresAt: timestamp({ mode: 'string', withTimezone: true }).notNull(),
+    expiresAt: text().notNull(),
 })
 
-export const statusEnum = pgEnum('status', ['pending', 'completed'])
-export const priorityEnum = pgEnum('priority', [
-    'lowest',
-    'low',
-    'medium',
-    'high',
-    'highest',
-])
-
-export const tasks = pgTable('tasks', {
+export const tasks = sqliteTable('tasks', {
     id: text()
         .primaryKey()
         .notNull()
@@ -57,13 +42,15 @@ export const tasks = pgTable('tasks', {
     title: text(),
     description: text(),
     date: text().notNull(),
-    status: statusEnum().notNull(),
-    priority: priorityEnum().notNull().default('medium'),
-    createdAt: timestamp({ mode: 'string', withTimezone: true })
+    status: text({ enum: ['pending', 'completed'] }).notNull(),
+    priority: text({ enum: ['lowest', 'low', 'medium', 'high', 'highest'] })
         .notNull()
-        .defaultNow(),
-    updatedAt: timestamp({ mode: 'string', withTimezone: true })
+        .default('medium'),
+    createdAt: text()
         .notNull()
-        .defaultNow()
+        .default(sql`CURRENT_TIMESTAMP`),
+    updatedAt: text()
+        .notNull()
+        .default(sql`CURRENT_TIMESTAMP`)
         .$onUpdate(currentDate),
 })
