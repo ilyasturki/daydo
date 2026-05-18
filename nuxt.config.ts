@@ -1,18 +1,28 @@
 import tailwindcss from '@tailwindcss/vite'
+import { capitalCase } from 'change-case'
 
 import iconAliases from './app/config/icon-aliases'
 import { appAutoImport, serverAutoImport } from './config/auto-import'
+import { description, name } from './package.json'
 
 export default defineNuxtConfig({
-    compatibilityDate: '2024-09-19',
-    ssr: false,
+    compatibilityDate: '2026-04-29',
+
+    ssr: true,
+    // SSR is only desired for the public landing page (`/`). Every other
+    // route (auth, tasks, preferences, showcase, local sandbox, legal pages)
+    // is rendered client-side.
+    routeRules: {
+        '/**': { ssr: false },
+        '/': { ssr: true },
+    },
+
     devtools: {
         enabled: true,
         telemetry: false,
-        timeline: {
-            enabled: true,
-        },
+        timeline: { enabled: true },
     },
+
     modules: [
         'reka-ui/nuxt',
         '@nuxt/icon',
@@ -30,18 +40,16 @@ export default defineNuxtConfig({
     },
 
     typescript: {
-        typeCheck: true,
-        // Enable type checking for test files
+        // Type-checking runs via `bun run typecheck` (vue-tsc), not the dev
+        // server, to keep HMR fast.
         tsConfig: {
             include: ['../tests/**/*'],
         },
     },
 
-    // Tailwind CSS
     css: ['./app/assets/css/main.css'],
     vite: { plugins: [tailwindcss()] },
 
-    // Disable automatic imports
     imports: {
         scan: false,
         imports: appAutoImport,
@@ -58,14 +66,12 @@ export default defineNuxtConfig({
         imports: {
             imports: serverAutoImport,
         },
-        // Minimize total network bytes
         compressPublicAssets: {
             gzip: true,
             brotli: true,
         },
     },
 
-    // Remove example pages in production
     ignore:
         process.env.NODE_ENV === 'production' ?
             ['app/pages/ui/*.vue', 'app/components/examples/**/*.vue']
@@ -96,8 +102,12 @@ export default defineNuxtConfig({
                 'script-src': [
                     "'strict-dynamic'",
                     "'nonce-{{nonce}}'",
-                    "'unsafe-eval'",
+                    ...(process.env.NODE_ENV === 'production' ?
+                        []
+                    :   ["'unsafe-eval'"]),
                 ],
+                'upgrade-insecure-requests':
+                    process.env.NODE_ENV === 'production',
             },
         },
         xssValidator: {
@@ -113,18 +123,16 @@ export default defineNuxtConfig({
 
     // SEO
     site: {
-        url: 'https://daydo.io',
-        name: 'DayDo',
-        description:
-            'A simple, elegant task management app that helps you organize your daily tasks efficiently.',
+        url: process.env.NUXT_SITE_URL || 'https://daydo.io',
+        name: capitalCase(name),
+        description,
         defaultLocale: 'en',
     },
-    ogImage: {
-        enabled: false, // Disable because SSR disabled
-    },
-    schemaOrg: {
-        enabled: false, // Disable because SSR disabled
-    },
+    sitemap: { zeroRuntime: true },
+    // Only the landing page is SSR — disable OG image and schema-org which
+    // need SSR everywhere they appear.
+    ogImage: { enabled: false },
+    schemaOrg: { enabled: false },
     robots: {
         groups: [
             {

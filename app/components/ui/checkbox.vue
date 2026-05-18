@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Checkbox } from 'reka-ui/namespaced'
 
 import type { ButtonVariantProps } from './button/button-variants'
@@ -13,7 +14,7 @@ export interface CheckboxProps {
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
     isGrouped?: ButtonVariantProps['isGrouped']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const model = defineModel<CheckboxModel>({ required: true })
@@ -46,7 +47,7 @@ const variants = computed(() =>
     <Checkbox.Root
         v-model="model"
         :name="props.name"
-        :class="variants.outer({ class: cn('w-auto', props.class) })"
+        :class="variants.outer({ class: ['w-auto', props.class] })"
     >
         <span :class="variants.inner()">
             <Checkbox.Indicator :as-child="true">

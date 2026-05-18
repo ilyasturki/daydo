@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import { AuthState } from '#components'
 import AppLogo from '~/components/app/app-logo.vue'
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 
 const props = defineProps<{
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 </script>
 
@@ -17,7 +18,7 @@ const props = defineProps<{
         <AuthState v-slot="{ loggedIn }">
             <ButtonAnchor
                 v-if="loggedIn"
-                :href="TASKS_URL"
+                :href="TASKS_ROUTE"
                 intent="secondary"
                 size="sm"
                 icon="tasks"
@@ -27,7 +28,7 @@ const props = defineProps<{
             </ButtonAnchor>
             <ButtonAnchor
                 v-else
-                :href="AUTH_URL"
+                :href="AUTH_ROUTE"
                 intent="secondary"
                 size="sm"
                 icon="account"

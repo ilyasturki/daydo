@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { EditableRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Editable } from 'reka-ui/namespaced'
 import { reactiveOmit } from '@vueuse/core'
 
 type RootProps = Omit<EditableRootProps, 'modelValue'>
 export type EditableProps = RootProps & {
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const model = defineModel<string>()

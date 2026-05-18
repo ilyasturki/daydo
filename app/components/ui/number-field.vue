@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { NumberField } from 'reka-ui/namespaced'
 
 import type { InputVariantProps } from './input/input-variants'
@@ -20,7 +21,7 @@ export interface NumberFieldProps {
     size?: InputVariantProps['size']
     isGrouped?: InputVariantProps['isGrouped']
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const model = defineModel<number | undefined>()

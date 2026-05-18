@@ -1,10 +1,13 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-import { currentDate } from './db-utils'
+import { currentDateStr } from '~~/shared/utils/sqlite'
 
 const timestamps = {
-    createdAt: text().notNull().$defaultFn(currentDate),
-    updatedAt: text().notNull().$defaultFn(currentDate).$onUpdate(currentDate),
+    createdAt: text().notNull().$defaultFn(currentDateStr),
+    updatedAt: text()
+        .notNull()
+        .$defaultFn(currentDateStr)
+        .$onUpdate(currentDateStr),
 }
 
 export const users = sqliteTable('users', {

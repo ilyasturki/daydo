@@ -4,6 +4,7 @@ import type {
     SplitterPanelProps as RekaSplitterPanelProps,
 } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { useEmitAsProps } from 'reka-ui'
 import { Splitter } from 'reka-ui/namespaced'
 
@@ -13,7 +14,7 @@ interface SplitterPanelProps {
     minSize?: RekaSplitterPanelProps['minSize']
     order?: RekaSplitterPanelProps['order']
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 type SplitterPanelEmits = RekaSplitterPanelEmits
 

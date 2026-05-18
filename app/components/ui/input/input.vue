@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { InputVariantProps } from './input-variants'
 import { inputVariants } from './input-variants'
@@ -18,7 +19,7 @@ export interface InputProps {
     intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
     isGrouped?: InputVariantProps['isGrouped']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const model = defineModel<string | undefined>({ required: true })

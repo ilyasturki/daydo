@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Select } from 'reka-ui/namespaced'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
@@ -13,7 +14,7 @@ const props = defineProps<{
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 
 const { label, placeholder, intent, size } = injectSelectContext()

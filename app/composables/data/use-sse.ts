@@ -1,20 +1,47 @@
 import { useEventListener, useEventSource } from '@vueuse/core'
 
-const logger = createLogger({ level: LogLevels.warn })
+import { createLogger } from '~~/shared/utils/create-logger'
 
-export function useSSE<T>(
+const logger = createLogger('use-sse')
+
+export interface UseSSEOptions {
+    /**
+     * Immediately open the connection when calling this composable
+     *
+     * @default true
+     */
+    immediate?: boolean
+}
+
+export function useSSE<Data>(
     url: MaybeRefOrGetter<string | URL | undefined>,
-    onMessage: (event: T) => void,
+    onMessage: (event: Data) => void,
+    options: UseSSEOptions = {},
 ) {
-    const { data, close, error } = useEventSource<string[], T>(url)
+    const { immediate } = options
+
+    const {
+        status,
+        data,
+        open: restart,
+        close,
+        error,
+    } = useEventSource<string[], Data>(url, [], {
+        immediate,
+        autoReconnect: true,
+        serializer: {
+            read: (rawData) =>
+                rawData === undefined ? undefined : JSON.parse(rawData),
+        },
+    })
 
     onBeforeUnmount(() => {
-        logger.log('unmount : Closing SSE connection')
+        logger.debug('unmount : Closing SSE connection')
         close()
     })
     // Fix for firefox. Otherwise, firefox shows an error message when the page is refreshed
-    useEventListener('beforeunload', () => {
-        logger.log('unload : Closing SSE connection')
+    const cleanUpEventListener = useEventListener('beforeunload', () => {
+        logger.debug('unload : Closing SSE connection')
         close()
     })
 
@@ -24,16 +51,23 @@ export function useSSE<T>(
         }
     })
 
-    // const parsedData = computed(() => {
-    //     return data.value === undefined ?
-    //             undefined
-    //         :   (JSON.parse(data.value) as T)
-    // })
     watch(data, () => {
         if (data.value === null) {
-            logger.warn('SSE Issue')
+            logger.warn('SSE Issue, data is null')
             return
         }
         onMessage(data.value)
     })
+
+    function stop() {
+        logger.info('cleanUp : Closing SSE connection')
+        close()
+        cleanUpEventListener()
+    }
+
+    return {
+        status,
+        restart,
+        stop,
+    }
 }

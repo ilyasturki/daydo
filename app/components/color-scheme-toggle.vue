@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { capitalCase } from 'change-case'
-import { useColorMode, useCycleList } from '@vueuse/core'
+import { useCycleList } from '@vueuse/core'
 
+import type { ColorMode } from '~/composables/use-color-scheme'
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import ToggleState from '~/components/ui/toggle-state.vue'
+import { useColorScheme } from '~/composables/use-color-scheme'
 
 const props = defineProps<{
     disableAuto?: boolean
@@ -11,39 +13,37 @@ const props = defineProps<{
     size?: ButtonVariantProps['size']
 }>()
 
-const { store } = useColorMode({
-    attribute: 'data-theme',
-})
+const { mode, setMode } = useColorScheme()
 
-const themeList = computed<('light' | 'dark' | 'auto')[]>(() => {
+const themeList = computed<ColorMode[]>(() => {
     return props.disableAuto ? ['light', 'dark'] : ['light', 'dark', 'auto']
 })
 
-if (store.value === 'auto' && props.disableAuto) {
-    store.value = 'light'
+if (mode.value === 'auto' && props.disableAuto) {
+    setMode('light')
 }
 const { state, next } = useCycleList(themeList, {
-    initialValue: store.value,
+    initialValue: mode.value,
 })
 
-watchEffect(() => (store.value = state.value))
+watchEffect(() => setMode(state.value))
 
-const iconMap: Record<'light' | 'dark' | 'auto', string> = {
+const iconMap: Record<ColorMode, string> = {
     light: 'sun',
     dark: 'moon',
     auto: 'system',
 }
-const icon = computed(() => iconMap[store.value])
+const icon = computed(() => iconMap[mode.value])
 </script>
 
 <template>
     <ToggleState
-        :state="store"
+        :state="mode"
         :icon="icon"
         :intent="props.intent"
         :size="props.size"
         @click="next()"
     >
-        {{ capitalCase(store) }}
+        {{ capitalCase(mode) }}
     </ToggleState>
 </template>

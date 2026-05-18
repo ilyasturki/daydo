@@ -30,7 +30,7 @@ async function onSubmit(values: SignInData) {
     await refresh()
 
     logger.info('User successfully signed in')
-    await navigateTo(TASKS_URL)
+    await navigateTo(TASKS_ROUTE)
 }
 function onUpdateForm(values: AuthData) {
     email.value = values.email

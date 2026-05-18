@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends object = object">
 import type { FlattenedItem } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Tree } from 'reka-ui/namespaced'
 
 import type { TreeNode } from './tree-types'
@@ -10,7 +11,7 @@ import { treeVariants } from './tree-variants'
 export interface TreeItemProps<TN extends TreeNode = TreeNode> {
     item: FlattenedItem<TN>
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 export interface TreeItemEmits<TN extends TreeNode = TreeNode> {
     select: [item: TN]

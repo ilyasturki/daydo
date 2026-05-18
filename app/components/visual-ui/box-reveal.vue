@@ -1,11 +1,12 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Motion } from 'motion-v'
 
 interface BoxRevealProps {
     duration?: number
     delay?: number
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = withDefaults(defineProps<BoxRevealProps>(), {

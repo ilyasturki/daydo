@@ -1,46 +1,32 @@
-import { parse } from 'valibot'
+import type { TaskSelect } from '~~/shared/types/database/task'
+
+import { omit } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
-import { logger } from '~~/shared/utils/logger'
-import {
-    TaskInsertSchema,
-    TaskSelectSchema,
-} from '~~/shared/utils/valibot/task-schema'
+import { useTaskSSE } from '~~/server/utils/task-sse'
+import { parseBody } from '~~/server/utils/validate'
+import { TaskInsertSchema } from '~~/shared/utils/valibot/task-schema'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<TaskSelect> => {
     const { user } = await requireUserSession(event)
-    const clientId = await useServerClientId(event)
+    const taskSSE = await useTaskSSE(event, user.id)
 
-    const body = await readValidatedBody(event, (b) =>
-        parse(TaskInsertSchema, b),
-    )
+    const task = await parseBody(event, omit(TaskInsertSchema, ['userId']))
 
-    if (body.userId !== user.id) {
-        logger.error('User ID mismatch')
-    }
-
-    const [task] = await database
+    const [newTask] = await database
         .insert(tasks)
-        .values({
-            ...body,
-            userId: user.id,
-        })
+        .values({ ...task, userId: user.id })
         .returning()
 
-    if (task === undefined) {
+    if (newTask === undefined) {
         throw createError({
             statusCode: 500,
-            statusMessage: 'Internal Server Error',
+            statusMessage: 'Failed to create task',
         })
     }
 
-    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
-        action: 'add',
-        payload: task,
-        clientId,
-    })
+    taskSSE.add(newTask)
 
-    const validatedTask = parse(TaskSelectSchema, task)
-    return validatedTask
+    return newTask
 })

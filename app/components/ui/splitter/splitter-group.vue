@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { SplitterGroupProps as RekaSplitterGroupProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Splitter } from 'reka-ui/namespaced'
 
 interface Props {
     direction: RekaSplitterGroupProps['direction']
     autoSaveId?: RekaSplitterGroupProps['autoSaveId']
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = defineProps<Props>()

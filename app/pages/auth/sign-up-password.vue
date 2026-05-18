@@ -16,7 +16,7 @@ definePageMeta({
 const user = useRequiredUser()
 if (user.value.hasPassword) {
     logger.warn('User already has a password. No need to create one.')
-    await navigateTo(TASKS_URL)
+    await navigateTo(TASKS_ROUTE)
 }
 
 useHead({ title: 'Create Password' })
@@ -30,7 +30,7 @@ async function onSubmit(values: CreatePasswordData) {
         body: values,
     })
 
-    await navigateTo(TASKS_URL)
+    await navigateTo(TASKS_ROUTE)
 }
 </script>
 
@@ -52,7 +52,7 @@ async function onSubmit(values: CreatePasswordData) {
     </Card>
 
     <Anchor
-        :href="TASKS_URL"
+        :href="TASKS_ROUTE"
         icon="skip"
         icon-position="end"
         class="mt-4 self-start"

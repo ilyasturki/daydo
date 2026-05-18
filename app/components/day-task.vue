@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
 import { whenever } from '@vueuse/core'
@@ -26,8 +27,8 @@ import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 <script lang="ts" setup>
 interface Props {
     tasks: TaskSelect[] | readonly TaskSelect[]
-    class?: HTMLAttributes['class']
-    daytaskClass?: HTMLAttributes['class']
+    class?: ClassValue
+    daytaskClass?: ClassValue
     canUndo?: boolean
     canRedo?: boolean
 }

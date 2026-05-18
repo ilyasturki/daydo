@@ -1,0 +1,28 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "vue"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "warn",
+        "perf": "warn"
+    },
+    "options": {
+        "typeAware": true
+    },
+    "env": {
+        "browser": true,
+        "es2024": true,
+        "node": true
+    },
+    "rules": {
+        "typescript/no-floating-promises": "warn",
+        "typescript/unbound-method": "warn"
+    },
+    "ignorePatterns": [
+        "server/database/migrations/**",
+        ".nuxt/**",
+        ".output/**",
+        "node_modules/**",
+        "dist/**"
+    ]
+}

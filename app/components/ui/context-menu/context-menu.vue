@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { ContextMenu } from 'reka-ui/namespaced'
 
 import type { ContextMenuVariantProps } from './context-menu-variants'
@@ -43,7 +44,7 @@ export interface ContextMenuProps {
 
     intent?: ContextMenuVariantProps['intent']
     size?: ContextMenuVariantProps['size']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = withDefaults(defineProps<ContextMenuProps>(), {

@@ -1,42 +1,31 @@
-import type {
-    InsertBase,
-    SelectBase,
-    UpdateBase,
-} from '~/composables/data/use-table'
-
-type URL = `/api/tasks`
+import type { InsertMutBase, SelectMutBase } from './use-table'
+import type { CrudUrlsMutable } from '~/types/crud-urls'
 
 export function useCrud<
-    TSelect extends SelectBase,
-    TInsert extends InsertBase,
-    TUpdate extends UpdateBase,
->(baseUrl: URL, clientUUID: string) {
+    TSelect extends SelectMutBase,
+    TInsert extends InsertMutBase,
+    TUpdate extends Partial<SelectMutBase>,
+>(crudUrls: CrudUrlsMutable, clientUUID: string) {
     function postResource(data: TInsert) {
-        return $fetch<TSelect>(baseUrl, {
+        return $fetch<TSelect>(crudUrls.create, {
             method: 'POST',
             body: data,
-            query: {
-                clientUUID,
-            },
+            query: { clientUUID },
         }) as Promise<TSelect>
     }
 
     function deleteResource(id: string) {
-        return $fetch<TSelect>(`${baseUrl}/${id}`, {
+        return $fetch<TSelect>(crudUrls.delete(id), {
             method: 'DELETE',
-            query: {
-                clientUUID,
-            },
+            query: { clientUUID },
         }) as Promise<TSelect>
     }
 
     function patchResource(id: string, fields: TUpdate) {
-        return $fetch<TSelect>(`${baseUrl}/${id}`, {
+        return $fetch<TSelect>(crudUrls.update(id), {
             method: 'PATCH',
             body: fields,
-            query: {
-                clientUUID,
-            },
+            query: { clientUUID },
         }) as Promise<TSelect>
     }
 

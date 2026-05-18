@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import DialogClose from './dialog-close.vue'
 
@@ -8,7 +9,7 @@ export interface DialogFooterProps {
     confirmText?: string
     hiddenConfirm?: boolean
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = withDefaults(defineProps<DialogFooterProps>(), {

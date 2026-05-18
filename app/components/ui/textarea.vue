@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { InputVariantProps } from '~/components/ui/input/input-variants'
 import { inputVariants } from '~/components/ui/input/input-variants'
@@ -21,7 +22,7 @@ export interface TextareaProps {
     intent?: InputVariantProps['intent']
     size?: InputVariantProps['size']
     isGrouped?: InputVariantProps['isGrouped']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const model = defineModel<string | undefined>({ required: true })
@@ -124,7 +125,7 @@ defineExpose({
                 intent: props.intent,
                 size: props.size,
                 isGrouped: props.isGrouped,
-                class: cn('h-auto resize-none leading-7.5', props.class),
+                class: ['h-auto resize-none leading-7.5', props.class],
             })
         "
     />

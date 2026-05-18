@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CalendarRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import type { DateValue } from '@internationalized/date'
 import { useForwardProps } from 'reka-ui'
 import { Calendar } from 'reka-ui/namespaced'
@@ -18,7 +19,7 @@ export interface CalendarProps {
     reverseHeader?: boolean
 
     intent?: CalendarVariantProps['intent']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const date = defineModel<Temporal.PlainDate>()
@@ -72,7 +73,7 @@ const { root, gridHead, bodyGridRow, itemOuter, itemInner } = calendarVariants({
         v-slot="{ weekDays, grid }"
         :class="
             root({
-                class: cn(reverseHeader ? 'flex-col-reverse' : '', props.class),
+                class: [reverseHeader ? 'flex-col-reverse' : '', props.class],
             })
         "
         :model-value="calendarDate"

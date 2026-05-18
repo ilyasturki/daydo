@@ -8,14 +8,17 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
+
+import { useRequiredUser } from '~/composables/auth/use-required-user'
+import { useTable } from '~/composables/data/use-table'
+import { createCrudUrls } from '~/types/crud-urls'
+import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 import { insertOutputToSelect } from '~~/shared/types/database/task'
 import { logger } from '~~/shared/utils/logger'
 import {
     TaskInsertSchema,
     TaskUpdateSchema,
 } from '~~/shared/utils/valibot/task-schema'
-import { useTable } from '~/composables/data/use-table'
-import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
 const MAX_UNDO_HISTORY = 25
 
@@ -31,17 +34,29 @@ interface Command {
 }
 
 export function useTasks() {
+    const user = useRequiredUser()
+
     const {
-        elements: tasks,
+        records: tasks,
         isPending,
         addSynchronous: add,
         removeSynchronous: remove,
         updateSynchronous: update,
-    } = useTable<TaskSelect, TaskInsert, TaskInsertOutput, TaskUpdate>(
+    } = useTable<
+        TaskSelect,
+        TaskInsert,
+        TaskInsertOutput,
+        TaskUpdate,
+        { userId: string }
+    >(
         'tasks',
+        createCrudUrls('/api/tasks'),
         TaskInsertSchema,
         TaskUpdateSchema,
         insertOutputToSelect,
+        {
+            getContextFields: () => ({ userId: user.value.id }),
+        },
     )
 
     const undoStack = ref<Command[]>([])
@@ -132,7 +147,6 @@ export function useTasks() {
             private taskId: string,
             private fields: TaskUpdate,
         ) {
-            // Determine which field should be focused based on what's being updated
             if ('title' in fields && fields.title !== undefined) {
                 this.focusField = 'title'
             } else if (
@@ -149,7 +163,6 @@ export function useTasks() {
                 logger.error('Cannot update: task not found')
                 return { task: undefined }
             }
-            // Create a deep copy to preserve state
             this.previousTask = { ...this.previousTask }
 
             const updatedTask = updateTaskInternal(this.taskId, this.fields)

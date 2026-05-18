@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type {
     PatternBackgroundMaskVariants,
@@ -11,7 +12,7 @@ import {
 } from './background-pattern-variants'
 
 export interface BackgroundPatternProps {
-    class?: HTMLAttributes['class']
+    class?: ClassValue
     animationDirection?:
         | 'top'
         | 'bottom'
@@ -50,10 +51,10 @@ const durationFormSpeed = computed(
             patternBackgroundVariants({
                 intent: props.intent,
                 size: props.size,
-                class: cn(
+                class: [
                     ` ${props.animationDirection ? `move move-${props.animationDirection}` : ''} `,
                     props.class,
-                ),
+                ],
             })
         "
     >

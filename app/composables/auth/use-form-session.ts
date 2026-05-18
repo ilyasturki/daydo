@@ -19,13 +19,13 @@ export async function useRequiredFormSession() {
     }
 
     const { path } = useRoute()
-    if (path === AUTH_URL) {
+    if (path === AUTH_ROUTE) {
         logger.error(
-            `Can't redirect to ${AUTH_URL} page. Already in ${AUTH_URL} page`,
+            `Can't redirect to ${AUTH_ROUTE} page. Already in ${AUTH_ROUTE} page`,
         )
         return formSession
     }
 
-    await navigateTo(AUTH_URL)
+    await navigateTo(AUTH_ROUTE)
     return formSession
 }

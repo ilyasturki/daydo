@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { ToastVariants } from '~/components/ui/toast/toast-variants'
 import { logger } from '~~/shared/utils/logger'
@@ -10,7 +10,7 @@ export interface Toast {
     icon?: string
 
     intent?: ToastVariants['intent']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 export type ToastOptions = Omit<Toast, 'id'>
 

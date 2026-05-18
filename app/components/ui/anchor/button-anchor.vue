@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import { NuxtLink } from '#components'
@@ -13,15 +14,15 @@ export interface ButtonAnchorProps {
     icon?: string
     iconSize?: string
     iconPosition?: 'start' | 'end'
-    iconClass?: HTMLAttributes['class']
+    iconClass?: ClassValue
 
     intent?: ButtonVariantProps['intent']
     size?: ButtonVariantProps['size']
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
 
-    class?: HTMLAttributes['class']
-    innerClass?: HTMLAttributes['class']
+    class?: ClassValue
+    innerClass?: ClassValue
 }
 
 const props = withDefaults(defineProps<ButtonAnchorProps>(), {
@@ -55,10 +56,10 @@ const variants = computed(() =>
         <span
             :class="
                 variants.inner({
-                    class: cn(
+                    class: [
                         props.iconPosition === 'end' ? 'flex-row-reverse' : '',
                         props.innerClass,
-                    ),
+                    ],
                 })
             "
         >

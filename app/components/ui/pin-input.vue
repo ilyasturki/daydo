@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { PinInput } from 'reka-ui/namespaced'
 
 import { inputVariants } from '~/components/ui/input/input-variants'
 
 interface PinInputProps {
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 defineOptions({
@@ -46,7 +47,7 @@ function handleUpdate(values: number[]) {
             :class="
                 inputVariants({
                     isGrouped: 'pinInput',
-                    class: cn('w-full text-center', props.class),
+                    class: ['w-full text-center', props.class],
                 })
             "
         />

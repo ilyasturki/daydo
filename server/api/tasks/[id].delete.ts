@@ -1,42 +1,28 @@
 import { and, eq } from 'drizzle-orm'
-import { parse, pick } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
-import { TaskSelectSchema } from '~~/shared/utils/valibot/task-schema'
-
-const IDSchema = pick(TaskSelectSchema, ['id'])
+import { useTaskSSE } from '~~/server/utils/task-sse'
+import { requireTaskId } from '~~/server/utils/task'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)
-    const clientId = await useServerClientId(event)
+    const taskId = await requireTaskId(event)
+    const taskSSE = await useTaskSSE(event, user.id)
 
-    const { id: taskId } = await getValidatedRouterParams(event, (params) =>
-        parse(IDSchema, params),
-    )
+    const [deleted] = await database
+        .delete(tasks)
+        .where(and(eq(tasks.id, taskId), eq(tasks.userId, user.id)))
+        .returning({ id: tasks.id })
 
-    // Check if record exists and belongs to user
-    const existingRecord = await database.query.tasks.findFirst({
-        where: and(eq(tasks.id, taskId), eq(tasks.userId, user.id)),
-    })
-    if (existingRecord === undefined) {
+    if (deleted === undefined) {
         throw createError({
             statusCode: 404,
-            statusMessage: 'Record not found',
+            statusMessage: 'Task not found',
         })
     }
 
-    const [deletedTask] = await database
-        .delete(tasks)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, taskId)))
-        .returning()
+    taskSSE.remove(deleted.id)
 
-    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
-        action: 'remove',
-        payload: { id: taskId },
-        clientId,
-    })
-
-    const validatedTask = parse(TaskSelectSchema, deletedTask)
-    return validatedTask
+    setResponseStatus(event, 204)
 })

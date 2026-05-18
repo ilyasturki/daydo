@@ -63,7 +63,7 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
 
                     <AuthState v-slot="{ loggedIn }">
                         <ButtonAnchor
-                            :href="loggedIn ? TASKS_URL : AUTH_URL"
+                            :href="loggedIn ? TASKS_ROUTE : AUTH_ROUTE"
                             intent="primary"
                             size="lg"
                             icon="start"

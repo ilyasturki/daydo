@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { AcceptableValue, SelectItemSelectEvent } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { capitalCase } from 'change-case'
 import { createContext } from 'reka-ui'
 import { Select } from 'reka-ui/namespaced'
@@ -30,7 +31,7 @@ export interface SelectProps {
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']
 
-    triggerClass?: HTMLAttributes['class']
+    triggerClass?: ClassValue
 }
 </script>
 

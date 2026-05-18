@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
 import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { capitalCase } from 'change-case'
 import { useForwardPropsEmits } from 'reka-ui'
 import { DropdownMenu } from 'reka-ui/namespaced'
@@ -30,7 +31,7 @@ export type DropdownMenuProps = DropdownMenuRootProps & {
 
     intent?: MenuVariantProps['intent']
     size?: MenuVariantProps['size']
-    menuClass?: HTMLAttributes['class']
+    menuClass?: ClassValue
 }
 
 const props = withDefaults(defineProps<DropdownMenuProps>(), {})

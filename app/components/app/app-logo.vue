@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Checkbox from '~/components/ui/checkbox.vue'
 
 const props = defineProps<{
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 
 const route = useRoute()
-const isHomePage = computed(() => route.path === HOME_URL)
+const isHomePage = computed(() => route.path === LANDING_ROUTE)
 </script>
 
 <template>
@@ -31,7 +32,7 @@ const isHomePage = computed(() => route.path === HOME_URL)
     </div>
     <ButtonAnchor
         v-else
-        :href="HOME_URL"
+        :href="LANDING_ROUTE"
         intent="ghost"
         :class="props.class"
         inner-class="gap-2 p-1"

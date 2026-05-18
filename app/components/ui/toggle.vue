@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Toggle } from 'reka-ui'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
@@ -18,8 +19,8 @@ const props = defineProps<{
     size?: ButtonVariantProps['size']
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
-    class?: HTMLAttributes['class']
-    innerClass?: HTMLAttributes['class']
+    class?: ClassValue
+    innerClass?: ClassValue
 }>()
 const emit = defineEmits<{
     change: [value: boolean]

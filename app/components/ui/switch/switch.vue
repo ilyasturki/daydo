@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { SwitchRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { useForwardProps } from 'reka-ui'
 import { Switch } from 'reka-ui/namespaced'
 import { reactiveOmit } from '@vueuse/core'
@@ -9,8 +10,8 @@ import { switchVariants } from './switch-variants'
 
 type SwitchModel = boolean
 export type SwitchProps = SwitchRootProps & {
-    class?: HTMLAttributes['class']
-    thumbClass?: HTMLAttributes['class']
+    class?: ClassValue
+    thumbClass?: ClassValue
 }
 
 const switchStateModel = defineModel<SwitchModel>({ required: true })

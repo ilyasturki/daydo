@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Popover } from 'reka-ui/namespaced'
 
 import type { ButtonProps } from './button/button.vue'
@@ -9,7 +10,7 @@ export interface PopoverProps {
     triggerLabel?: string
     trigger?: ButtonProps & ButtonHTMLAttributes
 
-    contentClass?: HTMLAttributes['class']
+    contentClass?: ClassValue
     contentStyle?: HTMLAttributes['style']
 }
 

@@ -51,8 +51,8 @@ function cancel() {
         :remove-trigger="true"
         :nested="props.nestedDrawer"
         body-class="max-w-2xl px-3 py-5"
-        :class="{ 'z-100': props.nestedDrawer }"
-        :overlay-class="{ 'z-80': props.nestedDrawer }"
+        :class="props.nestedDrawer ? 'z-100' : ''"
+        :overlay-class="props.nestedDrawer ? 'z-80' : ''"
         @close="emit('close')"
     >
         <template #title>

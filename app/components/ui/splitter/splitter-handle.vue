@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Splitter } from 'reka-ui/namespaced'
 
 import { tv } from '~/utils/tailwind'
 
 const props = defineProps<{
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 
 const variants = tv({

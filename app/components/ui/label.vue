@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { LabelProps as RekaLabelProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Label, useForwardProps } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 
@@ -10,7 +11,7 @@ import { textVariants } from '~/components/ui/text/text-variants'
 export type LabelProps = RekaLabelProps & {
     intent?: TextVariantProps['intent']
     size?: TextVariantProps['size']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = defineProps<LabelProps>()
@@ -31,10 +32,10 @@ const forwardedProps = useForwardProps(
             textVariants({
                 intent: props.intent,
                 size: props.size,
-                class: cn(
+                class: [
                     'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
                     props.class,
-                ),
+                ],
             })
         "
     >

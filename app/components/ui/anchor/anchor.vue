@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { AnchorVariantProps } from './anchor-variants'
 import { NuxtLink } from '#components'
@@ -13,12 +14,12 @@ export interface AnchorProps {
     icon?: string
     iconSize?: string
     iconPosition?: 'start' | 'end'
-    iconClass?: HTMLAttributes['class']
+    iconClass?: ClassValue
 
     intent?: AnchorVariantProps['intent']
     size?: AnchorVariantProps['size']
 
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }
 
 const props = withDefaults(defineProps<AnchorProps>(), {
@@ -40,10 +41,10 @@ function animateIcon(event: MouseEvent | FocusEvent) {
             anchorVariants({
                 intent: props.intent,
                 size: props.size,
-                class: cn(
+                class: [
                     props.iconPosition === 'end' ? 'flex-row-reverse' : '',
                     props.class,
-                ),
+                ],
             })
         "
         @mouseenter="animateIcon"

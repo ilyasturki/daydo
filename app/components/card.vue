@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { VariantProps } from 'tailwind-variants/lite'
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import { tv } from '~/utils/tailwind'
 
@@ -10,7 +11,7 @@ const props = defineProps<{
     description?: string
 
     intent?: CardVariantProps['intent']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 defineSlots<{ default: [] }>()
 

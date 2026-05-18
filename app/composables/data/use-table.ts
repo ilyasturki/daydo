@@ -1,126 +1,81 @@
 import type { GenericSchema } from 'valibot'
+
 import { parse } from 'valibot'
 
-import type { SSEType } from '~~/shared/types/sse'
 import { useToast } from '~/components/ui/toast/use-toast'
-import { useRequiredUser } from '~/composables/auth/use-required-user'
 import { useCrud } from '~/composables/data/use-crud'
-import { useClientId } from './use-client-id'
-import { useSSE } from './use-sse'
 
-export interface SelectBase {
-    id: string
-    createdAt: string
-    updatedAt: string
-    userId: string
-}
-export interface InsertBase {
-    id?: string
-    createdAt?: string
-    updatedAt?: string
-    userId: string
-}
-export interface UpdateBase {
-    id?: string
-    createdAt?: string
-    updatedAt?: string
-    userId?: string
+import type {
+    InsertBase,
+    SelectBase,
+    UseTableReadonlyOptions,
+} from './use-table-readonly'
+import type { CrudUrls } from '~/types/crud-urls'
+
+import { useTableReadonly } from './use-table-readonly'
+
+export type SelectMutBase = SelectBase
+export type InsertMutBase = InsertBase
+
+export interface UseTableOptions<
+    TInsert extends InsertMutBase,
+    TContextFields extends Partial<TInsert>,
+> extends UseTableReadonlyOptions {
+    getContextFields: () => TContextFields
 }
 
 export function useTable<
-    TSelect extends SelectBase,
-    TInsert extends InsertBase,
-    TInsertOutput extends SelectBase,
-    TUpdate extends UpdateBase,
+    TSelect extends SelectMutBase,
+    TInsert extends InsertMutBase,
+    TInsertOutput extends SelectMutBase,
+    TUpdate extends Partial<TSelect>,
+    TContextFields extends Partial<TInsert>,
 >(
-    tableName: 'tasks',
+    name: string,
+    crudUrls: CrudUrls,
     insertSchema: GenericSchema<TInsert, TInsertOutput>,
     updateSchema: GenericSchema<TUpdate>,
     insertOutputToSelect: (output: TInsertOutput) => TSelect,
+    options: UseTableOptions<TInsert, TContextFields>,
 ) {
-    type TSSE = SSEType<TSelect, TUpdate>
+    const { records, fetchStatus, isPending, clientId, refresh, logger } =
+        useTableReadonly<TSelect, TUpdate>(name, crudUrls, options)
 
-    const records: Ref<TSelect[]> = ref([])
-    const isPending = ref(true)
+    const { toastError } = useToast()
 
-    const logger = createLogger({ tag: tableName, level: LogLevels.warn })
-
-    const apiUrl = `/api/${tableName}` as const
-    useFetch<TSelect[]>(apiUrl)
-        .then((data) => {
-            records.value = data.data.value ?? []
-            isPending.value = false
-
-            logger.trace(`Initialisation ${tableName} fetched`)
-        })
-        .catch((error: unknown) => {
-            logger.error(`Failed to fetch ${tableName}`, error)
-        })
-
-    const clientId = useClientId()
-
-    useSSE<TSSE>(`${apiUrl}/stream`, (event) => {
-        if (event.clientId === clientId.value) {
-            logger.info('SSE Event ignored. Same client ID', event)
-            return
-        }
-
-        logger.info('SSE Event received', event)
-        switch (event.action) {
-            case 'add':
-                records.value.push(event.payload)
-                break
-            case 'remove': {
-                const index = records.value.findIndex(
-                    (t) => t.id === event.payload.id,
-                )
-                if (index === -1) {
-                    logger.error(
-                        `SSE: Cannot remove ${tableName}. Record not found`,
-                        event,
-                    )
-                } else {
-                    records.value.splice(index, 1)
-                }
-                break
-            }
-            case 'update': {
-                const { id, fields } = event.payload
-
-                const tableIndex = records.value.findIndex((t) => t.id === id)
-                if (
-                    tableIndex === -1
-                    || records.value[tableIndex] === undefined
-                ) {
-                    logger.error(
-                        `SSE: Cannot update ${tableName}. Record not found`,
-                        event,
-                    )
-                } else {
-                    records.value[tableIndex] = {
-                        ...records.value[tableIndex],
-                        ...fields,
-                    }
-                }
-                break
-            }
-        }
-    })
-
-    const user = useRequiredUser()
     const { postResource, deleteResource, patchResource } = useCrud<
         TSelect,
         TInsertOutput,
         TUpdate
-    >(apiUrl, clientId.value)
-    const { toastError } = useToast()
+    >(crudUrls, clientId.value)
 
-    function addClient(record: Omit<TInsert, 'userId'>) {
+    function addClient(record: Omit<TInsert, keyof TContextFields>) {
+        const contextFields = options.getContextFields()
         const recordToSend = parse(insertSchema, {
             ...record,
-            userId: user.value.id,
-        })
+            ...contextFields,
+        } as unknown as TInsert)
         const recordSelect = insertOutputToSelect(recordToSend)
+
+        const existingIndex = records.value.findIndex(
+            (t) => t.id === recordSelect.id,
+        )
+        if (existingIndex !== -1) {
+            logger.info('Record already exists, updating in-place', {
+                id: recordSelect.id,
+            })
+            const previous = records.value[existingIndex]
+            records.value[existingIndex] = recordSelect
+            const rollback = () => {
+                if (previous === undefined) {
+                    records.value.splice(existingIndex, 1)
+                    return
+                }
+                records.value[existingIndex] = previous
+            }
+            return { record: recordToSend, rollback }
+        }
+
         const index = records.value.push(recordSelect) - 1
         const rollback = () => {
             records.value.splice(index, 1)
@@ -131,7 +86,7 @@ export function useTable<
         return await postResource(record)
     }
 
-    async function add(newRecord: Omit<TInsert, 'userId'>) {
+    async function add(newRecord: Omit<TInsert, keyof TContextFields>) {
         const { record, rollback } = addClient(newRecord)
         return await addServer(record).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
@@ -142,10 +97,11 @@ export function useTable<
                 description:
                     'The operation could not be completed. Please try again.',
             })
+            return undefined
         })
     }
 
-    function addSynchronous(newRecord: Omit<TInsert, 'userId'>) {
+    function addSynchronous(newRecord: Omit<TInsert, keyof TContextFields>) {
         const { record, rollback } = addClient(newRecord)
         addServer(record).catch((error) => {
             logger.error('Failed to execute async operation. Rollback', error)
@@ -206,6 +162,7 @@ export function useTable<
                 description:
                     'The operation could not be completed. Please try again.',
             })
+            return undefined
         })
     }
     function removeSynchronous(id: string) {
@@ -267,6 +224,7 @@ export function useTable<
                 description:
                     'The operation could not be completed. Please try again.',
             })
+            return undefined
         })
     }
     function updateSynchronous(id: string, fields: TUpdate) {
@@ -288,22 +246,19 @@ export function useTable<
     }
 
     return {
-        elements: readonly(records),
-        mutableElements: records,
-        isPending: readonly(isPending),
+        records,
 
-        addClient,
-        addServer,
+        fetchStatus,
+        isPending,
+
+        refresh,
+
         add,
         addSynchronous,
 
-        removeClient,
-        removeServer,
         remove,
         removeSynchronous,
 
-        updateClient,
-        updateServer,
         update,
         updateSynchronous,
     }

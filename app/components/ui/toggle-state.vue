@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="State extends string">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import Button from '~/components/ui/button/button.vue'
@@ -14,8 +15,8 @@ const props = defineProps<{
     size?: ButtonVariantProps['size']
     isSquared?: ButtonVariantProps['isSquared']
     isGrouped?: ButtonVariantProps['isGrouped']
-    class?: HTMLAttributes['class']
-    innerClass?: HTMLAttributes['class']
+    class?: ClassValue
+    innerClass?: ClassValue
 }>()
 
 defineSlots<{ default: [] }>()

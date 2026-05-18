@@ -1,43 +1,26 @@
+import type { TaskSelect } from '~~/shared/types/database/task'
+
 import { and, eq } from 'drizzle-orm'
-import { parse } from 'valibot'
+import { omit } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
-import {
-    TaskIDSchema,
-    TaskSelectSchema,
-    TaskUpdateSchema,
-} from '~~/shared/utils/valibot/task-schema'
+import { useTaskSSE } from '~~/server/utils/task-sse'
+import { requireTaskId } from '~~/server/utils/task'
+import { parseBody } from '~~/server/utils/validate'
+import { TaskUpdateSchema } from '~~/shared/utils/valibot/task-schema'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<TaskSelect> => {
     const { user } = await requireUserSession(event)
-    const clientId = await useServerClientId(event)
+    const taskId = await requireTaskId(event)
+    const taskSSE = await useTaskSSE(event, user.id)
 
-    const { id: taskId } = await getValidatedRouterParams(event, (params) =>
-        parse(TaskIDSchema, params),
+    const fields = await parseBody(
+        event,
+        omit(TaskUpdateSchema, ['id', 'userId', 'createdAt']),
     )
-    const fields = await readValidatedBody(event, (body) =>
-        parse(TaskUpdateSchema, body),
-    )
 
-    const existingRecord = await database.query.tasks.findFirst({
-        where: and(eq(tasks.id, taskId), eq(tasks.userId, user.id)),
-    })
-    if (existingRecord === undefined) {
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Record not found',
-        })
-    }
-
-    if (fields.userId !== undefined && fields.userId !== user.id) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Not Authorized.',
-        })
-    }
-    const isEmpty = Object.keys(fields).length === 0
-    if (isEmpty) {
+    if (Object.keys(fields).length === 0) {
         throw createError({
             statusCode: 400,
             statusMessage: 'No fields to update',
@@ -47,15 +30,17 @@ export default defineEventHandler(async (event) => {
     const [updatedTask] = await database
         .update(tasks)
         .set(fields)
-        .where(and(eq(tasks.userId, user.id), eq(tasks.id, taskId)))
+        .where(and(eq(tasks.id, taskId), eq(tasks.userId, user.id)))
         .returning()
 
-    useNitroApp().hooks.callHook(`tasks:sse:broadcast`, user.id, {
-        action: 'update',
-        payload: { id: taskId, fields },
-        clientId,
-    })
+    if (updatedTask === undefined) {
+        throw createError({
+            statusCode: 404,
+            statusMessage: 'Task not found',
+        })
+    }
 
-    const validatedTask = parse(TaskSelectSchema, updatedTask)
-    return validatedTask
+    taskSSE.update(updatedTask.id, fields)
+
+    return updatedTask
 })

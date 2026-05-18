@@ -15,7 +15,7 @@ export default defineOAuthGitHubEventHandler({
             logger.error('GitHub OAuth user does not have an email')
             return sendRedirect(
                 event,
-                `${AUTH_URL}?error=${OAUTH_ERROR_CODES.EMAIL_UNVERIFIED}`,
+                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.EMAIL_UNVERIFIED}`,
             )
         }
 
@@ -29,7 +29,7 @@ export default defineOAuthGitHubEventHandler({
             logger.error('Failed to update or insert user during GitHub OAuth')
             return sendRedirect(
                 event,
-                `${AUTH_URL}?error=${OAUTH_ERROR_CODES.DATABASE_ERROR}`,
+                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.DATABASE_ERROR}`,
             )
         }
 
@@ -49,7 +49,7 @@ export default defineOAuthGitHubEventHandler({
             return sendRedirect(event, '/auth/create-password')
         }
 
-        return sendRedirect(event, TASKS_URL)
+        return sendRedirect(event, TASKS_ROUTE)
     },
     // Optional, will return a json error and 401 status code by default
     onError(event, error) {
@@ -62,14 +62,14 @@ export default defineOAuthGitHubEventHandler({
         ) {
             return sendRedirect(
                 event,
-                `${AUTH_URL}?error=${OAUTH_ERROR_CODES.OAUTH_CANCELLED}`,
+                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.OAUTH_CANCELLED}`,
             )
         }
 
         // Generic error for other cases
         return sendRedirect(
             event,
-            `${AUTH_URL}?error=${OAUTH_ERROR_CODES.UNKNOWN_ERROR}`,
+            `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.UNKNOWN_ERROR}`,
         )
     },
 })

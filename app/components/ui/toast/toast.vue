@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Toast } from 'reka-ui/namespaced'
 
 import type { ToastVariants } from './toast-variants'
@@ -13,7 +14,7 @@ const props = defineProps<{
     icon?: string
 
     intent?: ToastVariants['intent']
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 const emit = defineEmits<{
     dismiss: []

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { VisuallyHidden } from 'reka-ui'
 import {
     DrawerContent,
@@ -26,9 +27,9 @@ export interface DrawerProps {
 
     nested?: boolean
 
-    class?: HTMLAttributes['class']
-    overlayClass?: HTMLAttributes['class']
-    bodyClass?: HTMLAttributes['class']
+    class?: ClassValue
+    overlayClass?: ClassValue
+    bodyClass?: ClassValue
 }
 const isOpen = defineModel<boolean>('open')
 const props = defineProps<DrawerProps>()
@@ -47,93 +48,96 @@ const { overlay, content, body, handle, header, title, description } =
 </script>
 
 <template>
-    <DrawerRoot
-        v-model:open="isOpen"
-        :should-scale-background="false"
-        :nested="props.nested"
-        @close="emit('close')"
-    >
-        <DrawerTrigger
-            v-if="props.removeTrigger !== true"
-            :as-child="true"
+    <!-- vaul-vue is not SSR-safe; render client-side only -->
+    <ClientOnly>
+        <DrawerRoot
+            v-model:open="isOpen"
+            :should-scale-background="false"
+            :nested="props.nested"
+            @close="emit('close')"
         >
-            <slot name="trigger">
-                <Button>
-                    {{ props.triggerLabel }}
-                </Button>
-            </slot>
-        </DrawerTrigger>
-
-        <DrawerPortal>
-            <DrawerOverlay
-                :class="
-                    overlay({
-                        class: props.overlayClass,
-                    })
-                "
-            />
-            <DrawerContent
-                :class="
-                    content({
-                        class: props.class,
-                    })
-                "
+            <DrawerTrigger
+                v-if="props.removeTrigger !== true"
+                :as-child="true"
             >
-                <DrawerHandle :class="handle()" />
+                <slot name="trigger">
+                    <Button>
+                        {{ props.triggerLabel }}
+                    </Button>
+                </slot>
+            </DrawerTrigger>
 
-                <div
+            <DrawerPortal>
+                <DrawerOverlay
                     :class="
-                        body({
-                            class: props.bodyClass,
+                        overlay({
+                            class: props.overlayClass,
+                        })
+                    "
+                />
+                <DrawerContent
+                    :class="
+                        content({
+                            class: props.class,
                         })
                     "
                 >
-                    <header :class="header()">
-                        <VisuallyHidden
-                            v-if="props.isTitleHidden"
-                            :as-child="true"
-                        >
-                            <DrawerTitle :class="title()">
+                    <DrawerHandle :class="handle()" />
+
+                    <div
+                        :class="
+                            body({
+                                class: props.bodyClass,
+                            })
+                        "
+                    >
+                        <header :class="header()">
+                            <VisuallyHidden
+                                v-if="props.isTitleHidden"
+                                :as-child="true"
+                            >
+                                <DrawerTitle :class="title()">
+                                    <slot name="title">
+                                        {{ props.title }}
+                                    </slot>
+                                </DrawerTitle>
+                            </VisuallyHidden>
+                            <DrawerTitle
+                                v-else
+                                :class="title()"
+                            >
                                 <slot name="title">
                                     {{ props.title }}
                                 </slot>
                             </DrawerTitle>
-                        </VisuallyHidden>
-                        <DrawerTitle
-                            v-else
-                            :class="title()"
-                        >
-                            <slot name="title">
-                                {{ props.title }}
-                            </slot>
-                        </DrawerTitle>
 
-                        <VisuallyHidden
-                            v-if="props.isDescriptionHidden"
-                            :as-child="true"
-                        >
+                            <VisuallyHidden
+                                v-if="props.isDescriptionHidden"
+                                :as-child="true"
+                            >
+                                <DrawerDescription
+                                    v-if="props.description"
+                                    :class="description()"
+                                >
+                                    <slot name="description">
+                                        {{ props.description }}
+                                    </slot>
+                                </DrawerDescription>
+                            </VisuallyHidden>
                             <DrawerDescription
-                                v-if="props.description"
+                                v-else
                                 :class="description()"
                             >
                                 <slot name="description">
                                     {{ props.description }}
                                 </slot>
                             </DrawerDescription>
-                        </VisuallyHidden>
-                        <DrawerDescription
-                            v-else
-                            :class="description()"
-                        >
-                            <slot name="description">
-                                {{ props.description }}
-                            </slot>
-                        </DrawerDescription>
-                    </header>
+                        </header>
 
-                    <slot />
-                </div>
-            </DrawerContent>
-        </DrawerPortal>
-    </DrawerRoot>
+                        <slot />
+                    </div>
+                </DrawerContent>
+            </DrawerPortal>
+        </DrawerRoot>
+    </ClientOnly>
 </template>

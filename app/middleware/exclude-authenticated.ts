@@ -7,6 +7,6 @@ export default defineNuxtRouteMiddleware(async () => {
         logger.trace(
             'User is logged in, no need to authenticate. Redirecting to tasks',
         )
-        return await navigateTo(TASKS_URL)
+        return await navigateTo(TASKS_ROUTE)
     }
 })

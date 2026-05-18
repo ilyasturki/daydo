@@ -5,8 +5,8 @@ import {
 } from 'drizzle-valibot'
 import * as v from 'valibot'
 
-import { currentDate } from '~~/server/database/db-utils'
 import { tasks } from '~~/server/database/schema'
+import { currentDateStr } from '~~/shared/utils/sqlite'
 
 export const TaskSelectSchema = createSelectSchema(tasks)
 
@@ -14,8 +14,8 @@ export const TaskInsertSchema = createInsertSchema(tasks, {
     id: (s) => v.optional(v.pipe(s, v.uuid()), crypto.randomUUID),
     sortKey: sortKeySchemaFn,
     date: dateSchemaFn,
-    createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
-    updatedAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDate),
+    createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDateStr),
+    updatedAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDateStr),
 })
 
 export const TaskUpdateSchema = createUpdateSchema(tasks, {

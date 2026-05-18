@@ -24,7 +24,7 @@ useHead({
 async function signOut() {
     await clear()
     await refresh()
-    await navigateTo(AUTH_URL)
+    await navigateTo(AUTH_ROUTE)
 }
 
 const showRemoveAccountDialog = ref(false)
@@ -41,13 +41,13 @@ async function removeAccount() {
         method: 'DELETE',
     })
     await refresh()
-    await navigateTo(AUTH_URL)
+    await navigateTo(AUTH_ROUTE)
 }
 
 const now = useNow()
 const currentDate = useDateFormat(now, 'YYYY-MM-DD')
 const tasksUrl = computed(() => {
-    return `${TASKS_URL}/${currentDate.value}`
+    return `${TASKS_ROUTE}/${currentDate.value}`
 })
 </script>
 

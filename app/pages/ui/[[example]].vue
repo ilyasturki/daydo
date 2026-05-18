@@ -288,7 +288,7 @@ const isHomeButtonSquared = computed(() => {
             <ButtonAnchor
                 aria-label="Return to Home"
                 icon="undo"
-                :href="HOME_URL"
+                :href="LANDING_ROUTE"
                 :is-squared="isHomeButtonSquared"
                 class="gap-2 justify-self-start"
             >

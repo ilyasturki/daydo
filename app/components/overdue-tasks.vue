@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Temporal } from 'temporal-polyfill'
 import { useDateFormat, useNow } from '@vueuse/core'
 
@@ -13,7 +14,7 @@ import Tooltip from '~/components/ui/tooltip.vue'
 const props = defineProps<{
     groupedTasks: Map<string, TaskSelect[]>
     dateStatusMap: Map<string, DateStatus>
-    class?: HTMLAttributes['class']
+    class?: ClassValue
 }>()
 const emit = defineEmits<{
     remove: [id: string]

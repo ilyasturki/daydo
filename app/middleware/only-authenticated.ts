@@ -5,6 +5,6 @@ export default defineNuxtRouteMiddleware(async () => {
 
     if (!loggedIn.value) {
         logger.info('User is not logged in, redirecting to authentication')
-        return await navigateTo(AUTH_URL)
+        return await navigateTo(AUTH_ROUTE)
     }
 })

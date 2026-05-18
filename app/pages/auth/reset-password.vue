@@ -25,7 +25,7 @@ async function onSubmit(values: CreatePasswordData) {
     })
 
     shouldResetPassword.value = false
-    await navigateTo(TASKS_URL)
+    await navigateTo(TASKS_ROUTE)
 }
 </script>
 
@@ -47,7 +47,7 @@ async function onSubmit(values: CreatePasswordData) {
     </Card>
 
     <Anchor
-        :href="TASKS_URL"
+        :href="TASKS_ROUTE"
         icon="skip"
         icon-position="end"
         class="mt-4 self-start"

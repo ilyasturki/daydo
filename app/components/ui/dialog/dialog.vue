@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import type { ClassValue } from 'tailwind-variants/lite'
 import { Dialog } from 'reka-ui/namespaced'
 import { whenever } from '@vueuse/core'
 
@@ -22,8 +23,8 @@ export interface DialogProps {
     closeAutoFocus?: boolean
 
     position?: DialogVariantProps['position']
-    class?: HTMLAttributes['class']
-    innerClass?: HTMLAttributes['class']
+    class?: ClassValue
+    innerClass?: ClassValue
 }
 
 const isOpen = defineModel<boolean>('open')

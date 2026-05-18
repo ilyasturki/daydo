@@ -1,5 +1,5 @@
 import { Temporal } from 'temporal-polyfill'
 
-export function currentDate() {
+export function currentDateStr() {
     return Temporal.Now.instant().toString()
 }
