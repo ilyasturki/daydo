@@ -1,7 +1,11 @@
-import { sql } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 import { currentDate } from './db-utils'
+
+const timestamps = {
+    createdAt: text().notNull().$defaultFn(currentDate),
+    updatedAt: text().notNull().$defaultFn(currentDate).$onUpdate(currentDate),
+}
 
 export const users = sqliteTable('users', {
     id: text()
@@ -12,13 +16,7 @@ export const users = sqliteTable('users', {
     googleId: text().unique(),
     hashedPassword: text(),
     isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
-    createdAt: text()
-        .notNull()
-        .default(sql`CURRENT_TIMESTAMP`),
-    updatedAt: text()
-        .notNull()
-        .default(sql`CURRENT_TIMESTAMP`)
-        .$onUpdate(currentDate),
+    ...timestamps,
 })
 
 export const verificationTokens = sqliteTable('verification_tokens', {
@@ -46,11 +44,5 @@ export const tasks = sqliteTable('tasks', {
     priority: text({ enum: ['lowest', 'low', 'medium', 'high', 'highest'] })
         .notNull()
         .default('medium'),
-    createdAt: text()
-        .notNull()
-        .default(sql`CURRENT_TIMESTAMP`),
-    updatedAt: text()
-        .notNull()
-        .default(sql`CURRENT_TIMESTAMP`)
-        .$onUpdate(currentDate),
+    ...timestamps,
 })

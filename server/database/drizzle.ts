@@ -1,15 +1,16 @@
-// https://db0.unjs.io/integrations/drizzle
+import Database from 'better-sqlite3'
+import { drizzle } from 'drizzle-orm/better-sqlite3'
 
-import { createDatabase } from 'db0'
-import sqlite from 'db0/connectors/better-sqlite3'
-import { drizzle } from 'db0/integrations/drizzle'
+import * as schema from './schema'
 
-import type * as schema from './schema'
+const databasePath = process.env.NUXT_DATABASE_URL
+if (!databasePath) {
+    throw new Error('NUXT_DATABASE_URL environment variable is not set')
+}
 
-const db = createDatabase(
-    sqlite({
-        path: process.env.NUXT_DATABASE_URL,
-    }),
-)
+const sqlite = new Database(databasePath)
+sqlite.pragma('journal_mode = WAL')
+sqlite.pragma('synchronous = NORMAL')
+sqlite.pragma('foreign_keys = ON')
 
-export const database = drizzle<typeof schema>(db)
+export const database = drizzle(sqlite, { schema })

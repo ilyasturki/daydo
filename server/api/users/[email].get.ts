@@ -6,8 +6,10 @@ import { users } from '~~/server/database/schema'
 import { AuthSchema } from '~~/shared/utils/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { email } = await getValidatedRouterParams(event, (params) =>
-        parse(AuthSchema, params),
+    const { email } = await getValidatedRouterParams(
+        event,
+        (params) => parse(AuthSchema, params),
+        { decode: true },
     )
 
     const user = await database.query.users.findFirst({

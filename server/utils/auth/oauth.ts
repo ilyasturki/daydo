@@ -21,11 +21,9 @@ export async function updateOrInsertUser({
 
     if (existingUser !== undefined) {
         if (existingUser[providerIdKey] === providerId) {
-            // User already exists with the same provider ID, return existing user
             return existingUser
         }
 
-        // User already exists, update their provider ID
         const [updatedUser] = await database
             .update(users)
             .set({
@@ -35,7 +33,7 @@ export async function updateOrInsertUser({
             .where(eq(users.id, existingUser.id))
             .returning()
 
-        if (updatedUser !== undefined) {
+        if (updatedUser === undefined) {
             logger.error(`Failed to update user with provider ${providerIdKey}`)
             return
         }
@@ -51,7 +49,7 @@ export async function updateOrInsertUser({
         })
         .returning()
 
-    if (insertedUser !== undefined) {
+    if (insertedUser === undefined) {
         logger.error('Failed to create new user')
         return
     }
