@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { AcceptableValue, SelectItemSelectEvent } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
 import { createContext } from 'reka-ui'
 import { Select } from 'reka-ui/namespaced'

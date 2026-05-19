@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import { Popover } from 'reka-ui/namespaced'
 
 import type { ButtonProps } from './button/button.vue'

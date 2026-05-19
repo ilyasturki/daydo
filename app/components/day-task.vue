@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { generateKeyBetween } from 'fractional-indexing'
 import { Temporal } from 'temporal-polyfill'
 import { whenever } from '@vueuse/core'

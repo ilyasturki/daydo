@@ -3,8 +3,8 @@ import type {
     SplitterPanelEmits as RekaSplitterPanelEmits,
     SplitterPanelProps as RekaSplitterPanelProps,
 } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { useEmitAsProps } from 'reka-ui'
 import { Splitter } from 'reka-ui/namespaced'
 

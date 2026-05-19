@@ -2,8 +2,8 @@ import { and, eq } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
-import { useTaskSSE } from '~~/server/utils/task-sse'
 import { requireTaskId } from '~~/server/utils/task'
+import { useTaskSSE } from '~~/server/utils/task-sse'
 
 export default defineEventHandler(async (event) => {
     const { user } = await requireUserSession(event)

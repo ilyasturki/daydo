@@ -8,17 +8,16 @@ import type {
     TaskSelect,
     TaskUpdate,
 } from '~~/shared/types/database/task'
-
-import { useRequiredUser } from '~/composables/auth/use-required-user'
-import { useTable } from '~/composables/data/use-table'
-import { createCrudUrls } from '~/types/crud-urls'
-import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 import { insertOutputToSelect } from '~~/shared/types/database/task'
 import { logger } from '~~/shared/utils/logger'
 import {
     TaskInsertSchema,
     TaskUpdateSchema,
 } from '~~/shared/utils/valibot/task-schema'
+import { useRequiredUser } from '~/composables/auth/use-required-user'
+import { useTable } from '~/composables/data/use-table'
+import { createCrudUrls } from '~/types/crud-urls'
+import { fractionalIndexSort } from '~/utils/fractionnal-indexing'
 
 const MAX_UNDO_HISTORY = 25
 

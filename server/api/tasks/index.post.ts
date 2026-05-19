@@ -1,7 +1,6 @@
-import type { TaskSelect } from '~~/shared/types/database/task'
-
 import { omit } from 'valibot'
 
+import type { TaskSelect } from '~~/shared/types/database/task'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import { useTaskSSE } from '~~/server/utils/task-sse'

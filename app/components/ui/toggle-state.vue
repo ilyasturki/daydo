@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="State extends string">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
 import Button from '~/components/ui/button/button.vue'

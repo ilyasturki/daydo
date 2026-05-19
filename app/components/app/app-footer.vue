@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 
 import AppLogo from '~/components/app/app-logo.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'

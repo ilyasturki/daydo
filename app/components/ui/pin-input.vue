@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { PinInput } from 'reka-ui/namespaced'
 
 import { inputVariants } from '~/components/ui/input/input-variants'

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { SwitchRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { Switch } from 'reka-ui/namespaced'
 import { reactiveOmit } from '@vueuse/core'

@@ -1,5 +1,5 @@
-import tailwindcss from '@tailwindcss/vite'
 import { capitalCase } from 'change-case'
+import tailwindcss from '@tailwindcss/vite'
 
 import iconAliases from './app/config/icon-aliases'
 import { appAutoImport, serverAutoImport } from './config/auto-import'

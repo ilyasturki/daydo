@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends object = object">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Tree } from 'reka-ui/namespaced'
 
 import type { RootTreeNode, TreeNode } from '~/components/ui/tree/tree-types'

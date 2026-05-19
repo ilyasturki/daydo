@@ -1,8 +1,7 @@
 import type { H3Event } from 'h3'
-import type { TaskSelect } from '~~/shared/types/database/task'
-
 import { and, eq } from 'drizzle-orm'
 
+import type { TaskSelect } from '~~/shared/types/database/task'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 import { parseParams } from '~~/server/utils/validate'

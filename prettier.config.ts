@@ -1,8 +1,6 @@
-/**
- * @see https://prettier.io/docs/en/configuration.html
- * @type {import("prettier").Config}
- */
-const config = {
+import type { Config } from 'prettier'
+
+const config: Config = {
     experimentalTernaries: true,
     experimentalOperatorPosition: 'start',
     tabWidth: 4,
@@ -12,26 +10,10 @@ const config = {
     singleAttributePerLine: true,
 
     plugins: [
-        '@ianvs/prettier-plugin-sort-imports',
         'prettier-plugin-tailwindcss',
+        '@ianvs/prettier-plugin-sort-imports',
     ],
 
-    // tailwindcss plugin options
-    tailwindStylesheet: './app/assets/css/main.css',
-    tailwindAttributes: [
-        'menu-class',
-        'slot-class',
-        'content-class',
-        'overlay-class',
-        'bg-class',
-        'class',
-        'inner-class',
-        'body-class',
-        'daytask-class',
-    ],
-    tailwindFunctions: ['tw', 'cn', 'tv'],
-
-    // sort imports plugin options
     importOrder: [
         // type imports
         '<TYPES>^(node:)',
@@ -61,7 +43,10 @@ const config = {
         // relative imports
         '^[.]',
     ],
-    importOrderTypeScriptVersion: '5.8.3',
+
+    tailwindStylesheet: './app/assets/css/main.css',
+    tailwindAttributes: [],
+    tailwindFunctions: ['tw', 'cn', 'tv'],
 }
 
 export default config

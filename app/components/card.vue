@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-import type { VariantProps } from 'tailwind-variants/lite'
+import type { ClassValue, VariantProps } from 'tailwind-variants/lite'
 import type { HTMLAttributes } from 'vue'
-import type { ClassValue } from 'tailwind-variants/lite'
 
 import { tv } from '~/utils/tailwind'
 

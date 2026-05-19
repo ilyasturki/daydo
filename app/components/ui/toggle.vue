@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Toggle } from 'reka-ui'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'

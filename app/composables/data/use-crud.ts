@@ -1,5 +1,5 @@
-import type { InsertMutBase, SelectMutBase } from './use-table'
 import type { CrudUrlsMutable } from '~/types/crud-urls'
+import type { InsertMutBase, SelectMutBase } from './use-table'
 
 export function useCrud<
     TSelect extends SelectMutBase,

@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T extends object = object">
 import type { FlattenedItem } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Tree } from 'reka-ui/namespaced'
 
 import type { TreeNode } from './tree-types'

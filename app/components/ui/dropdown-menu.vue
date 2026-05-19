@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
-import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { ButtonHTMLAttributes, HTMLAttributes } from 'vue'
 import { capitalCase } from 'change-case'
 import { useForwardPropsEmits } from 'reka-ui'
 import { DropdownMenu } from 'reka-ui/namespaced'

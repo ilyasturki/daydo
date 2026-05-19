@@ -1,6 +1,5 @@
 import type { H3Event } from 'h3'
 import type { GenericSchema, InferOutput } from 'valibot'
-
 import { parse } from 'valibot'
 
 export function parseBody<

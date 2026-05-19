@@ -2,8 +2,8 @@
 import { capitalCase } from 'change-case'
 import { useCycleList } from '@vueuse/core'
 
-import type { ColorMode } from '~/composables/use-color-scheme'
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'
+import type { ColorMode } from '~/composables/use-color-scheme'
 import ToggleState from '~/components/ui/toggle-state.vue'
 import { useColorScheme } from '~/composables/use-color-scheme'
 

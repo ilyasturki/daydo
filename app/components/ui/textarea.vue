@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 
 import type { InputVariantProps } from '~/components/ui/input/input-variants'
 import { inputVariants } from '~/components/ui/input/input-variants'

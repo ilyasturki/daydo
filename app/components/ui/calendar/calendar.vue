@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CalendarRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import type { DateValue } from '@internationalized/date'
 import { useForwardProps } from 'reka-ui'
 import { Calendar } from 'reka-ui/namespaced'

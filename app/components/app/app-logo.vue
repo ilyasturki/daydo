@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 
 import ButtonAnchor from '~/components/ui/anchor/button-anchor.vue'
 import Checkbox from '~/components/ui/checkbox.vue'

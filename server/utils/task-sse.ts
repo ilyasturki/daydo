@@ -1,6 +1,9 @@
 import type { H3Event } from 'h3'
-import type { TaskInsertOutput, TaskUpdate } from '~~/shared/types/database/task'
 
+import type {
+    TaskInsertOutput,
+    TaskUpdate,
+} from '~~/shared/types/database/task'
 import { insertOutputToSelect } from '~~/shared/types/database/task'
 
 export async function useTaskSSE(event: H3Event, userId: string) {

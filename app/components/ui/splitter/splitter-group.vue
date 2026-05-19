@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SplitterGroupProps as RekaSplitterGroupProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Splitter } from 'reka-ui/namespaced'
 
 interface Props {

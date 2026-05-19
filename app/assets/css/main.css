@@ -1,7 +1,7 @@
 @import 'tailwindcss';
-@plugin "tailwindcss-motion";
+@plugin 'tailwindcss-motion';
 
-@plugin "@tailwindcss/typography";
+@plugin '@tailwindcss/typography';
 
 @import './colors.css';
 @import './font.css';

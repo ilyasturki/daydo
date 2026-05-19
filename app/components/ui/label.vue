@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { LabelProps as RekaLabelProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Label, useForwardProps } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 

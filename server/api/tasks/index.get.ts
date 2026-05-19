@@ -1,7 +1,6 @@
-import type { TaskSelect } from '~~/shared/types/database/task'
-
 import { eq } from 'drizzle-orm'
 
+import type { TaskSelect } from '~~/shared/types/database/task'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
 

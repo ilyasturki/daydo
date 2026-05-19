@@ -1,17 +1,14 @@
 import type { GenericSchema } from 'valibot'
-
 import { parse } from 'valibot'
 
-import { useToast } from '~/components/ui/toast/use-toast'
-import { useCrud } from '~/composables/data/use-crud'
-
+import type { CrudUrls } from '~/types/crud-urls'
 import type {
     InsertBase,
     SelectBase,
     UseTableReadonlyOptions,
 } from './use-table-readonly'
-import type { CrudUrls } from '~/types/crud-urls'
-
+import { useToast } from '~/components/ui/toast/use-toast'
+import { useCrud } from '~/composables/data/use-crud'
 import { useTableReadonly } from './use-table-readonly'
 
 export type SelectMutBase = SelectBase

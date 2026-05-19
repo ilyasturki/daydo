@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { SeparatorProps as RekaSeparatorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Separator } from 'reka-ui'
 
 import type { SeparatorVariantProps } from './separator-variants'

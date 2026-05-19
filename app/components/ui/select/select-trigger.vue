@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { Select } from 'reka-ui/namespaced'
 
 import type { ButtonVariantProps } from '~/components/ui/button/button-variants'

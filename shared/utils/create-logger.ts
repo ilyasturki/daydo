@@ -17,10 +17,7 @@ export function createLogger(
     tag: string,
     level?: number,
 ): ReturnType<typeof createConsola>
-export function createLogger(
-    first?: string | LoggerOptions,
-    second?: number,
-) {
+export function createLogger(first?: string | LoggerOptions, second?: number) {
     let tag: string | undefined
     let level: number | undefined
 

@@ -63,7 +63,7 @@ function focusFirstTask() {
 }
 
 function focusTask(taskId: string, field?: 'title' | 'description') {
-    const taskIndex = props.tasks.findIndex(task => task.id === taskId)
+    const taskIndex = props.tasks.findIndex((task) => task.id === taskId)
     if (taskIndex === -1) {
         logger.warn('Task not found for focus', taskId)
         return

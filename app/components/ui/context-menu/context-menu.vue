@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import type { ClassValue } from 'tailwind-variants/lite'
+import type { HTMLAttributes } from 'vue'
 import { ContextMenu } from 'reka-ui/namespaced'
 
 import type { ContextMenuVariantProps } from './context-menu-variants'
