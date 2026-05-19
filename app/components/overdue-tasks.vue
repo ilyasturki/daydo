@@ -10,6 +10,7 @@ import ReportTaskDateDrawer from '~/components/report-task-date-drawer.vue'
 import Task from '~/components/task.vue'
 import Button from '~/components/ui/button/button.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
+import { useLocale } from '~/composables/use-locale'
 
 const props = defineProps<{
     groupedTasks: Map<string, TaskSelect[]>
@@ -27,6 +28,7 @@ const currentDate = useDateFormat(now, 'YYYY-MM-DD')
 const currentTemporalDate = computed(() =>
     Temporal.PlainDate.from(currentDate.value),
 )
+const locale = useLocale()
 
 const taskToReport = ref<TaskSelect | undefined>(undefined)
 
@@ -48,7 +50,7 @@ function reportToToday(tasks: TaskSelect[]) {
     <ul :class="cn('flex flex-col items-center gap-5', props.class)">
         <li class="group flex w-full sm:w-lg">
             <Tooltip
-                :content="`Report all tasks to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+                :content="`Report all tasks to ${currentTemporalDate.toLocaleString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}`"
             >
                 <Button
                     icon="calendar"
@@ -87,7 +89,7 @@ function reportToToday(tasks: TaskSelect[]) {
                     >
                         {{
                             Temporal.PlainDate.from(date).toLocaleString(
-                                undefined,
+                                locale,
                                 {
                                     weekday: 'long',
                                     year: 'numeric',
@@ -138,7 +140,7 @@ function reportToToday(tasks: TaskSelect[]) {
                     <template #extra>
                         <div class="group flex">
                             <Tooltip
-                                :content="`Report to ${currentTemporalDate.toLocaleString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}`"
+                                :content="`Report to ${currentTemporalDate.toLocaleString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}`"
                             >
                                 <Button
                                     icon="calendar"

@@ -1,9 +1,13 @@
 <script lang="ts" setup>
 import type { Temporal } from 'temporal-polyfill'
 
+import { useLocale } from '~/composables/use-locale'
+
 const props = defineProps<{
     date: Temporal.PlainDate
 }>()
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -11,6 +15,6 @@ const props = defineProps<{
         <span class="font-semibold text-gray-700 dark:text-gray-300">
             Last updated:
         </span>
-        {{ props.date.toLocaleString() }}
+        {{ props.date.toLocaleString(locale) }}
     </p>
 </template>

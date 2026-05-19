@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { Temporal } from 'temporal-polyfill'
-import { useElementSize, useNavigatorLanguage } from '@vueuse/core'
+import { useElementSize } from '@vueuse/core'
 
 import type { TaskIntent } from './task.vue'
 import CalendarStatusIndicator from '~/components/calendar-status-indicator.vue'
@@ -10,6 +10,7 @@ import Calendar from '~/components/ui/calendar/calendar.vue'
 import Icon from '~/components/ui/icon.vue'
 import Popover from '~/components/ui/popover.vue'
 import Tooltip from '~/components/ui/tooltip.vue'
+import { useLocale } from '~/composables/use-locale'
 import { SlideDirection } from '~/types/slide-direction'
 
 export type DateStatus =
@@ -32,9 +33,9 @@ const props = withDefaults(defineProps<Props>(), {
     intent: 'solid',
 })
 
-const { language } = useNavigatorLanguage()
+const locale = useLocale()
 const formatedDate = computed(() => {
-    return date.value.toLocaleString(language.value || 'en-US', {
+    return date.value.toLocaleString(locale.value, {
         weekday: 'short',
         year: 'numeric',
         month: 'short',
