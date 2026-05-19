@@ -25,7 +25,6 @@
         "lint:fix": "oxlint --fix",
         "clear": "rm -rf .nuxt/ .output/ node_modules/ dist/",
         "clear:icons": "rm -rf .nuxt/cache/nuxt/icon/",
-        "test": "vitest",
         "verify:code": "bun run typecheck; bun run lint; bun run format:check",
         "drizzle": "drizzle-kit --config ./server/database/drizzle.config.ts",
         "db:generate": "bun run drizzle generate",
@@ -71,18 +70,15 @@
         "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
         "@iconify-json/svg-spinners": "^1.2.4",
         "@iconify-json/tabler": "^1.2.35",
-        "@nuxt/test-utils": "^4.0.3",
         "@tailwindcss/typography": "^0.5.19",
         "@types/better-sqlite3": "^7.6.13",
         "@vitejs/plugin-vue": "^6.0.7",
-        "@vue/test-utils": "^2.4.10",
         "drizzle-kit": "^0.31.10",
         "oxlint": "^1.65.0",
         "oxlint-tsgolint": "^0.23.0",
         "prettier": "^3.8.3",
         "prettier-plugin-tailwindcss": "^0.8.0",
         "tailwindcss-motion": "^1.1.1",
-        "vitest": "^4.1.6",
         "vue-tsc": "~3.3.0"
     }
 }

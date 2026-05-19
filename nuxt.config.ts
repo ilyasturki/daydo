@@ -31,20 +31,11 @@ export default defineNuxtConfig({
         'nuxt-auth-utils',
         'nuxt-security',
         '@nuxtjs/seo',
-        '@nuxt/test-utils/module',
         '@formkit/auto-animate/nuxt',
     ],
 
     runtimeConfig: {
         resendApiKey: process.env.RESEND_API_KEY,
-    },
-
-    typescript: {
-        // Type-checking runs via `bun run typecheck` (vue-tsc), not the dev
-        // server, to keep HMR fast.
-        tsConfig: {
-            include: ['../tests/**/*'],
-        },
     },
 
     css: ['./app/assets/css/main.css'],
