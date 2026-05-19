@@ -48,7 +48,7 @@
         "drizzle-orm": "^0.45.2",
         "drizzle-valibot": "^0.4.2",
         "fractional-indexing": "^3.2.0",
-        "h3": "^1.15.4",
+        "h3": "^2.0.0",
         "motion-v": "^2.2.1",
         "nuxt": "^4.4.6",
         "nuxt-auth-utils": "^0.5.29",
@@ -74,11 +74,11 @@
         "@types/better-sqlite3": "^7.6.13",
         "@vitejs/plugin-vue": "^6.0.7",
         "drizzle-kit": "^0.31.10",
-        "oxlint": "^1.65.0",
+        "oxlint": "^1.66.0",
         "oxlint-tsgolint": "^0.23.0",
         "prettier": "^3.8.3",
         "prettier-plugin-tailwindcss": "^0.8.0",
         "tailwindcss-motion": "^1.1.1",
-        "vue-tsc": "~3.3.0"
+        "vue-tsc": "~3.3.1"
     }
 }
