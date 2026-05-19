@@ -13,7 +13,10 @@ export interface UseSSEOptions {
     immediate?: boolean
 }
 
-export function useSSE<Data>(
+export function useSSE<
+    // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
+    Data,
+>(
     url: MaybeRefOrGetter<string | URL | undefined>,
     onMessage: (event: Data) => void,
     options: UseSSEOptions = {},

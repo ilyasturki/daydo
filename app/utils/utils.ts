@@ -3,6 +3,7 @@
  * with the keys strongly typed to match the keys of the provided object.
  */
 export function typedObjectKeys<T extends object>(obj: T): (keyof T)[] {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return Object.keys(obj) as (keyof T)[]
 }
 

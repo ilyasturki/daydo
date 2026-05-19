@@ -35,7 +35,7 @@ export async function updateOrInsertUser({
 
         if (updatedUser === undefined) {
             logger.error(`Failed to update user with provider ${providerIdKey}`)
-            return
+            return undefined
         }
 
         return updatedUser
@@ -51,7 +51,7 @@ export async function updateOrInsertUser({
 
     if (insertedUser === undefined) {
         logger.error('Failed to create new user')
-        return
+        return undefined
     }
 
     return insertedUser

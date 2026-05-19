@@ -164,7 +164,7 @@ function updateTask(id: string, fields: TaskUpdate) {
 
 const taskToReport = ref<TaskSelect | undefined>(undefined)
 function onOpenChangeDateDialog(id: string, currentDate: string) {
-    const task = props.tasks.find((task) => task.id === id)
+    const task = props.tasks.find((t) => t.id === id)
     if (task === undefined) {
         logger.warn('Task not found for change date dialog')
         return

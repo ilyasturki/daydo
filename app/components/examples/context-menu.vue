@@ -71,12 +71,11 @@ function handleCheckboxToggle(
     item: CheckboxContextMenuItem,
     isChecked: boolean,
 ) {
-    itemTypesItems.value = itemTypesItems.value.map((i) => {
+    for (const i of itemTypesItems.value) {
         if (i.type === 'checkbox' && i.label === item.label) {
-            return { ...i, checked: isChecked }
+            i.checked = isChecked
         }
-        return i
-    })
+    }
 }
 
 const disabledItems: ContextMenuItem[] = [

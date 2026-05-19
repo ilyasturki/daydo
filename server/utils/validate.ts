@@ -12,6 +12,7 @@ export function parseBody<
 ): Promise<TResult> {
     return readValidatedBody(event, (data) => {
         const parsed = parse(schema, data)
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return validate ? validate(parsed) : (parsed as TResult)
     })
 }
@@ -26,6 +27,7 @@ export function parseParams<
 ): Promise<TResult> {
     return getValidatedRouterParams(event, (params) => {
         const parsed = parse(schema, params)
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return validate ? validate(parsed) : (parsed as TResult)
     })
 }
@@ -40,6 +42,7 @@ export function parseQuery<
 ): Promise<TResult> {
     return getValidatedQuery(event, (query) => {
         const parsed = parse(schema, query)
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return validate ? validate(parsed) : (parsed as TResult)
     })
 }

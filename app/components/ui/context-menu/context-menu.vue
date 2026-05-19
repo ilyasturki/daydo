@@ -66,15 +66,9 @@ const {
     size: props.size,
 })
 
-const contextItems = computed(() => {
-    return props.items.map((item, index) => {
-        const id = `${item.type || 'select'}-${index}`
-        return {
-            ...item,
-            id,
-        }
-    })
-})
+function itemKey(item: ContextMenuItem, index: number) {
+    return `${item.type || 'select'}-${index}`
+}
 </script>
 
 <template>
@@ -85,13 +79,13 @@ const contextItems = computed(() => {
 
         <ContextMenu.Portal>
             <ContextMenu.Content
-                v-if="contextItems.length > 0"
+                v-if="props.items.length > 0"
                 :side-offset="4"
                 :class="content({ class: props.class })"
             >
                 <template
-                    v-for="item in contextItems"
-                    :key="item.id"
+                    v-for="(item, index) in props.items"
+                    :key="itemKey(item, index)"
                 >
                     <ContextMenu.Separator
                         v-if="item.type === 'separator'"

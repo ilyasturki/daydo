@@ -48,6 +48,7 @@ export function useTable<
 
     function addClient(record: Omit<TInsert, keyof TContextFields>) {
         const contextFields = options.getContextFields()
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         const recordToSend = parse(insertSchema, {
             ...record,
             ...contextFields,

@@ -11,7 +11,7 @@ export async function useTaskSSE(event: H3Event, userId: string) {
 
     return {
         add(task: TaskInsertOutput) {
-            useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
+            void useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
                 action: 'add',
                 payload: insertOutputToSelect(task),
                 clientId,
@@ -19,7 +19,7 @@ export async function useTaskSSE(event: H3Event, userId: string) {
         },
 
         update(taskId: string, fields: TaskUpdate) {
-            useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
+            void useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
                 action: 'update',
                 payload: { id: taskId, fields },
                 clientId,
@@ -27,7 +27,7 @@ export async function useTaskSSE(event: H3Event, userId: string) {
         },
 
         remove(taskId: string) {
-            useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
+            void useNitroApp().hooks.callHook('tasks:sse:broadcast', userId, {
                 action: 'remove',
                 payload: { id: taskId },
                 clientId,

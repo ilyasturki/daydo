@@ -70,7 +70,7 @@ export function useTasks() {
         const task = tasks.value.find((t) => t.id === id)
         if (task === undefined) {
             logger.error('updateTask: Task not found')
-            return
+            return undefined
         }
 
         const tasksNewDate = tasks.value
@@ -86,7 +86,7 @@ export function useTasks() {
         const sortKey = generateKeyBetween(undefined, sortKeyBelow)
         const newFields: TaskUpdate = {
             ...fields,
-            date: newDate.toString(),
+            date: newDate,
             sortKey,
         }
 
@@ -224,7 +224,7 @@ export function useTasks() {
     function updateTask(id: string, fields: TaskUpdate) {
         const isTextUpdate = 'title' in fields || 'description' in fields
         if (isTextUpdate) {
-            updateTaskDebounced(id, fields)
+            void updateTaskDebounced(id, fields)
             return
         }
 
@@ -233,28 +233,28 @@ export function useTasks() {
 
     function undo() {
         const command = undoStack.value.pop()
-        if (command) {
-            const result = command.undo()
-            redoStack.value.push(command)
+        if (!command) return undefined
 
-            if (redoStack.value.length > MAX_UNDO_HISTORY) {
-                redoStack.value.shift()
-            }
-            return result
+        const result = command.undo()
+        redoStack.value.push(command)
+
+        if (redoStack.value.length > MAX_UNDO_HISTORY) {
+            redoStack.value.shift()
         }
+        return result
     }
 
     function redo() {
         const command = redoStack.value.pop()
-        if (command) {
-            const result = command.execute()
-            undoStack.value.push(command)
+        if (!command) return undefined
 
-            if (undoStack.value.length > MAX_UNDO_HISTORY) {
-                undoStack.value.shift()
-            }
-            return result
+        const result = command.execute()
+        undoStack.value.push(command)
+
+        if (undoStack.value.length > MAX_UNDO_HISTORY) {
+            undoStack.value.shift()
         }
+        return result
     }
 
     return {

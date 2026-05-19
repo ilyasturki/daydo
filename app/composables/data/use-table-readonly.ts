@@ -18,6 +18,7 @@ export interface InsertBase {
 
 export function useTableReadonly<
     TSelect extends SelectBase,
+    // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
     TUpdate extends Partial<TSelect>,
 >(name: string, crudUrls: CrudUrlsReadOnly, options?: UseTableReadonlyOptions) {
     const { immediate = true } = options ?? {}
@@ -119,7 +120,7 @@ export function useTableReadonly<
 
         clientId,
         refresh: () => {
-            refetch()
+            void refetch()
             restartSSE()
         },
 

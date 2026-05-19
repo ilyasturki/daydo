@@ -69,10 +69,11 @@ export function useForm<T>(onSubmit: (x: T) => Promise<void>) {
 function simplifyErrors<
     K extends Record<string, [string, ...string[]] | undefined>,
 >(formErrors: K): Record<keyof K, string> {
-    const result = {} as Record<keyof K, string>
+    const result: Partial<Record<keyof K, string>> = {}
     for (const key in formErrors) {
         result[key] = formErrors[key] ? formErrors[key][0] : ''
     }
-    return result
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return result as Record<keyof K, string>
 }
 /* eslint-enable -- ok */

@@ -11,7 +11,7 @@ import { currentDateStr } from '~~/shared/utils/sqlite'
 export const TaskSelectSchema = createSelectSchema(tasks)
 
 export const TaskInsertSchema = createInsertSchema(tasks, {
-    id: (s) => v.optional(v.pipe(s, v.uuid()), crypto.randomUUID),
+    id: (s) => v.optional(v.pipe(s, v.uuid()), () => crypto.randomUUID()),
     sortKey: sortKeySchemaFn,
     date: dateSchemaFn,
     createdAt: (s) => v.optional(v.pipe(s, v.isoTimestamp()), currentDateStr),

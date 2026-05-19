@@ -28,7 +28,10 @@ export default defineNitroPlugin((nitroApp) => {
     function broadcastEvent(userId: string, eventPayload: TaskSSE) {
         const clients = sseClients.get(userId) || []
         for (const clientId of clients) {
-            nitroApp.hooks.callHook(`tasks:sse:event:${clientId}`, eventPayload)
+            void nitroApp.hooks.callHook(
+                `tasks:sse:event:${clientId}`,
+                eventPayload,
+            )
         }
     }
 

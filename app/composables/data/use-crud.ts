@@ -3,7 +3,9 @@ import type { InsertMutBase, SelectMutBase } from './use-table'
 
 export function useCrud<
     TSelect extends SelectMutBase,
+    // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
     TInsert extends InsertMutBase,
+    // oxlint-disable-next-line typescript/no-unnecessary-type-parameters
     TUpdate extends Partial<SelectMutBase>,
 >(crudUrls: CrudUrlsMutable, clientUUID: string) {
     function postResource(data: TInsert) {

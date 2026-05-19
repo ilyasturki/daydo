@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    useNitroApp().hooks.callHook('tasks:sse:add', user.id, streamId)
+    void useNitroApp().hooks.callHook('tasks:sse:add', user.id, streamId)
     const unregisterHook = useNitroApp().hooks.hook(
         `tasks:sse:event:${streamId}`,
         sendEvent,
@@ -23,11 +23,11 @@ export default defineEventHandler(async (event) => {
 
     // Send an initial empty message to establish the connection
     // Fixes the issue with some clients not closing the connection properly
-    eventStream.push('')
+    void eventStream.push('')
 
     eventStream.onClosed(async () => {
         unregisterHook()
-        useNitroApp().hooks.callHook('tasks:sse:remove', user.id, streamId)
+        void useNitroApp().hooks.callHook('tasks:sse:remove', user.id, streamId)
         await eventStream.close()
     })
 

@@ -14,6 +14,7 @@ export type NullToUndefined<T> =
 
 function internalNullToUndefined<T>(obj: T): NullToUndefined<T> {
     if (obj === null) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return undefined as any
     }
 
@@ -23,11 +24,13 @@ function internalNullToUndefined<T>(obj: T): NullToUndefined<T> {
                 obj.set(key, internalNullToUndefined(value))
         } else {
             for (const key in obj) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion
                 obj[key] = internalNullToUndefined(obj[key]) as any
             }
         }
     }
 
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return obj as any
 }
 /**
