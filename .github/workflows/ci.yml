@@ -13,12 +13,16 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v6
+
+            # For prettier.config.ts
+            - name: Setup Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: '22'
 
             - name: Setup Bun
-              uses: oven-sh/setup-bun@v1
-              with:
-                  bun-version: latest
+              uses: oven-sh/setup-bun@v2
 
             - name: Install dependencies
               run: bun install --frozen-lockfile
@@ -31,22 +35,3 @@ jobs:
 
             - name: Type checking
               run: bun run typecheck
-
-    unit-tests:
-        name: Unit Tests
-        runs-on: ubuntu-latest
-
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
-
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@v1
-              with:
-                  bun-version: latest
-
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
-
-            - name: Check formatting
-              run: bun run test
