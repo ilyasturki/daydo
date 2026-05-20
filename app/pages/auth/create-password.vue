@@ -23,13 +23,15 @@ useHead({ title: 'Create Password' })
 
 const { errors, isLoading, handleSubmit, formFetch } =
     useForm<CreatePasswordData>(onSubmit)
+const { fetch: refresh } = useUserSession()
 
 async function onSubmit(values: CreatePasswordData) {
-    await formFetch(`/api/auth/create-password`, {
+    await formFetch(`/api/auth/set-password`, {
         method: 'POST',
         body: values,
     })
 
+    await refresh()
     await navigateTo(TASKS_ROUTE)
 }
 </script>

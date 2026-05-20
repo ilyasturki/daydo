@@ -34,10 +34,6 @@ export default defineNuxtConfig({
         '@formkit/auto-animate/nuxt',
     ],
 
-    runtimeConfig: {
-        resendApiKey: process.env.RESEND_API_KEY,
-    },
-
     css: ['./app/assets/css/main.css'],
     vite: { plugins: [tailwindcss()] },
 

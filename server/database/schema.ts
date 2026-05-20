@@ -1,6 +1,7 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-import { currentDateStr } from '~~/shared/utils/sqlite'
+// drizzle-kit loads this file directly and cannot resolve the `~~` alias.
+import { currentDateStr } from '../../shared/utils/sqlite'
 
 const timestamps = {
     createdAt: text().notNull().$defaultFn(currentDateStr),
@@ -18,17 +19,7 @@ export const users = sqliteTable('users', {
     githubId: integer().unique(),
     googleId: text().unique(),
     hashedPassword: text(),
-    isEmailVerified: integer({ mode: 'boolean' }).notNull().default(false),
     ...timestamps,
-})
-
-export const verificationTokens = sqliteTable('verification_tokens', {
-    id: integer().primaryKey({ autoIncrement: true }),
-    userId: text()
-        .notNull()
-        .references(() => users.id, { onDelete: 'cascade' }),
-    token: text().notNull().unique(),
-    expiresAt: text().notNull(),
 })
 
 export const tasks = sqliteTable('tasks', {

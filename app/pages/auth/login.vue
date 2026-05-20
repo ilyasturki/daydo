@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { AuthData, SignInData } from '~~/shared/types/database/user'
+import type { SignInData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
 import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
 import Form from '~/components/ui/form/form.vue'
 import { useForm } from '~/composables/auth/use-form'
-import { useRequiredFormSession } from '~/composables/auth/use-form-session'
 
 definePageMeta({
     layout: 'form',
@@ -15,14 +14,12 @@ definePageMeta({
 
 useHead({ title: 'Sign In' })
 
-const { email } = await useRequiredFormSession()
-
 const { errors, isLoading, handleSubmit, formFetch } =
     useForm<SignInData>(onSubmit)
 const { fetch: refresh } = useUserSession()
 
 async function onSubmit(values: SignInData) {
-    await formFetch(`/api/auth/sign-in-password`, {
+    await formFetch('/api/auth/sign-in-password', {
         method: 'POST',
         body: values,
     })
@@ -32,26 +29,21 @@ async function onSubmit(values: SignInData) {
     logger.info('User successfully signed in')
     await navigateTo(TASKS_ROUTE)
 }
-function onUpdateForm(values: AuthData) {
-    email.value = values.email
-}
 </script>
 
 <template>
     <Card
         as="main"
         title="Sign In"
-        description="Use your password to Sign In"
+        description="Sign in with your email and password"
         intent="blur"
         class="w-full max-w-md"
     >
         <Form
             v-model:errors="errors"
             :schema="SignInSchema"
-            submit-label="Here we go !"
-            :initial-values="{ email }"
+            submit-label="Sign In"
             :loading="isLoading"
-            @update="onUpdateForm"
             @submit="handleSubmit"
         >
             <template #password-action>
@@ -71,6 +63,6 @@ function onUpdateForm(values: AuthData) {
         icon-position="end"
         class="mt-4 self-start"
     >
-        Change Email
+        Back
     </Anchor>
 </template>

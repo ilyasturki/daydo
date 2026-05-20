@@ -15,6 +15,13 @@
       "when": 1779117954809,
       "tag": "0001_quick_iron_monger",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1779283596984,
+      "tag": "0002_acoustic_landau",
+      "breakpoints": true
     }
   ]
 }

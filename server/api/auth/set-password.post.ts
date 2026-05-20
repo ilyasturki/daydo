@@ -1,0 +1,52 @@
+import { eq } from 'drizzle-orm'
+import { parse } from 'valibot'
+
+import { database } from '~~/server/database/drizzle'
+import { users } from '~~/server/database/schema'
+import { SetPasswordSchema } from '~~/shared/utils/valibot/user-schema'
+
+export default defineEventHandler(async (event) => {
+    const { user } = await requireUserSession(event)
+
+    const { currentPassword, newPassword } = await readValidatedBody(
+        event,
+        (body) => parse(SetPasswordSchema, body),
+    )
+
+    const userRecord = await database.query.users.findFirst({
+        where: eq(users.id, user.id),
+    })
+    if (!userRecord) {
+        throw createError({
+            statusCode: 401,
+            statusMessage: 'Cannot find user in database',
+        })
+    }
+
+    // Changing an existing password requires confirming the current one.
+    if (userRecord.hashedPassword !== null) {
+        if (currentPassword === undefined) {
+            throw createError({
+                statusCode: 400,
+                statusMessage: 'Your current password is required.',
+            })
+        }
+
+        const isCurrentPasswordOk = await verifyPassword(
+            userRecord.hashedPassword,
+            currentPassword,
+        )
+        if (!isCurrentPasswordOk) {
+            throw createError({
+                statusCode: 400,
+                statusMessage: 'Your current password is incorrect.',
+            })
+        }
+    }
+
+    const hashedPassword = await hashPassword(newPassword)
+    await database
+        .update(users)
+        .set({ hashedPassword })
+        .where(eq(users.id, userRecord.id))
+})

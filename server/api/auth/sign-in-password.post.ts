@@ -17,19 +17,14 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 400,
-            statusMessage: 'User does not exist',
-        })
-    }
-    if (!user.isEmailVerified) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Email is not verified',
+            statusMessage: 'No account found for this email address.',
         })
     }
     if (user.hashedPassword === null) {
         throw createError({
             statusCode: 400,
-            statusMessage: 'User does not have a password',
+            statusMessage:
+                'This account has no password. Sign in with Google or GitHub.',
         })
     }
 
@@ -37,7 +32,7 @@ export default defineEventHandler(async (event) => {
     if (!isPasswordOk) {
         throw createError({
             statusCode: 400,
-            statusMessage: 'Incorrect password',
+            statusMessage: 'Incorrect password.',
         })
     }
 
