@@ -33,8 +33,21 @@ export function useSSE<
         immediate,
         autoReconnect: true,
         serializer: {
-            read: (rawData) =>
-                rawData === undefined ? undefined : JSON.parse(rawData),
+            read: (rawData) => {
+                if (rawData === undefined || rawData.trim() === '') {
+                    return undefined
+                }
+
+                try {
+                    return JSON.parse(rawData)
+                } catch (cause) {
+                    logger.warn('SSE: failed to parse message', {
+                        rawData,
+                        cause,
+                    })
+                    return undefined
+                }
+            },
         },
     })
 
@@ -55,6 +68,9 @@ export function useSSE<
     })
 
     watch(data, () => {
+        if (data.value === undefined) {
+            return
+        }
         if (data.value === null) {
             logger.warn('SSE Issue, data is null')
             return
