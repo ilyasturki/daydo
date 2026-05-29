@@ -128,7 +128,9 @@ in
         RestrictRealtime = true;
         RestrictSUIDSGID = true;
         LockPersonality = true;
-        MemoryDenyWriteExecute = true;
+        # V8's JIT needs writable+executable pages, so leaving this on crashes
+        # Node with SIGTRAP at startup.
+        MemoryDenyWriteExecute = false;
         SystemCallArchitectures = "native";
         SystemCallFilter = [
           "@system-service"
