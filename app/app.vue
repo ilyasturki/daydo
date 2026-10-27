@@ -37,11 +37,11 @@ useSeoMeta({
     description,
     ogDescription: description,
     keywords: keywords.join(', '),
-    ogImage: '/desktop.png',
+    ogImage: 'https://daydo.io/desktop.png',
     ogUrl: 'https://daydo.io',
     twitterTitle: appName,
     twitterDescription: description,
-    twitterImage: '/desktop.png',
+    twitterImage: 'https://daydo.io/desktop.png',
     twitterCard: 'summary',
     author: 'Ilyas Turki',
 })
