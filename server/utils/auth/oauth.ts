@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
+import { notify } from '~~/server/utils/notify'
 import { logger } from '~~/shared/utils/logger'
 
 export interface OAuthUser {
@@ -53,6 +54,12 @@ export async function updateOrInsertUser({
         logger.error('Failed to create new user')
         return undefined
     }
+
+    notify({
+        title: 'New user',
+        message: `Signed up with ${providerIdKey === 'googleId' ? 'Google' : 'GitHub'}`,
+        tags: ['tada'],
+    })
 
     return insertedUser
 }
