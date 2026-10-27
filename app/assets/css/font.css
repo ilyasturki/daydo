@@ -1,7 +1,7 @@
 @theme {
-    --font-sans: 'Space Grotesk', 'sans-serif';
-    --font-serif: 'Space Grotesk', 'serif';
-    --font-mono: 'Iosevka', 'monospace';
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-serif: 'Space Grotesk', serif;
+    --font-mono: 'Iosevka', monospace;
 
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
