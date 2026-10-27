@@ -6,13 +6,49 @@ import {
 import { logger } from '~~/shared/utils/logger'
 import { OAUTH_ERROR_CODES } from '~~/shared/utils/valibot/oauth-schema'
 
+interface GitHubEmail {
+    email: string
+    verified: boolean
+}
+
 export default defineOAuthGitHubEventHandler({
     config: {
         emailRequired: true,
     },
-    async onSuccess(event, { user }) {
+    async onSuccess(event, { user, tokens }) {
         if (user.email === null) {
             logger.error('GitHub OAuth user does not have an email')
+            return sendRedirect(
+                event,
+                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.EMAIL_UNVERIFIED}`,
+            )
+        }
+
+        // Only /user/emails reports whether an address is verified on GitHub.
+        let emails: GitHubEmail[]
+        try {
+            emails = await $fetch<GitHubEmail[]>(
+                'https://api.github.com/user/emails',
+                {
+                    headers: {
+                        'User-Agent': 'daydo',
+                        Authorization: `token ${tokens.access_token}`,
+                    },
+                },
+            )
+        } catch (error) {
+            logger.error('Failed to fetch GitHub OAuth user emails:', error)
+            return sendRedirect(
+                event,
+                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.UNKNOWN_ERROR}`,
+            )
+        }
+
+        const isEmailVerified = emails.some(
+            ({ email, verified }) => email === user.email && verified,
+        )
+        if (!isEmailVerified) {
+            logger.error('GitHub OAuth user does not have a verified email')
             return sendRedirect(
                 event,
                 `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.EMAIL_UNVERIFIED}`,
