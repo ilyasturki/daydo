@@ -1,6 +1,9 @@
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource/iosevka/400.css';
+
 @theme {
-    --font-sans: 'Space Grotesk', sans-serif;
-    --font-serif: 'Space Grotesk', serif;
+    --font-sans: 'Space Grotesk Variable', sans-serif;
+    --font-serif: 'Space Grotesk Variable', serif;
     --font-mono: 'Iosevka', monospace;
 
     --default-font-family: var(--font-sans);

@@ -26,7 +26,6 @@ export default defineNuxtConfig({
     modules: [
         'reka-ui/nuxt',
         '@nuxt/icon',
-        '@nuxt/fonts',
         '@vueuse/nuxt',
         'nuxt-auth-utils',
         'nuxt-security',
@@ -67,12 +66,6 @@ export default defineNuxtConfig({
     router: {
         options: {
             scrollBehaviorType: 'smooth',
-        },
-    },
-
-    fonts: {
-        defaults: {
-            weights: [400, 500, 600, 700],
         },
     },
 
