@@ -11,7 +11,11 @@ interface GoogleOAuthUser {
     email: string
     sub: string
 }
-export default defineOAuthGoogleEventHandler({
+
+const GOOGLE_OAUTH_STATE_COOKIE = 'daydo-google-oauth-state'
+const GOOGLE_OAUTH_STATE_MAX_AGE_SECONDS = 60 * 10
+
+const googleOAuthOptions = {
     async onSuccess(event, { user }: { user: GoogleOAuthUser }) {
         // logger.info('Google OAuth user:', user)
         if (!user.email_verified) {
@@ -75,4 +79,37 @@ export default defineOAuthGoogleEventHandler({
             `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.UNKNOWN_ERROR}`,
         )
     },
+} satisfies Parameters<typeof defineOAuthGoogleEventHandler>[0]
+
+const handleGoogleCallback = defineOAuthGoogleEventHandler(googleOAuthOptions)
+
+// nuxt-auth-utils' Google handler neither generates nor verifies `state`.
+export default defineEventHandler((event) => {
+    const { code, state } = getQuery(event)
+
+    if (!code) {
+        const expectedState = crypto.randomUUID()
+        setCookie(event, GOOGLE_OAUTH_STATE_COOKIE, expectedState, {
+            httpOnly: true,
+            secure: !import.meta.dev,
+            sameSite: 'lax',
+            maxAge: GOOGLE_OAUTH_STATE_MAX_AGE_SECONDS,
+        })
+        return defineOAuthGoogleEventHandler({
+            ...googleOAuthOptions,
+            config: { authorizationParams: { state: expectedState } },
+        })(event)
+    }
+
+    const expectedState = getCookie(event, GOOGLE_OAUTH_STATE_COOKIE)
+    deleteCookie(event, GOOGLE_OAUTH_STATE_COOKIE)
+    if (!expectedState || state !== expectedState) {
+        logger.error('Google OAuth state mismatch')
+        return sendRedirect(
+            event,
+            `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.UNKNOWN_ERROR}`,
+        )
+    }
+
+    return handleGoogleCallback(event)
 })
