@@ -106,12 +106,12 @@ stdenv.mkDerivation {
     # the addon before that, so expose libstdc++ now.
     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-    # Build better-sqlite3 from source via the bundled npm so node-gyp targets
+    # Build better-sqlite3 from source with npm's bundled node-gyp so it targets
     # the pinned Node.js ABI; the build must run under that same Node.js too.
     echo "==> compiling better-sqlite3 native addon"
-    export npm_config_nodedir="${nodejs}"
-    "${nodejs}/bin/npm" rebuild better-sqlite3 \
-      --build-from-source --foreground-scripts --offline --no-audit --no-fund
+    (cd node_modules/better-sqlite3 && "${nodejs}/bin/node" \
+      "${nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" \
+      rebuild --release --nodedir="${nodejs}")
 
     echo "==> building Nuxt application"
     "${nodejs}/bin/node" node_modules/.bin/nuxt build
