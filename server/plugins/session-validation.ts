@@ -2,7 +2,10 @@ import { eq } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
-import { getUserSessionData } from '~~/server/utils/auth/session'
+import {
+    getUserSessionData,
+    sessionDuration,
+} from '~~/server/utils/auth/session'
 
 const logger = createLogger({
     tag: 'session-validation',
@@ -43,9 +46,15 @@ export default defineNitroPlugin(() => {
                 `Session data outdated for user ${session.user.email}, updating`,
             )
             session.user = freshSessionData
-            await setUserSession(event, {
-                user: freshSessionData,
-            })
+            await setUserSession(
+                event,
+                {
+                    user: freshSessionData,
+                },
+                {
+                    maxAge: sessionDuration.total('seconds'),
+                },
+            )
         }
     })
 })
