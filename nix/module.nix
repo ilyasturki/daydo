@@ -66,7 +66,7 @@ in
       description = ''
         Path to a systemd EnvironmentFile providing secrets. At minimum:
 
-          NUXT_SESSION_PASSWORD=<32+ char random string>
+          NUXT_APP_SECRET=<32+ char random string>
 
         Optional, for OAuth sign-in:
 

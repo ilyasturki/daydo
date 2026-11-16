@@ -1,3 +1,5 @@
+import { sendRedirect } from 'nuxt/server'
+
 import { updateOrInsertUser } from '~~/server/utils/auth/oauth'
 import {
     getUserSessionData,
