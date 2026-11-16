@@ -1,2 +1,2 @@
 export const appName = 'DayDo'
-export { description, keywords, version } from '~~/package.json'
+export { description, version } from '~~/package.json'

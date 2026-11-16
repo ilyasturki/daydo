@@ -15,8 +15,6 @@ useSeoMeta({
     ogDescription:
         'Learn how Daydo protects your privacy and handles your personal information in our task management app.',
     robots: 'index, follow',
-    keywords:
-        'privacy policy, data protection, personal information, task management',
 })
 
 const lastUpdated = Temporal.PlainDate.from({

@@ -5,7 +5,7 @@ import { useNavigatorLanguage } from '@vueuse/core'
 import { DevOnly, NuxtLayout, NuxtPage, NuxtRouteAnnouncer } from '#components'
 import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'
 import ToastGlobal from '~/components/ui/toast/toast-global.vue'
-import { appName, description, keywords } from '~/utils/app-info'
+import { appName, description } from '~/utils/app-info'
 
 const { language } = useNavigatorLanguage()
 const defaultLocale = computed(() => language.value || 'en-US')
@@ -36,7 +36,6 @@ useHead({
 useSeoMeta({
     description,
     ogDescription: description,
-    keywords: keywords.join(', '),
     ogImage: 'https://daydo.io/desktop.png',
     ogUrl: 'https://daydo.io',
     twitterTitle: appName,

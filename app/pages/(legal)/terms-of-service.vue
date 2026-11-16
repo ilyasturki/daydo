@@ -15,8 +15,6 @@ useSeoMeta({
     ogDescription:
         'Read the terms and conditions for using Daydo, our task management application.',
     robots: 'index, follow',
-    keywords:
-        'terms of service, user agreement, terms and conditions, task management',
 })
 
 const lastUpdated = Temporal.PlainDate.from({

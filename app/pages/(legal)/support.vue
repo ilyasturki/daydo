@@ -11,7 +11,6 @@ useSeoMeta({
     ogDescription:
         'Get help and support for using Daydo, our task management application.',
     robots: 'index, follow',
-    keywords: 'support, help, customer service, task management',
 })
 </script>
 
