@@ -14,10 +14,7 @@ import { useLocale } from '~/composables/use-locale'
 import { SlideDirection } from '~/types/slide-direction'
 
 export type DateStatus =
-    | 'pending'
-    | 'completed'
-    | 'pending-completed'
-    | 'overdue'
+    'pending' | 'completed' | 'pending-completed' | 'overdue'
 
 interface Props {
     dateStatusMap: Map<string, DateStatus>
