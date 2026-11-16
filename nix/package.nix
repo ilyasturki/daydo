@@ -106,6 +106,10 @@ stdenv.mkDerivation {
     # the addon before that, so expose libstdc++ now.
     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
+    # better-sqlite3 bundles prebuilt addons: the host one makes binding.gyp
+    # skip the compile, and the musl ones reach the output unpatchable.
+    rm -r node_modules/better-sqlite3/prebuilds
+
     # Build better-sqlite3 from source with npm's bundled node-gyp so it targets
     # the pinned Node.js ABI; the build must run under that same Node.js too.
     echo "==> compiling better-sqlite3 native addon"
