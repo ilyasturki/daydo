@@ -2,7 +2,7 @@
 import Text from '~/components/ui/text/text.vue'
 
 const props = defineProps<{ label: string }>()
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

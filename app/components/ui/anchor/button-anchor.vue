@@ -28,7 +28,7 @@ export interface ButtonAnchorProps {
 const props = withDefaults(defineProps<ButtonAnchorProps>(), {
     iconPosition: 'start',
 })
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 
 const iconRef = useTemplateRef('icon')
 function animateIcon(event: MouseEvent | FocusEvent) {

@@ -7,7 +7,7 @@ import Button from '~/components/ui/button/button.vue'
 
 const props = defineProps<ButtonProps>()
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 
 const forwarded = useForwardProps(props)
 </script>

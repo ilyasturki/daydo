@@ -8,8 +8,8 @@ const props = defineProps<{
     isDescriptionHidden?: boolean
 }>()
 defineSlots<{
-    title: void
-    description: void
+    title: () => void
+    description: () => void
 }>()
 </script>
 

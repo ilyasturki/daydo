@@ -2,7 +2,7 @@
 import AppFooter from '~/components/app/app-footer.vue'
 import AppHeader from '~/components/app/app-header.vue'
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

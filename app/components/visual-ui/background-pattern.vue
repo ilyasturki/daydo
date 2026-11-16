@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<BackgroundPatternProps>(), {
     speed: 'medium',
 })
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 
 const BACKGROUND_PATTERN_SPEED = {
     slow: 50_000,

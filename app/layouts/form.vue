@@ -3,7 +3,7 @@ import { version } from '~~/package.json'
 import AppLogo from '~/components/app/app-logo.vue'
 import BackgroundPattern from '~/components/visual-ui/background-pattern.vue'
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

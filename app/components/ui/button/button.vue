@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     type: 'button',
     iconPosition: 'start',
 })
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 
 const iconRef = useTemplateRef('icon')
 function animateIcon(event: MouseEvent | FocusEvent) {

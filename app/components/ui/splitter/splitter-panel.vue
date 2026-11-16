@@ -21,7 +21,7 @@ type SplitterPanelEmits = RekaSplitterPanelEmits
 const props = defineProps<SplitterPanelProps>()
 const emit = defineEmits<SplitterPanelEmits>()
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 
 const emitsAsProps = useEmitAsProps(emit)
 

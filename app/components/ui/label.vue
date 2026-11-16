@@ -17,7 +17,7 @@ export type LabelProps = RekaLabelProps & {
 const props = defineProps<LabelProps>()
 
 defineSlots<{
-    default: void
+    default: () => void
 }>()
 
 const forwardedProps = useForwardProps(

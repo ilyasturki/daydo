@@ -2,7 +2,7 @@
 import { SlideDirection } from '~/types/slide-direction'
 
 const props = defineProps<{ direction: SlideDirection }>()
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 
 const enterClass = computed(() => {
     const transitionClass =

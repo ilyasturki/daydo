@@ -48,13 +48,13 @@ const model = defineModel<SelectModel>({ required: true })
 const isSelectOpen = defineModel<boolean>('open')
 const props = defineProps<SelectProps>()
 defineSlots<{
-    trigger: [value: string | undefined]
-    group: [
-        itemVariant: string,
-        itemInnerVariant: string,
-        open: () => void,
-        close: () => void,
-    ]
+    trigger: (props: { value: string | undefined }) => void
+    group: (props: {
+        itemVariant: string
+        itemInnerVariant: string
+        open: () => void
+        close: () => void
+    }) => void
 }>()
 
 provideSelectContext({

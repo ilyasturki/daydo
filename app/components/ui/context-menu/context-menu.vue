@@ -53,7 +53,7 @@ const props = withDefaults(defineProps<ContextMenuProps>(), {
 const emit = defineEmits<{
     checkboxToggle: [item: CheckboxContextMenuItem, isChecked: boolean]
 }>()
-defineSlots<{ default: void; trigger: void }>()
+defineSlots<{ default: () => void; trigger: () => void }>()
 
 const {
     content,

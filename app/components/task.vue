@@ -33,7 +33,7 @@ const emit = defineEmits<{
     moveUp: []
     openChangeDateDialog: []
 }>()
-defineSlots<{ extra: [] }>()
+defineSlots<{ extra: () => void }>()
 
 const showDeleteDialog = ref(false)
 function handleDeleteConfirm() {

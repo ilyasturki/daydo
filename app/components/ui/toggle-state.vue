@@ -19,7 +19,7 @@ const props = defineProps<{
     innerClass?: ClassValue
 }>()
 
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

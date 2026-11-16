@@ -28,7 +28,9 @@ const emit = defineEmits<{
     toggleOff: []
 }>()
 
-const slots = defineSlots<{ default: [state: 'on' | 'off', icon: string] }>()
+const slots = defineSlots<{
+    default?: (props: { state: 'on' | 'off'; icon: string }) => void
+}>()
 
 function update(newValue: boolean) {
     emit('change', newValue)

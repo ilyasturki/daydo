@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<BoxRevealProps>(), {
     delay: 0.25,
 })
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 
 // Motion variants
 const initialMainVariants = { opacity: 0, y: 25 }

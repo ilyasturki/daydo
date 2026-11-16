@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<TextProps>(), {
 })
 
 defineSlots<{
-    default: void
+    default: () => void
 }>()
 </script>
 

@@ -16,8 +16,8 @@ export interface PopoverProps {
 
 const props = defineProps<PopoverProps>()
 defineSlots<{
-    default: []
-    trigger: []
+    default: () => void
+    trigger: () => void
 }>()
 </script>
 

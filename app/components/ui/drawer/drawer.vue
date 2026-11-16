@@ -37,10 +37,10 @@ const emit = defineEmits<{
     close: []
 }>()
 defineSlots<{
-    default: void
-    trigger: void
-    title: void
-    description: void
+    default: () => void
+    trigger: () => void
+    title: () => void
+    description: () => void
 }>()
 
 const { overlay, content, body, handle, header, title, description } =

@@ -25,7 +25,7 @@ export interface CalendarProps {
 const date = defineModel<Temporal.PlainDate>()
 const props = defineProps<CalendarProps>()
 defineSlots<{
-    cell: [plainDateStr: string]
+    cell: (props: { plainDateStr: string }) => void
 }>()
 
 const rootProps = reactivePick(

@@ -13,7 +13,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

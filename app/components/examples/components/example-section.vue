@@ -8,7 +8,7 @@ const props = defineProps<{
     name: string
 }>()
 
-defineSlots<{ default: void }>()
+defineSlots<{ default: () => void }>()
 
 const sectionId = computed(() => {
     return snakeCase(props.name)

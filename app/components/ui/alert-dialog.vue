@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<AlertDialogProps>(), {
 
 defineEmits<AlertDialogEmits>()
 
-defineSlots<{ default: void; trigger: void }>()
+defineSlots<{ default: () => void; trigger: () => void }>()
 
 const { overlay, content, innerContent } = dialogVariants({ type: 'alert' })
 </script>

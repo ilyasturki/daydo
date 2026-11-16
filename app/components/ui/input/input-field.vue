@@ -21,7 +21,7 @@ const props = defineProps<{
     intent?: InputProps['intent']
 }>()
 
-defineSlots<{ action: void }>()
+defineSlots<{ action: () => void }>()
 
 const capitalName = useChangeCase(props.name, 'capitalCase')
 

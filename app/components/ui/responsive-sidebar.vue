@@ -4,12 +4,8 @@ import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
 import Button from '~/components/ui/button/button.vue'
 
 defineSlots<{
-    sidebar: [
-        {
-            showContent: () => void
-        },
-    ]
-    content: void
+    sidebar: (props: { showContent: () => void }) => void
+    content: () => void
 }>()
 
 const state = ref<'sidebar' | 'content'>('sidebar')

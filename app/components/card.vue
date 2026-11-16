@@ -12,7 +12,7 @@ const props = defineProps<{
     intent?: CardVariantProps['intent']
     class?: ClassValue
 }>()
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 
 export type CardVariantProps = VariantProps<typeof cardVariants>
 

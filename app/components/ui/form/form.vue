@@ -37,11 +37,11 @@ const emit = defineEmits<{
 }>()
 defineSlots<
     {
-        default: void
-        'hidden-fields-start': void
-        'hidden-fields': void
-        'extra-submit': void
-    } & Record<`${keyof Schema['entries'] & string}-action`, void>
+        default: () => void
+        'hidden-fields-start': () => void
+        'hidden-fields': () => void
+        'extra-submit': () => void
+    } & Record<`${keyof Schema['entries'] & string}-action`, () => void>
 >()
 
 // For parsing the schema.entries object

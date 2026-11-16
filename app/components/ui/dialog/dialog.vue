@@ -35,9 +35,9 @@ const emit = defineEmits<{
 }>()
 defineSlots<{
     default: (props: { close: () => void }) => void
-    trigger: void
-    title: void
-    description: void
+    trigger: () => void
+    title: () => void
+    description: () => void
 }>()
 
 whenever(

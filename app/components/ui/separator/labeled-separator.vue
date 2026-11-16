@@ -4,7 +4,7 @@ import Separator from '~/components/ui/separator/separator.vue'
 const props = defineProps<{
     decorative?: boolean
 }>()
-defineSlots<{ default: [] }>()
+defineSlots<{ default: () => void }>()
 </script>
 
 <template>

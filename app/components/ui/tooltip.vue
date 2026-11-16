@@ -6,7 +6,7 @@ const props = defineProps<{
 }>()
 
 defineSlots<{
-    default: void
+    default: () => void
 }>()
 </script>
 
