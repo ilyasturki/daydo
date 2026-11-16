@@ -43,8 +43,15 @@ defineSlots<{
     description: () => void
 }>()
 
-const { overlay, content, body, handle, header, title, description } =
-    drawerVariants()
+const {
+    overlay,
+    content,
+    body,
+    handle,
+    header,
+    title: titleVariant,
+    description: descriptionVariant,
+} = drawerVariants()
 </script>
 
 <template>
@@ -96,7 +103,7 @@ const { overlay, content, body, handle, header, title, description } =
                                 v-if="props.isTitleHidden"
                                 :as-child="true"
                             >
-                                <DrawerTitle :class="title()">
+                                <DrawerTitle :class="titleVariant()">
                                     <slot name="title">
                                         {{ props.title }}
                                     </slot>
@@ -104,7 +111,7 @@ const { overlay, content, body, handle, header, title, description } =
                             </VisuallyHidden>
                             <DrawerTitle
                                 v-else
-                                :class="title()"
+                                :class="titleVariant()"
                             >
                                 <slot name="title">
                                     {{ props.title }}
@@ -117,7 +124,7 @@ const { overlay, content, body, handle, header, title, description } =
                             >
                                 <DrawerDescription
                                     v-if="props.description"
-                                    :class="description()"
+                                    :class="descriptionVariant()"
                                 >
                                     <slot name="description">
                                         {{ props.description }}
@@ -126,7 +133,7 @@ const { overlay, content, body, handle, header, title, description } =
                             </VisuallyHidden>
                             <DrawerDescription
                                 v-else
-                                :class="description()"
+                                :class="descriptionVariant()"
                             >
                                 <slot name="description">
                                     {{ props.description }}
