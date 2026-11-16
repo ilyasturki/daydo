@@ -1,0 +1,3 @@
+reject:
+    # TypeScript 7 ships no JS API, which @vue/compiler-sfc needs to resolve imported types; drop once Vue supports it.
+    - typescript
