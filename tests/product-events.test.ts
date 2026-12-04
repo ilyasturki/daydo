@@ -190,7 +190,7 @@ describe('product events', () => {
         )
     })
 
-    test('a task counts as created once, when its blank row first gets a title', async () => {
+    test('a task counts as created once, when its blank row first gets a title typed key by key', async () => {
         const { cookie, userId } = await signUpWithGoogle(
             `${crypto.randomUUID()}@example.com`,
         )
@@ -198,7 +198,11 @@ describe('product events', () => {
         const task = newTask()
 
         await send('POST', '/api/tasks', task)
-        await send('PATCH', `/api/tasks/${task.id}`, { title: 'B' })
+        await Promise.all(
+            ['B', 'Bu', 'Buy'].map((title) =>
+                send('PATCH', `/api/tasks/${task.id}`, { title }),
+            ),
+        )
         await send('PATCH', `/api/tasks/${task.id}`, { title: 'Buy bread' })
         await untilEvent(userId, 'task_created')
 
@@ -223,11 +227,15 @@ describe('product events', () => {
         const task = newTask()
 
         await send('POST', '/api/tasks', task)
+        await Promise.all(
+            ['a1', 'a2'].map((sortKey) =>
+                send('PATCH', `/api/tasks/${task.id}`, {
+                    status: 'completed',
+                    sortKey,
+                }),
+            ),
+        )
         await send('PATCH', `/api/tasks/${task.id}`, { status: 'completed' })
-        await send('PATCH', `/api/tasks/${task.id}`, {
-            status: 'completed',
-            sortKey: 'a1',
-        })
         await untilEvent(userId, 'task_completed')
 
         await send('PATCH', `/api/tasks/${task.id}`, { title: 'sentinel' })

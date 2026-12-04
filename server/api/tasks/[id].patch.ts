@@ -4,7 +4,7 @@ import { omit } from 'valibot'
 import type { TaskSelect } from '~~/shared/types/database/task'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
-import { requireTask } from '~~/server/utils/task'
+import { requireTaskId } from '~~/server/utils/task'
 import { useTaskSSE } from '~~/server/utils/task-sse'
 import { track } from '~~/server/utils/track'
 import { parseBody } from '~~/server/utils/validate'
@@ -12,7 +12,7 @@ import { TaskUpdateSchema } from '~~/shared/utils/valibot/task-schema'
 
 export default defineEventHandler(async (event): Promise<TaskSelect> => {
     const { user } = await requireUserSession(event)
-    const previousTask = await requireTask(event, user.id)
+    const taskId = await requireTaskId(event)
     const taskSSE = await useTaskSSE(event, user.id)
 
     const fields = await parseBody(
@@ -27,13 +27,21 @@ export default defineEventHandler(async (event): Promise<TaskSelect> => {
         })
     }
 
-    const [updatedTask] = await database
-        .update(tasks)
-        .set(fields)
-        .where(and(eq(tasks.id, previousTask.id), eq(tasks.userId, user.id)))
-        .returning()
+    // One sync step, so overlapping keystroke PATCHes can't both see a blank title.
+    const { previousTask, updatedTask } = database.transaction((tx) => {
+        const where = and(eq(tasks.id, taskId), eq(tasks.userId, user.id))
+        return {
+            previousTask: tx.query.tasks.findFirst({ where }).sync(),
+            updatedTask: tx
+                .update(tasks)
+                .set(fields)
+                .where(where)
+                .returning()
+                .get(),
+        }
+    })
 
-    if (updatedTask === undefined) {
+    if (previousTask === undefined || updatedTask === undefined) {
         throw createError({
             statusCode: 404,
             statusMessage: 'Task not found',
