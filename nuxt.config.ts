@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import iconAliases from './app/config/icon-aliases'
 import { appAutoImport, serverAutoImport } from './config/auto-import'
 import { description, name } from './package.json'
+import { UMAMI_SCRIPT_URL } from './shared/utils/umami'
 
 export default defineNuxtConfig({
     compatibilityDate: '2026-04-29',
@@ -32,6 +33,11 @@ export default defineNuxtConfig({
         '@nuxtjs/seo',
         '@formkit/auto-animate/nuxt',
     ],
+
+    runtimeConfig: {
+        // Umami's address for server-side product events; empty sends none.
+        umamiApiUrl: '',
+    },
 
     css: ['~/assets/css/main.css'],
     vite: { plugins: [tailwindcss()] },
@@ -88,6 +94,7 @@ export default defineNuxtConfig({
                 'script-src': [
                     "'strict-dynamic'",
                     "'nonce-{{nonce}}'",
+                    new URL(UMAMI_SCRIPT_URL).origin,
                     ...(process.env.NODE_ENV === 'production' ?
                         []
                     :   ["'unsafe-eval'"]),

@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm'
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { notify } from '~~/server/utils/notify'
+import { track } from '~~/server/utils/track'
 import { logger } from '~~/shared/utils/logger'
 
 export interface OAuthUser {
@@ -59,6 +60,9 @@ export async function updateOrInsertUser({
         title: 'New user',
         message: `Signed up with ${providerIdKey === 'googleId' ? 'Google' : 'GitHub'}`,
         tags: ['tada'],
+    })
+    track('signup', insertedUser.id, {
+        method: providerIdKey === 'googleId' ? 'google' : 'github',
     })
 
     return insertedUser

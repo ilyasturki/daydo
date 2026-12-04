@@ -75,6 +75,10 @@ in
           NUXT_OAUTH_GITHUB_CLIENT_ID=
           NUXT_OAUTH_GITHUB_CLIENT_SECRET=
 
+        Optional, for server-side product events sent to Umami:
+
+          NUXT_UMAMI_API_URL=
+
         Typically rendered by sops-nix or agenix.
       '';
     };

@@ -18,9 +18,9 @@ useSeoMeta({
 })
 
 const lastUpdated = Temporal.PlainDate.from({
-    year: 2025,
-    month: 7,
-    day: 2,
+    year: 2026,
+    month: 12,
+    day: 4,
 })
 </script>
 
@@ -84,7 +84,23 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>4. Data Security</h2>
+        <h2>4. Audience Measurement</h2>
+        <p>
+            To understand how the site is used, we use Umami, an audience
+            measurement tool hosted on our own server in the European Union. It
+            sets no cookies, does not track you across sites and only produces
+            anonymous statistics. The one-time codes Google and GitHub send back
+            when you sign in are never sent to it.
+        </p>
+        <p>
+            Our server also records a few usage events, such as signing up or
+            completing a task, tied to a random account identifier, without your
+            IP address or email.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. Data Security</h2>
         <p>
             We implement appropriate security measures to protect your
             information:
@@ -98,7 +114,7 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>5. Data Retention</h2>
+        <h2>6. Data Retention</h2>
         <p>
             We retain your information for as long as your account is active or
             as needed to provide services. You may request deletion of your
@@ -107,7 +123,7 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>6. Your Rights</h2>
+        <h2>7. Your Rights</h2>
         <p>You have the right to:</p>
         <ul>
             <li>Access your personal information</li>
@@ -119,7 +135,7 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>7. Third-Party Authentication</h2>
+        <h2>8. Third-Party Authentication</h2>
         <p>
             When you sign in using GitHub or Google, we receive limited
             information from these services as permitted by your privacy
@@ -129,7 +145,7 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>8. Changes to This Policy</h2>
+        <h2>9. Changes to This Policy</h2>
         <p>
             We may update this privacy policy from time to time. We will notify
             you of any changes by posting the new policy on this page and
@@ -138,7 +154,7 @@ const lastUpdated = Temporal.PlainDate.from({
     </section>
 
     <section>
-        <h2>9. Contact Us</h2>
+        <h2>10. Contact Us</h2>
         <p>
             If you have any questions about this privacy policy or our data
             practices, please contact us at:

@@ -22,6 +22,7 @@
         "format": "prettier --write '**/*.{js,ts,vue,css,scss,html,json,md,yml}'",
         "format:check": "prettier --check '**/*.{js,ts,vue,css,scss,html,json,md,yml}'",
         "lint": "oxlint",
+        "test": "nuxt build && bun test",
         "lint:fix": "oxlint --fix",
         "clear": "rm -rf .nuxt/ .output/ node_modules/ dist/",
         "clear:icons": "rm -rf .nuxt/cache/nuxt/icon/",
