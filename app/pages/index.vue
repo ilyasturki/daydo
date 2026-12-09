@@ -78,15 +78,18 @@ const { tasks, addTask, removeTask, updateTask } = useLocalTasks()
                 <div
                     class="flex max-h-200 min-h-130 w-full grow motion-blur-in-md motion-opacity-in-0 motion-translate-y-in-50 flex-col items-center self-center sm:w-md lg:basis-1/2"
                 >
-                    <DayTask
-                        v-model:date="currentDate"
-                        :tasks="tasks"
-                        class="grow overflow-x-hidden overflow-y-scroll"
-                        daytask-class="w-full p-1"
-                        @add-task="addTask"
-                        @remove-task="removeTask"
-                        @update-task="(...args) => updateTask(...args)"
-                    />
+                    <!-- The visitor's date and sessionStorage tasks are unknown to the server. -->
+                    <ClientOnly>
+                        <DayTask
+                            v-model:date="currentDate"
+                            :tasks="tasks"
+                            class="grow overflow-x-hidden overflow-y-scroll"
+                            daytask-class="w-full p-1"
+                            @add-task="addTask"
+                            @remove-task="removeTask"
+                            @update-task="(...args) => updateTask(...args)"
+                        />
+                    </ClientOnly>
                 </div>
             </main>
         </div>
