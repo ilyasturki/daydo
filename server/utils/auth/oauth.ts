@@ -58,7 +58,7 @@ export async function updateOrInsertUser({
 
     notify({
         title: 'New user',
-        message: `Signed up with ${providerIdKey === 'googleId' ? 'Google' : 'GitHub'}`,
+        message: `Signed up with ${providerIdKey === 'googleId' ? 'Google' : 'GitHub'}: ${email}`,
         tags: ['tada'],
     })
     track('signup', insertedUser.id, {
