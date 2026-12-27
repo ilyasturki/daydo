@@ -46,3 +46,16 @@ export function parseQuery<
         return validate ? validate(parsed) : (parsed as TResult)
     })
 }
+
+const FORM_CONTENT_TYPE =
+    /^(?:application\/x-www-form-urlencoded|multipart\/form-data|text\/plain)/iu
+
+// Another site can post a form here without a CORS preflight, but not JSON.
+export function rejectForm(event: H3Event) {
+    if (FORM_CONTENT_TYPE.test(getRequestHeader(event, 'content-type') ?? '')) {
+        throw createError({
+            statusCode: 415,
+            statusMessage: 'Unsupported Media Type',
+        })
+    }
+}

@@ -4,11 +4,14 @@ import { parse } from 'valibot'
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { signIn } from '~~/server/utils/auth/sign-in'
+import { rejectForm } from '~~/server/utils/validate'
 import { SignInSchema } from '~~/shared/utils/valibot/user-schema'
 
 let dummyPasswordHash: Promise<string> | undefined
 
 export default defineEventHandler(async (event) => {
+    rejectForm(event)
+
     const { email, password } = await readValidatedBody(event, (body) => {
         return parse(SignInSchema, body)
     })
