@@ -4,6 +4,7 @@ import { omit } from 'valibot'
 import type { TaskSelect } from '~~/shared/types/database/task'
 import { database } from '~~/server/database/drizzle'
 import { tasks } from '~~/server/database/schema'
+import { requireActiveSession } from '~~/server/utils/auth/session'
 import { requireTaskId } from '~~/server/utils/task'
 import { useTaskSSE } from '~~/server/utils/task-sse'
 import { track } from '~~/server/utils/track'
@@ -11,7 +12,7 @@ import { parseBody } from '~~/server/utils/validate'
 import { TaskUpdateSchema } from '~~/shared/utils/valibot/task-schema'
 
 export default defineEventHandler(async (event): Promise<TaskSelect> => {
-    const { user } = await requireUserSession(event)
+    const { user } = await requireActiveSession(event)
     const taskId = await requireTaskId(event)
     const taskSSE = await useTaskSSE(event, user.id)
 

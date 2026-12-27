@@ -1,9 +1,10 @@
 import type { TaskSSE } from '~~/shared/types/database/task'
+import { requireActiveSession } from '~~/server/utils/auth/session'
 import { logger } from '~~/shared/utils/logger'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
-    const { user } = await requireUserSession(event)
+    const { user } = await requireActiveSession(event)
     const eventStream = createEventStream(event)
 
     const clientId = await useServerClientId(event)

@@ -3,10 +3,12 @@ import { parse } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
+import { requireActiveSession } from '~~/server/utils/auth/session'
+import { signIn } from '~~/server/utils/auth/sign-in'
 import { SetPasswordSchema } from '~~/shared/utils/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { user } = await requireUserSession(event)
+    const { user } = await requireActiveSession(event)
 
     const { currentPassword, newPassword } = await readValidatedBody(
         event,
@@ -47,6 +49,7 @@ export default defineEventHandler(async (event) => {
     const hashedPassword = await hashPassword(newPassword)
     await database
         .update(users)
-        .set({ hashedPassword })
+        .set({ hashedPassword, passwordChangedAt: Date.now() })
         .where(eq(users.id, userRecord.id))
+    await signIn(event, userRecord.id)
 })

@@ -1,11 +1,12 @@
 import type { H3Event } from 'h3'
+import type { RequestEvent } from 'nuxt/server'
 import { eq } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
 import { getUserSessionData, sessionDuration } from './session'
 
-export async function signIn(event: H3Event, userId: string) {
+export async function signIn(event: H3Event | RequestEvent, userId: string) {
     const user = await database.query.users.findFirst({
         where: eq(users.id, userId),
     })
@@ -16,10 +17,13 @@ export async function signIn(event: H3Event, userId: string) {
         })
     }
 
+    // Revokes the browser's previous session and starts a new session id.
+    await clearUserSession(event)
     await replaceUserSession(
         event,
         {
             user: getUserSessionData(user),
+            signedInAt: Date.now(),
         },
         {
             maxAge: sessionDuration.total('seconds'),

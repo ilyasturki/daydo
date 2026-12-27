@@ -12,6 +12,7 @@ before(async () => {
 after(() => app.stop())
 
 const password = 'Passw0rd-one'
+const newPassword = 'Passw0rd-two'
 
 function newEmail() {
     return `${crypto.randomUUID()}@example.com`
@@ -78,5 +79,47 @@ describe('forms posted by another site', () => {
             assert.equal(response.status, 415)
             assert.deepEqual(response.headers.getSetCookie(), [])
         }
+    })
+})
+
+describe('a copied session cookie', () => {
+    for (const [method, path] of [
+        ['DELETE', '/api/_auth/session'],
+        ['POST', '/api/auth/sign-out'],
+    ] as const) {
+        test(`stops working after ${method} ${path}, other sessions go on`, async () => {
+            const { email, cookie: other } = await signUp()
+            const cookie = await signIn(email)
+            await assertSignedIn(cookie, true)
+
+            assert.ok((await send(method, path, cookie)).ok)
+
+            await assertSignedIn(cookie, false)
+            await assertSignedIn(other, true)
+            await assertSignedIn(await signIn(email), true)
+        })
+    }
+
+    test('stops working after a password change, which keeps its author signed in', async () => {
+        const { email, cookie: stolen } = await signUp()
+        const cookie = await signIn(email)
+
+        const response = await send('POST', '/api/auth/set-password', cookie, {
+            currentPassword: password,
+            newPassword,
+        })
+        assert.ok(response.ok)
+
+        await assertSignedIn(stolen, false)
+        await assertSignedIn(cookie, false)
+        await assertSignedIn(cookiesOf(response), true)
+        await assertSignedIn(await signIn(email, newPassword), true)
+    })
+
+    test('stops working once its owner signs in again in the same browser', async () => {
+        const { email, cookie: stolen } = await signUp()
+        const { cookie } = await app.signInWithGoogle(email, stolen)
+        await assertSignedIn(stolen, false)
+        await assertSignedIn(cookie, true)
     })
 })

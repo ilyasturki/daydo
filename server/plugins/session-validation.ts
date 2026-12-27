@@ -1,8 +1,9 @@
-import { eq } from 'drizzle-orm'
+import { lt } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
-import { users } from '~~/server/database/schema'
+import { revokedSessions } from '~~/server/database/schema'
 import {
+    findSessionUser,
     getUserSessionData,
     sessionDuration,
 } from '~~/server/utils/auth/session'
@@ -22,21 +23,12 @@ export default defineNitroPlugin(() => {
         logger.info(`Validating session for user ${session.user.email}`)
         logger.verbose(`Session data`, session)
 
-        // Verify user still exists in database
-        const user = await database.query.users.findFirst({
-            where: eq(users.id, session.user.id),
-        })
+        const user = findSessionUser(session)
 
         if (!user) {
-            logger.warn(
-                `Session validation failed: user ${session.user.email} not found in database`,
-            )
+            logger.warn(`Session of user ${session.user.email} has ended`)
             session.user = undefined
-            await clearUserSession(event)
-            throw createError({
-                statusCode: 401,
-                statusMessage: 'Session invalid - user not found',
-            })
+            return
         }
 
         // Compare session data with database and update if different
@@ -56,5 +48,26 @@ export default defineNitroPlugin(() => {
                 },
             )
         }
+    })
+
+    sessionHooks.hook('clear', async (_data, event) => {
+        const { id, user } = await getUserSession(event)
+        if (user === undefined) {
+            return
+        }
+
+        const now = Date.now()
+        await database
+            .delete(revokedSessions)
+            .where(
+                lt(
+                    revokedSessions.revokedAt,
+                    now - sessionDuration.total('milliseconds'),
+                ),
+            )
+        await database
+            .insert(revokedSessions)
+            .values({ id, revokedAt: now })
+            .onConflictDoNothing()
     })
 })

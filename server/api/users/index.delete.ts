@@ -2,9 +2,10 @@ import { eq } from 'drizzle-orm'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
+import { requireActiveSession } from '~~/server/utils/auth/session'
 
 export default defineEventHandler(async (event) => {
-    const { user } = await requireUserSession(event)
+    const { user } = await requireActiveSession(event)
 
     const cleared = await clearUserSession(event)
 

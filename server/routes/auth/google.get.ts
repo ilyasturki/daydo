@@ -1,10 +1,7 @@
 import { sendRedirect } from 'nuxt/server'
 
 import { updateOrInsertUser } from '~~/server/utils/auth/oauth'
-import {
-    getUserSessionData,
-    sessionDuration,
-} from '~~/server/utils/auth/session'
+import { signIn } from '~~/server/utils/auth/sign-in'
 import { logger } from '~~/shared/utils/logger'
 import { OAUTH_ERROR_CODES } from '~~/shared/utils/valibot/oauth-schema'
 
@@ -39,15 +36,7 @@ export default defineOAuthGoogleEventHandler({
             )
         }
 
-        await replaceUserSession(
-            event,
-            {
-                user: getUserSessionData(newUser),
-            },
-            {
-                maxAge: sessionDuration.total('seconds'),
-            },
-        )
+        await signIn(event, newUser.id)
 
         // Check if user needs to create a password
         if (newUser.hashedPassword === null) {

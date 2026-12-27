@@ -19,7 +19,13 @@ export const users = sqliteTable('users', {
     githubId: integer().unique(),
     googleId: text().unique(),
     hashedPassword: text(),
+    passwordChangedAt: integer(),
     ...timestamps,
+})
+
+export const revokedSessions = sqliteTable('revokedSessions', {
+    id: text().primaryKey(),
+    revokedAt: integer().notNull(),
 })
 
 export const tasks = sqliteTable('tasks', {

@@ -7,7 +7,9 @@ declare module '#auth-utils' {
         createdAt: string
     }
 
-    interface UserSession {}
+    interface UserSession {
+        signedInAt?: number
+    }
     interface SecureSessionData {}
 }
 
