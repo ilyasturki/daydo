@@ -9,6 +9,12 @@ import { revokedSessions, users } from '~~/server/database/schema'
 
 export const sessionDuration = Temporal.Duration.from({ days: 60 })
 
+const RECENT_SIGN_IN_MS = 10 * 60 * 1000
+
+export function isRecentSignIn({ signedInAt = 0 }: UserSession) {
+    return Date.now() - signedInAt < RECENT_SIGN_IN_MS
+}
+
 export function getUserSessionData(user: User): UserAuth {
     return {
         id: user.id,

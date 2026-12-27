@@ -2,15 +2,10 @@
 import { Label } from 'reka-ui'
 import { useDateFormat, useNow } from '@vueuse/core'
 
-import type {
-    ChangePasswordData,
-    CreatePasswordData,
-} from '~~/shared/types/database/user'
+import type { ChangePasswordData } from '~~/shared/types/database/user'
 import { DevOnly } from '#components'
-import {
-    ChangePasswordSchema,
-    CreatePasswordSchema,
-} from '~~/shared/utils/valibot/user-schema'
+import { ChangePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import OAuthButtons from '~/components/auth/oauth-buttons.vue'
 import Card from '~/components/card.vue'
 import ColorSchemeToggle from '~/components/color-scheme-toggle.vue'
 import AlertDialog from '~/components/ui/alert-dialog.vue'
@@ -56,21 +51,12 @@ async function removeAccount() {
     await navigateTo(AUTH_ROUTE)
 }
 
-// Password management — set one for the first time, or change an existing one.
 const hasPassword = computed(() => user.value?.hasPassword ?? false)
-const passwordSchema = computed(() =>
-    hasPassword.value ? ChangePasswordSchema : CreatePasswordSchema,
-)
 const passwordFormKey = ref(0)
-const { errors, isLoading, handleSubmit, formFetch } = useForm<
-    CreatePasswordData | ChangePasswordData
->(onPasswordSubmit)
+const { errors, isLoading, handleSubmit, formFetch } =
+    useForm<ChangePasswordData>(onPasswordSubmit)
 
-async function onPasswordSubmit(
-    values: CreatePasswordData | ChangePasswordData,
-) {
-    const wasChange = hasPassword.value
-
+async function onPasswordSubmit(values: ChangePasswordData) {
     await formFetch('/api/auth/set-password', {
         method: 'POST',
         body: values,
@@ -80,7 +66,7 @@ async function onPasswordSubmit(
     // Remount the form so the inputs are cleared after a successful submit.
     passwordFormKey.value += 1
     toastInfo({
-        title: wasChange ? 'Password changed' : 'Password set',
+        title: 'Password changed',
         description: 'You can now sign in with your email and password.',
         icon: 'check',
     })
@@ -121,18 +107,20 @@ const tasksUrl = computed(() => {
                 {{
                     hasPassword ?
                         'Update the password you use to sign in with your email.'
-                    :   'Set a password to sign in with your email, alongside Google and GitHub.'
+                    :   'To set a password, first sign in again with Google or GitHub.'
                 }}
             </p>
 
             <Form
+                v-if="hasPassword"
                 :key="passwordFormKey"
                 v-model:errors="errors"
-                :schema="passwordSchema"
-                :submit-label="hasPassword ? 'Change Password' : 'Set Password'"
+                :schema="ChangePasswordSchema"
+                submit-label="Change Password"
                 :loading="isLoading"
                 @submit="handleSubmit"
             />
+            <OAuthButtons v-else />
 
             <LabeledSeparator class="my-8"> User </LabeledSeparator>
 

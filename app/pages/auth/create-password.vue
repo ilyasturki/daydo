@@ -2,6 +2,7 @@
 import type { CreatePasswordData } from '~~/shared/types/database/user'
 import { logger } from '~~/shared/utils/logger'
 import { CreatePasswordSchema } from '~~/shared/utils/valibot/user-schema'
+import OAuthButtons from '~/components/auth/oauth-buttons.vue'
 import Card from '~/components/card.vue'
 import Anchor from '~/components/ui/anchor/anchor.vue'
 import Form from '~/components/ui/form/form.vue'
@@ -25,10 +26,15 @@ const { errors, isLoading, handleSubmit, formFetch } =
     useForm<CreatePasswordData>(onSubmit)
 const { fetch: refresh } = useUserSession()
 
+const mustSignInAgain = ref(false)
+
 async function onSubmit(values: CreatePasswordData) {
     await formFetch(`/api/auth/set-password`, {
         method: 'POST',
         body: values,
+    }).catch((error) => {
+        mustSignInAgain.value = error.status === 403
+        throw error
     })
 
     await refresh()
@@ -50,7 +56,14 @@ async function onSubmit(values: CreatePasswordData) {
             submit-label="Create"
             :loading="isLoading"
             @submit="handleSubmit"
-        />
+        >
+            <template #extra-submit>
+                <OAuthButtons
+                    v-if="mustSignInAgain"
+                    class="w-full"
+                />
+            </template>
+        </Form>
     </Card>
 
     <Anchor

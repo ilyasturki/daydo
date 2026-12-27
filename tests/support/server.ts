@@ -130,6 +130,7 @@ export async function startApp() {
 export function cookiesOf(response: Response): string {
     return response.headers
         .getSetCookie()
-        .map((c) => c.split(';')[0])
+        .map((c) => c.split(';')[0] ?? '')
+        .filter((c) => !c.endsWith('='))
         .join('; ')
 }

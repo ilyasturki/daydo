@@ -123,3 +123,41 @@ describe('a copied session cookie', () => {
         await assertSignedIn(cookie, true)
     })
 })
+
+describe('a first password', () => {
+    test('needs a recent sign-in, and signing in again is enough', async () => {
+        const email = newEmail()
+        const { cookie } = await app.signInWithGoogle(email)
+        await app.advanceClock(11)
+
+        const refused = await send('POST', '/api/auth/set-password', cookie, {
+            newPassword: password,
+        })
+        assert.equal(refused.status, 403)
+        const attempt = await send('POST', '/api/auth/sign-in-password', '', {
+            email,
+            password,
+        })
+        assert.equal(attempt.status, 400)
+
+        const again = await app.signInWithGoogle(email, cookie)
+        const accepted = await send(
+            'POST',
+            '/api/auth/set-password',
+            again.cookie,
+            { newPassword: password },
+        )
+        assert.ok(accepted.ok)
+        await assertSignedIn(await signIn(email), true)
+    })
+
+    test('changing an existing one only needs the current one', async () => {
+        const { cookie } = await signUp()
+        await app.advanceClock(11)
+        const response = await send('POST', '/api/auth/set-password', cookie, {
+            currentPassword: password,
+            newPassword,
+        })
+        assert.ok(response.ok)
+    })
+})

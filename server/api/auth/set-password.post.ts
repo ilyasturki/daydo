@@ -3,12 +3,15 @@ import { parse } from 'valibot'
 
 import { database } from '~~/server/database/drizzle'
 import { users } from '~~/server/database/schema'
-import { requireActiveSession } from '~~/server/utils/auth/session'
+import {
+    isRecentSignIn,
+    requireActiveSession,
+} from '~~/server/utils/auth/session'
 import { signIn } from '~~/server/utils/auth/sign-in'
 import { SetPasswordSchema } from '~~/shared/utils/valibot/user-schema'
 
 export default defineEventHandler(async (event) => {
-    const { user } = await requireActiveSession(event)
+    const session = await requireActiveSession(event)
 
     const { currentPassword, newPassword } = await readValidatedBody(
         event,
@@ -16,7 +19,7 @@ export default defineEventHandler(async (event) => {
     )
 
     const userRecord = await database.query.users.findFirst({
-        where: eq(users.id, user.id),
+        where: eq(users.id, session.user.id),
     })
     if (!userRecord) {
         throw createError({
@@ -44,6 +47,11 @@ export default defineEventHandler(async (event) => {
                 statusMessage: 'Your current password is incorrect.',
             })
         }
+    } else if (!isRecentSignIn(session)) {
+        throw createError({
+            statusCode: 403,
+            statusMessage: 'Sign in again to set a password.',
+        })
     }
 
     const hashedPassword = await hashPassword(newPassword)
