@@ -22,6 +22,7 @@ export function useSSE<
     options: UseSSEOptions = {},
 ) {
     const { immediate } = options
+    const { fetch: refreshSession } = useUserSession()
 
     const {
         status,
@@ -29,6 +30,7 @@ export function useSSE<
         open: restart,
         close,
         error,
+        eventSource,
     } = useEventSource<string[], Data>(url, [], {
         immediate,
         autoReconnect: true,
@@ -61,9 +63,20 @@ export function useSSE<
         close()
     })
 
-    watch(error, () => {
-        if (error.value) {
-            logger.error('SSE Error', error.value)
+    watch(error, async () => {
+        if (!error.value) {
+            return
+        }
+        logger.error('SSE Error', error.value)
+
+        // Closed: the server refused the stream, the browser won't retry by itself.
+        if (eventSource.value?.readyState !== EventSource.CLOSED) {
+            return
+        }
+        const session = await $fetch('/api/_auth/session').catch(() => null)
+        if (session && !session.user) {
+            await refreshSession()
+            await navigateTo(AUTH_ROUTE)
         }
     })
 

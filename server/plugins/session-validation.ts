@@ -69,5 +69,6 @@ export default defineNitroPlugin(() => {
             .insert(revokedSessions)
             .values({ id, revokedAt: now })
             .onConflictDoNothing()
+        void useNitroApp().hooks.callHook('session:revoked', user.id)
     })
 })

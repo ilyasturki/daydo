@@ -7,9 +7,9 @@ import { requireActiveSession } from '~~/server/utils/auth/session'
 export default defineEventHandler(async (event) => {
     const { user } = await requireActiveSession(event)
 
-    const cleared = await clearUserSession(event)
-
     await database.delete(users).where(eq(users.id, user.id))
+
+    const cleared = await clearUserSession(event)
 
     if (!cleared) {
         throw createError({

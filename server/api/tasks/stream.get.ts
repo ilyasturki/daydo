@@ -1,13 +1,18 @@
 import type { TaskSSE } from '~~/shared/types/database/task'
-import { requireActiveSession } from '~~/server/utils/auth/session'
+import {
+    findSessionUser,
+    requireActiveSession,
+} from '~~/server/utils/auth/session'
 import { logger } from '~~/shared/utils/logger'
 
 // https://nitro.build/guide/websocket#server-sent-events-sse
 export default defineEventHandler(async (event) => {
-    const { user } = await requireActiveSession(event)
+    const clientId = await useServerClientId(event)
+    // No await between this check and the hooks below, or a revocation is missed.
+    const session = await requireActiveSession(event)
+    const { user } = session
     const eventStream = createEventStream(event)
 
-    const clientId = await useServerClientId(event)
     const streamId = clientId || crypto.randomUUID()
 
     const sendEvent = async (payload: TaskSSE) => {
@@ -21,6 +26,14 @@ export default defineEventHandler(async (event) => {
         `tasks:sse:event:${streamId}`,
         sendEvent,
     )
+    const unregisterRevoked = useNitroApp().hooks.hook(
+        'session:revoked',
+        (userId) => {
+            if (userId === user.id && !findSessionUser(session)) {
+                void eventStream.close()
+            }
+        },
+    )
 
     // Send an initial empty message to establish the connection
     // Fixes the issue with some clients not closing the connection properly
@@ -28,6 +41,7 @@ export default defineEventHandler(async (event) => {
 
     eventStream.onClosed(async () => {
         unregisterHook()
+        unregisterRevoked()
         void useNitroApp().hooks.callHook('tasks:sse:remove', user.id, streamId)
         await eventStream.close()
     })

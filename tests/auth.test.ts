@@ -161,3 +161,68 @@ describe('a first password', () => {
         assert.ok(response.ok)
     })
 })
+
+describe('the live task stream', () => {
+    async function openStream(cookie: string) {
+        const response = await fetch(
+            `${app.base}/api/tasks/stream?clientUUID=${crypto.randomUUID()}`,
+            { headers: { Cookie: cookie } },
+        )
+        assert.ok(response.ok)
+        const reader = response.body!.getReader()
+        const decoder = new TextDecoder()
+        await reader.read()
+        return {
+            next: async () => decoder.decode((await reader.read()).value),
+            async assertClosed() {
+                const { done } = await Promise.race([
+                    reader.read(),
+                    Bun.sleep(3000).then(() => ({ done: false })),
+                ])
+                assert.equal(done, true, 'the stream is still open')
+            },
+        }
+    }
+
+    async function addTask(cookie: string) {
+        const id = crypto.randomUUID()
+        const response = await send(
+            'POST',
+            `/api/tasks?clientUUID=${crypto.randomUUID()}`,
+            cookie,
+            { id, sortKey: 'a0', date: '2026-12-04', status: 'pending' },
+        )
+        assert.ok(response.ok)
+        return id
+    }
+
+    test('closes when its session signs out, not when another one does', async () => {
+        const { email, cookie } = await signUp()
+        const other = await signIn(email)
+        const stream = await openStream(cookie)
+        const otherStream = await openStream(other)
+
+        await send('DELETE', '/api/_auth/session', cookie)
+
+        await stream.assertClosed()
+        const id = await addTask(other)
+        assert.match(await otherStream.next(), new RegExp(id))
+    })
+
+    test('closes when the password changes elsewhere', async () => {
+        const { email, cookie } = await signUp()
+        const stream = await openStream(cookie)
+        await send('POST', '/api/auth/set-password', await signIn(email), {
+            currentPassword: password,
+            newPassword,
+        })
+        await stream.assertClosed()
+    })
+
+    test('closes when the account is removed from another session', async () => {
+        const { email, cookie } = await signUp()
+        const stream = await openStream(cookie)
+        await send('DELETE', '/api/users', await signIn(email))
+        await stream.assertClosed()
+    })
+})
