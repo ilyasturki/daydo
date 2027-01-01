@@ -22,7 +22,7 @@ export function useSSE<
     options: UseSSEOptions = {},
 ) {
     const { immediate } = options
-    const { fetch: refreshSession } = useUserSession()
+    const { loggedIn, fetch: refreshSession } = useUserSession()
 
     const {
         status,
@@ -73,9 +73,8 @@ export function useSSE<
         if (eventSource.value?.readyState !== EventSource.CLOSED) {
             return
         }
-        const session = await $fetch('/api/_auth/session').catch(() => null)
-        if (session && !session.user) {
-            await refreshSession()
+        await refreshSession()
+        if (!loggedIn.value) {
             await navigateTo(AUTH_ROUTE)
         }
     })
