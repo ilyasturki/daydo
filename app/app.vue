@@ -36,11 +36,11 @@ useHead({
 useSeoMeta({
     description,
     ogDescription: description,
-    ogImage: 'https://daydo.io/desktop.png',
-    ogUrl: 'https://daydo.io',
+    ogImage: 'https://daydo.t2d.studio/desktop.png',
+    ogUrl: 'https://daydo.t2d.studio',
     twitterTitle: appName,
     twitterDescription: description,
-    twitterImage: 'https://daydo.io/desktop.png',
+    twitterImage: 'https://daydo.t2d.studio/desktop.png',
     twitterCard: 'summary',
     author: 'Ilyas Turki',
 })

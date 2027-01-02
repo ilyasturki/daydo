@@ -48,7 +48,7 @@ describe('track', () => {
                 type: 'event',
                 payload: {
                     website: UMAMI_WEBSITE_ID,
-                    hostname: 'daydo.io',
+                    hostname: 'daydo.t2d.studio',
                     url: '/app',
                     name: 'task_completed',
                     data: { accountId: 'u1' },

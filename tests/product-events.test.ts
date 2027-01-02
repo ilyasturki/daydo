@@ -65,7 +65,7 @@ describe('product events', () => {
             type: 'event',
             payload: {
                 website: 'df106976-04d6-4dd4-8169-3d8c2e468142',
-                hostname: 'daydo.io',
+                hostname: 'daydo.t2d.studio',
                 url: '/app',
                 name: 'signup',
                 data: { method: 'google', accountId: userId },

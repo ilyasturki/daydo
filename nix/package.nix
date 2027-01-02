@@ -143,7 +143,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = packageJSON.description;
-    homepage = "https://daydo.io";
+    homepage = "https://daydo.t2d.studio";
     mainProgram = "daydo";
     platforms = lib.platforms.linux;
   };

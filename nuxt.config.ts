@@ -116,7 +116,7 @@ export default defineNuxtConfig({
 
     // SEO
     site: {
-        url: process.env.NUXT_SITE_URL || 'https://daydo.io',
+        url: process.env.NUXT_SITE_URL || 'https://daydo.t2d.studio',
         name: capitalCase(name),
         description,
         defaultLocale: 'en',
