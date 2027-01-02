@@ -1,33 +1,25 @@
 import { sendRedirect } from 'nuxt/server'
 
-import { updateOrInsertUser } from '~~/server/utils/auth/oauth'
+import { findOrCreateUser } from '~~/server/utils/auth/oauth'
 import { signIn } from '~~/server/utils/auth/sign-in'
 import { logger } from '~~/shared/utils/logger'
 import { OAUTH_ERROR_CODES } from '~~/shared/utils/valibot/oauth-schema'
 
 interface GitHubEmail {
     email: string
+    primary: boolean
     verified: boolean
 }
 
 export default defineOAuthGitHubEventHandler({
     config: {
-        emailRequired: true,
+        scope: ['user:email'],
     },
     async onSuccess(event, { user, tokens }) {
-        if (user.email === null) {
-            logger.error('GitHub OAuth user does not have an email')
-            return sendRedirect(
-                event,
-                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.EMAIL_UNVERIFIED}`,
-            )
-        }
-
-        // Only /user/emails reports whether an address is verified on GitHub.
         let emails: GitHubEmail[]
         try {
             emails = await $fetch<GitHubEmail[]>(
-                'https://api.github.com/user/emails',
+                'https://api.github.com/user/emails?per_page=100',
                 {
                     headers: {
                         'User-Agent': 'daydo',
@@ -43,10 +35,11 @@ export default defineOAuthGitHubEventHandler({
             )
         }
 
-        const isEmailVerified = emails.some(
-            ({ email, verified }) => email === user.email && verified,
-        )
-        if (!isEmailVerified) {
+        const [email, ...otherEmails] = emails
+            .filter(({ verified }) => verified)
+            .toSorted((a, b) => Number(b.primary) - Number(a.primary))
+            .map((entry) => entry.email)
+        if (email === undefined) {
             logger.error('GitHub OAuth user does not have a verified email')
             return sendRedirect(
                 event,
@@ -54,19 +47,15 @@ export default defineOAuthGitHubEventHandler({
             )
         }
 
-        const newUser = await updateOrInsertUser({
-            email: user.email,
+        const result = await findOrCreateUser({
+            emails: [email, ...otherEmails],
             providerIdKey: 'githubId',
             providerId: user.id,
         })
-
-        if (!newUser) {
-            logger.error('Failed to update or insert user during GitHub OAuth')
-            return sendRedirect(
-                event,
-                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.DATABASE_ERROR}`,
-            )
+        if ('error' in result) {
+            return sendRedirect(event, `${AUTH_ROUTE}?error=${result.error}`)
         }
+        const newUser = result.user
 
         await signIn(event, newUser.id)
 

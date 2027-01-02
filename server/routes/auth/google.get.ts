@@ -1,6 +1,6 @@
 import { sendRedirect } from 'nuxt/server'
 
-import { updateOrInsertUser } from '~~/server/utils/auth/oauth'
+import { findOrCreateUser } from '~~/server/utils/auth/oauth'
 import { signIn } from '~~/server/utils/auth/sign-in'
 import { logger } from '~~/shared/utils/logger'
 import { OAUTH_ERROR_CODES } from '~~/shared/utils/valibot/oauth-schema'
@@ -22,19 +22,15 @@ export default defineOAuthGoogleEventHandler({
             )
         }
 
-        const newUser = await updateOrInsertUser({
-            email: user.email,
+        const result = await findOrCreateUser({
+            emails: [user.email],
             providerIdKey: 'googleId',
             providerId: user.sub,
         })
-
-        if (!newUser) {
-            logger.error('Failed to update or insert user during Google OAuth')
-            return sendRedirect(
-                event,
-                `${AUTH_ROUTE}?error=${OAUTH_ERROR_CODES.DATABASE_ERROR}`,
-            )
+        if ('error' in result) {
+            return sendRedirect(event, `${AUTH_ROUTE}?error=${result.error}`)
         }
+        const newUser = result.user
 
         await signIn(event, newUser.id)
 
